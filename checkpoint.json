@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1795976224.0800924,
+  "saved_at": 1795976240.4593768,
   "tables": {
     "tasks": [
       {
@@ -28376,10 +28376,10 @@
         "repo": "spec-kit",
         "number": 5620,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1795974613.56805,
-        "updated": 1795975476.8153715,
-        "result": "",
+        "updated": 1795976240.4460835,
+        "result": "review: The remediation fixes workflow-call target expressions, but #5620 remains reproducible for workflow-call input and output expressions. `bind_inputs()` and `evaluate_outputs()` still let expression `ValueError` escape; existing tests explicitly confirm this behavior, so `continue_on_error` cannot handle those failures and the PR body's “Fixes #5620” claim is premature. I verified four new cases fail on the base and pass on this patch; the affected suite passed (1,902 tests), as did Ruff, CLI help, and diff checks. No applicable rule requires a named human attestation.",
         "attempts": 1
       },
       {
@@ -49826,16 +49826,8 @@
         "value": "{\"at\": 1795976125.8211749, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1795976126.230564, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2183:1:remediation",
         "value": "{\"task\": 2183, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"remediation\", \"at\": 1795976126.239449, \"seconds\": 261.391, \"tokens\": {\"totalTokens\": 822993, \"inputTokens\": 817157, \"cachedInputTokens\": 783360, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5836, \"reasoningOutputTokens\": 2333}, \"first_event_ms\": 1795975873128, \"last_event_ms\": 1795976126229, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2183\": {\"remaining\": 0, \"until\": 1795983326.4896848}, \"2184\": {\"remaining\": 1, \"until\": 1795982952.5789669}}"
       },
       {
         "key": "codex_allocations",
@@ -49866,24 +49858,32 @@
         "value": "{\"at\": 1795976130.4350824, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2183",
-        "value": "{\"started\": 1795975476.815396, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2183/attempt-1\", \"attempt\": 1, \"phase\": \"rereview\", \"base\": \"f2010547121b3351e4923fe467205079e4593a32\", \"generation_started\": 1795975486.3429668, \"dispatch_paid_date\": \"2026-11-29\", \"phase_started\": 1795976130.5232105}"
-      },
-      {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1795976131.3526487, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "watch_heartbeat",
+        "value": "1795976176.495873"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1795976224.062152, \"disk_free_bytes\": 81786957824, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 13263839232, \"SwapTotal\": 3221221376, \"SwapFree\": 3220197376}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1795976163.4994762, \"state\": \"active\", \"pending_candidates\": 403, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 3, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 403}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 2, \"queued_tasks\": 1, \"codex_calls_5h\": 21, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 36.99869632720947, \"judge_tokens_spent_24h\": 95611, \"screening_calls_5h\": 2, \"screening_calls_24h\": 8, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 11, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 2, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1795975523.5149915, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1795976228.5152464, \"state\": \"active\", \"pending_candidates\": 403, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 3, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 403}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 2, \"queued_tasks\": 1, \"codex_calls_5h\": 21, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 102.01615285873413, \"judge_tokens_spent_24h\": 95611, \"screening_calls_5h\": 2, \"screening_calls_24h\": 8, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 11, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 2, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1795975523.5149915, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1795976163.5020633, \"tasks\": {\"fix\": {\"blocked\": 4, \"human_wait\": 1, \"queued\": 1, \"running\": 2, \"skipped\": 14, \"validation_wait\": 6}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 6, \"validation_wait\": 5}}}"
+        "value": "{\"at\": 1795976228.5165935, \"tasks\": {\"fix\": {\"blocked\": 4, \"human_wait\": 1, \"queued\": 1, \"running\": 2, \"skipped\": 14, \"validation_wait\": 6}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 6, \"validation_wait\": 5}}}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1795976176.495873"
+        "key": "worker_heartbeat",
+        "value": "1795976236.41768"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1795976238.5810072"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -49891,23 +49891,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1795976219.9429345"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1795976221.4165406"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1795976223.580741"
+        "value": "1795976239.8158455"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1795976223.7258463, \"windows\": [{\"name\": \"primary\", \"used_percent\": 81, \"resets_at\": 1796162550}]}"
+        "value": "{\"at\": 1795976240.005929, \"windows\": [{\"name\": \"primary\", \"used_percent\": 81, \"resets_at\": 1796162550}]}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1795976224.062152, \"disk_free_bytes\": 81786957824, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 13263839232, \"SwapTotal\": 3221221376, \"SwapFree\": 3220197376}, \"memory_events\": null}"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1795976240.0079165, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2183:1:rereview",
+        "value": "{\"task\": 2183, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"rereview\", \"at\": 1795976240.0177145, \"seconds\": 113.53, \"tokens\": {\"totalTokens\": 825977, \"inputTokens\": 822025, \"cachedInputTokens\": 777984, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3952, \"reasoningOutputTokens\": 1410}, \"first_event_ms\": 1795976134569, \"last_event_ms\": 1795976240006, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2184\": {\"remaining\": 1, \"until\": 1795982952.5789669}}"
+      },
+      {
+        "key": "task:2183",
+        "value": "{\"started\": 1795975476.815396, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2183/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"f2010547121b3351e4923fe467205079e4593a32\", \"generation_started\": 1795975486.3429668, \"dispatch_paid_date\": \"2026-11-29\", \"phase_started\": 1795976130.5232105, \"patch_digest\": \"53476dd7ad10de837794472e72697acb71822f8b56b0da3bc0df9228c1bada95\", \"last_execution_phase\": \"rereview\", \"finished\": 1795976240.2718978}"
       }
     ],
     "calls": [
