@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796041827.6644537,
+  "saved_at": 1796041832.008826,
   "tables": {
     "tasks": [
       {
@@ -50270,10 +50270,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8453(OPEN)\", \"xref PR#8453(OPEN)\"]}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8419",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8419\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABsZcMEQ@2026-11-30T09:36:12Z\", \"author\": \"surajksharma07\", \"when\": \"2026-11-30T09:36:12Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@Angelhand Reproduced on 2.15.1 and main, and it's wider than CJK: chars like \\u00e9 don't raise but end up as raw \\\\xe9 in raw_path, and WebSocket paths (e.g. a non-ASCII session id on /live) hit the same 500.\\n\\nThe approach in #8420 (only touch raw_path on an actual rewrite, and prefix the client's original bytes) fixed all of those for me locally, so the direction looks right.\\n\\nCould you confirm on your side that it holds for an \\u00e9 path and a WebSocket request too? Maybe add those two as test cases in #8420 before it goes in for review.\\n\\n@chelsealong thanks for offering. Since the author already has a PR up, let's keep it on #8420.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -50568,6 +50564,10 @@
       {
         "key": "worker_heartbeat",
         "value": "1796041811.1880913"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
