@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796006326.3058987,
+  "saved_at": 1796006386.771199,
   "tables": {
     "tasks": [
       {
@@ -28545,11 +28545,11 @@
         "repo": "openclaw",
         "number": 208709,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1796004394.0135758,
-        "updated": 1796005483.241574,
+        "updated": 1796006386.7582715,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2197,
@@ -49947,10 +49947,6 @@
         "value": "{\"task\": 2196, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-5fe5c048a9b2e07f7b15\", \"at\": 1796005483.2381334, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2196",
-        "value": "{\"started\": 1796005473.3548923, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1796006383.239067, \"folder\": \"jobs/2196/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1796005483.2405813}"
-      },
-      {
         "key": "coordination:google/adk-python#8443",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8444(OPEN)\", \"xref PR#8444(OPEN)\"]}"
       },
@@ -50159,10 +50155,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796005716.498374, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1795994680.9778266, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1795929009.9734006, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1795981760.9856284, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1795975728.5731683, \"autogpt\": 1795929505.4892075}}"
-      },
-      {
         "key": "usage:2195:1:screening-5a3c57e4086705bb964d",
         "value": "{\"task\": 2195, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-5a3c57e4086705bb964d\", \"at\": 1796005722.3890693, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -50195,60 +50187,64 @@
         "value": "1796006150.4934344"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796006326.293321, \"disk_free_bytes\": 89147031552, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15136899072, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1796006265.7651494, \"state\": \"waiting\", \"pending_candidates\": 405, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 5, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 405}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 1093.4393117427826, \"judge_tokens_spent_24h\": 98614, \"screening_calls_5h\": 6, \"screening_calls_24h\": 15, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 13, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1796005504.322994, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1796006330.4693747, \"state\": \"waiting\", \"pending_candidates\": 405, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 5, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 405}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 1158.1433131694794, \"judge_tokens_spent_24h\": 98614, \"screening_calls_5h\": 6, \"screening_calls_24h\": 15, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 13, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1796005504.322994, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796006265.766221, \"tasks\": {\"fix\": {\"blocked\": 5, \"done\": 4, \"human_wait\": 1, \"skipped\": 20, \"triage_wait\": 2, \"validation_wait\": 7}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 7, \"validation_wait\": 6}}}"
+        "value": "{\"at\": 1796006330.4705324, \"tasks\": {\"fix\": {\"blocked\": 5, \"done\": 4, \"human_wait\": 1, \"skipped\": 20, \"triage_wait\": 2, \"validation_wait\": 7}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 7, \"validation_wait\": 6}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796006282.0337863, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006346.3553107, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796006283.1811407, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006347.5185857, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796006284.0771775, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006348.3804386, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796006284.8341203, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006349.281634, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796006285.7804863, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006350.1871173, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796006286.5563536, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006350.8708878, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796006287.3820333, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006351.8265953, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796006288.1720848, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006352.8112478, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796006289.1720445, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796006353.5772913, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796006290.2214963, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796006354.8204985, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796006318.5830448, \"windows\": [{\"name\": \"primary\", \"used_percent\": 84, \"resets_at\": 1796162550}]}"
+        "value": "{\"at\": 1796006378.8873847, \"windows\": [{\"name\": \"primary\", \"used_percent\": 84, \"resets_at\": 1796162550}]}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796006322.1883054"
+        "value": "1796006382.1898293"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -50256,19 +50252,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796006323.6030474"
+        "value": "1796006383.7219782"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796006325.30481"
+        "value": "1796006385.1594288"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796006326.2016988"
+        "value": "1796006386.3777244"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796006326.293321, \"disk_free_bytes\": 89147031552, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15136899072, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796006386.758205, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1795994680.9778266, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1795929009.9734006, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1795981760.9856284, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1795975728.5731683, \"autogpt\": 1795929505.4892075}}"
+      },
+      {
+        "key": "task:2196",
+        "value": "{\"started\": 1796006386.7582958, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1796005483.2405813}"
       }
     ],
     "calls": [
