@@ -33,6 +33,25 @@ class BudgetTests(unittest.TestCase):
         for p in self.patches:p.start()
         self.save();rt.setmeta('health',{'ok':True,'at':time.time()});rt.setmeta('worker_heartbeat',time.time())
     def save(self):rt.CONFIG.write_text(json.dumps(self.cfg))
+    def test_cloud_sixty_call_ceiling_preserves_spending_and_review_reservation(self):
+        import cloud_runtime
+        with patch.dict('os.environ',{'CODEX_TEMP_BUDGET':'{}','QWEN_FREE_ONLY_MODELS':'a,b'}):
+            cloud_runtime.configure('live')
+        self.assertEqual(rt.config()['codex_sessions_per_5h'],60)
+        with rt.db() as db:
+            db.executemany('INSERT INTO calls VALUES (?,?)',[(time.time(),'codex')]*58)
+        first=self.task(kind='respond');second=self.task(kind='respond')
+        with patch.object(rt,'checkpoint'):
+            self.assertTrue(rt.reserve_call('codex',task=first,phase='generation')[0])
+            self.assertFalse(rt.reserve_call('codex',task=second,phase='generation')[0])
+            self.assertTrue(rt.reserve_call('codex',task=first,phase='review')[0])
+            self.assertFalse(rt.reserve_call('codex',task=second,phase='review')[0])
+        with rt.db() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM calls WHERE kind='codex'").fetchone()[0],60)
+        self.assertEqual(rt.config()['judge_tokens_per_day'],100000)
+        self.assertEqual(rt.config()['codex_start_used_percent'],85)
+        self.assertEqual(rt.config()['codex_stop_used_percent'],95)
+
     def test_temporary_grant_unblocks_canary_then_expires_without_refund(self):
         now=time.time()
         with rt.db() as db:

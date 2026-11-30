@@ -142,7 +142,7 @@ def configure(mode):
         'response_slots':2,'fix_slots':1,'max_pending_per_repo':3,'workers':2,
         'public_pr_replies':True,'maintain_existing_prs':True,
         'codex_socket':str(rt.DATA/'codex-host.sock'),
-        'codex_sessions_per_5h':45,'codex_review_reservations':True,
+        'codex_sessions_per_5h':60,'codex_review_reservations':True,
         'codex_temporary_budget':temporary_budget,
         'codex_phase_shares':{'new_fix':24,'maintenance':10,'repair':6,'validation':5},
         'codex_start_used_percent':85,'codex_stop_used_percent':95,

@@ -1,3 +1,15 @@
+# November 30 permanent cloud call budget
+
+The user authorized increasing the cloud's shared rolling five-hour Codex call
+ceiling from 45 to 60. This is the normal cloud setting, not the earlier temporary
+grant. It counts coding, review, repair and subscription screening calls together;
+it is not a PR quota or an increase to the ChatGPT account's provider allowance.
+Preserve existing spending, independent-review reservations, subscription usage
+thresholds, phase shares, screening/Qwen limits and repository quotas. The phase
+shares remain soft allocations and may borrow idle capacity under existing rules.
+Deploy through same-commit preflight and concurrent canaries with a graceful cloud
+handover; do not interrupt an active task or introduce paid API fallback.
+
 # November 28 validation and capacity recovery
 
 The user subsequently authorized a one-time call-budget increase to unblock this
