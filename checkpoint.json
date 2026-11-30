@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796063833.4813163,
+  "saved_at": 1796063847.4061544,
   "tables": {
     "tasks": [
       {
@@ -28805,10 +28805,10 @@
         "repo": "openclaw",
         "number": 209460,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1796062108.6979082,
-        "updated": 1796062969.9552872,
-        "result": "",
+        "updated": 1796063847.387573,
+        "result": "VALIDATION_ENVIRONMENT: AGENTS.md requires an upgrade from the latest stable release for update and Doctor changes. This runner has no working user systemd bus (`systemctl --user is-system-running`: “Failed to connect to bus: No data available”), so the required service upgrade check could not run. The tested patch remains in the checkout.",
         "attempts": 1
       }
     ],
@@ -50598,10 +50598,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796062963.0464501, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2212:1:rereview",
         "value": "{\"task\": 2212, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"rereview\", \"at\": 1796062963.1575518, \"seconds\": 951.433, \"tokens\": {\"totalTokens\": 9036686, \"inputTokens\": 9024188, \"cachedInputTokens\": 8944896, \"cacheWriteInputTokens\": 0, \"outputTokens\": 12498, \"reasoningOutputTokens\": 3822}, \"first_event_ms\": 1796062028930, \"last_event_ms\": 1796062963045, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -50642,16 +50638,8 @@
         "value": "{\"date\": \"2026-11-30\", \"used\": {\"openclaw\": 10, \"langfuse\": 3, \"spec-kit\": 1}, \"replacement_used\": {\"openclaw\": 2}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2216\": {\"remaining\": 1, \"until\": 1796070236.3507597}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796056741.8212204, \"group\": \"new_fix\", \"task\": 2211, \"phase\": \"generation\"}, {\"at\": 1796056891.6427267, \"group\": \"new_fix\", \"task\": 2211, \"phase\": \"review\"}, {\"at\": 1796058939.80753, \"group\": \"new_fix\", \"task\": 2212, \"phase\": \"generation\"}, {\"at\": 1796060410.8394957, \"group\": \"new_fix\", \"task\": 2212, \"phase\": \"review\"}, {\"at\": 1796060902.8008912, \"group\": \"repair\", \"task\": 2212, \"phase\": \"remediation\"}, {\"at\": 1796062011.7274737, \"group\": \"repair\", \"task\": 2212, \"phase\": \"rereview\"}, {\"at\": 1796063036.3507597, \"group\": \"new_fix\", \"task\": 2216, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2216",
-        "value": "{\"started\": 1796062969.9558587, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2216/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"1fd129037523d702aea92f05ba74948d63d0d1c2\", \"replacement_candidate_verified\": 1796062976.4485664, \"dispatch_replacement\": true, \"generation_started\": 1796063036.3505175, \"dispatch_paid_date\": \"2026-11-30\", \"phase_started\": 1796063041.0291994}"
       },
       {
         "key": "coordination:google/adk-python#8459",
@@ -50731,11 +50719,31 @@
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796063823.8316302"
+        "value": "1796063838.8334754"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796063830.4357264, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1796619890}]}"
+        "value": "{\"at\": 1796063846.3647134, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1796619890}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796063846.367215, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2216:1:generation",
+        "value": "{\"task\": 2216, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796063846.3879285, \"seconds\": 810.039, \"tokens\": {\"totalTokens\": 13850058, \"inputTokens\": 13837106, \"cachedInputTokens\": 13694336, \"cacheWriteInputTokens\": 0, \"outputTokens\": 12952, \"reasoningOutputTokens\": 3645}, \"first_event_ms\": 1796063046204, \"last_event_ms\": 1796063846364, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2216",
+        "value": "{\"status\": \"needs_human\", \"task\": 2216, \"repo\": \"openclaw\", \"number\": 209460, \"reason\": \"VALIDATION_ENVIRONMENT: AGENTS.md requires an upgrade from the latest stable release for update and Doctor changes. This runner has no working user systemd bus (`systemctl --user is-system-running`: \\u201cFailed to connect to bus: No data available\\u201d), so the required service upgrade check could not run. The tested patch remains in the checkout.\", \"base\": \"1fd129037523d702aea92f05ba74948d63d0d1c2\", \"patch_digest\": \"d1d6ae15331a19f12afee6c5992b02ec45609fd13c8ca0cf6c0ed890f01a0098\", \"evidence_bundle\": \"2216-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2216",
+        "value": "{\"started\": 1796062969.9558587, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2216/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"1fd129037523d702aea92f05ba74948d63d0d1c2\", \"replacement_candidate_verified\": 1796062976.4485664, \"dispatch_replacement\": true, \"generation_started\": 1796063036.3505175, \"dispatch_paid_date\": \"2026-11-30\", \"phase_started\": 1796063041.0291994, \"patch_digest\": \"d1d6ae15331a19f12afee6c5992b02ec45609fd13c8ca0cf6c0ed890f01a0098\", \"last_execution_phase\": \"generation\", \"finished\": 1796063846.8994257}"
       }
     ],
     "calls": [
