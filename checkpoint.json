@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796003217.2464414,
+  "saved_at": 1796003227.9490387,
   "tables": {
     "tasks": [
       {
@@ -28506,11 +28506,11 @@
         "repo": "openclaw",
         "number": 208677,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1796000450.010634,
-        "updated": 1796002322.7226064,
+        "updated": 1796003227.9266446,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2194,
@@ -49944,20 +49944,12 @@
         "value": "{}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796002315.5268424, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1795994680.9778266, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1795929009.9734006, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1795981760.9856284, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1795975728.5731683, \"autogpt\": 1795929505.4892075}}"
-      },
-      {
         "key": "usage:2193:1:screening-7fca1adc6003e8c70cfc",
         "value": "{\"task\": 2193, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-7fca1adc6003e8c70cfc\", \"at\": 1796002322.7174137, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
         "key": "codex_review_leases",
         "value": "{}"
-      },
-      {
-        "key": "task:2193",
-        "value": "{\"started\": 1796002315.5269685, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1796003222.7187648, \"folder\": \"jobs/2193/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1796002322.721255}"
       },
       {
         "key": "task:1772",
@@ -50124,24 +50116,12 @@
         "value": "{\"at\": 1796003069.8598807, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1796003156.3326392, \"state\": \"stalled\", \"pending_candidates\": 404, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 4, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 404}, \"screening_wait_tasks\": 1, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 16, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 2691.8883068561554, \"judge_tokens_spent_24h\": 98614, \"screening_calls_5h\": 6, \"screening_calls_24h\": 15, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 12, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1796002286.708241, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796003156.3341966, \"tasks\": {\"fix\": {\"blocked\": 5, \"done\": 4, \"human_wait\": 1, \"skipped\": 19, \"triage_wait\": 1, \"validation_wait\": 6}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 7, \"validation_wait\": 6}}}"
-      },
-      {
         "key": "codex_quota",
         "value": "{\"at\": 1796003172.9352403, \"windows\": [{\"name\": \"primary\", \"used_percent\": 84, \"resets_at\": 1796162550}]}"
       },
       {
         "key": "prwatch_heartbeat",
         "value": "1796003174.9463775"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796003202.6690347"
       },
       {
         "key": "candidate_capacity:adk",
@@ -50154,10 +50134,6 @@
       {
         "key": "candidate_capacity:langfuse-python",
         "value": "{\"at\": 1796003206.3482387, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796003206.9968119"
       },
       {
         "key": "candidate_capacity:llama-index",
@@ -50188,8 +50164,28 @@
         "value": "{\"at\": 1796003214.242156, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796003217.227918, \"disk_free_bytes\": 85428862976, \"memory_bytes\": {\"MemTotal\": 16759275520, \"MemAvailable\": 15345414144, \"SwapTotal\": 3221221376, \"SwapFree\": 3221168128}, \"memory_events\": null}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796003221.9991107"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1796003222.222177, \"state\": \"stalled\", \"pending_candidates\": 404, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 4, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 404}, \"screening_wait_tasks\": 1, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 16, \"codex_call_limit\": 45, \"seconds_since_codex_call\": 2757.7786254882812, \"judge_tokens_spent_24h\": 98614, \"screening_calls_5h\": 6, \"screening_calls_24h\": 15, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 12, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8427\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8427\", \"title\": \"VertexAiSessionService(agent_engine_id=...) ignores app_name, so every app shares one user: blob\", \"first_seen\": 1795868348.6045997, \"last_checked\": 1796002286.708241, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796003222.2238715, \"tasks\": {\"fix\": {\"blocked\": 5, \"done\": 4, \"human_wait\": 1, \"skipped\": 19, \"triage_wait\": 1, \"validation_wait\": 6}, \"respond\": {\"blocked\": 2, \"done\": 2, \"skipped\": 7, \"validation_wait\": 6}}}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796003223.424867"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1796003215.138242"
+        "value": "1796003225.1385746"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -50197,11 +50193,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796003216.8516326"
+        "value": "1796003227.0338109"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796003217.227918, \"disk_free_bytes\": 85428862976, \"memory_bytes\": {\"MemTotal\": 16759275520, \"MemAvailable\": 15345414144, \"SwapTotal\": 3221221376, \"SwapFree\": 3221168128}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796003227.9265525, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1795994680.9778266, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1795929009.9734006, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1795981760.9856284, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1795975728.5731683, \"autogpt\": 1795929505.4892075}}"
+      },
+      {
+        "key": "task:2193",
+        "value": "{\"started\": 1796003227.9266858, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1796002322.721255}"
       }
     ],
     "calls": [
