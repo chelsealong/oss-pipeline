@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796167615.5334995,
+  "saved_at": 1796167621.205621,
   "tables": {
     "tasks": [
       {
@@ -29260,10 +29260,10 @@
         "repo": "langfuse",
         "number": 21303,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1796167548.5363832,
-        "updated": 1796167549.4005206,
-        "result": "",
+        "updated": 1796167620.8592207,
+        "result": "Issue #21303 is still open, and this checkout pins @google-cloud/storage 8.4.0 with teeny-request 11.1.1. The reported warning originates inside that dependency; the proposed fix requires upgrading it, but this task explicitly forbids dependency manifest and lockfile edits. No competing PR for this issue or warning was found. No files were changed.",
         "attempts": 1
       }
     ],
@@ -51381,10 +51381,6 @@
         "value": "{}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796166125.7444754, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2250:1:generation",
         "value": "{\"task\": 2250, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796166125.7489727, \"seconds\": 59.663, \"tokens\": {\"totalTokens\": 186867, \"inputTokens\": 185035, \"cachedInputTokens\": 134144, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1832, \"reasoningOutputTokens\": 841}, \"first_event_ms\": 1796166077894, \"last_event_ms\": 1796166125742, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -51573,32 +51569,12 @@
         "value": "{\"at\": 1796167337.0951219, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796167544.6716704, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796167545.6263745, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796167546.8951895, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796140069.2081242, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796167549.4003143, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796114095.2632124, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796166049.4305992, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1796143458.713468, \"autogpt\": 1795929505.4892075}}"
       },
       {
         "key": "prwatch_heartbeat",
         "value": "1796167549.577113"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1796167554.2912278, \"state\": \"active\", \"pending_candidates\": 471, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 22, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 49, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 471}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 1, \"queued_tasks\": 1, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1488.1907002925873, \"judge_tokens_spent_24h\": 83663, \"screening_calls_5h\": 0, \"screening_calls_24h\": 4, \"task_start_limits_reached\": {\"openclaw\": {\"used\": 10, \"limit\": 10}}, \"recent_wait_tasks_24h\": {\"validation_wait\": 7, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 3, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796167554.2924871, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"queued\": 1, \"running\": 1, \"skipped\": 16, \"validation_wait\": 5}, \"respond\": {\"blocked\": 1, \"done\": 2, \"error\": 3, \"validation_wait\": 2}}}"
       },
       {
         "key": "fix_sessions",
@@ -51609,16 +51585,8 @@
         "value": "{\"date\": \"2026-12-01\", \"used\": {\"openclaw\": 10, \"llama-index\": 2, \"adk\": 3, \"spec-kit\": 2, \"langfuse\": 1}, \"replacement_used\": {\"openclaw\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2251\": {\"remaining\": 1, \"until\": 1796174769.762252}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796161904.4935582, \"group\": \"new_fix\", \"task\": 2249, \"phase\": \"generation\"}, {\"at\": 1796166066.0884762, \"group\": \"new_fix\", \"task\": 2250, \"phase\": \"generation\"}, {\"at\": 1796167569.762252, \"group\": \"new_fix\", \"task\": 2251, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2251",
-        "value": "{\"started\": 1796167549.4005737, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2251/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"25d95384fe065a616a264b9ad25256d76a8b6bd3\", \"generation_started\": 1796167569.7620277, \"dispatch_paid_date\": \"2026-12-01\", \"phase_started\": 1796167576.4742558}"
       },
       {
         "key": "watch_heartbeat",
@@ -51645,14 +51613,6 @@
         "value": "{\"at\": 1796167612.6894224, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796167612.7182527, \"windows\": [{\"name\": \"primary\", \"used_percent\": 35, \"resets_at\": 1796744946}]}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796167612.9764857"
-      },
-      {
         "key": "candidate_capacity:spec-kit",
         "value": "{\"at\": 1796167613.8958132, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -51661,16 +51621,60 @@
         "value": "{\"at\": 1796167614.9560306, \"allowed\": true, \"reason\": \"\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796167615.5135996, \"disk_free_bytes\": 85170655232, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15364870144, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796167616.0455017, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796167617.101944, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796167617.9765682"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796167618.4345162, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
         "key": "discovery_triage_ready:openclaw",
         "value": "{\"201251\": true, \"201335\": true, \"201339\": true, \"201369\": true, \"201385\": true, \"201388\": true, \"201390\": true, \"201394\": true, \"201401\": true, \"201437\": true, \"201443\": true, \"201466\": true, \"201468\": true, \"201479\": true, \"201511\": true, \"201513\": true, \"201530\": true, \"201558\": true, \"201571\": true, \"201572\": true, \"201573\": true, \"201575\": true, \"201585\": true, \"201588\": true, \"201589\": true, \"201607\": true, \"201645\": true, \"201768\": true, \"201793\": true, \"201797\": true, \"201798\": true, \"201809\": true, \"201874\": true, \"201903\": true, \"201909\": true, \"201933\": true, \"201969\": true, \"201988\": true, \"201989\": true, \"201990\": true, \"201991\": true, \"201992\": true, \"201999\": true, \"202002\": true, \"202003\": true, \"202005\": true, \"202007\": true, \"202008\": true, \"202021\": true, \"202023\": true, \"202025\": true, \"202026\": true, \"202032\": true, \"202034\": true, \"202037\": true, \"202038\": true, \"202039\": true, \"202040\": true, \"202041\": true, \"202059\": true, \"202123\": true, \"202134\": true, \"202159\": true, \"202167\": true, \"202172\": true, \"202219\": true, \"202248\": true, \"202267\": true, \"202366\": true, \"202372\": true, \"202384\": true, \"202394\": true, \"202405\": true, \"202406\": true, \"202415\": true, \"202433\": true, \"202460\": true, \"202479\": true, \"202554\": true, \"202653\": true, \"202657\": true, \"202707\": true, \"202721\": true, \"202794\": true, \"202802\": true, \"202891\": true, \"202916\": true, \"202917\": true, \"203006\": true, \"203065\": true, \"203131\": true, \"203140\": true, \"203143\": true, \"203148\": true, \"203150\": true, \"203175\": true, \"203208\": true, \"203210\": true, \"203211\": true, \"203215\": true, \"203350\": true, \"203395\": true, \"203403\": true, \"203439\": true, \"203459\": true, \"203489\": true, \"203496\": true, \"203505\": true, \"203506\": true, \"203512\": true, \"203518\": true, \"203535\": true, \"203537\": true, \"203557\": true, \"203562\": true, \"203575\": true, \"203589\": true, \"203596\": true, \"203657\": true, \"203743\": true, \"203829\": true, \"203842\": true, \"203893\": true, \"203912\": true, \"203931\": true, \"203937\": true, \"203956\": true, \"203989\": true, \"204018\": true, \"204059\": true, \"204060\": true, \"204080\": true, \"204084\": true, \"204146\": true, \"204197\": true, \"204214\": true, \"204238\": true, \"204252\": true, \"204256\": true, \"204261\": true, \"204266\": true, \"204276\": true, \"204323\": true, \"204347\": true, \"204386\": true, \"204419\": true, \"204451\": true, \"204454\": true, \"204504\": true, \"204530\": true, \"204564\": true, \"204594\": true, \"204616\": true, \"204630\": true, \"204651\": true, \"204677\": true, \"204678\": true, \"204679\": true, \"204731\": true, \"204735\": true, \"204737\": true, \"204745\": true, \"204746\": true, \"204811\": true, \"204834\": true, \"204846\": true, \"204903\": true, \"204936\": true, \"204939\": true, \"204940\": true, \"204952\": true, \"204991\": true, \"204992\": true, \"204993\": true, \"204994\": true, \"204995\": true, \"204996\": true, \"204998\": true, \"204999\": true, \"205001\": true, \"205006\": true, \"205032\": true, \"205033\": true, \"205087\": true, \"205095\": true, \"205098\": true, \"205162\": true, \"205198\": true, \"205202\": true, \"205211\": true, \"205231\": true, \"205246\": true, \"205250\": true, \"205269\": true, \"205271\": true, \"205277\": true, \"205290\": true, \"205302\": true, \"205312\": true, \"205338\": true, \"205368\": true, \"205370\": true, \"205371\": true, \"205386\": true, \"205405\": true, \"205410\": true, \"205413\": true, \"205438\": true, \"205462\": true, \"205486\": true, \"205501\": true, \"205506\": true, \"205527\": true, \"205543\": true, \"205544\": true, \"205567\": true, \"205625\": true, \"205626\": true, \"205642\": true, \"205656\": true, \"205660\": true, \"205716\": true, \"205752\": true, \"205797\": true, \"205881\": true, \"205889\": true, \"205901\": true, \"205927\": true, \"205935\": true, \"205938\": true, \"205985\": true, \"206012\": true, \"206024\": true, \"206033\": true, \"206037\": true, \"206038\": true, \"206045\": true, \"206047\": true, \"206050\": true, \"206051\": true, \"206055\": true, \"206056\": true, \"206059\": true, \"206060\": true, \"206064\": true, \"206068\": true, \"206073\": true, \"206076\": true, \"206079\": true, \"206084\": true, \"206087\": true, \"206094\": true, \"206096\": true, \"206103\": true, \"206106\": true, \"206107\": true, \"206112\": true, \"206113\": true, \"206115\": true, \"206118\": true, \"206121\": true, \"206133\": true, \"206136\": true, \"206141\": true, \"206154\": true, \"206168\": true, \"206186\": true, \"206202\": true, \"206216\": true, \"206272\": true, \"206303\": true, \"206304\": true, \"206331\": true, \"206340\": true, \"206367\": true, \"206404\": true, \"206422\": true, \"206426\": true, \"206428\": true, \"206434\": true, \"206525\": true, \"206534\": true, \"206536\": true, \"206546\": true, \"206553\": true, \"206555\": true, \"206559\": true, \"206566\": true, \"206569\": true, \"206571\": true, \"206572\": true, \"206585\": true, \"206590\": true, \"206604\": true, \"206612\": true, \"206619\": true, \"206624\": true, \"206625\": true, \"206630\": true, \"206644\": true, \"206647\": true, \"206648\": true, \"206652\": true, \"206658\": true, \"206691\": true, \"206723\": true, \"206727\": true, \"206751\": true, \"206776\": true, \"206800\": true, \"206807\": true, \"206843\": true, \"206856\": true, \"206861\": true, \"206884\": true, \"206938\": true, \"206952\": true, \"206954\": true, \"206974\": true, \"206980\": true, \"207039\": true, \"207086\": true, \"207095\": true, \"207117\": true, \"207332\": true, \"207450\": true, \"207456\": true, \"207468\": true, \"207546\": true, \"207561\": true, \"207567\": true, \"207616\": true, \"207725\": true, \"207731\": true, \"207778\": true, \"207845\": true, \"207895\": true, \"207919\": true, \"207959\": true, \"208082\": true, \"208118\": true, \"208201\": true, \"208264\": true, \"208287\": true, \"208300\": true, \"208372\": true, \"208432\": true, \"208433\": true, \"208496\": true, \"208520\": true, \"208606\": true, \"208631\": true, \"208641\": true, \"208675\": true, \"208677\": true, \"208707\": true, \"208709\": true, \"208716\": true, \"208756\": true, \"208766\": true, \"208831\": true, \"208876\": true, \"208904\": true, \"208914\": true, \"208941\": true, \"209122\": true, \"209201\": true, \"209451\": true, \"209455\": true, \"209460\": true, \"209461\": true, \"209484\": true, \"209495\": true, \"209571\": true, \"209593\": true, \"209683\": true, \"209688\": true, \"209689\": true, \"209690\": true, \"209711\": true, \"209728\": true, \"209745\": true, \"209776\": true, \"209792\": true, \"209805\": true, \"209873\": true, \"209966\": true, \"209974\": true, \"210027\": true, \"210059\": true, \"210068\": true, \"210095\": true, \"210120\": true, \"210134\": true, \"210137\": true, \"210168\": true, \"210214\": true, \"210215\": true, \"210236\": true, \"210268\": true}"
       },
       {
         "key": "discovery_last_success",
-        "value": "1796167615.0165906"
+        "value": "1796167619.7926338"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796167615.5135996, \"disk_free_bytes\": 85170655232, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15364870144, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "codex_quota",
+        "value": "{\"at\": 1796167620.484982, \"windows\": [{\"name\": \"primary\", \"used_percent\": 35, \"resets_at\": 1796744946}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796167620.4869528, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2251:1:generation",
+        "value": "{\"task\": 2251, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796167620.4898722, \"seconds\": 50.73, \"tokens\": {\"totalTokens\": 308135, \"inputTokens\": 306500, \"cachedInputTokens\": 241024, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1635, \"reasoningOutputTokens\": 560}, \"first_event_ms\": 1796167581740, \"last_event_ms\": 1796167620484, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2251",
+        "value": "{\"started\": 1796167549.4005737, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2251/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"25d95384fe065a616a264b9ad25256d76a8b6bd3\", \"generation_started\": 1796167569.7620277, \"dispatch_paid_date\": \"2026-12-01\", \"phase_started\": 1796167576.4742558, \"last_execution_phase\": \"generation\", \"finished\": 1796167620.492127}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1796167620.8527977, \"state\": \"active\", \"pending_candidates\": 471, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 22, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 49, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 471}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 1, \"queued_tasks\": 1, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 51.079020500183105, \"judge_tokens_spent_24h\": 83663, \"screening_calls_5h\": 0, \"screening_calls_24h\": 4, \"task_start_limits_reached\": {\"openclaw\": {\"used\": 10, \"limit\": 10}}, \"recent_wait_tasks_24h\": {\"validation_wait\": 7, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 3, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796167620.8541105, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"queued\": 1, \"running\": 1, \"skipped\": 16, \"validation_wait\": 5}, \"respond\": {\"blocked\": 1, \"done\": 2, \"error\": 3, \"validation_wait\": 2}}}"
       }
     ],
     "calls": [
