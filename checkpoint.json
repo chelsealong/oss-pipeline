@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796192739.7612123,
+  "saved_at": 1796192812.7644506,
   "tables": {
     "tasks": [
       {
@@ -51670,86 +51670,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8386\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtUWv_w@2026-12-02T05:42:27Z\", \"author\": \"llalitkumarrr\", \"when\": \"2026-12-02T05:42:27Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Hi @krishras23,\\n\\nThanks for the detailed report and the trace.\\n\\nWe checked current main, an incomplete interaction is converted with `finish_reason=None` and no error so the truncated reply looks like a normal one. Its id is then reused as `previous_interaction_id` on the next turn which causes the 400. So this looks like a bug in how ADK handles incomplete independent of #8375.\\n\\nYour questions about `continuation_token` and the preferred behaviour depend on Interactions API details, we would like to pass this to the team with full context. Could you help with the following?\\n\\n1. Minimal reproduction script. Ideally one that forces incomplete directly, for example with a low `max_output_tokens`, so it does not depend on the 8375 issue loop.\\n2. The raw `interactions.get` response for the cut-off interaction (the full object, with any sensitive content redacted), especially `status`, `continuation_token`, `service_tier` and usage.\\n3. The per-turn trace you mentioned (statuses and token counts).\\n\\nAdditionally the echo loop from #8375 that led to the 65K-token output is addressed in #8468. It would not fix this issue but if you could run your setup against it that would be very helpful.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "task:1772",
-        "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1796191877.3365452}"
-      },
-      {
-        "key": "submission_recovery:1772",
-        "value": "{\"at\": 1796191877.7185307, \"error\": \"PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:44",
-        "value": "{\"recovery_checked_at\": 1796191877.7767074}"
-      },
-      {
-        "key": "followup:task:44",
-        "value": "{\"status\": \"needs_human\", \"task\": 44, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:45",
-        "value": "{\"recovery_checked_at\": 1796191878.1379635}"
-      },
-      {
-        "key": "followup:task:45",
-        "value": "{\"status\": \"needs_human\", \"task\": 45, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:54",
-        "value": "{\"recovery_checked_at\": 1796191878.6339324}"
-      },
-      {
-        "key": "recovery_audit:54",
-        "value": "{\"at\": 1796191879.3843474, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "task:55",
-        "value": "{\"recovery_checked_at\": 1796191879.385552}"
-      },
-      {
-        "key": "followup:task:55",
-        "value": "{\"status\": \"needs_human\", \"task\": 55, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:57",
-        "value": "{\"recovery_checked_at\": 1796191879.7675958}"
-      },
-      {
-        "key": "followup:task:57",
-        "value": "{\"status\": \"needs_human\", \"task\": 57, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:58",
-        "value": "{\"recovery_checked_at\": 1796191880.16061}"
-      },
-      {
-        "key": "followup:task:58",
-        "value": "{\"status\": \"needs_human\", \"task\": 58, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:60",
-        "value": "{\"recovery_checked_at\": 1796191880.5360994}"
-      },
-      {
-        "key": "followup:task:60",
-        "value": "{\"status\": \"needs_human\", \"task\": 60, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:61",
-        "value": "{\"recovery_checked_at\": 1796191880.87956}"
-      },
-      {
-        "key": "followup:task:61",
-        "value": "{\"status\": \"needs_human\", \"task\": 61, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
-        "value": "1796191881.5417373"
-      },
-      {
-        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
-        "value": "{\"at\": 1796191881.9092, \"reason\": \"PR closed or not owned by our fork\"}"
-      },
-      {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1796191930.314062, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
@@ -51866,14 +51786,6 @@
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796192623.7001998, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796167549.4003143, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796188219.3101482, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796166049.4305992, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1796143458.713468, \"autogpt\": 1795929505.4892075}}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1796192679.1828072, \"state\": \"active\", \"pending_candidates\": 422, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 22, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 422}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1690.3666162490845, \"judge_tokens_spent_24h\": 75878, \"screening_calls_5h\": 0, \"screening_calls_24h\": 3, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 7}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796192679.1834, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 2, \"running\": 1, \"skipped\": 16, \"validation_wait\": 4}, \"respond\": {\"error\": 2, \"validation_wait\": 3}}}"
-      },
-      {
         "key": "fix_sessions",
         "value": "[{\"repo\": \"openclaw\", \"task\": 2254, \"at\": 1796177419.1773095}, {\"repo\": \"openclaw\", \"task\": 2255, \"at\": 1796180001.6197236}, {\"repo\": \"openclaw\", \"task\": 2256, \"at\": 1796181008.7208602}, {\"repo\": \"openclaw\", \"task\": 2257, \"at\": 1796182035.3102272}, {\"repo\": \"openclaw\", \"task\": 2259, \"at\": 1796186089.1403778}, {\"repo\": \"llama-index\", \"task\": 2260, \"at\": 1796188124.8731937}, {\"repo\": \"openclaw\", \"task\": 2261, \"at\": 1796188169.7860446}, {\"repo\": \"llama-index\", \"task\": 2262, \"at\": 1796188256.878481}, {\"repo\": \"openclaw\", \"task\": 2263, \"at\": 1796190988.8090177}, {\"repo\": \"openclaw\", \"task\": 2264, \"at\": 1796192685.1357563}]"
       },
@@ -51898,60 +51810,88 @@
         "value": "1796192695.614259"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1796192746.499819, \"state\": \"active\", \"pending_candidates\": 422, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 22, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 422}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 11, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 61.356762170791626, \"judge_tokens_spent_24h\": 75878, \"screening_calls_5h\": 0, \"screening_calls_24h\": 3, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 7}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796192746.5010066, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 2, \"running\": 1, \"skipped\": 16, \"validation_wait\": 4}, \"respond\": {\"error\": 2, \"validation_wait\": 3}}}"
+      },
+      {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796192723.084533, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192784.2326856, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796192724.007574, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192785.924203, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796192725.1745691, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192786.9883125, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796192726.3308, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192788.0457752, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796192727.2051136, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192789.1379128, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796192728.0900981, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192790.3330219, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796192729.5867882, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192791.4270384, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796192730.6719215, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192792.659803, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796192731.550727, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796192793.770551, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796192732.6500106, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796192795.2384348, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796192735.1978369, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796791781}]}"
+        "key": "task:1772",
+        "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1796192806.8678577}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796192736.7959495"
+        "key": "submission_recovery:1772",
+        "value": "{\"at\": 1796192807.3632488, \"error\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796192737.4625032"
+        "key": "task:44",
+        "value": "{\"recovery_checked_at\": 1796192807.436114}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1796192737.6547856"
+        "key": "followup:task:44",
+        "value": "{\"status\": \"needs_human\", \"task\": 44, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:45",
+        "value": "{\"recovery_checked_at\": 1796192807.9009914}"
+      },
+      {
+        "key": "followup:task:45",
+        "value": "{\"status\": \"needs_human\", \"task\": 45, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:54",
+        "value": "{\"recovery_checked_at\": 1796192808.2934935}"
+      },
+      {
+        "key": "recovery_audit:54",
+        "value": "{\"at\": 1796192809.1413546, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:55",
+        "value": "{\"recovery_checked_at\": 1796192809.2414348}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -51959,11 +51899,71 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796192738.7541575"
+        "value": "1796192809.5829716"
+      },
+      {
+        "key": "followup:task:55",
+        "value": "{\"status\": \"needs_human\", \"task\": 55, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:57",
+        "value": "{\"recovery_checked_at\": 1796192809.739291}"
+      },
+      {
+        "key": "followup:task:57",
+        "value": "{\"status\": \"needs_human\", \"task\": 57, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:58",
+        "value": "{\"recovery_checked_at\": 1796192810.3605747}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796192810.499227"
+      },
+      {
+        "key": "followup:task:58",
+        "value": "{\"status\": \"needs_human\", \"task\": 58, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:60",
+        "value": "{\"recovery_checked_at\": 1796192810.9055598}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796192811.1406522, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796791781}]}"
+      },
+      {
+        "key": "followup:task:60",
+        "value": "{\"status\": \"needs_human\", \"task\": 60, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:61",
+        "value": "{\"recovery_checked_at\": 1796192811.4340513}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796192811.8640842"
+      },
+      {
+        "key": "followup:task:61",
+        "value": "{\"status\": \"needs_human\", \"task\": 61, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
+        "value": "1796192812.1871138"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796192812.4640908"
+      },
+      {
+        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
+        "value": "{\"at\": 1796192812.6405237, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796192739.747946, \"disk_free_bytes\": 87398903808, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15032307712, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "value": "{\"at\": 1796192812.6983194, \"disk_free_bytes\": 80913747968, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 13939650560, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
       }
     ],
     "calls": [
