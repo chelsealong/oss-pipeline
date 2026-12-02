@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796199663.615691,
+  "saved_at": 1796199729.381769,
   "tables": {
     "tasks": [
       {
@@ -52002,24 +52002,8 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8409\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtXNmKQ@2026-12-02T08:15:25Z\", \"author\": \"llalitkumarrr\", \"when\": \"2026-12-02T08:15:25Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Hi @Yasser-Ameur,\\nThank you for the clear and detailed report. We were able to reproduce this issue, and your analysis is correct.\\nWe also agree that simply filling `user:` and `app:` values with empty strings is not safe because it can erase real user data.\\nFor now you can work around it by adding the missing values to `session_input.state` in your eval case (note: when run from `adk web` these values are also written to the user/app state).\\n\\n\\nHi @kingroyale537, \\nThank you for your contribution. Your fix for placeholders like `{ topic }` looks good.\\nHowever filling `user:` and `app:` values with empty strings can erase real user data when evals run from `adk web` and `{temp:x}` placeholders still fail.\\nCould you please update the PR to fill only normal placeholders (without a `:` prefix) and add a test that checks the instruction renders correctly and existing user data is not changed?\\n\\nAlso please sign the CLA as the check is currently failing.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1796199602.8227427, \"state\": \"waiting\", \"pending_candidates\": 426, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 23, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 3, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 426}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 14, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1515.4780104160309, \"judge_tokens_spent_24h\": 79347, \"screening_calls_5h\": 0, \"screening_calls_24h\": 3, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 7}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796199602.824857, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 2, \"human_wait\": 2, \"skipped\": 18, \"validation_wait\": 4}, \"respond\": {\"done\": 1, \"validation_wait\": 3}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796199644.3321602, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "candidate_capacity:langfuse",
         "value": "{\"at\": 1796199645.4993036, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796199646.7903795, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1796791781}]}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
@@ -52054,8 +52038,20 @@
         "value": "{\"at\": 1796199654.55881, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1796199668.5147789, \"state\": \"waiting\", \"pending_candidates\": 426, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 23, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 3, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 426}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 14, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1581.1701724529266, \"judge_tokens_spent_24h\": 79347, \"screening_calls_5h\": 0, \"screening_calls_24h\": 3, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 7}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796199668.5170083, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 2, \"human_wait\": 2, \"skipped\": 18, \"validation_wait\": 4}, \"respond\": {\"done\": 1, \"validation_wait\": 3}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796199707.032432, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1796791781}]}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1796199655.6542728"
+        "value": "1796199715.663227"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52063,19 +52059,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796199658.8214293"
+        "value": "1796199725.54861"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796199659.5663788"
+        "value": "1796199727.5042455"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796199728.7433045, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796199662.344013"
+        "value": "1796199728.9617114"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796199663.5974479, \"disk_free_bytes\": 85294534656, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15415599104, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796199729.3605614, \"disk_free_bytes\": 85292609536, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15413850112, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
