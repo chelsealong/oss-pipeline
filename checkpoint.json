@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796209262.3605616,
+  "saved_at": 1796209267.5995646,
   "tables": {
     "tasks": [
       {
@@ -51799,10 +51799,6 @@
         "value": "{\"started\": 1796196463.2904046, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2268/attempt-1\", \"attempt\": 1, \"phase\": \"done\", \"base\": \"16da861fc95b488758e3b996846d6b810375f5cb\", \"remote_base\": \"16da861fc95b488758e3b996846d6b810375f5cb\", \"base_update\": {\"original_head\": \"16da861fc95b488758e3b996846d6b810375f5cb\", \"base\": \"16da861fc95b488758e3b996846d6b810375f5cb\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1796198092.0411334, \"replied_at\": 1796198210.8095915, \"reply_url\": \"https://github.com/openclaw/openclaw/pull/210548#issuecomment-7338810301\", \"last_execution_phase\": \"reply-review\", \"finished\": 1796198216.2178478}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8409",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8409\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtXNmKQ@2026-12-02T08:15:25Z\", \"author\": \"llalitkumarrr\", \"when\": \"2026-12-02T08:15:25Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Hi @Yasser-Ameur,\\nThank you for the clear and detailed report. We were able to reproduce this issue, and your analysis is correct.\\nWe also agree that simply filling `user:` and `app:` values with empty strings is not safe because it can erase real user data.\\nFor now you can work around it by adding the missing values to `session_input.state` in your eval case (note: when run from `adk web` these values are also written to the user/app state).\\n\\n\\nHi @kingroyale537, \\nThank you for your contribution. Your fix for placeholders like `{ topic }` looks good.\\nHowever filling `user:` and `app:` values with empty strings can erase real user data when evals run from `adk web` and `{temp:x}` placeholders still fail.\\nCould you please update the PR to fill only normal placeholders (without a `:` prefix) and add a test that checks the instruction renders correctly and existing user data is not changed?\\n\\nAlso please sign the CLA as the check is currently failing.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -52097,6 +52093,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796209246.245229, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1796791781}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
