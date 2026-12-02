@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796206146.0188122,
+  "saved_at": 1796206211.5445008,
   "tables": {
     "tasks": [
       {
@@ -51818,10 +51818,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8409\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtXNmKQ@2026-12-02T08:15:25Z\", \"author\": \"llalitkumarrr\", \"when\": \"2026-12-02T08:15:25Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Hi @Yasser-Ameur,\\nThank you for the clear and detailed report. We were able to reproduce this issue, and your analysis is correct.\\nWe also agree that simply filling `user:` and `app:` values with empty strings is not safe because it can erase real user data.\\nFor now you can work around it by adding the missing values to `session_input.state` in your eval case (note: when run from `adk web` these values are also written to the user/app state).\\n\\n\\nHi @kingroyale537, \\nThank you for your contribution. Your fix for placeholders like `{ topic }` looks good.\\nHowever filling `user:` and `app:` values with empty strings can erase real user data when evals run from `adk web` and `{temp:x}` placeholders still fail.\\nCould you please update the PR to fill only normal placeholders (without a `:` prefix) and add a test that checks the instruction renders correctly and existing user data is not changed?\\n\\nAlso please sign the CLA as the check is currently failing.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1796204976.504767, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1796205596.1155024, \"source\": \"authenticated probe\"}"
       },
@@ -51918,34 +51914,6 @@
         "value": "{\"at\": 1796205940.8078058, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796205999.328007, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796206000.6341116, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796206001.6536903, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796206002.8268583, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796206003.8294349, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796206005.0424886, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796206006.4065323, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
         "key": "task:166",
         "value": "{\"recovery_checked_at\": 1796206006.613272}"
       },
@@ -51966,14 +51934,6 @@
         "value": "{\"recovery_checked_at\": 1796206007.5444417}"
       },
       {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796206007.5905035, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796206008.6931486, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "recovery_audit:171",
         "value": "{\"at\": 1796206009.1638117, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
@@ -51988,10 +51948,6 @@
       {
         "key": "task:173",
         "value": "{\"recovery_checked_at\": 1796206009.6221106}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796206010.032752, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "followup:task:173",
@@ -52022,10 +51978,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1796206040.1396167"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1796206077.3066208}"
       },
@@ -52047,19 +51999,71 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796206085.1732087, \"state\": \"stalled\", \"pending_candidates\": 437, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 1, \"comfyui\": 23, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 13, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 436, \"judge_unavailable\": 1}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 11, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 7997.827843666077, \"judge_tokens_spent_24h\": 75461, \"screening_calls_5h\": 0, \"screening_calls_24h\": 2, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796206150.748001, \"state\": \"stalled\", \"pending_candidates\": 437, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 1, \"comfyui\": 23, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 13, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 436, \"judge_unavailable\": 1}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8063.403341054916, \"judge_tokens_spent_24h\": 75461, \"screening_calls_5h\": 0, \"screening_calls_24h\": 2, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796206085.1759267, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"skipped\": 17, \"validation_wait\": 4}, \"respond\": {\"done\": 1, \"validation_wait\": 1}}}"
+        "value": "{\"at\": 1796206150.7503903, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"skipped\": 17, \"validation_wait\": 4}, \"respond\": {\"done\": 1, \"validation_wait\": 1}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796206103.1203573, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1796791781}]}"
+        "value": "{\"at\": 1796206163.38518, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1796791781}]}"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1796206169.0202935, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796206170.2267992, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796206171.7608397, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse-python",
+        "value": "{\"at\": 1796206173.0227044, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796206174.280171, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796206175.605119, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796206176.808721, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796206177.8363104, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796206178.96775, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796206180.1829102, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796206181.720445, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796206136.9240286"
+        "value": "1796206196.931605"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796206206.8068066"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796206208.6880472"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52067,15 +52071,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796206140.7372904"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796206143.6867259"
+        "value": "1796206210.6280558"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796206145.9998462, \"disk_free_bytes\": 85178920960, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15401201664, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796206211.5257294, \"disk_free_bytes\": 85181206528, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15437230080, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
