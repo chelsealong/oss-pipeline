@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796187029.7501254,
+  "saved_at": 1796187042.9352424,
   "tables": {
     "tasks": [
       {
@@ -29364,10 +29364,10 @@
         "repo": "openclaw",
         "number": 210458,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1796186016.442289,
-        "updated": 1796186024.0547497,
-        "result": "",
+        "updated": 1796187042.9155297,
+        "result": "VALIDATION_ENVIRONMENT: The patch passes local regression, Chromium, build, typecheck, lint, format, and whitespace checks, but this Linux runner cannot verify the required iPhone app and Safari flow against a paired Mac. The current AGENTS.md requires end-to-end proof for user-visible changes. The patch is preserved for device validation.",
         "attempts": 1
       }
     ],
@@ -51565,10 +51565,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8472(OPEN)\", \"xref PR#8472(OPEN)\"]}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796184715.3028574, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -51829,24 +51825,36 @@
         "value": "{\"date\": \"2026-12-02\", \"used\": {\"openclaw\": 7}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2259\": {\"remaining\": 1, \"until\": 1796193289.14065}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796169812.9421623, \"group\": \"new_fix\", \"task\": 2252, \"phase\": \"generation\"}, {\"at\": 1796172382.1345801, \"group\": \"new_fix\", \"task\": 2253, \"phase\": \"generation\"}, {\"at\": 1796177419.1775386, \"group\": \"new_fix\", \"task\": 2254, \"phase\": \"generation\"}, {\"at\": 1796180001.619937, \"group\": \"new_fix\", \"task\": 2255, \"phase\": \"generation\"}, {\"at\": 1796181008.721111, \"group\": \"new_fix\", \"task\": 2256, \"phase\": \"generation\"}, {\"at\": 1796181846.4705012, \"group\": \"maintenance\", \"task\": 2258, \"phase\": \"generation\"}, {\"at\": 1796182035.3104246, \"group\": \"new_fix\", \"task\": 2257, \"phase\": \"generation\"}, {\"at\": 1796186089.14065, \"group\": \"new_fix\", \"task\": 2259, \"phase\": \"generation\"}]"
       },
       {
-        "key": "task:2259",
-        "value": "{\"started\": 1796186024.0551608, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2259/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"5528b9ac40bd23d3e96f3dde1975d669a257a736\", \"generation_started\": 1796186089.1403797, \"dispatch_paid_date\": \"2026-12-02\", \"phase_started\": 1796186095.0622537}"
+        "key": "worker_heartbeat",
+        "value": "1796187042.342511"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796187026.1188111, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1796791781}]}"
+        "value": "{\"at\": 1796187042.5626123, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1796791781}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796187027.3406365"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796187042.5654013, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2259:1:generation",
+        "value": "{\"task\": 2259, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796187042.5850222, \"seconds\": 953.446, \"tokens\": {\"totalTokens\": 17816091, \"inputTokens\": 17799893, \"cachedInputTokens\": 17646464, \"cacheWriteInputTokens\": 0, \"outputTokens\": 16198, \"reasoningOutputTokens\": 3956}, \"first_event_ms\": 1796186100688, \"last_event_ms\": 1796187042563, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2259",
+        "value": "{\"status\": \"needs_human\", \"task\": 2259, \"repo\": \"openclaw\", \"number\": 210458, \"reason\": \"VALIDATION_ENVIRONMENT: The patch passes local regression, Chromium, build, typecheck, lint, format, and whitespace checks, but this Linux runner cannot verify the required iPhone app and Safari flow against a paired Mac. The current AGENTS.md requires end-to-end proof for user-visible changes. The patch is preserved for device validation.\", \"base\": \"5528b9ac40bd23d3e96f3dde1975d669a257a736\", \"patch_digest\": \"bed8d437c84ded519003fef29f8973c2eb505ab47246993a0219e268101650df\", \"evidence_bundle\": \"2259-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2259",
+        "value": "{\"started\": 1796186024.0551608, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2259/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"5528b9ac40bd23d3e96f3dde1975d669a257a736\", \"generation_started\": 1796186089.1403797, \"dispatch_paid_date\": \"2026-12-02\", \"phase_started\": 1796186095.0622537, \"patch_digest\": \"bed8d437c84ded519003fef29f8973c2eb505ab47246993a0219e268101650df\", \"last_execution_phase\": \"generation\", \"finished\": 1796187042.7403958}"
       }
     ],
     "calls": [
