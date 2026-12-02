@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796226197.4314568,
+  "saved_at": 1796226210.0351124,
   "tables": {
     "tasks": [
       {
@@ -51895,14 +51895,6 @@
         "value": "{\"status\": \"sent\", \"task\": 2272, \"at\": 1796212237.6279008, \"url\": \"https://github.com/google/adk-python/issues/8483#issuecomment-7344484593\"}"
       },
       {
-        "key": "fix_sessions",
-        "value": "[{\"repo\": \"langfuse\", \"task\": 2267, \"at\": 1796195125.0138206}, {\"repo\": \"langfuse\", \"task\": 2266, \"at\": 1796195203.855298}, {\"repo\": \"langfuse\", \"task\": 2265, \"at\": 1796195282.3927193}, {\"repo\": \"langfuse\", \"task\": 2269, \"at\": 1796208764.6835663}, {\"repo\": \"llama-index\", \"task\": 2270, \"at\": 1796209906.7801962}, {\"repo\": \"adk\", \"task\": 2272, \"at\": 1796212253.4049554}]"
-      },
-      {
-        "key": "dispatch_budget",
-        "value": "{\"date\": \"2026-12-02\", \"used\": {\"openclaw\": 10, \"llama-index\": 3, \"langfuse\": 4, \"adk\": 1}}"
-      },
-      {
         "key": "usage:2272:1:generation",
         "value": "{\"task\": 2272, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796216257.5421338, \"seconds\": 4004.138, \"tokens\": {\"totalTokens\": 16221838, \"inputTokens\": 16205960, \"cachedInputTokens\": 16073728, \"cacheWriteInputTokens\": 0, \"outputTokens\": 15878, \"reasoningOutputTokens\": 2883}, \"first_event_ms\": 1796212263052, \"last_event_ms\": 1796216257505, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -51915,20 +51907,12 @@
         "value": "{\"task\": 2272, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"remediation\", \"at\": 1796217613.9591706, \"seconds\": 1208.596, \"tokens\": {\"totalTokens\": 4303186, \"inputTokens\": 4288690, \"cachedInputTokens\": 4228864, \"cacheWriteInputTokens\": 0, \"outputTokens\": 14496, \"reasoningOutputTokens\": 6829}, \"first_event_ms\": 1796216413895, \"last_event_ms\": 1796217600060, \"model\": \"gpt-6-sol\", \"complete\": false, \"usage_available\": true}"
       },
       {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796208764.6837516, \"group\": \"new_fix\", \"task\": 2269, \"phase\": \"generation\"}, {\"at\": 1796209906.7803452, \"group\": \"new_fix\", \"task\": 2270, \"phase\": \"generation\"}, {\"at\": 1796210209.2139587, \"group\": \"maintenance\", \"task\": 2271, \"phase\": \"generation\"}, {\"at\": 1796212253.4051225, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"generation\"}, {\"at\": 1796216259.2870946, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"review\"}, {\"at\": 1796216405.3642263, \"group\": \"repair\", \"task\": 2272, \"phase\": \"remediation\"}, {\"at\": 1796217958.381986, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"generation\"}]"
-      },
-      {
         "key": "coordination:google/adk-python#8483",
         "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8483#issuecomment-7344484593\", \"comment_id\": 7344484593, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "usage:2272:2:generation",
         "value": "{\"task\": 2272, \"repo\": \"adk\", \"attempt\": 2, \"phase\": \"generation\", \"at\": 1796222001.1691146, \"seconds\": 4042.788, \"tokens\": {\"totalTokens\": 10779807, \"inputTokens\": 10762504, \"cachedInputTokens\": 10665344, \"cacheWriteInputTokens\": 0, \"outputTokens\": 17303, \"reasoningOutputTokens\": 3516}, \"first_event_ms\": 1796217972260, \"last_event_ms\": 1796222001156, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2272",
@@ -52191,16 +52175,24 @@
         "value": "{\"at\": 1796226180.8573377, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1796791781}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796226188.372711"
+        "key": "adk_coordination_ledger",
+        "value": "[{\"number\": 8483, \"task\": 2272, \"at\": 1796212237.6279008}, {\"number\": 8484, \"task\": 2273, \"at\": 1796226192.7603528}]"
+      },
+      {
+        "key": "adk_coordination_post:8484",
+        "value": "{\"status\": \"sent\", \"task\": 2273, \"at\": 1796226192.7603528, \"url\": \"https://github.com/google/adk-python/issues/8484#issuecomment-7350805765\"}"
       },
       {
         "key": "coordination:google/adk-python#8484",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8484\", \"title\": \"BigQueryAgentAnalyticsPlugin logs LLM_REQUEST before later plugins and agent callbacks modify the request, so the logged prompt differs from what the model received\", \"first_seen\": 1796226163.541837, \"last_checked\": 1796226189.2449338, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8484#issuecomment-7350805765\", \"comment_id\": 7350805765, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
-        "key": "adk_coordination_ledger",
-        "value": "[{\"number\": 8483, \"task\": 2272, \"at\": 1796212237.6279008}, {\"number\": 8484, \"task\": 2273, \"at\": 1796226192.7603528}]"
+        "key": "worker_heartbeat",
+        "value": "1796226203.3769534"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796226205.476971"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52208,54 +52200,30 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796226192.9215279"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796226195.4767916"
-      },
-      {
-        "key": "adk_coordination_post:8484",
-        "value": "{\"status\": \"sent\", \"task\": 2273, \"at\": 1796226192.7603528, \"url\": \"https://github.com/google/adk-python/issues/8484#issuecomment-7350805765\"}"
+        "value": "1796226207.513377"
       },
       {
         "key": "task:2273",
-        "value": "{\"started\": 1796226175.5797865, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"coordination_url\": \"https://github.com/google/adk-python/issues/8484#issuecomment-7350805765\"}"
+        "value": "{\"started\": 1796226175.5797865, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2273/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"b1566b855e2f17926b2f91576c1a9fbade28d5a4\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8484#issuecomment-7350805765\", \"generation_started\": 1796226210.0216055, \"dispatch_paid_date\": \"2026-12-02\"}"
+      },
+      {
+        "key": "fix_sessions",
+        "value": "[{\"repo\": \"langfuse\", \"task\": 2269, \"at\": 1796208764.6835663}, {\"repo\": \"llama-index\", \"task\": 2270, \"at\": 1796209906.7801962}, {\"repo\": \"adk\", \"task\": 2272, \"at\": 1796212253.4049554}, {\"repo\": \"adk\", \"task\": 2273, \"at\": 1796226210.021604}]"
+      },
+      {
+        "key": "dispatch_budget",
+        "value": "{\"date\": \"2026-12-02\", \"used\": {\"openclaw\": 10, \"llama-index\": 3, \"langfuse\": 4, \"adk\": 2}}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2273\": {\"remaining\": 1, \"until\": 1796233410.0217469}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796208764.6837516, \"group\": \"new_fix\", \"task\": 2269, \"phase\": \"generation\"}, {\"at\": 1796209906.7803452, \"group\": \"new_fix\", \"task\": 2270, \"phase\": \"generation\"}, {\"at\": 1796210209.2139587, \"group\": \"maintenance\", \"task\": 2271, \"phase\": \"generation\"}, {\"at\": 1796212253.4051225, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"generation\"}, {\"at\": 1796216259.2870946, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"review\"}, {\"at\": 1796216405.3642263, \"group\": \"repair\", \"task\": 2272, \"phase\": \"remediation\"}, {\"at\": 1796217958.381986, \"group\": \"new_fix\", \"task\": 2272, \"phase\": \"generation\"}, {\"at\": 1796226210.0217469, \"group\": \"new_fix\", \"task\": 2273, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1795613232.5576274,
-        "kind": "codex"
-      },
-      {
-        "at": 1795619252.1371155,
-        "kind": "judge"
-      },
-      {
-        "at": 1795619642.4698985,
-        "kind": "judge"
-      },
-      {
-        "at": 1795619655.3620315,
-        "kind": "judge"
-      },
-      {
-        "at": 1795620045.5823708,
-        "kind": "judge"
-      },
-      {
-        "at": 1795620815.4601374,
-        "kind": "judge"
-      },
-      {
-        "at": 1795620850.1409743,
-        "kind": "judge"
-      },
-      {
-        "at": 1795620865.509245,
-        "kind": "judge"
-      },
       {
         "at": 1795621702.9129748,
         "kind": "codex"
@@ -55287,6 +55255,10 @@
       {
         "at": 1796226163.5486302,
         "kind": "judge"
+      },
+      {
+        "at": 1796226210.022276,
+        "kind": "codex"
       }
     ]
   }
