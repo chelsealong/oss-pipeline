@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796282247.807675,
+  "saved_at": 1796282291.6619747,
   "tables": {
     "tasks": [
       {
@@ -29585,10 +29585,10 @@
         "repo": "adk",
         "number": 8493,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1796278012.6670566,
-        "updated": 1796278013.0237255,
-        "result": "",
+        "updated": 1796282291.6434393,
+        "result": "The fix is complete, but CONTRIBUTING.md requires the full four-interpreter tox matrix before a PR. All four lanes failed an unrelated timeout test; Python 3.14 also had a timing-sensitive telemetry failure. The timeout failure reproduces with the original source. The required gate remains red. Full results and patch identity are in $OSS_TASK_CACHE/8493-evidence.txt.",
         "attempts": 1
       }
     ],
@@ -52030,20 +52030,8 @@
         "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2276\": {\"remaining\": 1, \"until\": 1796285242.3077595}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796278042.3077595, \"group\": \"new_fix\", \"task\": 2276, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2276",
-        "value": "{\"started\": 1796278013.0237525, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2276/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8493#issuecomment-7369474378\", \"generation_started\": 1796278042.3076196, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796278048.9890301}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796280737.3063457, \"source\": \"authenticated probe\"}"
       },
       {
         "key": "pause",
@@ -52226,68 +52214,64 @@
         "value": "1796282185.291317"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796282247.7923408, \"disk_free_bytes\": 74460975104, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14991544320, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1796282187.1675699, \"state\": \"active\", \"pending_candidates\": 603, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 175, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 603}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 4144.852178573608, \"judge_tokens_spent_24h\": 62608, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1796282252.710581, \"state\": \"active\", \"pending_candidates\": 603, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 175, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 603}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 4210.395138502121, \"judge_tokens_spent_24h\": 62608, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796282187.1684732, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 1, \"running\": 1, \"skipped\": 4}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
+        "value": "{\"at\": 1796282252.7114196, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 1, \"running\": 1, \"skipped\": 4}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796282195.7435539, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282261.8398743, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796282196.7948418, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282262.9791386, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796282197.7202096, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282264.0420606, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796282198.8274548, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282265.141424, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796282199.9269042, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282266.0250678, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796282200.8745348, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282267.0991166, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796282201.9592893, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796282268.0621893, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796282203.2100854, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282269.0902517, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796282204.1158643, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796282269.9950483, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796282205.5053499, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796282271.1176987, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796282243.3130574"
+        "value": "1796282288.318639"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796282243.7711804"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796282245.6358879"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796282245.7616696, \"windows\": [{\"name\": \"primary\", \"used_percent\": 5, \"resets_at\": 1796791781}]}"
+        "value": "1796282288.7721071"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52295,11 +52279,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796282246.2814426"
+        "value": "1796282290.2327242"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796282247.7923408, \"disk_free_bytes\": 74460975104, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14991544320, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "key": "watch_heartbeat",
+        "value": "1796282291.1718538"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796282291.3710208, \"windows\": [{\"name\": \"primary\", \"used_percent\": 5, \"resets_at\": 1796791781}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796282291.3730822, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2276:1:generation",
+        "value": "{\"task\": 2276, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796282291.3863602, \"seconds\": 4249.08, \"tokens\": {\"totalTokens\": 14831906, \"inputTokens\": 14808905, \"cachedInputTokens\": 14691840, \"cacheWriteInputTokens\": 0, \"outputTokens\": 23001, \"reasoningOutputTokens\": 5811}, \"first_event_ms\": 1796278053690, \"last_event_ms\": 1796282291371, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2276",
+        "value": "{\"started\": 1796278013.0237525, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2276/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8493#issuecomment-7369474378\", \"generation_started\": 1796278042.3076196, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796278048.9890301, \"patch_digest\": \"45ff5506402fb74e7839c63f3a7361a528275c52b19c8104f32dede0ecdc2f9d\", \"last_execution_phase\": \"generation\", \"finished\": 1796282291.5100267}"
       }
     ],
     "calls": [
