@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796296998.2817597,
+  "saved_at": 1796297029.9923456,
   "tables": {
     "tasks": [
       {
@@ -52056,20 +52056,8 @@
         "value": "{\"status\": \"sent\", \"task\": 2277, \"at\": 1796284362.7742028, \"url\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\"}"
       },
       {
-        "key": "fix_sessions",
-        "value": "[{\"repo\": \"adk\", \"task\": 2276, \"at\": 1796278042.3076184}, {\"repo\": \"adk\", \"task\": 2277, \"at\": 1796284380.6862557}]"
-      },
-      {
-        "key": "dispatch_budget",
-        "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 2}}"
-      },
-      {
         "key": "usage:2277:1:generation",
         "value": "{\"task\": 2277, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796288462.6946654, \"seconds\": 4082.009, \"tokens\": {\"totalTokens\": 16424941, \"inputTokens\": 16403114, \"cachedInputTokens\": 16282240, \"cacheWriteInputTokens\": 0, \"outputTokens\": 21827, \"reasoningOutputTokens\": 6692}, \"first_event_ms\": 1796284391559, \"last_event_ms\": 1796288462679, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796278042.3077595, \"group\": \"new_fix\", \"task\": 2276, \"phase\": \"generation\"}, {\"at\": 1796284380.686385, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"generation\"}, {\"at\": 1796288464.538965, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"review\"}]"
       },
       {
         "key": "usage:2277:1:review",
@@ -52078,10 +52066,6 @@
       {
         "key": "followup:task:2277",
         "value": "{\"status\": \"needs_human\", \"task\": 2277, \"repo\": \"adk\", \"number\": 8494, \"reason\": \"review: VALIDATION_ENVIRONMENT: Current [CONTRIBUTING.md](https://github.com/google/adk-python/blob/main/CONTRIBUTING.md) requires verifiable end-to-end evidence for code changes. The patch has mocked connection tests, but the PR body says no live provider session was run; this environment has no provider login to verify the reported run_live audio failure is fixed. The raw four-interpreter tox results and independently rerun focused tests and lint pass, but they do not satisfy that gate.\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"patch_digest\": \"d69ec4621e8e47ffe592bbd292db81b3b28f35814de6798dc3b412e4f6ed4c6a\", \"evidence_bundle\": \"2277-1.json.enc\"}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2277",
@@ -52284,18 +52268,6 @@
         "value": "1796296893.5946102"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1796296930.381026, \"state\": \"stalled\", \"pending_candidates\": 643, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 215, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 643}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8465.83468747139, \"judge_tokens_spent_24h\": 36960, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796296930.3818445, \"tasks\": {\"fix\": {\"blocked\": 2, \"skipped\": 3, \"validation_wait\": 1}, \"respond\": {}}}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796296969.4426978"
-      },
-      {
         "key": "candidate_capacity:adk",
         "value": "{\"at\": 1796296970.7186956, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -52348,12 +52320,20 @@
         "value": "{\"at\": 1796296993.9558666, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796296994.710876"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796257851.7899866, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796296997.7850938, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796253288.0327559, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1796284352.595763, \"autogpt\": 1795929505.4892075}}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1796296998.3029435, \"state\": \"active\", \"pending_candidates\": 643, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 215, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 643}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8533.756177425385, \"judge_tokens_spent_24h\": 37608, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796296998.3037071, \"tasks\": {\"fix\": {\"blocked\": 2, \"running\": 1, \"skipped\": 3, \"validation_wait\": 1}, \"respond\": {}}}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796296995.5747178"
+        "value": "1796297025.5773027"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52361,22 +52341,38 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796296996.4859958"
+        "value": "1796297026.3788586"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796257851.7899866, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796296997.7850938, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796253288.0327559, \"crawl4ai\": 1791353431.2624507, \"dify\": 1794149728.4937809, \"litellm\": 1791438141.3063986, \"adk\": 1796284352.595763, \"autogpt\": 1795929505.4892075}}"
+        "key": "watch_heartbeat",
+        "value": "1796297029.1329694"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796297029.711828"
       },
       {
         "key": "task:2278",
-        "value": "{\"started\": 1796296997.7852292, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "{\"started\": 1796296997.7852292, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2278/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"generation_started\": 1796297029.9774926, \"dispatch_paid_date\": \"2026-12-03\"}"
+      },
+      {
+        "key": "fix_sessions",
+        "value": "[{\"repo\": \"adk\", \"task\": 2277, \"at\": 1796284380.6862557}, {\"repo\": \"llama-index\", \"task\": 2278, \"at\": 1796297029.977491}]"
+      },
+      {
+        "key": "dispatch_budget",
+        "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 2, \"llama-index\": 1}}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2278\": {\"remaining\": 1, \"until\": 1796304229.9776213}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796284380.686385, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"generation\"}, {\"at\": 1796288464.538965, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"review\"}, {\"at\": 1796297029.9776213, \"group\": \"new_fix\", \"task\": 2278, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1795691904.1879807,
-        "kind": "codex"
-      },
       {
         "at": 1795694623.8621998,
         "kind": "judge"
@@ -55272,6 +55268,10 @@
       {
         "at": 1796296982.8239832,
         "kind": "judge"
+      },
+      {
+        "at": 1796297029.9781857,
+        "kind": "codex"
       }
     ]
   }
