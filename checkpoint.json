@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796276904.437349,
+  "saved_at": 1796276968.958146,
   "tables": {
     "tasks": [
       {
@@ -52021,14 +52021,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtyKrFg@2026-12-03T04:17:11Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-03T04:17:11Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Thanks @GermanGerken for the detailed timings and the OTel span evidence. I can confirm it on 2.15.1 and main. _lazy_setup awaits all 27 CREATE OR REPLACE VIEW jobs one at a time before the first row is written. Nothing checks whether the views already exist so every restart pays for it again.\\n\\nA workaround that worked for me locally: override _create_analytics_views() to read INFORMATION_SCHEMA.VIEWS once and then recreate only the missing or changed views on a small thread pool. With fake 0.2s jobs the first invocation dropped from ~6s to ~1.6s on a fresh dataset. On a restart it dropped to ~0.2s since no views were recreated.\\n\\nI only tested it against a mocked client so I'm not sure BigQuery's view_definition matches the generated SQL exactly. A hash of the SQL in the view description may be safer to compare. Could you check it against a real dataset first?\\n\\nSince you're planning the PR, please test it well before raising it. That means retry when a view fails and shutdown during setup. Your create_views=False + create_analytics_views() workaround stays a good fallback meanwhile.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796275142.2184865, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "admission_warning_at",
         "value": "1796275970.9352593"
       },
@@ -52201,60 +52193,80 @@
         "value": "1796276734.304095"
       },
       {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796276903.6798637, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796276904.418456, \"disk_free_bytes\": 85123186688, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15406419968, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796276840.7880197, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276904.79509, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796276842.0341573, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276906.0258691, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796276843.1968005, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1796276843.2458756, \"state\": \"stalled\", \"pending_candidates\": 590, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 27, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 163, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 590}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 23323.23406982422, \"judge_tokens_spent_24h\": 65700, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796276843.2476149, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 1, \"human_wait\": 1, \"skipped\": 7, \"validation_wait\": 1}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
+        "value": "{\"at\": 1796276907.1235235, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796276844.4378238, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276908.0561345, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1796276908.8559191, \"state\": \"stalled\", \"pending_candidates\": 590, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 27, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 163, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 590}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 23388.851574659348, \"judge_tokens_spent_24h\": 65700, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796276908.857745, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 1, \"human_wait\": 1, \"skipped\": 7, \"validation_wait\": 1}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796276845.6843417, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276909.2491188, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796276847.1896312, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796276910.4607096, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796276848.3216562, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276911.6599627, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796276849.3882947, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796276912.6111844, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796276856.0562916, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796276918.6932402, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796276869.0571012, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1796791781}]}"
+        "value": "{\"at\": 1796276946.3411481, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1796791781}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796276946.3432314, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796276953.8504019"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796276896.152945"
+        "value": "1796276956.16016"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796276899.5469816"
+        "value": "1796276964.5483732"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52262,19 +52274,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796276900.9587712"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796276901.262635"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796276903.6798637, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796276904.418456, \"disk_free_bytes\": 85123186688, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15406419968, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "1796276966.2817392"
       }
     ],
     "calls": [
