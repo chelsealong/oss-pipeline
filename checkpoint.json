@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796312689.9924672,
+  "saved_at": 1796312725.7979984,
   "tables": {
     "tasks": [
       {
@@ -29663,10 +29663,10 @@
         "repo": "adk",
         "number": 8499,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1796312637.5982451,
-        "updated": 1796312646.6044571,
-        "result": "",
+        "updated": 1796312725.4179728,
+        "result": "The issue reporter already owns the fix in open PR #8500, which closes #8499 and changes the affected session manager and its tests. A competing patch would duplicate that work.",
         "attempts": 1
       }
     ],
@@ -52348,20 +52348,8 @@
         "value": "{\"at\": 1796312213.882022, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796312596.8053901, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796312621.827568, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796312625.0507135, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "judge_usage",
@@ -52382,10 +52370,6 @@
       {
         "key": "prwatch_heartbeat",
         "value": "1796312662.7016506"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796312664.02071, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1796889423}]}"
       },
       {
         "key": "candidate_capacity:langfuse",
@@ -52432,16 +52416,8 @@
         "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 4, \"llama-index\": 1, \"dify\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2282\": {\"remaining\": 1, \"until\": 1796319880.6013474}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796297029.9776213, \"group\": \"new_fix\", \"task\": 2278, \"phase\": \"generation\"}, {\"at\": 1796297090.0981405, \"group\": \"new_fix\", \"task\": 2279, \"phase\": \"generation\"}, {\"at\": 1796305524.1986434, \"group\": \"new_fix\", \"task\": 2280, \"phase\": \"generation\"}, {\"at\": 1796312680.6013474, \"group\": \"new_fix\", \"task\": 2282, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796312681.0910256"
       },
       {
         "key": "admission_health",
@@ -52456,12 +52432,24 @@
         "value": "{\"at\": 1796312686.1358085, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796312686.6230013"
-      },
-      {
         "key": "candidate_capacity:dify",
         "value": "{\"at\": 1796312688.3892717, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796312691.1849651, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796312694.2735572, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796312711.093949"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796312721.820811"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52469,11 +52457,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796312688.657284"
+        "value": "1796312724.3115034"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796312725.2226584, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796312725.2245035, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2282:1:generation",
+        "value": "{\"task\": 2282, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796312725.2271395, \"seconds\": 44.628, \"tokens\": {\"totalTokens\": 143860, \"inputTokens\": 142793, \"cachedInputTokens\": 106496, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1067, \"reasoningOutputTokens\": 115}, \"first_event_ms\": 1796312695497, \"last_event_ms\": 1796312725222, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2282",
-        "value": "{\"started\": 1796312646.604498, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2282/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"60cef52f992ca507f4ce3dbbae6e591627c1c0e0\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8499#issuecomment-7383653137\", \"generation_started\": 1796312680.6010354, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796312689.9732287}"
+        "value": "{\"started\": 1796312646.604498, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2282/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"60cef52f992ca507f4ce3dbbae6e591627c1c0e0\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8499#issuecomment-7383653137\", \"generation_started\": 1796312680.6010354, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796312689.9732287, \"last_execution_phase\": \"generation\", \"finished\": 1796312725.229513}"
       }
     ],
     "calls": [
