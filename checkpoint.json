@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796288614.3850598,
+  "saved_at": 1796288627.7210603,
   "tables": {
     "tasks": [
       {
@@ -29598,10 +29598,10 @@
         "repo": "adk",
         "number": 8494,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1796284352.0615647,
-        "updated": 1796284352.595887,
-        "result": "",
+        "updated": 1796288627.7079089,
+        "result": "review: VALIDATION_ENVIRONMENT: Current [CONTRIBUTING.md](https://github.com/google/adk-python/blob/main/CONTRIBUTING.md) requires verifiable end-to-end evidence for code changes. The patch has mocked connection tests, but the PR body says no live provider session was run; this environment has no provider login to verify the reported run_live audio failure is fixed. The raw four-interpreter tox results and independently rerun focused tests and lint pass, but they do not satisfy that gate.",
         "attempts": 1
       }
     ],
@@ -52311,10 +52311,6 @@
         "value": "1796287948.9061503"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796288462.681283, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2277:1:generation",
         "value": "{\"task\": 2277, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796288462.6946654, \"seconds\": 4082.009, \"tokens\": {\"totalTokens\": 16424941, \"inputTokens\": 16403114, \"cachedInputTokens\": 16282240, \"cacheWriteInputTokens\": 0, \"outputTokens\": 21827, \"reasoningOutputTokens\": 6692}, \"first_event_ms\": 1796284391559, \"last_event_ms\": 1796288462679, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -52323,24 +52319,36 @@
         "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"comment_id\": 7371541605, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2277\": {\"remaining\": 0, \"until\": 1796295664.538965}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796278042.3077595, \"group\": \"new_fix\", \"task\": 2276, \"phase\": \"generation\"}, {\"at\": 1796284380.686385, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"generation\"}, {\"at\": 1796288464.538965, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"review\"}]"
       },
       {
-        "key": "task:2277",
-        "value": "{\"started\": 1796284352.5959125, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2277/attempt-1\", \"attempt\": 1, \"phase\": \"review\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"generation_started\": 1796284380.6862566, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796288469.506861}"
-      },
-      {
         "key": "worker_heartbeat",
-        "value": "1796288604.0232015"
+        "value": "1796288619.0246575"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796288611.794753, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796288627.5580668, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796288627.5595243, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2277:1:review",
+        "value": "{\"task\": 2277, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1796288627.5630362, \"seconds\": 163.025, \"tokens\": {\"totalTokens\": 673147, \"inputTokens\": 667427, \"cachedInputTokens\": 600832, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5720, \"reasoningOutputTokens\": 2465}, \"first_event_ms\": 1796288474321, \"last_event_ms\": 1796288627558, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2277",
+        "value": "{\"status\": \"needs_human\", \"task\": 2277, \"repo\": \"adk\", \"number\": 8494, \"reason\": \"review: VALIDATION_ENVIRONMENT: Current [CONTRIBUTING.md](https://github.com/google/adk-python/blob/main/CONTRIBUTING.md) requires verifiable end-to-end evidence for code changes. The patch has mocked connection tests, but the PR body says no live provider session was run; this environment has no provider login to verify the reported run_live audio failure is fixed. The raw four-interpreter tox results and independently rerun focused tests and lint pass, but they do not satisfy that gate.\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"patch_digest\": \"d69ec4621e8e47ffe592bbd292db81b3b28f35814de6798dc3b412e4f6ed4c6a\", \"evidence_bundle\": \"2277-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2277",
+        "value": "{\"started\": 1796284352.5959125, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2277/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"5697bbd80a05868f60754307b728345552ec5835\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"generation_started\": 1796284380.6862566, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796288469.506861, \"patch_digest\": \"d69ec4621e8e47ffe592bbd292db81b3b28f35814de6798dc3b412e4f6ed4c6a\", \"last_execution_phase\": \"review\", \"finished\": 1796288627.65116}"
       }
     ],
     "calls": [
