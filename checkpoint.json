@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796299686.084815,
+  "saved_at": 1796299690.7125888,
   "tables": {
     "tasks": [
       {
@@ -52089,10 +52089,6 @@
         "value": "{\"at\": 1796288636.4935906, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2277/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2277/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip'\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8470",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABt3JMkw@2026-12-03T08:44:59Z\", \"author\": \"GermanGerken\", \"when\": \"2026-12-03T08:44:59Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks for confirming and for the sketch. I checked the open question against a real dataset.\\n\\nOn a dataset where google-adk 2.15.1 had created all 27 views, I compared `INFORMATION_SCHEMA.VIEWS.view_definition` with the SQL the plugin generates (`_VIEW_SQL_TEMPLATE`, the part after `AS`). All 27 match once surrounding whitespace is trimmed. BigQuery stores the query text as sent, without the trailing newline. So comparing the stored definition is enough, and the plugin doesn't need a hash in the view description. That comparison also picks up a changed projection (denied columns) or a changed table name, because both change the SQL.\\n\\nMy plan for the PR:\\n\\n- read `INFORMATION_SCHEMA.VIEWS` once (one query, filtered on the view prefix), and create or replace only the views that are missing or whose trimmed definition differs;\\n- run the remaining `CREATE OR REPLACE VIEW` jobs concurrently on a small bounded pool;\\n- if the metadata query fails, fall back to the current behaviour (recreate all), so nothing gets worse;\\n- keep the existing result contract: a failed view still returns `False`, so `_schema_ready` stays unset and the next setup retries;\\n- tests for: views already up to date (no DDL jobs), some missing or changed, a failing view and the retry, the metadata query failing, and shutdown while setup is running;\\n- the same treatment for the eval views if `create_eval_views` has the same shape.\\n\\nI'll measure it on the real dataset before and after (fresh dataset and restart) and post the numbers in the PR.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -52395,6 +52391,10 @@
       {
         "key": "worker_heartbeat",
         "value": "1796299650.8850338"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
