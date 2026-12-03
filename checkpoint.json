@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796289994.9493914,
+  "saved_at": 1796290060.2402651,
   "tables": {
     "tasks": [
       {
@@ -52103,10 +52103,6 @@
         "value": "1796288800.713974"
       },
       {
-        "key": "coordination:google/adk-python#8494",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"comment_id\": 7371541605, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
-      },
-      {
         "key": "followup:google/adk-python#8470",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABt3JMkw@2026-12-03T08:44:59Z\", \"author\": \"GermanGerken\", \"when\": \"2026-12-03T08:44:59Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks for confirming and for the sketch. I checked the open question against a real dataset.\\n\\nOn a dataset where google-adk 2.15.1 had created all 27 views, I compared `INFORMATION_SCHEMA.VIEWS.view_definition` with the SQL the plugin generates (`_VIEW_SQL_TEMPLATE`, the part after `AS`). All 27 match once surrounding whitespace is trimmed. BigQuery stores the query text as sent, without the trailing newline. So comparing the stored definition is enough, and the plugin doesn't need a hash in the view description. That comparison also picks up a changed projection (denied columns) or a changed table name, because both change the SQL.\\n\\nMy plan for the PR:\\n\\n- read `INFORMATION_SCHEMA.VIEWS` once (one query, filtered on the view prefix), and create or replace only the views that are missing or whose trimmed definition differs;\\n- run the remaining `CREATE OR REPLACE VIEW` jobs concurrently on a small bounded pool;\\n- if the metadata query fails, fall back to the current behaviour (recreate all), so nothing gets worse;\\n- keep the existing result contract: a failed view still returns `False`, so `_schema_ready` stays unset and the next setup retries;\\n- tests for: views already up to date (no DDL jobs), some missing or changed, a failing view and the retry, the metadata query failing, and shutdown while setup is running;\\n- the same treatment for the eval views if `create_eval_views` has the same shape.\\n\\nI'll measure it on the real dataset before and after (fresh dataset and restart) and post the numbers in the PR.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -52280,59 +52276,59 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796289934.3223693, \"state\": \"waiting\", \"pending_candidates\": 628, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 200, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 628}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1469.7757785320282, \"judge_tokens_spent_24h\": 53526, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1796289999.6038125, \"state\": \"waiting\", \"pending_candidates\": 628, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 200, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 628}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1535.05725979805, \"judge_tokens_spent_24h\": 53526, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796289934.323391, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 1, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {\"skipped\": 1}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796289936.440532, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796289999.6047904, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 1, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {\"skipped\": 1}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796289951.6754599, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290014.1838741, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796289953.0168338, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290015.3829253, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796289954.3003438, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290017.0785966, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796289955.69094, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290018.741318, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796289957.1392632, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290020.4943633, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796289958.36916, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290021.9221175, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796289959.6706853, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796290023.163829, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796289960.883104, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290024.4046283, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796289962.4442015, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796290025.5244458, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796289963.953665, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796290026.848125, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "coordination:google/adk-python#8494",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"comment_id\": 7371541605, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796289989.9245703"
+        "value": "1796290049.9302619"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52340,19 +52336,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796289990.8564894"
+        "value": "1796290056.3358269"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796290057.0660357, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796289994.0386198"
+        "value": "1796290059.1169367"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796289994.4092286"
+        "value": "1796290059.4107385"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796289994.93678, \"disk_free_bytes\": 88841281536, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15143710720, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796290060.2275066, \"disk_free_bytes\": 88839340032, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15132545024, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
