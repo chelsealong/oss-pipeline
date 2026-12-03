@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796288438.8831573,
+  "saved_at": 1796288464.5574942,
   "tables": {
     "tasks": [
       {
@@ -52043,10 +52043,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8447\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABt1wtrQ@2026-12-03T07:38:17Z\", \"author\": \"llalitkumarrr\", \"when\": \"2026-12-03T07:38:17Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Hello @BichengWang \\nThanks for reporting this and for the clear steps to reproduce it. We reproduced it on the current main and the bug is real. The parser was changing `type` values inside `default`, `enum` and `examples` even though those are user data.\\n\\n@chelsealong \\nThanks for the fix. We tested your PR and it should solve the problem without breaking anything else. Right now it has a small merge conflict with the latest main, so could you please rebase it? It would also help to add a test case for example and const. \\n\\n@BichengWang could you please take a look at the PR and share your feedback as well?\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796284102.496222, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -52073,14 +52069,6 @@
       {
         "key": "dispatch_budget",
         "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 2}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2277\": {\"remaining\": 1, \"until\": 1796291580.686385}}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796278042.3077595, \"group\": \"new_fix\", \"task\": 2276, \"phase\": \"generation\"}, {\"at\": 1796284380.686385, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"generation\"}]"
       },
       {
         "key": "task:2277",
@@ -52173,10 +52161,6 @@
       {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
         "value": "{\"at\": 1796287549.7681308, \"reason\": \"PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8494",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"comment_id\": 7371541605, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "task:166",
@@ -52332,26 +52316,34 @@
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796288424.0028756"
+        "value": "1796288454.0060809"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796288437.2354937, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796288462.6793072, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1796889424}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796288462.681283, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2277:1:generation",
+        "value": "{\"task\": 2277, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796288462.6946654, \"seconds\": 4082.009, \"tokens\": {\"totalTokens\": 16424941, \"inputTokens\": 16403114, \"cachedInputTokens\": 16282240, \"cacheWriteInputTokens\": 0, \"outputTokens\": 21827, \"reasoningOutputTokens\": 6692}, \"first_event_ms\": 1796284391559, \"last_event_ms\": 1796288462679, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "coordination:google/adk-python#8494",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8494#issuecomment-7371541605\", \"comment_id\": 7371541605, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2277\": {\"remaining\": 0, \"until\": 1796295664.538965}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796278042.3077595, \"group\": \"new_fix\", \"task\": 2276, \"phase\": \"generation\"}, {\"at\": 1796284380.686385, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"generation\"}, {\"at\": 1796288464.538965, \"group\": \"new_fix\", \"task\": 2277, \"phase\": \"review\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1795682530.6661518,
-        "kind": "judge"
-      },
-      {
-        "at": 1795682546.9231682,
-        "kind": "judge"
-      },
-      {
-        "at": 1795682899.2884762,
-        "kind": "judge"
-      },
       {
         "at": 1795691904.1879807,
         "kind": "codex"
@@ -55231,6 +55223,10 @@
       {
         "at": 1796287465.9654067,
         "kind": "judge"
+      },
+      {
+        "at": 1796288464.539538,
+        "kind": "codex"
       }
     ]
   }
