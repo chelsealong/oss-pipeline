@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796289584.9131713,
+  "saved_at": 1796289651.5063393,
   "tables": {
     "tasks": [
       {
@@ -52271,52 +52271,8 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABt3JMkw@2026-12-03T08:44:59Z\", \"author\": \"GermanGerken\", \"when\": \"2026-12-03T08:44:59Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks for confirming and for the sketch. I checked the open question against a real dataset.\\n\\nOn a dataset where google-adk 2.15.1 had created all 27 views, I compared `INFORMATION_SCHEMA.VIEWS.view_definition` with the SQL the plugin generates (`_VIEW_SQL_TEMPLATE`, the part after `AS`). All 27 match once surrounding whitespace is trimmed. BigQuery stores the query text as sent, without the trailing newline. So comparing the stored definition is enough, and the plugin doesn't need a hash in the view description. That comparison also picks up a changed projection (denied columns) or a changed table name, because both change the SQL.\\n\\nMy plan for the PR:\\n\\n- read `INFORMATION_SCHEMA.VIEWS` once (one query, filtered on the view prefix), and create or replace only the views that are missing or whose trimmed definition differs;\\n- run the remaining `CREATE OR REPLACE VIEW` jobs concurrently on a small bounded pool;\\n- if the metadata query fails, fall back to the current behaviour (recreate all), so nothing gets worse;\\n- keep the existing result contract: a failed view still returns `False`, so `_schema_ready` stays unset and the next setup retries;\\n- tests for: views already up to date (no DDL jobs), some missing or changed, a failing view and the retry, the metadata query failing, and shutdown while setup is running;\\n- the same treatment for the eval views if `create_eval_views` has the same shape.\\n\\nI'll measure it on the real dataset before and after (fresh dataset and restart) and post the numbers in the PR.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796289451.1850793, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796289452.467586, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796289454.22123, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796289455.369208, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796289456.5185022, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796289457.6007416, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796289458.9518485, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796289460.3026302, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796289461.1970706, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796289462.4498587, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1796289497.9147673"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796289502.5701165"
       },
       {
         "key": "judge_usage",
@@ -52324,19 +52280,67 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796289524.2618847, \"state\": \"waiting\", \"pending_candidates\": 626, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 198, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 626}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1059.7157027721405, \"judge_tokens_spent_24h\": 55117, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1796289590.8841429, \"state\": \"waiting\", \"pending_candidates\": 627, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 28, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 199, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 627}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1126.3377232551575, \"judge_tokens_spent_24h\": 55117, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8490\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8490\", \"title\": \"Event compaction feeds generator tool progress and single_turn sub-agent events back to the parent model through the summary\", \"first_seen\": 1796264299.3592558, \"last_checked\": 1796267325.8837385, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796289524.2627883, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 1, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {\"skipped\": 1}}}"
+        "value": "{\"at\": 1796289590.8851454, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 1, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {\"skipped\": 1}}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796289616.0378556, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796289617.3799183, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse-python",
+        "value": "{\"at\": 1796289618.8997297, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796289620.2786505, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796289621.2906554, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796289622.9575975, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796289624.2663703, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796289625.4142368, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796289627.115475, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796289628.23475, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796289574.2533221, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796289634.754926, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796289644.8933887"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796289582.548756"
+        "value": "1796289647.5501747"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796289648.2913396"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52344,15 +52348,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796289584.2559457"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796289584.887403"
+        "value": "1796289649.656506"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796289584.900616, \"disk_free_bytes\": 88846884864, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15114067968, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796289651.4935396, \"disk_free_bytes\": 88844759040, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15152472064, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
