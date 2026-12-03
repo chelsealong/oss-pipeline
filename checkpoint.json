@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796321695.5167067,
+  "saved_at": 1796321725.2722652,
   "tables": {
     "tasks": [
       {
@@ -29728,10 +29728,10 @@
         "repo": "langfuse",
         "number": 21462,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1796321628.971012,
-        "updated": 1796321650.3341765,
-        "result": "",
+        "updated": 1796321724.9002292,
+        "result": "Open PR #21465 already fixes issue #21462 in the same DLQ retry service. It covers timestamp parsing, a configurable per-job retry limit, pagination, and a regression test. The PR is reviewable and was opened by the issue author, so a second patch would duplicate claimed work.",
         "attempts": 1
       }
     ],
@@ -52537,10 +52537,6 @@
         "value": "{\"at\": 1796321624.5154765, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796321648.0184464, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2286:1:generation",
         "value": "{\"task\": 2286, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796321648.0259347, \"seconds\": 59.369, \"tokens\": {\"totalTokens\": 473370, \"inputTokens\": 471854, \"cachedInputTokens\": 402304, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1516, \"reasoningOutputTokens\": 602}, \"first_event_ms\": 1796321605309, \"last_event_ms\": 1796321648015, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -52577,24 +52573,32 @@
         "value": "{\"date\": \"2026-12-03\", \"used\": {\"adk\": 5, \"llama-index\": 1, \"dify\": 1, \"langfuse\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2287\": {\"remaining\": 1, \"until\": 1796328871.1733172}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796305524.1986434, \"group\": \"new_fix\", \"task\": 2280, \"phase\": \"generation\"}, {\"at\": 1796312680.6013474, \"group\": \"new_fix\", \"task\": 2282, \"phase\": \"generation\"}, {\"at\": 1796318613.1934657, \"group\": \"new_fix\", \"task\": 2283, \"phase\": \"generation\"}, {\"at\": 1796319311.302477, \"group\": \"new_fix\", \"task\": 2285, \"phase\": \"generation\"}, {\"at\": 1796320189.0659022, \"group\": \"new_fix\", \"task\": 2285, \"phase\": \"review\"}, {\"at\": 1796320465.2745984, \"group\": \"repair\", \"task\": 2285, \"phase\": \"remediation\"}, {\"at\": 1796321121.580056, \"group\": \"repair\", \"task\": 2285, \"phase\": \"rereview\"}, {\"at\": 1796321588.6649435, \"group\": \"new_fix\", \"task\": 2286, \"phase\": \"generation\"}, {\"at\": 1796321671.1733172, \"group\": \"new_fix\", \"task\": 2287, \"phase\": \"generation\"}]"
       },
       {
-        "key": "task:2287",
-        "value": "{\"started\": 1796321650.3342235, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2287/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"b99fe88e921b98b758ea89c85f486027df3f8fe8\", \"generation_started\": 1796321671.173072, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796321676.301502}"
-      },
-      {
         "key": "worker_heartbeat",
-        "value": "1796321682.529352"
+        "value": "1796321712.5334725"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796321692.435259, \"windows\": [{\"name\": \"primary\", \"used_percent\": 8, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796321724.7490053, \"windows\": [{\"name\": \"primary\", \"used_percent\": 8, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796321724.7514675, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2287:1:generation",
+        "value": "{\"task\": 2287, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796321724.7552986, \"seconds\": 53.584, \"tokens\": {\"totalTokens\": 295863, \"inputTokens\": 294251, \"cachedInputTokens\": 237184, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1612, \"reasoningOutputTokens\": 236}, \"first_event_ms\": 1796321681383, \"last_event_ms\": 1796321724748, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2287",
+        "value": "{\"started\": 1796321650.3342235, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2287/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"b99fe88e921b98b758ea89c85f486027df3f8fe8\", \"generation_started\": 1796321671.173072, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796321676.301502, \"last_execution_phase\": \"generation\", \"finished\": 1796321724.7581336}"
       }
     ],
     "calls": [
