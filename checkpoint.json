@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796288653.7792308,
+  "saved_at": 1796288658.9275794,
   "tables": {
     "tasks": [
       {
@@ -52015,10 +52015,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABtyKrFg@2026-12-03T04:17:11Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-03T04:17:11Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Thanks @GermanGerken for the detailed timings and the OTel span evidence. I can confirm it on 2.15.1 and main. _lazy_setup awaits all 27 CREATE OR REPLACE VIEW jobs one at a time before the first row is written. Nothing checks whether the views already exist so every restart pays for it again.\\n\\nA workaround that worked for me locally: override _create_analytics_views() to read INFORMATION_SCHEMA.VIEWS once and then recreate only the missing or changed views on a small thread pool. With fake 0.2s jobs the first invocation dropped from ~6s to ~1.6s on a fresh dataset. On a restart it dropped to ~0.2s since no views were recreated.\\n\\nI only tested it against a mocked client so I'm not sure BigQuery's view_definition matches the generated SQL exactly. A hash of the SQL in the view description may be safer to compare. Could you check it against a real dataset first?\\n\\nSince you're planning the PR, please test it well before raising it. That means retry when a view fails and shutdown during setup. Your create_views=False + create_analytics_views() workaround stays a good fallback meanwhile.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "adk_coordination_post:8493",
         "value": "{\"status\": \"sent\", \"task\": 2276, \"at\": 1796278024.2465394, \"url\": \"https://github.com/google/adk-python/issues/8493#issuecomment-7369474378\"}"
       },
@@ -52353,6 +52349,10 @@
       {
         "key": "cleanup:2277",
         "value": "{\"at\": 1796288636.4935906, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2277/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2277/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip'\"}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
