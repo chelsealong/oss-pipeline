@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796424831.4570334,
+  "saved_at": 1796424852.8514953,
   "tables": {
     "tasks": [
       {
@@ -29910,10 +29910,10 @@
         "repo": "langfuse",
         "number": 21578,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1796424123.87418,
-        "updated": 1796424125.5049405,
-        "result": "",
+        "updated": 1796424852.8322327,
+        "result": "review: VALIDATION_ENVIRONMENT: The focused suites passed (`Tests 40 passed (40)` and `Tests 25 passed (25)`); web lint, typecheck, formatting, and Knip also passed. The AI Gateway guidance requires the provider end-to-end suite to remain valid, but its OpenAI credential is absent and local services are unavailable, so that required behavior could not be verified. I found no code defect or pre-submission human-review requirement.",
         "attempts": 1
       }
     ],
@@ -52867,64 +52867,16 @@
         "value": "{\"at\": 1796424568.6098356, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796424574.7846005, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2301:1:generation",
         "value": "{\"task\": 2301, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796424574.7916086, \"seconds\": 437.347, \"tokens\": {\"totalTokens\": 6442260, \"inputTokens\": 6430986, \"cachedInputTokens\": 6323200, \"cacheWriteInputTokens\": 0, \"outputTokens\": 11274, \"reasoningOutputTokens\": 3189}, \"first_event_ms\": 1796424149086, \"last_event_ms\": 1796424574783, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2301\": {\"remaining\": 0, \"until\": 1796431776.221115}}"
       },
       {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796413653.564258, \"group\": \"new_fix\", \"task\": 2299, \"phase\": \"generation\"}, {\"at\": 1796421776.3359065, \"group\": \"new_fix\", \"task\": 2300, \"phase\": \"generation\"}, {\"at\": 1796424137.4456668, \"group\": \"new_fix\", \"task\": 2301, \"phase\": \"generation\"}, {\"at\": 1796424576.221115, \"group\": \"new_fix\", \"task\": 2301, \"phase\": \"review\"}]"
       },
       {
-        "key": "task:2301",
-        "value": "{\"started\": 1796424125.5049663, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2301/attempt-1\", \"attempt\": 1, \"phase\": \"review\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"generation_started\": 1796424137.4454858, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1796424580.4454966}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1796424764.1478887"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1796424770.9256299, \"state\": \"active\", \"pending_candidates\": 837, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 37, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 837}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 194.69634079933167, \"judge_tokens_spent_24h\": 49910, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8508\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8508\", \"title\": \"execute_tool span isn't marked as an error when the tool call is cancelled\", \"first_seen\": 1796353601.8234334, \"last_checked\": 1796353601.8234336, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796424366.2998798, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796424770.9265416, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 3, \"running\": 1, \"skipped\": 6, \"validation_wait\": 1}, \"respond\": {}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796424784.8382423, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796424785.7422807, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796424786.569934, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796424787.3061264, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796424788.0547478, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796424788.760431, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796424789.6001506, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
@@ -52939,12 +52891,68 @@
         "value": "{\"at\": 1796424792.2000878, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796424831.444147, \"disk_free_bytes\": 81286696960, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15042437120, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1796424835.6511455, \"state\": \"active\", \"pending_candidates\": 837, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 37, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 837}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 259.42196893692017, \"judge_tokens_spent_24h\": 49910, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8508\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8508\", \"title\": \"execute_tool span isn't marked as an error when the tool call is cancelled\", \"first_seen\": 1796353601.8234334, \"last_checked\": 1796353601.8234336, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796424366.2998798, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796424835.6519916, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 3, \"running\": 1, \"skipped\": 6, \"validation_wait\": 1}, \"respond\": {}}}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796424846.0352447"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796424846.9128516, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796424848.017689, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse-python",
+        "value": "{\"at\": 1796424848.8567455, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796424849.7423286, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796424850.7944932, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796424851.2961447"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796424851.7705474, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1796424822.0149384"
+        "value": "1796424852.0171003"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796424852.4646983, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796424824.2411864, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796424852.7156992, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796424852.7199142, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2301:1:review",
+        "value": "{\"task\": 2301, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1796424852.7252562, \"seconds\": 276.505, \"tokens\": {\"totalTokens\": 1731328, \"inputTokens\": 1723642, \"cachedInputTokens\": 1645952, \"cacheWriteInputTokens\": 0, \"outputTokens\": 7686, \"reasoningOutputTokens\": 3652}, \"first_event_ms\": 1796424584637, \"last_event_ms\": 1796424852718, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52952,19 +52960,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796424828.7268877"
+        "value": "1796424852.7298665"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1796424830.9840906"
+        "key": "followup:task:2301",
+        "value": "{\"status\": \"needs_human\", \"task\": 2301, \"repo\": \"langfuse\", \"number\": 21578, \"reason\": \"review: VALIDATION_ENVIRONMENT: The focused suites passed (`Tests 40 passed (40)` and `Tests 25 passed (25)`); web lint, typecheck, formatting, and Knip also passed. The AI Gateway guidance requires the provider end-to-end suite to remain valid, but its OpenAI credential is absent and local services are unavailable, so that required behavior could not be verified. I found no code defect or pre-submission human-review requirement.\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"patch_digest\": \"03a263d5ee0cc8f8d7c500675369f71f63f93b8ce9a62be5adb67924256f93c6\", \"evidence_bundle\": \"2301-1.json.enc\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796424831.2957098"
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796424831.444147, \"disk_free_bytes\": 81286696960, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15042437120, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "key": "task:2301",
+        "value": "{\"started\": 1796424125.5049663, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2301/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"generation_started\": 1796424137.4454858, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1796424580.4454966, \"patch_digest\": \"03a263d5ee0cc8f8d7c500675369f71f63f93b8ce9a62be5adb67924256f93c6\", \"last_execution_phase\": \"review\", \"finished\": 1796424852.7941463}"
       }
     ],
     "calls": [
