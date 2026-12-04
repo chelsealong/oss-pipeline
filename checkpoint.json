@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796421765.8154764,
+  "saved_at": 1796421776.3496938,
   "tables": {
     "tasks": [
       {
@@ -52630,24 +52630,8 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuleVGQ@2026-12-04T19:01:11Z\", \"author\": \"haiyuan-eng-google\", \"when\": \"2026-12-04T19:01:11Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Thanks for the detailed timing breakdown and for putting together #8495, @GermanGerken!\\n\\nWe reproduced the ~1-minute startup delay locally\\u2014`_lazy_setup` awaits all 27 `_EVENT_VIEW_DEFS` (plus 2 eval views when `create_eval_views=True`) one by one via blocking `client.query(...).result()` calls on every fresh process start.\\n\\nYour approach in #8495 (`list_tables` + bounded parallel `get_table` lookups + skipping unchanged views + bounded parallel DDL) is a great fit here: unlike querying `INFORMATION_SCHEMA.VIEWS`, it avoids creating BigQuery query jobs on warm starts, doesn't need `bigquery.jobs.create` when views are already up to date, and preserves existing `client.query` test/mock behavior.\\n\\nWhile auditing #8495 against ADK lifecycle edge cases and older `google-cloud-bigquery` versions, we ran into a few small gaps worth tightening up:\\n\\n1. **Stopping queued workers on `shutdown()`**: Calling `plugin.shutdown()` sets `self.client = None` and closes the underlying BigQuery HTTP session while queued `ThreadPoolExecutor` tasks are still running. Guarding the `list_tables`, `get_table`, and DDL loops on a captured `client` reference (`self._is_shutting_down or self.client is not client`) prevents post-`close()` RPCs and keeps `_schema_ready` `False` when setup is aborted mid-pass.\\n2. **Dataset pagination (`page_size=1000`)**: `client.list_tables(dataset)` defaults to 50 tables per page, which adds extra round-trips on shared datasets. Passing `page_size=1000` with a `TypeError` fallback to `client.list_tables(dataset)` keeps compatibility with `google-cloud-bigquery >= 2.2` and simple 1-arg test stubs.\\n3. **Per-view error isolation & metadata guards**: Catching transient `get_table` errors per view avoids falling back to recreating all 27 views when a single lookup fails; skipping legacy-SQL views (`view_use_legacy_sql`) and normalizing `\\\\r\\\\n` prevents false matches; and keeping 0-arg `_create_analytics_views()` / `_create_eval_views()` compatibility avoids breaking subclasses that override them.\\n\\nWe also have a fix with these guards and regression tests moving through review now and can align it cleanly with #8495.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "fix_sessions",
-        "value": "[{\"repo\": \"llama-index\", \"task\": 2298, \"at\": 1796403772.7604892}, {\"repo\": \"langfuse\", \"task\": 2299, \"at\": 1796413653.5641212}]"
-      },
-      {
-        "key": "dispatch_budget",
-        "value": "{\"date\": \"2026-12-04\", \"used\": {\"langfuse\": 3, \"llama-index\": 4, \"autogpt\": 1}}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796397271.6471012, \"group\": \"new_fix\", \"task\": 2296, \"phase\": \"review\"}, {\"at\": 1796398893.0694137, \"group\": \"new_fix\", \"task\": 2296, \"phase\": \"generation\"}, {\"at\": 1796399879.8256862, \"group\": \"new_fix\", \"task\": 2296, \"phase\": \"review\"}, {\"at\": 1796403772.7606444, \"group\": \"new_fix\", \"task\": 2298, \"phase\": \"generation\"}, {\"at\": 1796413653.564258, \"group\": \"new_fix\", \"task\": 2299, \"phase\": \"generation\"}]"
-      },
-      {
         "key": "usage:2299:1:generation",
         "value": "{\"task\": 2299, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796413712.1977272, \"seconds\": 58.634, \"tokens\": {\"totalTokens\": 289211, \"inputTokens\": 287271, \"cachedInputTokens\": 223744, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1940, \"reasoningOutputTokens\": 768}, \"first_event_ms\": 1796413664963, \"last_event_ms\": 1796413712194, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2299",
@@ -52782,46 +52766,6 @@
         "value": "{\"at\": 1796421547.9282413, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796421696.4152625, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796421698.1378734, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796421699.0856113, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796421699.8638892, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796421700.9382522, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796421701.738743, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796421702.5485425, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796421703.2579503, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796421704.313553, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796421705.2562807, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "codex_quota",
         "value": "{\"at\": 1796421734.4794502, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1796889423}]}"
       },
@@ -52906,16 +52850,48 @@
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796413639.1963558, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796403743.6314576, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796324715.2924016, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796421751.61928, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796421759.3503678"
-      },
-      {
-        "key": "coordination:google/adk-python#8515",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8515\", \"title\": \"ParallelAgent resume: one message answering calls in two branches only resumes the first\", \"first_seen\": 1796421751.3555272, \"last_checked\": 1796421759.8139076, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
         "key": "adk_coordination_ledger",
         "value": "[{\"number\": 8515, \"task\": 2300, \"at\": 1796421760.981012}]"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796421765.0609727"
+      },
+      {
+        "key": "adk_coordination_post:8515",
+        "value": "{\"status\": \"sent\", \"task\": 2300, \"at\": 1796421760.981012, \"url\": \"https://github.com/google/adk-python/issues/8515#issuecomment-7425456399\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796421766.1743672, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796421767.407478, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse-python",
+        "value": "{\"at\": 1796421768.2381394, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796421769.1167774, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796421770.1285086, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796421770.8773391, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796421771.779875, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796421772.5112379, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52923,23 +52899,47 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796421762.331813"
+        "value": "1796421772.903965"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1796421765.0609727"
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796421773.5596278, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796421774.352399"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796421774.4721844, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "coordination:google/adk-python#8515",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8515#issuecomment-7425456399\", \"comment_id\": 7425456399, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796421765.7038255"
-      },
-      {
-        "key": "adk_coordination_post:8515",
-        "value": "{\"status\": \"sent\", \"task\": 2300, \"at\": 1796421760.981012, \"url\": \"https://github.com/google/adk-python/issues/8515#issuecomment-7425456399\"}"
+        "value": "1796421776.2014518"
       },
       {
         "key": "task:2300",
-        "value": "{\"started\": 1796421751.6194227, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"coordination_url\": \"https://github.com/google/adk-python/issues/8515#issuecomment-7425456399\"}"
+        "value": "{\"started\": 1796421751.6194227, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2300/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"b454d287d4695307b3584bbc8361eb686f157241\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8515#issuecomment-7425456399\", \"generation_started\": 1796421776.3357463, \"dispatch_paid_date\": \"2026-12-04\"}"
+      },
+      {
+        "key": "fix_sessions",
+        "value": "[{\"repo\": \"langfuse\", \"task\": 2299, \"at\": 1796413653.5641212}, {\"repo\": \"adk\", \"task\": 2300, \"at\": 1796421776.3357449}]"
+      },
+      {
+        "key": "dispatch_budget",
+        "value": "{\"date\": \"2026-12-04\", \"used\": {\"langfuse\": 3, \"llama-index\": 4, \"autogpt\": 1, \"adk\": 1}}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2300\": {\"remaining\": 1, \"until\": 1796428976.3359065}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796413653.564258, \"group\": \"new_fix\", \"task\": 2299, \"phase\": \"generation\"}, {\"at\": 1796421776.3359065, \"group\": \"new_fix\", \"task\": 2300, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
@@ -55966,6 +55966,10 @@
       {
         "at": 1796420066.0317302,
         "kind": "judge"
+      },
+      {
+        "at": 1796421776.3365083,
+        "kind": "codex"
       }
     ]
   }
