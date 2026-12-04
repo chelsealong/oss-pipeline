@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796412247.042793,
+  "saved_at": 1796412312.514966,
   "tables": {
     "tasks": [
       {
@@ -52636,30 +52636,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuleVGQ@2026-12-04T19:01:11Z\", \"author\": \"haiyuan-eng-google\", \"when\": \"2026-12-04T19:01:11Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Thanks for the detailed timing breakdown and for putting together #8495, @GermanGerken!\\n\\nWe reproduced the ~1-minute startup delay locally\\u2014`_lazy_setup` awaits all 27 `_EVENT_VIEW_DEFS` (plus 2 eval views when `create_eval_views=True`) one by one via blocking `client.query(...).result()` calls on every fresh process start.\\n\\nYour approach in #8495 (`list_tables` + bounded parallel `get_table` lookups + skipping unchanged views + bounded parallel DDL) is a great fit here: unlike querying `INFORMATION_SCHEMA.VIEWS`, it avoids creating BigQuery query jobs on warm starts, doesn't need `bigquery.jobs.create` when views are already up to date, and preserves existing `client.query` test/mock behavior.\\n\\nWhile auditing #8495 against ADK lifecycle edge cases and older `google-cloud-bigquery` versions, we ran into a few small gaps worth tightening up:\\n\\n1. **Stopping queued workers on `shutdown()`**: Calling `plugin.shutdown()` sets `self.client = None` and closes the underlying BigQuery HTTP session while queued `ThreadPoolExecutor` tasks are still running. Guarding the `list_tables`, `get_table`, and DDL loops on a captured `client` reference (`self._is_shutting_down or self.client is not client`) prevents post-`close()` RPCs and keeps `_schema_ready` `False` when setup is aborted mid-pass.\\n2. **Dataset pagination (`page_size=1000`)**: `client.list_tables(dataset)` defaults to 50 tables per page, which adds extra round-trips on shared datasets. Passing `page_size=1000` with a `TypeError` fallback to `client.list_tables(dataset)` keeps compatibility with `google-cloud-bigquery >= 2.2` and simple 1-arg test stubs.\\n3. **Per-view error isolation & metadata guards**: Catching transient `get_table` errors per view avoids falling back to recreating all 27 views when a single lookup fails; skipping legacy-SQL views (`view_use_legacy_sql`) and normalizing `\\\\r\\\\n` prevents false matches; and keeping 0-arg `_create_analytics_views()` / `_create_eval_views()` compatibility avoids breaking subclasses that override them.\\n\\nWe also have a fix with these guards and regression tests moving through review now and can align it cleanly with #8495.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "task:1772",
-        "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1796411397.4151237}"
-      },
-      {
-        "key": "submission_recovery:1772",
-        "value": "{\"at\": 1796411397.6987095, \"error\": \"PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:44",
-        "value": "{\"recovery_checked_at\": 1796411397.7380686}"
-      },
-      {
-        "key": "followup:task:44",
-        "value": "{\"status\": \"needs_human\", \"task\": 44, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:45",
-        "value": "{\"recovery_checked_at\": 1796411397.994028}"
-      },
-      {
-        "key": "followup:task:45",
-        "value": "{\"status\": \"needs_human\", \"task\": 45, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
         "key": "task:54",
         "value": "{\"recovery_checked_at\": 1796411463.0837567}"
       },
@@ -52820,68 +52796,88 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796412175.0383887, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796412246.397616, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796412181.9267151, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412247.3075554, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796412182.9073875, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412248.4788594, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796412183.92258, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412249.3407223, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796412184.9310625, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796412185.7782948, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412250.3728757, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796412186.4635823, \"state\": \"stalled\", \"pending_candidates\": 835, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 35, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 835}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8413.694806575775, \"judge_tokens_spent_24h\": 50563, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 4, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8508\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8508\", \"title\": \"execute_tool span isn't marked as an error when the tool call is cancelled\", \"first_seen\": 1796353601.8234334, \"last_checked\": 1796353601.8234336, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796412175.0383887, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796412251.035508, \"state\": \"stalled\", \"pending_candidates\": 835, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 35, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 835}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8478.266595840454, \"judge_tokens_spent_24h\": 50563, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 4, \"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8508\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8508\", \"title\": \"execute_tool span isn't marked as an error when the tool call is cancelled\", \"first_seen\": 1796353601.8234334, \"last_checked\": 1796353601.8234336, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796412175.0383887, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796412186.4648905, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 4, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {}}}"
+        "value": "{\"at\": 1796412251.0371904, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 4, \"skipped\": 4, \"validation_wait\": 1}, \"respond\": {}}}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796412251.3046126, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796412186.7890713, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796412252.2074916, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796412187.5728016, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412253.1239414, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796412188.5219896, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796412253.8897378, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796412189.8340704, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796412244.8721132, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796412255.022793, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796412245.0212624"
+        "value": "1796412295.1542675"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796412305.1908214, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1796889423}]}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796412245.1969442"
+        "value": "1796412305.2018769"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796412245.4942207"
+        "value": "1796412310.4958246"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796412246.397616, \"allowed\": true, \"reason\": \"\"}"
+        "key": "task:1772",
+        "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1796412311.303506}"
+      },
+      {
+        "key": "submission_recovery:1772",
+        "value": "{\"at\": 1796412311.636175, \"error\": \"PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:44",
+        "value": "{\"recovery_checked_at\": 1796412311.6764572}"
+      },
+      {
+        "key": "followup:task:44",
+        "value": "{\"status\": \"needs_human\", \"task\": 44, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:45",
+        "value": "{\"recovery_checked_at\": 1796412311.9736164}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52889,11 +52885,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796412246.9007401"
+        "value": "1796412311.9771175"
+      },
+      {
+        "key": "followup:task:45",
+        "value": "{\"status\": \"needs_human\", \"task\": 45, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796412247.029508, \"disk_free_bytes\": 88844607488, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15211945984, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "value": "{\"at\": 1796412312.5009866, \"disk_free_bytes\": 88842596352, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15211843584, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
       }
     ],
     "calls": [
