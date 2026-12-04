@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796376763.8388822,
+  "saved_at": 1796376768.5385416,
   "tables": {
     "tasks": [
       {
@@ -52451,10 +52451,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8386\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuS2WRw@2026-12-04T04:52:58Z\", \"author\": \"krishras23\", \"when\": \"2026-12-04T04:52:58Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks @llalitkumarrr! I fetched the cut-off interaction again with `interactions.get` using google-genai 3.7.0. The SDK showed that the interaction ran on the deferred tier and ended with `status=\\\"incomplete\\\"` after 65,532 output tokens. I couldn\\u2019t find a `continuation_token` anywhere in the returned object.\\n\\nIn the original run, ADK passed the partial reply back to the agent with `finish_reason=None` and no error. On the next turn, ADK reused that interaction\\u2019s ID, and the API rejected the request with a 400. The error asked for \\u201cthe continuation_token it returned,\\u201d which is why I went back to check the object.\\n\\nI\\u2019ll follow up here with the full redacted response and the token counts for each call. I\\u2019ll also try to reproduce the cutoff with a low `max_output_tokens` so it\\u2019s easier to test on its own. Separately, I\\u2019ll rerun the original setup against #8468 to check whether it resolves the echo loop.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8499",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8499\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuV0_YA@2026-12-04T07:36:16Z\", \"author\": \"Koobi33\", \"when\": \"2026-12-04T07:36:16Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Checked #8500 against a TypeScript SDK server: stateful Streamable HTTP that answers the old session id with 404 and `{\\\"code\\\": -32001, \\\"message\\\": \\\"Session not found\\\"}`. With mcp 2.3.0, after a server restart the toolset opens a new session and the next calls succeed, 2 of 2 runs. google-adk 2.16.0 from PyPI on the same setup stays dead: every call after the restart fails.\\n\\nThe python-sdk case (-32600) is the repro in the issue, and the unit tests in #8500 cover both codes.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -52761,6 +52757,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796376746.8410785, \"windows\": [{\"name\": \"primary\", \"used_percent\": 24, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
