@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796395491.1435812,
+  "saved_at": 1796395510.9635313,
   "tables": {
     "tasks": [
       {
@@ -29850,6 +29850,19 @@
         "updated": 1796395491.1263964,
         "result": "",
         "attempts": 1
+      },
+      {
+        "id": 2297,
+        "identity": "fix:autogpt:17796:",
+        "kind": "fix",
+        "repo": "autogpt",
+        "number": 17796,
+        "note": "",
+        "status": "queued",
+        "created": 1796395500.3272336,
+        "updated": 1796395500.3272336,
+        "result": "",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -52530,24 +52543,8 @@
         "value": "{\"at\": 1796386414.9476938, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2294/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2294/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip-26.3.dist-i\"}"
       },
       {
-        "key": "fix_sessions",
-        "value": "[{\"repo\": \"langfuse\", \"task\": 2293, \"at\": 1796373514.1234272}, {\"repo\": \"llama-index\", \"task\": 2294, \"at\": 1796386132.6661506}, {\"repo\": \"llama-index\", \"task\": 2295, \"at\": 1796386442.5592008}]"
-      },
-      {
-        "key": "dispatch_budget",
-        "value": "{\"date\": \"2026-12-04\", \"used\": {\"langfuse\": 2, \"llama-index\": 3}}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796373514.1235752, \"group\": \"new_fix\", \"task\": 2293, \"phase\": \"generation\"}, {\"at\": 1796386132.6664076, \"group\": \"new_fix\", \"task\": 2294, \"phase\": \"generation\"}, {\"at\": 1796386442.5594032, \"group\": \"new_fix\", \"task\": 2295, \"phase\": \"generation\"}]"
-      },
-      {
         "key": "usage:2295:1:generation",
         "value": "{\"task\": 2295, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796386509.1671524, \"seconds\": 66.61, \"tokens\": {\"totalTokens\": 274131, \"inputTokens\": 272217, \"cachedInputTokens\": 236032, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1914, \"reasoningOutputTokens\": 741}, \"first_event_ms\": 1796386459281, \"last_event_ms\": 1796386509161, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2295",
@@ -52802,12 +52799,16 @@
         "value": "{\"at\": 1796395477.5978742, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796395486.6143124"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796373501.102502, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796386414.2801647, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796324715.2924016, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796318574.376279, \"autogpt\": 1796395491.1262734}}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1796395486.94172"
+        "key": "worker_heartbeat",
+        "value": "1796395504.6376424"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796395506.6148272"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52815,78 +52816,34 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796395488.449161"
+        "value": "1796395508.752695"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796395489.635793"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796373501.102502, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796386414.2801647, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796324715.2924016, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796318574.376279, \"autogpt\": 1796395491.1262734}}"
+        "key": "watch_heartbeat",
+        "value": "1796395510.3671415"
       },
       {
         "key": "task:2296",
-        "value": "{\"started\": 1796395491.126427, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "{\"started\": 1796395491.126427, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2296/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"835eab3dfedacd392c73bd48cbdee6ef4187d926\", \"generation_started\": 1796395510.946379, \"dispatch_paid_date\": \"2026-12-04\"}"
+      },
+      {
+        "key": "fix_sessions",
+        "value": "[{\"repo\": \"llama-index\", \"task\": 2294, \"at\": 1796386132.6661506}, {\"repo\": \"llama-index\", \"task\": 2295, \"at\": 1796386442.5592008}, {\"repo\": \"autogpt\", \"task\": 2296, \"at\": 1796395510.9463775}]"
+      },
+      {
+        "key": "dispatch_budget",
+        "value": "{\"date\": \"2026-12-04\", \"used\": {\"langfuse\": 2, \"llama-index\": 3, \"autogpt\": 1}}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2296\": {\"remaining\": 1, \"until\": 1796402710.9465365}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796386132.6664076, \"group\": \"new_fix\", \"task\": 2294, \"phase\": \"generation\"}, {\"at\": 1796386442.5594032, \"group\": \"new_fix\", \"task\": 2295, \"phase\": \"generation\"}, {\"at\": 1796395510.9465365, \"group\": \"new_fix\", \"task\": 2296, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1795783687.5755346,
-        "kind": "codex"
-      },
-      {
-        "at": 1795784800.7907114,
-        "kind": "judge"
-      },
-      {
-        "at": 1795784817.7141,
-        "kind": "judge"
-      },
-      {
-        "at": 1795784829.3942325,
-        "kind": "judge"
-      },
-      {
-        "at": 1795784884.2086816,
-        "kind": "codex"
-      },
-      {
-        "at": 1795786416.5369647,
-        "kind": "judge"
-      },
-      {
-        "at": 1795786431.3747988,
-        "kind": "judge"
-      },
-      {
-        "at": 1795787499.9257717,
-        "kind": "judge"
-      },
-      {
-        "at": 1795787517.3602982,
-        "kind": "judge"
-      },
-      {
-        "at": 1795788636.2642019,
-        "kind": "judge"
-      },
-      {
-        "at": 1795788650.305994,
-        "kind": "judge"
-      },
-      {
-        "at": 1795789767.567506,
-        "kind": "judge"
-      },
-      {
-        "at": 1795789784.1081672,
-        "kind": "judge"
-      },
-      {
-        "at": 1795789925.9766426,
-        "kind": "judge"
-      },
       {
         "at": 1795790914.63496,
         "kind": "judge"
@@ -55830,6 +55787,10 @@
       {
         "at": 1796394953.9491997,
         "kind": "judge"
+      },
+      {
+        "at": 1796395510.9472365,
+        "kind": "codex"
       }
     ]
   }
