@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796425831.70213,
+  "saved_at": 1796425835.7958822,
   "tables": {
     "tasks": [
       {
@@ -29910,11 +29910,11 @@
         "repo": "langfuse",
         "number": 21578,
         "note": "",
-        "status": "queued",
+        "status": "running",
         "created": 1796424123.87418,
-        "updated": 1796425831.688337,
+        "updated": 1796425831.886403,
         "result": "review: VALIDATION_ENVIRONMENT: Current `web/src/features/ai-gateway/AGENTS.md` requires the provider end-to-end suite to remain valid. The focused unit suite passed (`Tests 40 passed (40)`), and web lint, typecheck, Knip, formatting, and `git diff --check` passed. The OpenAI E2E run had `Tests 16 skipped (16)` and failed setup because the gateway service key was absent; its provider credential and local services are also unavailable. Required E2E behavior therefore remains unverified. I found no code defect or applicable pre-submission human-review requirement.",
-        "attempts": 2
+        "attempts": 3
       }
     ],
     "meta": [
@@ -52695,10 +52695,6 @@
         "value": "{\"task\": 2301, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1796424852.7252562, \"seconds\": 276.505, \"tokens\": {\"totalTokens\": 1731328, \"inputTokens\": 1723642, \"cachedInputTokens\": 1645952, \"cacheWriteInputTokens\": 0, \"outputTokens\": 7686, \"reasoningOutputTokens\": 3652}, \"first_event_ms\": 1796424584637, \"last_event_ms\": 1796424852718, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796424896.958695, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796403743.6314576, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796324715.2924016, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796421751.61928, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1796425145.2615736, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
@@ -52959,8 +52955,24 @@
         "value": "1796425827.2560277"
       },
       {
+        "key": "watch_heartbeat",
+        "value": "1796425831.3469338"
+      },
+      {
+        "key": "followup:task:2301",
+        "value": "{\"status\": \"resumed\", \"task\": 2301}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796210133.979517, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796425831.8862355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796403743.6314576, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796324715.2924016, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796421751.61928, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2301",
+        "value": "{\"started\": 1796425831.8864405, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 3, \"phase\": \"claimed\", \"base\": null, \"generation_started\": 1796424137.4454858, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1796425236.2024825, \"patch_digest\": \"03a263d5ee0cc8f8d7c500675369f71f63f93b8ce9a62be5adb67924256f93c6\", \"last_execution_phase\": \"review\", \"finished\": 1796425431.8373117, \"recovery_checked_at\": 1796425831.6796234, \"resume_progress\": {\"bundle\": \"2301-2.json\", \"sha256\": \"6f245719bf2ec45adc2e732ace478bdedc45c67bca0176e95cb67db635c3e163\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"phase\": \"review\"}, \"progress_rebase_needed\": null, \"progress_restored\": true, \"restored_from\": \"2301-1.json\"}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1796425827.2844954"
+        "value": "1796425832.284597"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -52968,19 +52980,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796425828.590583"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796425831.3469338"
-      },
-      {
-        "key": "task:2301",
-        "value": "{\"started\": 1796424896.9588408, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2301/attempt-2\", \"attempt\": 2, \"phase\": \"queued\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"generation_started\": 1796424137.4454858, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1796425236.2024825, \"patch_digest\": \"03a263d5ee0cc8f8d7c500675369f71f63f93b8ce9a62be5adb67924256f93c6\", \"last_execution_phase\": \"review\", \"finished\": 1796425431.8373117, \"recovery_checked_at\": 1796425831.6796234, \"resume_progress\": {\"bundle\": \"2301-2.json\", \"sha256\": \"6f245719bf2ec45adc2e732ace478bdedc45c67bca0176e95cb67db635c3e163\", \"base\": \"3f5a1bec99be5aadb5b46d95e91bd380faf77052\", \"phase\": \"review\"}, \"progress_rebase_needed\": null, \"progress_restored\": true, \"restored_from\": \"2301-1.json\"}"
-      },
-      {
-        "key": "followup:task:2301",
-        "value": "{\"status\": \"resumed\", \"task\": 2301}"
+        "value": "1796425833.5281348"
       }
     ],
     "calls": [
