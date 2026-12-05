@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796485931.9667864,
+  "saved_at": 1796485936.5069861,
   "tables": {
     "tasks": [
       {
@@ -52992,10 +52992,6 @@
         "value": "{\"started\": 1796472457.827609, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2313/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"b454d287d4695307b3584bbc8361eb686f157241\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8530#issuecomment-7437704979\", \"generation_started\": 1796472486.703134, \"dispatch_paid_date\": \"2026-12-05\", \"phase_started\": 1796472493.643906, \"last_execution_phase\": \"generation\", \"finished\": 1796472525.6906729}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8424",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8424\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABu2bQPw@2026-12-05T13:48:12Z\", \"author\": \"DSHCorrectover\", \"when\": \"2026-12-05T13:48:12Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Strongly support this landing as span events on the tool-call span, and @pacoatqloudy's two field proposals are the right shape. From cross-implementation verification work (conformance vectors for agent authorization/decision records across frameworks, DOI-pinned corpus), three observations that back these fields:\\n\\n**1. Per-call granularity is the only defensible boundary.** A single turn can carry several tool calls with different policy outcomes and different approvers \\u2014 collapsing to turn-level records makes the record unattributable. #8426's tool-call-span placement naturally gives you this; keep it.\\n\\n**2. `confirmation.approver` must be typed and kept separate from the requesting principal.** This is the exact gap we see across implementations: a valid confirmation token proves the *decision* was made, not that the *right party* made it. Recording approver as its own typed field \\u2014 with an explicit value when approver == principal \\u2014 is what makes \\\"signature valid \\u2260 authorization lawful\\\" auditable after the fact. The open design question raised in #8426 (ADK keeping user identity off spans) is worth resolving before merge rather than after: a span event that cannot name the approver is a receipt with no payee.\\n\\n**3. Policy-controlled argument recording with per-tool `record none`** matches what sensitive tools actually need. The arguments-hash default is the right balance \\u2014 enough to detect parameter tampering in replay, not enough to leak secrets into telemetry.\\n\\nOne suggestion for #8426's event payload: include the confirmation *id* (the consumed `ToolConfirmation` identifier) so the emitted span event can be joined against the session event that consumed it \\u2014 that join is what makes third-party replay verification possible without trusting the emitter.\\n\\nContext: we run an independent verifier-divergence corpus (229k vectors, Zenodo DOI 10.5281/zenodo.24618874) and publish conformance listings for agent decision/receipt implementations. Happy to contribute replay test vectors for the approver/principal split if useful.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53330,6 +53326,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796485908.5595386, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
