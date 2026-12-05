@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796463034.917998,
+  "saved_at": 1796463100.6758406,
   "tables": {
     "tasks": [
       {
@@ -53128,60 +53128,60 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuy-T5A@2026-12-05T09:08:31Z\", \"author\": \"GermanGerken\", \"when\": \"2026-12-05T09:08:31Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks for reproducing it and for the careful audit. I've pushed the three changes to #8495:\\n\\n1. **Shutdown.** The view lookups and the view DDL check `self._is_shutting_down or self.client is not client` before each call. A statement that has not started when shutdown begins is skipped and counted as not created, so `_schema_ready` stays `False`. The existing shutdown-race test now asserts that, and that only the statements already in flight reach the client.\\n2. **Listing.** `list_tables(dataset, page_size=1000)`, with a `TypeError` fallback to `list_tables(dataset)`.\\n3. **Per-view handling.**\\n   - A failed `get_table` for one view now recreates only that view, with a warning for that view.\\n   - A legacy-SQL view is never treated as up to date.\\n   - Stored and generated queries are compared after normalizing `\\\\r\\\\n` to `\\\\n`.\\n   - `_create_analytics_views()` and `_create_eval_views()` still work with no arguments.\\n\\nNew tests cover a single failed lookup, a legacy-SQL view, CRLF line endings, the page size and its fallback, and a pass after shutdown that sends no calls.\\n\\nI also checked this on a real dataset whose 27 analytics views and 2 eval views were created by 2.15.1. A fresh process now issues 0 view DDL statements and reaches `schema_ready=True`, both with and without `create_eval_views`. `get_table` reports `view_use_legacy_sql=False` for those DDL-created views, so the legacy guard does not cause re-creation.\\n\\nHappy to align with your internal fix in whatever way is easiest: rebase onto it, or trim this PR to what it still adds.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796462972.39158, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796462973.551105, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "admission_health",
-        "value": "{\"at\": 1796462973.8068078, \"state\": \"stalled\", \"pending_candidates\": 862, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 62, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 862}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8413.957297563553, \"judge_tokens_spent_24h\": 40231, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796462536.2573154, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796463039.5514333, \"state\": \"stalled\", \"pending_candidates\": 862, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 62, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 862}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8479.701562166214, \"judge_tokens_spent_24h\": 40231, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796462536.2573154, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796462973.8084035, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 3, \"interrupted\": 1, \"skipped\": 11}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796463022.2494152"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796463027.521306"
+        "value": "{\"at\": 1796463039.5529976, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 3, \"interrupted\": 1, \"skipped\": 11}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796463028.4305017, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796463088.6546667, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796463090.5650744"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796463028.614089, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796463091.3789814, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796463029.618092, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796463092.4284465, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796463030.511408, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796463093.4181182, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796463031.3299513, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796463094.587868, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796463032.108681, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796463032.158394"
+        "value": "{\"at\": 1796463095.4071388, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796463032.8287272, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796463096.3502724, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796463097.1598175"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796463097.2585206"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796463097.3229125, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796463098.3239174, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53189,19 +53189,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796463033.5029058"
+        "value": "1796463098.5886765"
       },
       {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796463033.5959148, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796463099.0553029, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796463034.664167, \"allowed\": true, \"reason\": \"\"}"
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796463099.993519, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796463034.8989463, \"disk_free_bytes\": 85114597376, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15302393856, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796463100.6567647, \"disk_free_bytes\": 85112504320, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15304609792, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
