@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796474930.5978613,
+  "saved_at": 1796474935.4332936,
   "tables": {
     "tasks": [
       {
@@ -52939,10 +52939,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8470\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABuy-T5A@2026-12-05T09:08:31Z\", \"author\": \"GermanGerken\", \"when\": \"2026-12-05T09:08:31Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks for reproducing it and for the careful audit. I've pushed the three changes to #8495:\\n\\n1. **Shutdown.** The view lookups and the view DDL check `self._is_shutting_down or self.client is not client` before each call. A statement that has not started when shutdown begins is skipped and counted as not created, so `_schema_ready` stays `False`. The existing shutdown-race test now asserts that, and that only the statements already in flight reach the client.\\n2. **Listing.** `list_tables(dataset, page_size=1000)`, with a `TypeError` fallback to `list_tables(dataset)`.\\n3. **Per-view handling.**\\n   - A failed `get_table` for one view now recreates only that view, with a warning for that view.\\n   - A legacy-SQL view is never treated as up to date.\\n   - Stored and generated queries are compared after normalizing `\\\\r\\\\n` to `\\\\n`.\\n   - `_create_analytics_views()` and `_create_eval_views()` still work with no arguments.\\n\\nNew tests cover a single failed lookup, a legacy-SQL view, CRLF line endings, the page size and its fallback, and a pass after shutdown that sends no calls.\\n\\nI also checked this on a real dataset whose 27 analytics views and 2 eval views were created by 2.15.1. A fresh process now issues 0 view DDL statements and reaches `schema_ready=True`, both with and without `create_eval_views`. `get_table` reports `view_use_legacy_sql=False` for those DDL-created views, so the legacy guard does not cause re-creation.\\n\\nHappy to align with your internal fix in whatever way is easiest: rebase onto it, or trim this PR to what it still adds.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "usage:2311:1:generation",
         "value": "{\"task\": 2311, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796464773.4160447, \"seconds\": 83.89, \"tokens\": {\"totalTokens\": 372804, \"inputTokens\": 369906, \"cachedInputTokens\": 326784, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2898, \"reasoningOutputTokens\": 953}, \"first_event_ms\": 1796464701429, \"last_event_ms\": 1796464773408, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -53293,6 +53289,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796474918.387674, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
