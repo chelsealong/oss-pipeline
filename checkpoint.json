@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796480439.8282862,
+  "saved_at": 1796480504.7891426,
   "tables": {
     "tasks": [
       {
@@ -53007,14 +53007,6 @@
         "value": "[]"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796478655.26074, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "followup:google/adk-python#8424",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8424\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABu2bQPw@2026-12-05T13:48:12Z\", \"author\": \"DSHCorrectover\", \"when\": \"2026-12-05T13:48:12Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Strongly support this landing as span events on the tool-call span, and @pacoatqloudy's two field proposals are the right shape. From cross-implementation verification work (conformance vectors for agent authorization/decision records across frameworks, DOI-pinned corpus), three observations that back these fields:\\n\\n**1. Per-call granularity is the only defensible boundary.** A single turn can carry several tool calls with different policy outcomes and different approvers \\u2014 collapsing to turn-level records makes the record unattributable. #8426's tool-call-span placement naturally gives you this; keep it.\\n\\n**2. `confirmation.approver` must be typed and kept separate from the requesting principal.** This is the exact gap we see across implementations: a valid confirmation token proves the *decision* was made, not that the *right party* made it. Recording approver as its own typed field \\u2014 with an explicit value when approver == principal \\u2014 is what makes \\\"signature valid \\u2260 authorization lawful\\\" auditable after the fact. The open design question raised in #8426 (ADK keeping user identity off spans) is worth resolving before merge rather than after: a span event that cannot name the approver is a receipt with no payee.\\n\\n**3. Policy-controlled argument recording with per-tool `record none`** matches what sensitive tools actually need. The arguments-hash default is the right balance \\u2014 enough to detect parameter tampering in replay, not enough to leak secrets into telemetry.\\n\\nOne suggestion for #8426's event payload: include the confirmation *id* (the consumed `ToolConfirmation` identifier) so the emitted span event can be joined against the session event that consumed it \\u2014 that join is what makes third-party replay verification possible without trusting the emitter.\\n\\nContext: we run an independent verifier-divergence corpus (229k vectors, Zenodo DOI 10.5281/zenodo.24618874) and publish conformance listings for agent decision/receipt implementations. Happy to contribute replay test vectors for the approver/principal split if useful.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53053,10 +53045,6 @@
       {
         "key": "coordination:google/adk-python#8530",
         "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8530#issuecomment-7437704979\", \"comment_id\": 7437704979, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
-      },
-      {
-        "key": "prwatch_heartbeat",
-        "value": "1796480093.3798172"
       },
       {
         "key": "task:1772",
@@ -53220,63 +53208,75 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796480379.2575912, \"state\": \"stalled\", \"pending_candidates\": 864, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 1, \"comfyui\": 63, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 863, \"judge_unavailable\": 1}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 7892.546009778976, \"judge_tokens_spent_24h\": 44923, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796479906.4078407, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796480444.2137918, \"state\": \"stalled\", \"pending_candidates\": 864, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 1, \"comfyui\": 63, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 863, \"judge_unavailable\": 1}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 7957.502224206924, \"judge_tokens_spent_24h\": 44923, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796479906.4078407, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796480379.2585669, \"tasks\": {\"fix\": {\"done\": 2, \"human_wait\": 3, \"interrupted\": 1, \"skipped\": 12}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
+        "value": "{\"at\": 1796480444.2152724, \"tasks\": {\"fix\": {\"done\": 2, \"human_wait\": 3, \"interrupted\": 1, \"skipped\": 12}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796480389.5977042, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480453.716933, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796480390.321056, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480454.7789414, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1796480455.871958"
       },
       {
         "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796480391.233728, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480456.018522, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796480392.4080656, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480457.0572107, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796480457.7108479, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796480393.2852867, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480458.3171074, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796480394.3195434, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480459.4101608, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796480395.3473327, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796480460.4038162, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796480397.3702912, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480461.4161696, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796480398.4014633, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796480462.2030165, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796480399.2303658, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796480463.1487963, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796480417.4211454, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796480477.8751857, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796480433.555188"
+        "value": "1796480493.56001"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796480435.5576873"
+        "value": "1796480500.5591767"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53284,15 +53284,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796480436.9725323"
+        "value": "1796480502.5791209"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796480439.3641567"
+        "value": "1796480503.2820787"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796480439.8151913, \"disk_free_bytes\": 88754737152, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15233294336, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "value": "{\"at\": 1796480504.77455, \"disk_free_bytes\": 88752168960, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15199842304, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
       }
     ],
     "calls": [
