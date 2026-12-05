@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796494565.3651493,
+  "saved_at": 1796494631.209564,
   "tables": {
     "tasks": [
       {
@@ -53066,52 +53066,12 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8424\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABu5dIvg@2026-12-05T17:30:22Z\", \"author\": \"arjun2075\", \"when\": \"2026-12-05T17:30:22Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks. Agreed on keeping it per call, on the tool-call span.\\nOn the confirmation id, I looked. Where the decision is consumed, ADK holds the original function call id and the ToolConfirmation, which has no identifier of its own. The id of the adk_request_confirmation call exists one layer up and is not passed down. The event already carries the original function call id as gen_ai.tool.call.id, and the session's adk_request_confirmation call carries that same id in args.originalFunctionCall.id, so the two can be joined on it. Passing the confirmation call's own id down would change internal signatures, so I would leave that to the maintainers.\\nI left the approver out on purpose. ADK keeps user identity off spans, and whether that changes is for the maintainers to decide.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "coordination:google/adk-python#8534",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8535(OPEN)\", \"xref PR#8535(OPEN)\"]}"
-      },
-      {
-        "key": "coordination:google/adk-python#8532",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8532\", \"title\": \"GcsArtifactService aliases distinct user/session scopes when identifiers contain slashes (follow-up to #7706)\", \"first_seen\": 1796483968.0318475, \"last_checked\": 1796493402.9708352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8528",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8529(OPEN)\", \"xref PR#8529(OPEN)\"]}"
-      },
-      {
-        "key": "coordination:google/adk-python#8526",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8527(OPEN)\", \"xref PR#8527(OPEN)\"]}"
-      },
-      {
-        "key": "coordination:google/adk-python#8524",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8525(OPEN)\", \"xref PR#8525(OPEN)\"]}"
-      },
-      {
-        "key": "coordination:google/adk-python#8515",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8521(OPEN)\", \"xref PR#8521(OPEN)\"]}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1796493410.8036118, \"source\": \"authenticated probe\"}"
       },
       {
         "key": "pause",
         "value": "{}"
-      },
-      {
-        "key": "coordination:google/adk-python#8511",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796493410.9344363, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8533",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8533#issuecomment-7440855010\", \"comment_id\": 7440855010, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8531",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8531#issuecomment-7439652578\", \"comment_id\": 7439652578, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8530",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8530#issuecomment-7437704979\", \"comment_id\": 7437704979, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "admission_warning_at",
@@ -53303,67 +53263,103 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796494504.188918, \"state\": \"stalled\", \"pending_candidates\": 863, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 63, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 863}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8367.84779715538, \"judge_tokens_spent_24h\": 54733, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8532\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8532\", \"title\": \"GcsArtifactService aliases distinct user/session scopes when identifiers contain slashes (follow-up to #7706)\", \"first_seen\": 1796483968.0318475, \"last_checked\": 1796493402.9708352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796493410.9344363, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796494570.0091035, \"state\": \"stalled\", \"pending_candidates\": 863, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 63, \"adk\": 0, \"langfuse\": 0, \"langfuse-python\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 863}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 8433.667916536331, \"judge_tokens_spent_24h\": 54733, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8532\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8532\", \"title\": \"GcsArtifactService aliases distinct user/session scopes when identifiers contain slashes (follow-up to #7706)\", \"first_seen\": 1796483968.0318475, \"last_checked\": 1796493402.9708352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796493410.9344363, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796494504.1904988, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 2, \"interrupted\": 1, \"skipped\": 13}, \"respond\": {\"blocked\": 1, \"error\": 2}}}"
+        "value": "{\"at\": 1796494570.0107436, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 2, \"interrupted\": 1, \"skipped\": 13}, \"respond\": {\"blocked\": 1, \"error\": 2}}}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796494543.9505875, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8534",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8535(OPEN)\", \"xref PR#8535(OPEN)\"]}"
+      },
+      {
+        "key": "coordination:google/adk-python#8532",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8532\", \"title\": \"GcsArtifactService aliases distinct user/session scopes when identifiers contain slashes (follow-up to #7706)\", \"first_seen\": 1796483968.0318475, \"last_checked\": 1796494603.4794219, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796494544.8797565, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796494605.1349583, \"windows\": [{\"name\": \"primary\", \"used_percent\": 47, \"resets_at\": 1796889423}]}"
       },
       {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796494544.988752, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8530",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8530#issuecomment-7437704979\", \"comment_id\": 7437704979, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
-        "key": "candidate_capacity:langfuse-python",
-        "value": "{\"at\": 1796494545.963704, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8528",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8529(OPEN)\", \"xref PR#8529(OPEN)\"]}"
       },
       {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796494547.0786762, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8526",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8527(OPEN)\", \"xref PR#8527(OPEN)\"]}"
       },
       {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796494548.043797, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8524",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8525(OPEN)\", \"xref PR#8525(OPEN)\"]}"
       },
       {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796494548.8917916, \"allowed\": true, \"reason\": \"\"}"
+        "key": "coordination:google/adk-python#8515",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8521(OPEN)\", \"xref PR#8521(OPEN)\"]}"
       },
       {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796494549.889024, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796494550.8826637, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796494551.7567134, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796494552.8183043, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796494558.2298772"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796494562.7580767"
+        "key": "coordination:google/adk-python#8511",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796494611.3773115, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1796494562.8582742"
+        "value": "1796494616.3798325"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796494617.2647135, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796494618.2365873"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796494618.3583536, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse-python",
+        "value": "{\"at\": 1796494619.4775105, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796494620.2679899, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796494621.4203362, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796494622.337535, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796494623.5601165, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796494624.4520807, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796494625.414202, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796494626.4889855, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796494627.7594435"
+      },
+      {
+        "key": "coordination:google/adk-python#8533",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8533#issuecomment-7440855010\", \"comment_id\": 7440855010, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53371,11 +53367,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796494564.136532"
+        "value": "1796494629.2570944"
+      },
+      {
+        "key": "coordination:google/adk-python#8531",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8531#issuecomment-7439652578\", \"comment_id\": 7439652578, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796494565.3456707, \"disk_free_bytes\": 85120868352, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15339294720, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796494631.190182, \"disk_free_bytes\": 85118881792, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15309275136, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
