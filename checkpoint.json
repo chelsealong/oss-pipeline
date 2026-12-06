@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796594795.6297665,
+  "saved_at": 1796594860.5120807,
   "tables": {
     "tasks": [
       {
@@ -53291,10 +53291,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8494\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABvOMO9A@2026-12-06T20:04:45Z\", \"author\": \"xbill9\", \"when\": \"2026-12-06T20:04:45Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Still present in google-adk 2.16.0 (latest on PyPI as of 2026-12-06) with google-genai 3.7.0: `model_name_utils._is_gemini_3_x_live(\\\"gemini-4-live\\\")` returns `False`.\\n\\nTwo more consequences, from reading 2.16.0:\\n\\n- **Tool calls are buffered.** On the non-3.x path, `GeminiLlmConnection.receive()` holds `tool_call` parts and merges them into one response at `turn_complete`, instead of yielding them as they arrive.\\n- **`basic.py` only drops `enable_affective_dialog` and `proactivity` for 3.x models.** `gemini-4-live` refuses both at setup with 1007. Setting `proactivity.proactive_audio=False` returns \\\"Explicitly disabling proactive audio is not supported\\\". So a `RunConfig` that carries either setting ends every session.\\n\\nThe workaround in the description works against the real endpoint. We rebound `model_name_utils._is_gemini_3_x_live` to also accept `gemini-4*-live`, excluding `-translate`, then ran one `models/gemini-4-live` session through `run_live` with tools. Over 10 requests it made one function call per request, spoke every reply and raised no errors.\\n\\nRelated, in 2.16.0: `LLMRegistry.resolve(\\\"models/gemini-4-live\\\")` raises `Model models/gemini-4-live not found`, while `gemini-4-live` resolves. To use the prefixed id, pass a `Gemini(model=\\\"models/gemini-4-live\\\")` instance to the agent.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1796593744.7071939, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1796593766.5519896, \"source\": \"authenticated probe\"}"
       },
@@ -53527,64 +53523,64 @@
         "value": "{\"at\": 1796594535.470172, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796594634.1976614, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796594635.1468728, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796594636.1471155, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796594637.2350938, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796594638.245843, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796594639.098557, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796594639.8466804, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796594640.7413456, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796594641.7000434, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796594686.8692157"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1796594735.060868, \"state\": \"budget_wait\", \"pending_candidates\": 866, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 66, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 866}, \"screening_wait_tasks\": 0, \"active_tasks\": 6, \"running_tasks\": 0, \"queued_tasks\": 6, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 38282.66505908966, \"judge_tokens_spent_24h\": 39865, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8547\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8547\", \"title\": \"Health checks are not available for the ADK API server\", \"first_seen\": 1796563958.695617, \"last_checked\": 1796594139.026104, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8543\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8543\", \"title\": \"Sub-agents of `AntigravityAgent` run in a Runner without plugins, so an app-level approval plugin never sees their tool calls\", \"first_seen\": 1796531638.9893644, \"last_checked\": 1796594141.6778035, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796594149.8359535, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796594735.0617943, \"tasks\": {\"fix\": {\"done\": 1, \"queued\": 6, \"skipped\": 2}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1796594735.390067"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1796594799.9420912, \"state\": \"budget_wait\", \"pending_candidates\": 866, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 66, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 866}, \"screening_wait_tasks\": 0, \"active_tasks\": 6, \"running_tasks\": 0, \"queued_tasks\": 6, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 38347.54651427269, \"judge_tokens_spent_24h\": 39865, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8547\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8547\", \"title\": \"Health checks are not available for the ADK API server\", \"first_seen\": 1796563958.695617, \"last_checked\": 1796594139.026104, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8543\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8543\", \"title\": \"Sub-agents of `AntigravityAgent` run in a Runner without plugins, so an app-level approval plugin never sees their tool calls\", \"first_seen\": 1796531638.9893644, \"last_checked\": 1796594141.6778035, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8511\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796594149.8359535, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796594799.9433033, \"tasks\": {\"fix\": {\"done\": 1, \"queued\": 6, \"skipped\": 2}, \"respond\": {\"blocked\": 1, \"error\": 1}}}"
+      },
+      {
         "key": "codex_quota",
-        "value": "{\"at\": 1796594761.4835017, \"windows\": [{\"name\": \"primary\", \"used_percent\": 87, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796594821.7693372, \"windows\": [{\"name\": \"primary\", \"used_percent\": 87, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1796594826.0540068, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796594827.1360798, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796594828.22566, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796594828.9909441, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796594829.8311982, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796594830.592514, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796594831.5462973, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796594832.3611217, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796594833.4952962, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796594834.7363563, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796594789.8957508"
+        "value": "1796594849.9022954"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53592,15 +53588,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796594790.891054"
+        "value": "1796594855.6075246"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796594794.3537397"
+        "value": "1796594859.3553436"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796594859.8204918"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796594795.615585, \"disk_free_bytes\": 88691060736, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15167623168, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
+        "value": "{\"at\": 1796594860.4984138, \"disk_free_bytes\": 88689106944, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15195271168, \"SwapTotal\": 0, \"SwapFree\": 0}, \"memory_events\": null}"
       }
     ],
     "calls": [
