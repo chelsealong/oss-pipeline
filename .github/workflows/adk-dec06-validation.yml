@@ -1,0 +1,35 @@
+name: ADK December 6 exact-commit validation
+on:
+  push:
+    branches: [validation/adk-dec06]
+    paths: [.github/workflows/adk-dec06-validation.yml]
+permissions:
+  contents: read
+jobs:
+  tox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        revision:
+          - 7129e34aff99d7dd0fda05e5efa3c5af27b65385
+          - 532c4ade7ad4d524abd715bda03d36e734659804
+        python: ['3.11', '3.12', '3.13', '3.14']
+    name: ${{ matrix.revision }} / Python ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: chelsealong/adk-python
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run upstream tox environment
+        env:
+          PY_VERSION: ${{ matrix.python }}
+        run: |
+          python -m pip install uv==0.13.13 tox==4.67.17 tox-uv
+          uv lock
+          tox -e "py${PY_VERSION/./}"
