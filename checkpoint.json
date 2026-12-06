@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796531478.445102,
+  "saved_at": 1796531483.253575,
   "tables": {
     "tasks": [
       {
@@ -30170,10 +30170,10 @@
         "repo": "adk",
         "number": 8542,
         "note": "",
-        "status": "running",
+        "status": "execution_wait",
         "created": 1796525885.299511,
-        "updated": 1796525887.3441763,
-        "result": "",
+        "updated": 1796531479.9698782,
+        "result": "Command 'Codex remediation' timed out after 1200 seconds",
         "attempts": 1
       }
     ],
@@ -53495,24 +53495,28 @@
         "value": "{\"task\": 2321, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1796530266.1349237, \"seconds\": 133.626, \"tokens\": {\"totalTokens\": 881322, \"inputTokens\": 875995, \"cachedInputTokens\": 819328, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5327, \"reasoningOutputTokens\": 1605}, \"first_event_ms\": 1796530142114, \"last_event_ms\": 1796530266130, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2321\": {\"remaining\": 1, \"until\": 1796537470.993523}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796513966.8551912, \"group\": \"new_fix\", \"task\": 2318, \"phase\": \"generation\"}, {\"at\": 1796519794.2201355, \"group\": \"maintenance\", \"task\": 2319, \"phase\": \"generation\"}, {\"at\": 1796519953.9080727, \"group\": \"maintenance\", \"task\": 2319, \"phase\": \"reply-review\"}, {\"at\": 1796520053.3600295, \"group\": \"repair\", \"task\": 2319, \"phase\": \"description-remediation\"}, {\"at\": 1796520120.4306662, \"group\": \"maintenance\", \"task\": 2319, \"phase\": \"reply-rereview\"}, {\"at\": 1796525919.5279007, \"group\": \"new_fix\", \"task\": 2321, \"phase\": \"generation\"}, {\"at\": 1796530132.5097752, \"group\": \"new_fix\", \"task\": 2321, \"phase\": \"review\"}, {\"at\": 1796530270.993523, \"group\": \"repair\", \"task\": 2321, \"phase\": \"remediation\"}]"
       },
       {
+        "key": "worker_heartbeat",
+        "value": "1796531472.4219768"
+      },
+      {
+        "key": "usage:2321:1:remediation",
+        "value": "{\"task\": 2321, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"remediation\", \"at\": 1796531479.71378, \"seconds\": 1208.721, \"tokens\": {\"totalTokens\": 1689631, \"inputTokens\": 1684020, \"cachedInputTokens\": 1612928, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5611, \"reasoningOutputTokens\": 1146}, \"first_event_ms\": 1796530279703, \"last_event_ms\": 1796531449838, \"model\": \"gpt-6-sol\", \"complete\": false, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
         "key": "task:2321",
-        "value": "{\"started\": 1796525887.3442366, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2321/attempt-1\", \"attempt\": 1, \"phase\": \"remediation\", \"base\": \"b454d287d4695307b3584bbc8361eb686f157241\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8542#issuecomment-7450341258\", \"generation_started\": 1796525919.527763, \"dispatch_paid_date\": \"2026-12-06\", \"phase_started\": 1796530275.1990323}"
+        "value": "{\"started\": 1796525887.3442366, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2321/attempt-1\", \"attempt\": 1, \"phase\": \"execution_wait\", \"base\": \"b454d287d4695307b3584bbc8361eb686f157241\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8542#issuecomment-7450341258\", \"generation_started\": 1796525919.527763, \"dispatch_paid_date\": \"2026-12-06\", \"phase_started\": 1796530275.1990323, \"last_execution_phase\": \"remediation\", \"finished\": 1796531479.715851}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796531447.6380734, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1796889423}]}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796531472.4219768"
+        "value": "{\"at\": 1796531480.273002, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1796889423}]}"
       }
     ],
     "calls": [
