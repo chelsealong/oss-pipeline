@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796597453.0143645,
+  "saved_at": 1796597457.3834379,
   "tables": {
     "tasks": [
       {
@@ -53283,10 +53283,6 @@
         "value": "{\"started\": 1796321930.8555925, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2288/attempt-1\", \"attempt\": 1, \"phase\": \"queued\", \"base\": \"b99fe88e921b98b758ea89c85f486027df3f8fe8\", \"generation_started\": 1796321943.8987298, \"dispatch_paid_date\": \"2026-12-03\", \"phase_started\": 1796321948.0624316, \"last_execution_phase\": \"generation\", \"finished\": 1796321975.3377843}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8494",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8494\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABvOMO9A@2026-12-06T20:04:45Z\", \"author\": \"xbill9\", \"when\": \"2026-12-06T20:04:45Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Still present in google-adk 2.16.0 (latest on PyPI as of 2026-12-06) with google-genai 3.7.0: `model_name_utils._is_gemini_3_x_live(\\\"gemini-4-live\\\")` returns `False`.\\n\\nTwo more consequences, from reading 2.16.0:\\n\\n- **Tool calls are buffered.** On the non-3.x path, `GeminiLlmConnection.receive()` holds `tool_call` parts and merges them into one response at `turn_complete`, instead of yielding them as they arrive.\\n- **`basic.py` only drops `enable_affective_dialog` and `proactivity` for 3.x models.** `gemini-4-live` refuses both at setup with 1007. Setting `proactivity.proactive_audio=False` returns \\\"Explicitly disabling proactive audio is not supported\\\". So a `RunConfig` that carries either setting ends every session.\\n\\nThe workaround in the description works against the real endpoint. We rebound `model_name_utils._is_gemini_3_x_live` to also accept `gemini-4*-live`, excluding `-translate`, then ran one `models/gemini-4-live` session through `run_live` with tools. Over 10 requests it made one function call per request, spoke every reply and raised no errors.\\n\\nRelated, in 2.16.0: `LLMRegistry.resolve(\\\"models/gemini-4-live\\\")` raises `Model models/gemini-4-live not found`, while `gemini-4-live` resolves. To use the prefixed id, pass a `Gemini(model=\\\"models/gemini-4-live\\\")` instance to the agent.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53601,6 +53597,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796597418.4545593, \"windows\": [{\"name\": \"primary\", \"used_percent\": 87, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
