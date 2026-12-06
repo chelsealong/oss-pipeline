@@ -7,6 +7,7 @@ DISABLED_REPOS = {
     'pydantic-ai': 'pydantic/pydantic-ai',
     'vllm': 'vllm-project/vllm',
     'crawl4ai': 'unclecode/crawl4ai',
+    'langfuse-python': 'langfuse/langfuse-python',
 }
 DISABLED_NAMES = {name.lower() for pair in DISABLED_REPOS.items() for name in pair}
 DEFAULT_PR_CAP = 3
@@ -21,7 +22,7 @@ OPEN_PR_CAPS = {'openclaw': 20, 'hermes': 5}
 DEFAULT_OPEN_PR_CAP = 20
 # Added-line ceilings the controller enforces before publication, tests included.
 MAX_ADDED_LINES = {'openclaw': 120, 'comfyui': 150, 'litellm': 150}
-DISABLED_REASON = 'repository quota disabled by user on 2026-10-10'
+DISABLED_REASON = 'repository quota disabled by user'
 
 
 def disabled(repo):

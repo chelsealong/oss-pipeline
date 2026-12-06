@@ -157,9 +157,10 @@ Codex generation reserves independent review capacity within the existing
 45-turn/5h cap. Use the same authenticated host for read-only quota status;
 85% usage stops new generation and 95% stops ordinary model admission. Preserve
 call history and reviewed publication; no additional auth owner or paid fallback.
-The user's later October 10 allocation is authoritative: zero quota for Mem0,
-LiteLLM, Firecrawl, Gemini CLI, Pydantic AI, vLLM and Crawl4AI, including issue
-judgments, new fixes, automatic PR replies and maintenance. Keep their pending
+The user confirmed on December 6 that Mem0, LiteLLM, Firecrawl, Gemini CLI,
+Pydantic AI, vLLM, Crawl4AI and Langfuse Python SDK have zero quota. Exclude
+them from issue discovery, screening, new fixes, automatic PR replies and
+maintenance. The main Langfuse repository keeps its existing allocation. Keep their pending
 work in `quota_wait`, preserving patches, attempts and past spending. This
 supersedes LiteLLM's older maintenance exception below. Pydantic AI and vLLM
 remain untracked and explicitly denied; never admit them through default budgets.

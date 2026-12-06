@@ -175,6 +175,8 @@ class RepoLimitTests(unittest.TestCase):
         watcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(watcher)
         self.assertIn('NousResearch/hermes-agent',watcher.upstreams())
         self.assertIn('openclaw/openclaw',watcher.upstreams())
+        self.assertIn('langfuse/langfuse',watcher.upstreams())
+        self.assertNotIn('langfuse/langfuse-python',watcher.upstreams())
         with patch.object(watcher,'upstreams',return_value=[]), \
              patch.object(watcher.scan,'gh',side_effect=AssertionError('unscoped feedback scan')):
             self.assertEqual(watcher.open_prs(),[])
