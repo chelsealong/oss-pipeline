@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796608456.971913,
+  "saved_at": 1796608461.1409488,
   "tables": {
     "tasks": [
       {
@@ -53287,10 +53287,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8494\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABvOMO9A@2026-12-06T20:04:45Z\", \"author\": \"xbill9\", \"when\": \"2026-12-06T20:04:45Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Still present in google-adk 2.16.0 (latest on PyPI as of 2026-12-06) with google-genai 3.7.0: `model_name_utils._is_gemini_3_x_live(\\\"gemini-4-live\\\")` returns `False`.\\n\\nTwo more consequences, from reading 2.16.0:\\n\\n- **Tool calls are buffered.** On the non-3.x path, `GeminiLlmConnection.receive()` holds `tool_call` parts and merges them into one response at `turn_complete`, instead of yielding them as they arrive.\\n- **`basic.py` only drops `enable_affective_dialog` and `proactivity` for 3.x models.** `gemini-4-live` refuses both at setup with 1007. Setting `proactivity.proactive_audio=False` returns \\\"Explicitly disabling proactive audio is not supported\\\". So a `RunConfig` that carries either setting ends every session.\\n\\nThe workaround in the description works against the real endpoint. We rebound `model_name_utils._is_gemini_3_x_live` to also accept `gemini-4*-live`, excluding `-translate`, then ran one `models/gemini-4-live` session through `run_live` with tools. Over 10 requests it made one function call per request, spoke every reply and raised no errors.\\n\\nRelated, in 2.16.0: `LLMRegistry.resolve(\\\"models/gemini-4-live\\\")` raises `Model models/gemini-4-live not found`, while `gemini-4-live` resolves. To use the prefixed id, pass a `Gemini(model=\\\"models/gemini-4-live\\\")` instance to the agent.\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "coordination:google/adk-python#8511",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8511\", \"title\": \"feat(mcp/tools): Official Kling AI (Global) StreamableHTTPConnectionParams MCPToolset & Multimodal Sample\", \"first_seen\": 1796375031.0261908, \"last_checked\": 1796605150.7899032, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
@@ -53605,6 +53601,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796608430.952931, \"windows\": [{\"name\": \"primary\", \"used_percent\": 87, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
