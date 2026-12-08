@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796751320.2984066,
+  "saved_at": 1796751325.1040537,
   "tables": {
     "tasks": [
       {
@@ -53380,10 +53380,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8493\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABv3o2Ag@2026-12-08T05:47:35Z\", \"author\": \"sanketpatil06\", \"when\": \"2026-12-08T05:47:35Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Hi @WJDdidi-1, we reproduced this on main. `load_eval_set_from_file()` catches ValidationError and unconditionally calls `convert_eval_set_to_pydantic_schema()`, which expects a list and raises TypeError on a dict. Open PR #8517 fixes this by re-raising ValidationError when the parsed JSON is not a list. Could you try #8517 and let us know if it fixes the issue for you?\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1796749494.7936623, \"source\": \"authenticated probe\"}"
       },
@@ -53642,6 +53638,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796751294.4508932, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
