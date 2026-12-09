@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796823553.3770442,
+  "saved_at": 1796823619.17907,
   "tables": {
     "tasks": [
       {
@@ -53412,10 +53412,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8524\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwiVV5A@2026-12-09T13:14:31Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T13:14:31Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@Abdulrehman1978 I pulled 3029cf2 and ran my repro against it. invoke_agent, invoke_workflow and the native generate_content span now end ERROR with CancelledError. The duration metric gets error.type=CancelledError. A normal run or an early break still stays UNSET. Your 5 cancellation/GeneratorExit tests pass and the rest of tests/unittests/telemetry matches main, so no regressions on my side.\\n\\nOne gap left. If the cancel lands while a tool is running, execute_tool still ends UNSET under an ERROR invoke_agent. record_tool_execution still catches only Exception (~L1040). Could you see if the same (Exception, asyncio.CancelledError) change there plus a test closes that?\\n\\nAnd whenever you get a chance, it would still help to know whether your real cancels are mostly timeouts or user stops and disconnects. That's the part maintainers will weigh before merging.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1796822524.0854774, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1796822840.570165, \"source\": \"authenticated probe\"}"
       },
@@ -53564,10 +53560,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1796823194.5461917"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1796823221.9280732}"
       },
@@ -53584,46 +53576,6 @@
         "value": "{\"at\": 1796823223.2625873, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796823412.067358, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796823413.1158652, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796823414.0752165, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796823415.1351364, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796823415.9984317, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796823417.1047695, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796823418.126508, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796823419.1624591, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796823420.2128327, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796823465.4538517"
-      },
-      {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
         "value": "1796823487.1870286"
       },
@@ -53632,24 +53584,64 @@
         "value": "{\"at\": 1796823487.5313385, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
+        "key": "prwatch_heartbeat",
+        "value": "1796823555.80822"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1796823492.2385893, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 267039.8393921852, \"judge_tokens_spent_24h\": 26195, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1796823558.0582025, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 267105.6588270664, \"judge_tokens_spent_24h\": 26195, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796823492.2399113, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
+        "value": "{\"at\": 1796823558.0594387, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796823533.710418, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796823594.4053133, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796823542.960139"
+        "key": "watch_heartbeat",
+        "value": "1796823607.173307"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1796823607.6776917, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796823608.9720685, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796823610.1795502, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796823611.167184, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796823612.1475596, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796823613.2269945, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796823614.3240385, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796823549.7430413"
+        "value": "1796823614.7442384"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796823615.0811377, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796823616.032164, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53657,11 +53649,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796823551.6536255"
+        "value": "1796823616.2449708"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796823617.2582572, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796823617.9689837"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796823553.3578093, \"disk_free_bytes\": 85143523328, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15414349824, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796823619.1595633, \"disk_free_bytes\": 85141520384, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15371173888, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
