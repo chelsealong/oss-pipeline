@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796828317.9480073,
+  "saved_at": 1796828322.8216455,
   "tables": {
     "tasks": [
       {
@@ -53396,10 +53396,6 @@
         "value": "{\"at\": 1796817319.3032925, \"status\": \"unavailable\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8542",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8542\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwhOpiw@2026-12-09T12:30:14Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T12:30:14Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@czTangt I can reproduce it on 2.16.0 (latest) and main. End to end it's a bit worse than the missing attribute. The call returns resource_names and on the next turn the resource content is read and put into the prompt with no approval. echo in the same toolset is blocked.\\n\\nAs a workaround, I subclassed LoadMcpResourceTool to run the same confirmation check McpTool does before returning resource_names. I swapped it in from an McpToolset.get_tools() override. That fixed it for me. Pending and rejected calls read nothing and approved ones load the resource as before.\\n\\nCould you try that on your side and confirm it holds up?\\n\\n@chelsealong #8544 looks like the same fix, so it would be good to also test that nothing gets read while a call is pending. Please cover the callable require_confirmation case too before it goes to review.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53662,6 +53658,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796828304.388386, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
