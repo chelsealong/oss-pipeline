@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796823087.4512138,
+  "saved_at": 1796823156.8428702,
   "tables": {
     "tasks": [
       {
@@ -53412,70 +53412,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8524\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwiVV5A@2026-12-09T13:14:31Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T13:14:31Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@Abdulrehman1978 I pulled 3029cf2 and ran my repro against it. invoke_agent, invoke_workflow and the native generate_content span now end ERROR with CancelledError. The duration metric gets error.type=CancelledError. A normal run or an early break still stays UNSET. Your 5 cancellation/GeneratorExit tests pass and the rest of tests/unittests/telemetry matches main, so no regressions on my side.\\n\\nOne gap left. If the cancel lands while a tool is running, execute_tool still ends UNSET under an ERROR invoke_agent. record_tool_execution still catches only Exception (~L1040). Could you see if the same (Exception, asyncio.CancelledError) change there plus a test closes that?\\n\\nAnd whenever you get a chance, it would still help to know whether your real cancels are mostly timeouts or user stops and disconnects. That's the part maintainers will weigh before merging.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "task:166",
-        "value": "{\"recovery_checked_at\": 1796822220.0694873}"
-      },
-      {
-        "key": "followup:task:166",
-        "value": "{\"status\": \"needs_human\", \"task\": 166, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:167",
-        "value": "{\"recovery_checked_at\": 1796822220.396952}"
-      },
-      {
-        "key": "followup:task:167",
-        "value": "{\"status\": \"needs_human\", \"task\": 167, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:171",
-        "value": "{\"recovery_checked_at\": 1796822220.7259738}"
-      },
-      {
-        "key": "recovery_audit:171",
-        "value": "{\"at\": 1796822221.971376, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "task:172",
-        "value": "{\"recovery_checked_at\": 1796822221.9734707}"
-      },
-      {
-        "key": "followup:task:172",
-        "value": "{\"status\": \"needs_human\", \"task\": 172, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:173",
-        "value": "{\"recovery_checked_at\": 1796822222.3298666}"
-      },
-      {
-        "key": "followup:task:173",
-        "value": "{\"status\": \"needs_human\", \"task\": 173, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:174",
-        "value": "{\"recovery_checked_at\": 1796822222.6619284}"
-      },
-      {
-        "key": "followup:task:174",
-        "value": "{\"status\": \"needs_human\", \"task\": 174, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:176",
-        "value": "{\"recovery_checked_at\": 1796822223.009343}"
-      },
-      {
-        "key": "followup:task:176",
-        "value": "{\"status\": \"needs_human\", \"task\": 176, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "task:177",
-        "value": "{\"recovery_checked_at\": 1796822223.3324373}"
-      },
-      {
-        "key": "followup:task:177",
-        "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1796822289.658891}"
       },
@@ -53593,63 +53529,123 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796823026.3361022, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 266573.9368419647, \"judge_tokens_spent_24h\": 28415, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1796823092.1545172, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 266639.7555325031, \"judge_tokens_spent_24h\": 27305, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796823026.3373, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
+        "value": "{\"at\": 1796823092.155808, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796823050.4186618, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796823077.0562284"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796823077.9035172"
+        "value": "{\"at\": 1796823110.7720623, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796823078.1511717, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823141.8570108, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796823079.1312032, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823142.9057717, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796823079.9843142, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823143.8425102, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796823081.055797, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823144.797126, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796823081.8805962, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823145.7420962, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796823082.8335662, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796823146.7256055, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796823083.758449, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796823084.7331755"
+        "value": "{\"at\": 1796823147.5568657, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796823084.7337527, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796823148.7772593, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796823085.677034, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796823149.9068785, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "task:166",
+        "value": "{\"recovery_checked_at\": 1796823152.7185326}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796823152.9122882"
+      },
+      {
+        "key": "followup:task:166",
+        "value": "{\"status\": \"needs_human\", \"task\": 166, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:167",
+        "value": "{\"recovery_checked_at\": 1796823153.076955}"
+      },
+      {
+        "key": "followup:task:167",
+        "value": "{\"status\": \"needs_human\", \"task\": 167, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:171",
+        "value": "{\"recovery_checked_at\": 1796823153.4284863}"
+      },
+      {
+        "key": "recovery_audit:171",
+        "value": "{\"at\": 1796823154.5478256, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:172",
+        "value": "{\"recovery_checked_at\": 1796823154.549582}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796823154.734848"
+      },
+      {
+        "key": "followup:task:172",
+        "value": "{\"status\": \"needs_human\", \"task\": 172, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:173",
+        "value": "{\"recovery_checked_at\": 1796823154.8792694}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796823154.920736"
+      },
+      {
+        "key": "followup:task:173",
+        "value": "{\"status\": \"needs_human\", \"task\": 173, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:174",
+        "value": "{\"recovery_checked_at\": 1796823155.3088586}"
+      },
+      {
+        "key": "followup:task:174",
+        "value": "{\"status\": \"needs_human\", \"task\": 174, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:176",
+        "value": "{\"recovery_checked_at\": 1796823155.6175714}"
+      },
+      {
+        "key": "followup:task:176",
+        "value": "{\"status\": \"needs_human\", \"task\": 176, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "task:177",
+        "value": "{\"recovery_checked_at\": 1796823155.9312742}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53657,11 +53653,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796823086.1795511"
+        "value": "1796823155.9962761"
+      },
+      {
+        "key": "followup:task:177",
+        "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796823087.4316123, \"disk_free_bytes\": 85153210368, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15427198976, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796823156.823178, \"disk_free_bytes\": 85151182848, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15418355712, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
