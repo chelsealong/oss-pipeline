@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796850261.380909,
+  "saved_at": 1796850381.2586832,
   "tables": {
     "tasks": [
       {
@@ -53404,22 +53404,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8524\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwiVV5A@2026-12-09T13:14:31Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T13:14:31Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@Abdulrehman1978 I pulled 3029cf2 and ran my repro against it. invoke_agent, invoke_workflow and the native generate_content span now end ERROR with CancelledError. The duration metric gets error.type=CancelledError. A normal run or an early break still stays UNSET. Your 5 cancellation/GeneratorExit tests pass and the rest of tests/unittests/telemetry matches main, so no regressions on my side.\\n\\nOne gap left. If the cancel lands while a tool is running, execute_tool still ends UNSET under an ERROR invoke_agent. record_tool_execution still catches only Exception (~L1040). Could you see if the same (Exception, asyncio.CancelledError) change there plus a test closes that?\\n\\nAnd whenever you get a chance, it would still help to know whether your real cancels are mostly timeouts or user stops and disconnects. That's the part maintainers will weigh before merging.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "task:219",
-        "value": "{\"recovery_checked_at\": 1796849296.1003714}"
-      },
-      {
-        "key": "recovery_audit:219",
-        "value": "{\"at\": 1796849297.0665197, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "task:222",
-        "value": "{\"recovery_checked_at\": 1796849297.0683012}"
-      },
-      {
-        "key": "recovery_audit:222",
-        "value": "{\"at\": 1796849298.0482347, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
         "key": "coordination:google/adk-python#8590",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796849304.4488442, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
@@ -53498,10 +53482,6 @@
       {
         "key": "task:57",
         "value": "{\"recovery_checked_at\": 1796850016.8311126}"
-      },
-      {
-        "key": "prwatch_heartbeat",
-        "value": "1796850016.8626661"
       },
       {
         "key": "followup:task:57",
@@ -53596,10 +53576,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796850153.4032829, \"disk_free_bytes\": 85079216128, \"memory_bytes\": {\"MemTotal\": 16760324096, \"MemAvailable\": 15396552704, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
-      },
-      {
         "key": "candidate_capacity:autogpt",
         "value": "{\"at\": 1796850153.7001019, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -53616,16 +53592,8 @@
         "value": "{\"at\": 1796850158.7208, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796850194.0754347, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796850209.963337"
       },
       {
         "key": "candidate_capacity:adk",
@@ -53652,10 +53620,6 @@
         "value": "{\"at\": 1796850216.725537, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796850216.785264"
-      },
-      {
         "key": "candidate_capacity:dify",
         "value": "{\"at\": 1796850217.9161334, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -53668,16 +53632,48 @@
         "value": "1796850218.4052076"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796850221.2050765"
+        "key": "runner_restarts",
+        "value": "[]"
+      },
+      {
+        "key": "task:219",
+        "value": "{\"recovery_checked_at\": 1796850376.5158997}"
+      },
+      {
+        "key": "recovery_audit:219",
+        "value": "{\"at\": 1796850377.8939292, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:222",
+        "value": "{\"recovery_checked_at\": 1796850377.8955662}"
+      },
+      {
+        "key": "recovery_audit:222",
+        "value": "{\"at\": 1796850378.9533205, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796850245.7922332, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796850380.5051367, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
+        "key": "detector_heartbeat",
+        "value": "1796850380.726891"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796850380.7439044"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1796850380.7642097"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796850380.7852006"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1796850381.243925, \"disk_free_bytes\": 88827326464, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15127429120, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
