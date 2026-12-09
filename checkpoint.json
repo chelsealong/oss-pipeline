@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796822490.812996,
+  "saved_at": 1796822556.7525623,
   "tables": {
     "tasks": [
       {
@@ -53408,18 +53408,6 @@
         "value": "{}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1796821440.5747783, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
-        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
-        "value": "1796821620.883031"
-      },
-      {
-        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
-        "value": "{\"at\": 1796821621.295809, \"reason\": \"PR closed or not owned by our fork\"}"
-      },
-      {
         "key": "followup:google/adk-python#8542",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8542\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwhOpiw@2026-12-09T12:30:14Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T12:30:14Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@czTangt I can reproduce it on 2.16.0 (latest) and main. End to end it's a bit worse than the missing attribute. The call returns resource_names and on the next turn the resource content is read and put into the prompt with no approval. echo in the same toolset is blocked.\\n\\nAs a workaround, I subclassed LoadMcpResourceTool to run the same confirmation check McpTool does before returning resource_names. I swapped it in from an McpToolset.get_tools() override. That fixed it for me. Pending and rejected calls read nothing and approved ones load the resource as before.\\n\\nCould you try that on your side and confirm it holds up?\\n\\n@chelsealong #8544 looks like the same fix, so it would be good to also test that nothing gets read while a call is pending. Please cover the callable require_confirmation case too before it goes to review.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53588,64 +53576,72 @@
         "value": "{\"at\": 1796822292.2495131, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796822328.0595882, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796822329.1834843, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796822330.2091799, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796822331.3748426, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796822332.4116526, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796822333.4943807, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796822334.4415758, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796822335.5215049, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796822336.589212, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796822381.8311262"
+        "key": "prwatch_heartbeat",
+        "value": "1796822479.7233872"
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796822429.7049832, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 265977.3055741787, \"judge_tokens_spent_24h\": 29525, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1796822495.281957, \"state\": \"budget_wait\", \"pending_candidates\": 873, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 73, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 873}, \"screening_wait_tasks\": 0, \"active_tasks\": 7, \"running_tasks\": 0, \"queued_tasks\": 7, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 266042.8823399544, \"judge_tokens_spent_24h\": 29525, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8569\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8569\", \"title\": \"`dev_server._signal_process_tree` leaks Windows `taskkill` helper and target `pytest` subprocess on `CancelledError` and misses `process.kill()` fallback on `taskkill` timeout\", \"first_seen\": 1796753432.0822637, \"last_checked\": 1796754769.0300488, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796822429.7064655, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
+        "value": "{\"at\": 1796822495.2832355, \"tasks\": {\"fix\": {}, \"respond\": {}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796822446.2537537, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+        "value": "{\"at\": 1796822507.2352695, \"windows\": [{\"name\": \"primary\", \"used_percent\": 88, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1796822524.0854774, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796822524.85784, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796822525.6857953, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796822526.5755875, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796822527.4978092, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796822528.4512649, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796822529.55474, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796822530.4032865, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796822531.2470083, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796822532.5244095, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796822552.6243508"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796822477.8215199"
+        "value": "1796822552.833751"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1796822479.7233872"
+        "key": "detector_heartbeat",
+        "value": "1796822554.721825"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53653,15 +53649,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796822486.1356227"
+        "value": "1796822555.8482575"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1796822489.7204523"
+        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
+        "value": "1796822556.3892686"
+      },
+      {
+        "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
+        "value": "{\"at\": 1796822556.73064, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796822490.793245, \"disk_free_bytes\": 85165420544, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15382982656, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796822556.7324855, \"disk_free_bytes\": 85163458560, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15439884288, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
