@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796890482.3241677,
+  "saved_at": 1796890489.655186,
   "tables": {
     "tasks": [
       {
@@ -29494,10 +29494,10 @@
         "repo": "langfuse",
         "number": 21348,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1796208743.9609852,
-        "updated": 1796890426.9403422,
-        "result": "Issue #21348 remains open, but the reporter has not answered the maintainer’s request for worker logs, queue configuration, and evidence that expired rows remain. The current code schedules and processes retention jobs; the report does not establish a specific, still-present code defect. A patch would be speculative while that diagnosis is underway.",
+        "updated": 1796890489.3816173,
+        "result": "Issue #21348 remains open, but the reporter has not answered the maintainer’s request for worker logs, queue settings, stored retention value, and evidence that expired rows remain visible. Current code schedules the daily job and processes projects with retention enabled. There is no specific, reproducible code defect to fix yet; changing retention behavior would be speculative.",
         "attempts": 3
       },
       {
@@ -53739,10 +53739,6 @@
         "value": "{\"at\": 1796890401.0035484, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796890418.2012239, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2317:2:generation",
         "value": "{\"task\": 2317, \"repo\": \"langfuse\", \"attempt\": 2, \"phase\": \"generation\", \"at\": 1796890418.20512, \"seconds\": 59.134, \"tokens\": {\"totalTokens\": 182475, \"inputTokens\": 181305, \"cachedInputTokens\": 132608, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1170, \"reasoningOutputTokens\": 304}, \"first_event_ms\": 1796890367792, \"last_event_ms\": 1796890418199, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -53751,20 +53747,8 @@
         "value": "{\"started\": 1796890346.4441376, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2317/attempt-2\", \"attempt\": 2, \"phase\": \"skipped\", \"base\": \"fe8cfbd22533a4bb91cd622dc49e74a330a3ee09\", \"generation_started\": 1796504206.0552745, \"dispatch_paid_date\": \"2026-12-05\", \"phase_started\": 1796890363.262795, \"last_execution_phase\": \"generation\", \"finished\": 1796890418.2074811}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1796890421.3885186, \"state\": \"queued\", \"pending_candidates\": 881, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 81, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 881}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 0, \"queued_tasks\": 2, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 62.305408000946045, \"judge_tokens_spent_24h\": 24403, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8590\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796864711.1687477, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8589\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8589\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796848178.3936179, \"last_checked\": 1796864713.7194352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8584\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8584\", \"title\": \"CLI telemetry prompt: pressing Enter enables telemetry, although the prompt says it is OFF by default\", \"first_seen\": 1796828845.613722, \"last_checked\": 1796864716.5063045, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1796890421.3901286, \"tasks\": {\"fix\": {\"queued\": 2, \"skipped\": 9}, \"respond\": {\"done\": 1}}}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796889427.4872928, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796890426.9401958, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796890001.0233636, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796890071.8770723, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796890146.6733735, \"autogpt\": 1796398869.404986}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2269\": {\"remaining\": 1, \"until\": 1796897640.1202164}}"
       },
       {
         "key": "codex_allocations",
@@ -53775,20 +53759,24 @@
         "value": "1796890441.1896348"
       },
       {
-        "key": "task:2269",
-        "value": "{\"started\": 1796890426.9404013, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2269/attempt-3\", \"attempt\": 3, \"phase\": \"generation\", \"base\": \"fe8cfbd22533a4bb91cd622dc49e74a330a3ee09\", \"generation_started\": 1796208764.6835678, \"dispatch_paid_date\": \"2026-12-02\", \"phase_started\": 1796890444.5995295, \"last_execution_phase\": \"generation\", \"finished\": 1796469167.4162822}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1796890482.3082247, \"disk_free_bytes\": 84934836224, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15319023616, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1796890470.4083996"
+        "value": "1796890485.4098735"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796890475.200506, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1797494317}]}"
+        "key": "admission_health",
+        "value": "{\"at\": 1796890486.9085515, \"state\": \"active\", \"pending_candidates\": 881, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 81, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 881}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 1, \"queued_tasks\": 1, \"codex_calls_5h\": 11, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 46.77833294868469, \"judge_tokens_spent_24h\": 24403, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8590\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796864711.1687477, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8589\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8589\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796848178.3936179, \"last_checked\": 1796864713.7194352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8584\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8584\", \"title\": \"CLI telemetry prompt: pressing Enter enables telemetry, although the prompt says it is OFF by default\", \"first_seen\": 1796828845.613722, \"last_checked\": 1796864716.5063045, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1796890486.9109864, \"tasks\": {\"fix\": {\"queued\": 1, \"running\": 1, \"skipped\": 9}, \"respond\": {\"done\": 1}}}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796890477.3593132"
+        "value": "1796890487.3595078"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53796,11 +53784,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796890478.6163876"
+        "value": "1796890488.6119435"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1796890482.3082247, \"disk_free_bytes\": 84934836224, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15319023616, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "codex_quota",
+        "value": "{\"at\": 1796890489.1275177, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796890489.12955, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2269:3:generation",
+        "value": "{\"task\": 2269, \"repo\": \"langfuse\", \"attempt\": 3, \"phase\": \"generation\", \"at\": 1796890489.1343875, \"seconds\": 49.016, \"tokens\": {\"totalTokens\": 236519, \"inputTokens\": 234868, \"cachedInputTokens\": 185472, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1651, \"reasoningOutputTokens\": 403}, \"first_event_ms\": 1796890449803, \"last_event_ms\": 1796890489127, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2269",
+        "value": "{\"started\": 1796890426.9404013, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2269/attempt-3\", \"attempt\": 3, \"phase\": \"skipped\", \"base\": \"fe8cfbd22533a4bb91cd622dc49e74a330a3ee09\", \"generation_started\": 1796208764.6835678, \"dispatch_paid_date\": \"2026-12-02\", \"phase_started\": 1796890444.5995295, \"last_execution_phase\": \"generation\", \"finished\": 1796890489.1367962}"
       }
     ],
     "calls": [
