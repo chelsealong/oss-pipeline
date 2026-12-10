@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796916176.7325673,
+  "saved_at": 1796916182.3553572,
   "tables": {
     "tasks": [
       {
@@ -53609,10 +53609,6 @@
         "value": "{\"at\": 1796899457.3429565, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2331/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2331/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip-26.3.dist-i\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8515",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8515\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxCt6iQ@2026-12-10T12:33:15Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-10T12:33:15Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@sumedh-aerram I can reproduce it on 2.16.0 (latest) and main. The user event gets stamped with the first response's branch, so root.b never sees its answer. Nested under a SequentialAgent it's worse. after runs and the root ends with b's answer lost.\\n\\nAs a workaround, I patched runners._stamp_event_branch_context to match every response and leave branch unset when the calls span more than one branch. That resumed both branches from one message for me, flat and nested. It's the same idea as #8521.\\n\\nCould you try it on your setup and confirm it holds up? One catch: in the nested case, answering one branch at a time still loses b's answer on main (that's #8485). That only went away with #8477 applied too.\\n\\n@Abdulrehman1978 it would be good to add a Sequential->Parallel test to #8521. Please also run it together with #8477 (only test_resume_invocation.py conflicts) before it goes to review.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53875,6 +53871,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796916148.4809415, \"windows\": [{\"name\": \"primary\", \"used_percent\": 2, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
