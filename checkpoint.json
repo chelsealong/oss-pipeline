@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796872309.884516,
+  "saved_at": 1796872314.5993114,
   "tables": {
     "tasks": [
       {
@@ -53404,10 +53404,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8524\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABwiVV5A@2026-12-09T13:14:31Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-09T13:14:31Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@Abdulrehman1978 I pulled 3029cf2 and ran my repro against it. invoke_agent, invoke_workflow and the native generate_content span now end ERROR with CancelledError. The duration metric gets error.type=CancelledError. A normal run or an early break still stays UNSET. Your 5 cancellation/GeneratorExit tests pass and the rest of tests/unittests/telemetry matches main, so no regressions on my side.\\n\\nOne gap left. If the cancel lands while a tool is running, execute_tool still ends UNSET under an ERROR invoke_agent. record_tool_execution still catches only Exception (~L1040). Could you see if the same (Exception, asyncio.CancelledError) change there plus a test closes that?\\n\\nAnd whenever you get a chance, it would still help to know whether your real cancels are mostly timeouts or user stops and disconnects. That's the part maintainers will weigh before merging.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "coordination:google/adk-python#8590",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796864711.1687477, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
@@ -53678,6 +53674,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796872289.0196073, \"windows\": [{\"name\": \"primary\", \"used_percent\": 89, \"resets_at\": 1796889423}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
