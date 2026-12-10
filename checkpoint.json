@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796914337.4920263,
+  "saved_at": 1796914403.766595,
   "tables": {
     "tasks": [
       {
@@ -53617,14 +53617,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8515\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxCt6iQ@2026-12-10T12:33:15Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-10T12:33:15Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@sumedh-aerram I can reproduce it on 2.16.0 (latest) and main. The user event gets stamped with the first response's branch, so root.b never sees its answer. Nested under a SequentialAgent it's worse. after runs and the root ends with b's answer lost.\\n\\nAs a workaround, I patched runners._stamp_event_branch_context to match every response and leave branch unset when the calls span more than one branch. That resumed both branches from one message for me, flat and nested. It's the same idea as #8521.\\n\\nCould you try it on your setup and confirm it holds up? One catch: in the nested case, answering one branch at a time still loses b's answer on main (that's #8485). That only went away with #8477 applied too.\\n\\n@Abdulrehman1978 it would be good to add a Sequential->Parallel test to #8521. Please also run it together with #8477 (only test_resume_invocation.py conflicts) before it goes to review.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796912549.4443011, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1796913606.0282607, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
@@ -53806,51 +53798,71 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1796914276.3417754, \"state\": \"stalled\", \"pending_candidates\": 883, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 83, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 883}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 18999.116646051407, \"judge_tokens_spent_24h\": 22154, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8590\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796864711.1687477, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8589\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8589\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796848178.3936179, \"last_checked\": 1796864713.7194352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8584\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8584\", \"title\": \"CLI telemetry prompt: pressing Enter enables telemetry, although the prompt says it is OFF by default\", \"first_seen\": 1796828845.613722, \"last_checked\": 1796864716.5063045, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796913991.274855, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796914342.5265682, \"state\": \"stalled\", \"pending_candidates\": 883, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 83, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 883}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 19065.30123233795, \"judge_tokens_spent_24h\": 22154, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8590\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8590\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796849082.814292, \"last_checked\": 1796864711.1687477, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8589\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8589\", \"title\": \"DEFAULT_LIVE_MODEL gemini-live-2.5-flash-native-audio retires on Vertex AI on Dec 13, 2026\", \"first_seen\": 1796848178.3936179, \"last_checked\": 1796864713.7194352, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8584\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8584\", \"title\": \"CLI telemetry prompt: pressing Enter enables telemetry, although the prompt says it is OFF by default\", \"first_seen\": 1796828845.613722, \"last_checked\": 1796864716.5063045, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796913991.274855, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796914276.343577, \"tasks\": {\"fix\": {\"skipped\": 13}, \"respond\": {\"done\": 1}}}"
+        "value": "{\"at\": 1796914342.5287955, \"tasks\": {\"fix\": {\"skipped\": 13}, \"respond\": {\"done\": 1}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796914287.474401, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914351.0845985, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796914288.2160544, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914351.8946643, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796914352.6460633, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796914289.108324, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914352.7610404, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796914289.9340408, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914353.735927, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796914291.9559946, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914354.53205, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796914292.6777031, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1796914355.249998, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796914293.2919142, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914355.9285998, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796914293.9992774, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1796914356.6746228, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796914295.0276241, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1796914357.5056162, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796914332.5107906, \"windows\": [{\"name\": \"primary\", \"used_percent\": 2, \"resets_at\": 1797494317}]}"
+        "value": "{\"at\": 1796914392.954471, \"windows\": [{\"name\": \"primary\", \"used_percent\": 2, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796914394.6775544"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796914401.6741228"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796914402.7305217"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53858,23 +53870,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796914332.84977"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1796914334.6702528"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796914335.2269719"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796914336.6726305"
+        "value": "1796914403.4846728"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796914337.4724033, \"disk_free_bytes\": 85078577152, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15415140352, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796914403.7442265, \"disk_free_bytes\": 85076008960, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15421816832, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
