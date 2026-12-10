@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796944866.4480984,
+  "saved_at": 1796944870.9090278,
   "tables": {
     "tasks": [
       {
@@ -53606,10 +53606,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8515\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxCt6iQ@2026-12-10T12:33:15Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-10T12:33:15Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@sumedh-aerram I can reproduce it on 2.16.0 (latest) and main. The user event gets stamped with the first response's branch, so root.b never sees its answer. Nested under a SequentialAgent it's worse. after runs and the root ends with b's answer lost.\\n\\nAs a workaround, I patched runners._stamp_event_branch_context to match every response and leave branch unset when the calls span more than one branch. That resumed both branches from one message for me, flat and nested. It's the same idea as #8521.\\n\\nCould you try it on your setup and confirm it holds up? One catch: in the nested case, answering one branch at a time still loses b's answer on main (that's #8485). That only went away with #8477 applied too.\\n\\n@Abdulrehman1978 it would be good to add a Sequential->Parallel test to #8521. Please also run it together with #8477 (only test_resume_invocation.py conflicts) before it goes to review.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1796889427.4872928, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796941773.1843877, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796890001.0233636, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796894397.7709172, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1796895249.5103083, \"autogpt\": 1796398869.404986}}"
       },
@@ -53900,6 +53896,10 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1796944833.5455716, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
