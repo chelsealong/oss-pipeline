@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796977850.2429867,
+  "saved_at": 1796977854.5418627,
   "tables": {
     "tasks": [
       {
@@ -53673,10 +53673,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8594",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8594\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxbSD-A@2026-12-11T06:14:30Z\", \"author\": \"yjhannis\", \"when\": \"2026-12-11T06:14:30Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks `@surajksharma07` for reproducing on both Linux/Windows and catching the `is_aborted` property + Windows `signal.SIGKILL` issue!\\n\\nI tested this stepped `communicate(timeout=0.1)` + `threading.Event` + `_kill_execution` approach on Linux (Ubuntu, Python 3.14.4) with a child process that also spawns a grandchild writing a marker file:\\n\\n- **`invocation_context.is_aborted` (`abort()`)**: Stopped in `~0.06s`; both child and grandchild terminated (`alive=False`), no marker written, partial stdout preserved.\\n- **Plain `task.cancel()` (via `threading.Event`)**: Both child and grandchild terminated in `~0.08s`, no marker written.\\n- **Normal `timeout_seconds` (`0.5s`)**: Fired at `0.503s`, killed both child and grandchild, no marker written, partial stdout preserved.\\n- **Normal completion across multiple `0.1s` steps (`>150 KB` chunked stdout)**: `rc=0`, full output intact (`150045` chars, no pipe deadlock or truncation).\\n\\nThree quick implementation notes for `@chelsealong`'s PR:\\n1. **Only pass `input=code` on the first `communicate()` call** and pass `input=None` on subsequent `TimeoutExpired` retries \\u2014 resending `input` on a retry raises `ValueError: Cannot send input after starting communication` in Python's `subprocess.Popen.communicate`.\\n2. **Keep `BaseCodeExecutor.execute_code(invocation_context, code_execution_input)` backwards-compatible** for custom subclasses (e.g., propagate the per-call `threading.Event` via a `contextvars.ContextVar` since `asyncio.to_thread` copies the current context, or via an internal hook on `UnsafeLocalCodeExecutor`).\\n3. **Pre-spawn & `timeout_seconds=None` edge cases**: Short-circuit if `invocation_context.is_aborted` is already `True` before `Popen`, and keep polling on `0.1s` steps when `timeout_seconds is None`.\\n\\nEverything looks solid on Linux \\u2014 ready for the PR with regression tests!\\n\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -53999,6 +53995,10 @@
       {
         "key": "watch_heartbeat",
         "value": "1796977808.4729912"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
