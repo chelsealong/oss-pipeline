@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796979894.3939476,
+  "saved_at": 1796979898.3473642,
   "tables": {
     "tasks": [
       {
@@ -53926,20 +53926,8 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8606\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxefqSQ@2026-12-11T08:55:18Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-11T08:55:18Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@yjhannis. I was able to reproduce all three cases on 2.16.1 (PyPI) and latest main, on Windows/Python 3.12 too, so it isn't platform specific.\\n\\nYour shielded-task + ref-counted lock approach worked for me as a workaround. Running pause, resume and delete through it gave no overlap and a single resume call. No entries were left in _sandbox_locks and pickling still worked. One thing to keep: the release has to live inside the shielded task. Shielding just the to_thread call would still let async with drop the lock on cancel.\\n\\nI'd also add a case where a queued waiter (e.g. a delete_sandbox stuck behind a pause) gets cancelled before it acquires. That checks that the ref count and dict entry are cleaned up.\\n\\n@chelsealong, could you test this thoroughly on your side (cancel, queued waiters, pickling) and confirm it holds up before raising the PR? Please link #8606 there as well.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796979684.0622196, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2336:1:review",
         "value": "{\"task\": 2336, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1796979684.0682921, \"seconds\": 281.543, \"tokens\": {\"totalTokens\": 916112, \"inputTokens\": 910676, \"cachedInputTokens\": 849664, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5436, \"reasoningOutputTokens\": 3050}, \"first_event_ms\": 1796979412071, \"last_event_ms\": 1796979684060, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2336\": {\"remaining\": 1, \"until\": 1796986888.413786}}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796972597.2651901, \"group\": \"new_fix\", \"task\": 2334, \"phase\": \"generation\"}, {\"at\": 1796973863.4208994, \"group\": \"new_fix\", \"task\": 2335, \"phase\": \"generation\"}, {\"at\": 1796977105.099333, \"group\": \"new_fix\", \"task\": 2335, \"phase\": \"review\"}, {\"at\": 1796978792.4242787, \"group\": \"new_fix\", \"task\": 2336, \"phase\": \"generation\"}, {\"at\": 1796979402.5264993, \"group\": \"new_fix\", \"task\": 2336, \"phase\": \"review\"}, {\"at\": 1796979688.413786, \"group\": \"repair\", \"task\": 2336, \"phase\": \"remediation\"}]"
       },
       {
         "key": "task:2336",
@@ -53998,20 +53986,8 @@
         "value": "{\"at\": 1796979855.2841828, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1796979870.7281885, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797494317}]}"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1796979887.0425618"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796979890.3927152"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1796979892.199486"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54024,13 +54000,37 @@
       {
         "key": "runner_resources",
         "value": "{\"at\": 1796979894.3813472, \"disk_free_bytes\": 74766712832, \"memory_bytes\": {\"MemTotal\": 16760311808, \"MemAvailable\": 15422828544, \"SwapTotal\": 3221221376, \"SwapFree\": 2989432832}, \"memory_events\": null}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796979895.410033"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1796979897.199577"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1796979897.378102, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1796979897.380033, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2336:1:remediation",
+        "value": "{\"task\": 2336, \"repo\": \"langfuse\", \"attempt\": 1, \"phase\": \"remediation\", \"at\": 1796979897.3842967, \"seconds\": 208.972, \"tokens\": {\"totalTokens\": 1162219, \"inputTokens\": 1157211, \"cachedInputTokens\": 1111936, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5008, \"reasoningOutputTokens\": 2055}, \"first_event_ms\": 1796979700367, \"last_event_ms\": 1796979897378, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2336\": {\"remaining\": 0, \"until\": 1796987097.4744122}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796972597.2651901, \"group\": \"new_fix\", \"task\": 2334, \"phase\": \"generation\"}, {\"at\": 1796973863.4208994, \"group\": \"new_fix\", \"task\": 2335, \"phase\": \"generation\"}, {\"at\": 1796977105.099333, \"group\": \"new_fix\", \"task\": 2335, \"phase\": \"review\"}, {\"at\": 1796978792.4242787, \"group\": \"new_fix\", \"task\": 2336, \"phase\": \"generation\"}, {\"at\": 1796979402.5264993, \"group\": \"new_fix\", \"task\": 2336, \"phase\": \"review\"}, {\"at\": 1796979688.413786, \"group\": \"repair\", \"task\": 2336, \"phase\": \"remediation\"}, {\"at\": 1796979897.4744122, \"group\": \"repair\", \"task\": 2336, \"phase\": \"rereview\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1796375031.0320578,
-        "kind": "judge"
-      },
       {
         "at": 1796375131.7401597,
         "kind": "judge"
@@ -55509,6 +55509,10 @@
       },
       {
         "at": 1796979688.4143567,
+        "kind": "codex"
+      },
+      {
+        "at": 1796979897.4750698,
         "kind": "codex"
       }
     ]
