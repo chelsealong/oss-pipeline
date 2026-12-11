@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796967649.334554,
+  "saved_at": 1796967714.2024696,
   "tables": {
     "tasks": [
       {
@@ -53679,10 +53679,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8594\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxZUSJA@2026-12-11T04:28:24Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-11T04:28:24Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"@yjhannis. I was able to reproduce this on 2.16.1 and latest main (on Windows as well). The child keeps running and writes the marker after abort.\\n\\nA workaround that worked for me: call communicate() in short ~0.1s steps, check invocation_context.is_aborted (it's a property, not a method) between steps, and kill the group on abort. On the flow side, set a threading.Event when the to_thread await gets CancelledError. That way a plain task.cancel() stops the child too.\\n\\nOne more thing I hit on Windows. _kill_execution uses signal.SIGKILL, which doesn't exist there, so the timeout path itself throws an AttributeError. getattr(signal, \\\"SIGKILL\\\", signal.SIGTERM) gets around it.\\n\\nCould you try this on your Linux setup and confirm it holds up for abort, cancel and normal timeouts?\\n\\n@chelsealong, it would be good to get that confirmation and some regression tests in place before the PR goes up.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1796966413.9952698, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
         "key": "runner_restarts",
         "value": "[]"
       },
@@ -53839,10 +53835,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1796967291.746428"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1796967323.1585126}"
       },
@@ -53863,64 +53855,72 @@
         "value": "1796967328.8078265"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1796967498.8292584, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1796967499.567665, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1796967500.3063622, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1796967501.0555685, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1796967501.62007, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1796967502.2568312, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1796967507.8979263, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1796967508.519619, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1796967509.2031207, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1796967549.3528862"
-      },
-      {
         "key": "admission_health",
-        "value": "{\"at\": 1796967588.7862737, \"state\": \"stalled\", \"pending_candidates\": 888, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 88, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 888}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 17135.995655059814, \"judge_tokens_spent_24h\": 18179, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1796967653.625859, \"state\": \"stalled\", \"pending_candidates\": 888, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 88, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 400, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 888}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 17200.83504128456, \"judge_tokens_spent_24h\": 18179, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8592\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8592\", \"title\": \"OpenAILlm silently drops seed, presence_penalty and frequency_penalty from GenerateContentConfig\", \"first_seen\": 1796883445.4714248, \"last_checked\": 1796884529.9808936, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1796967588.7874844, \"tasks\": {\"fix\": {\"skipped\": 14, \"validation_wait\": 1}, \"respond\": {\"done\": 1}}}"
+        "value": "{\"at\": 1796967653.6271458, \"tasks\": {\"fix\": {\"skipped\": 14, \"validation_wait\": 1}, \"respond\": {\"done\": 1}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1796967595.2529502, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1797494317}]}"
+        "value": "{\"at\": 1796967655.5768273, \"windows\": [{\"name\": \"primary\", \"used_percent\": 3, \"resets_at\": 1797494317}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1796967636.846483"
+        "key": "prwatch_heartbeat",
+        "value": "1796967661.945049"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1796967700.5246882, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1796967701.1575882, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1796967701.9701343, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1796967702.6631672, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1796967703.2953646, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1796967703.8706563, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1796967704.8486302, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1796967705.5170996, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1796967706.111281, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1796967706.809903, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1796967646.0317333"
+        "value": "1796967711.033385"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1796967711.8205094"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1796967711.85333"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -53928,11 +53928,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1796967647.465066"
+        "value": "1796967712.1991425"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1796967649.321312, \"disk_free_bytes\": 88790069248, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15193268224, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1796967714.189182, \"disk_free_bytes\": 88788107264, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15174897664, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
