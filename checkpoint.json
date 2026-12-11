@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797008710.4089463,
+  "saved_at": 1797008721.154601,
   "tables": {
     "tasks": [
       {
@@ -53932,14 +53932,6 @@
         "value": "{\"started\": 1796996322.6072023, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2340/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"27635c64cc84386d67c91b4ebf31314ab7af2087\", \"generation_started\": 1796996382.3509796, \"dispatch_paid_date\": \"2026-12-11\", \"phase_started\": 1796996386.6562808, \"patch_digest\": \"940a7c59bfa96ae2050f4e93a9cadbcd5c194cf3a75d6c1b90308b01afe831aa\", \"last_execution_phase\": \"generation\", \"finished\": 1796996566.967309}"
       },
       {
-        "key": "fix_sessions",
-        "value": "[{\"repo\": \"langfuse\", \"task\": 2336, \"at\": 1796978792.4241383}, {\"repo\": \"langfuse\", \"task\": 2337, \"at\": 1796981377.447856}, {\"repo\": \"langfuse\", \"task\": 2338, \"at\": 1796993962.4433095}, {\"repo\": \"openclaw\", \"task\": 2341, \"at\": 1796995423.9986038}, {\"repo\": \"openclaw\", \"task\": 2340, \"at\": 1796996382.3509786}, {\"repo\": \"openclaw\", \"task\": 2339, \"at\": 1796996633.8861818}]"
-      },
-      {
-        "key": "dispatch_budget",
-        "value": "{\"date\": \"2026-12-11\", \"used\": {\"spec-kit\": 1, \"langfuse\": 4, \"adk\": 1, \"openclaw\": 3}}"
-      },
-      {
         "key": "usage:2339:1:generation",
         "value": "{\"task\": 2339, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1796998241.968531, \"seconds\": 1608.083, \"tokens\": {\"totalTokens\": 20240533, \"inputTokens\": 20221614, \"cachedInputTokens\": 20061312, \"cacheWriteInputTokens\": 0, \"outputTokens\": 18919, \"reasoningOutputTokens\": 4600}, \"first_event_ms\": 1796996643385, \"last_event_ms\": 1796998241943, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -53968,20 +53960,12 @@
         "value": "{\"started\": 1797000259.5384622, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2344/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"remote_base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base_update\": {\"original_head\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797000341.3059647, \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"last_execution_phase\": \"generation\", \"finished\": 1797000459.4505687}"
       },
       {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1796993962.4434454, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"generation\"}, {\"at\": 1796994575.1637852, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"review\"}, {\"at\": 1796994851.9660685, \"group\": \"repair\", \"task\": 2338, \"phase\": \"remediation\"}, {\"at\": 1796995103.4023216, \"group\": \"repair\", \"task\": 2338, \"phase\": \"rereview\"}, {\"at\": 1796995423.9987724, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"generation\"}, {\"at\": 1796996173.5330462, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"review\"}, {\"at\": 1796996382.351135, \"group\": \"new_fix\", \"task\": 2340, \"phase\": \"generation\"}, {\"at\": 1796996633.886316, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"generation\"}, {\"at\": 1796998243.1438842, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"review\"}, {\"at\": 1797000336.481193, \"group\": \"maintenance\", \"task\": 2344, \"phase\": \"generation\"}, {\"at\": 1797002534.3707058, \"group\": \"maintenance\", \"task\": 2345, \"phase\": \"generation\"}]"
-      },
-      {
         "key": "usage:2345:1:generation",
         "value": "{\"task\": 2345, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797002656.803015, \"seconds\": 122.433, \"tokens\": {\"totalTokens\": 1239762, \"inputTokens\": 1235148, \"cachedInputTokens\": 1146624, \"cacheWriteInputTokens\": 0, \"outputTokens\": 4614, \"reasoningOutputTokens\": 1850}, \"first_event_ms\": 1797002544977, \"last_event_ms\": 1797002656796, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
         "key": "followup:task:2345",
         "value": "{\"status\": \"needs_human\", \"task\": 2345, \"repo\": \"openclaw/openclaw\", \"number\": 218427, \"reason\": \"VALIDATION_ENVIRONMENT: PR #218427 still needs the production-path Feishu callback and replay proof requested by ClawSweeper. This checkout has no node_modules, and three dependency-install attempts failed with ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK (read-only filesystem), including with task-owned store and XDG paths. No new proof was produced. GitHub reports the head mergeable, but openclaw/ci-gate is failing because CI has not completed successfully.\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"evidence_bundle\": \"2345-1.json.enc\"}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2345",
@@ -54240,20 +54224,20 @@
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797002456.1837986, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1796890001.0233636, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796950442.8861573, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797008695.5019844, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "coordination:google/adk-python#8614",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8614\", \"title\": \"Abort-sealed tool confirmation can still be approved later and runs the cancelled tool\", \"first_seen\": 1797008678.9036005, \"last_checked\": 1797008704.6060112, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797008705.230862"
-      },
-      {
         "key": "adk_coordination_ledger",
         "value": "[{\"number\": 8606, \"task\": 2335, \"at\": 1796973846.9941194}, {\"number\": 8614, \"task\": 2346, \"at\": 1797008705.4963362}]"
       },
       {
+        "key": "adk_coordination_post:8614",
+        "value": "{\"status\": \"sent\", \"task\": 2346, \"at\": 1797008705.4963362, \"url\": \"https://github.com/google/adk-python/issues/8614#issuecomment-7628160065\"}"
+      },
+      {
+        "key": "coordination:google/adk-python#8614",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8614#issuecomment-7628160065\", \"comment_id\": 7628160065, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797008707.2926595"
+        "value": "1797008717.2929013"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54261,62 +54245,34 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797008709.1463764"
+        "value": "1797008718.8794222"
       },
       {
-        "key": "adk_coordination_post:8614",
-        "value": "{\"status\": \"sent\", \"task\": 2346, \"at\": 1797008705.4963362, \"url\": \"https://github.com/google/adk-python/issues/8614#issuecomment-7628160065\"}"
+        "key": "worker_heartbeat",
+        "value": "1797008720.2318857"
       },
       {
         "key": "task:2346",
-        "value": "{\"started\": 1797008695.5021644, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"coordination_url\": \"https://github.com/google/adk-python/issues/8614#issuecomment-7628160065\"}"
+        "value": "{\"started\": 1797008695.5021644, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2346/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"af5986850f55ae7283dfe3261a4ff1562a5f8703\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8614#issuecomment-7628160065\", \"generation_started\": 1797008721.1400926, \"dispatch_paid_date\": \"2026-12-11\"}"
+      },
+      {
+        "key": "fix_sessions",
+        "value": "[{\"repo\": \"langfuse\", \"task\": 2338, \"at\": 1796993962.4433095}, {\"repo\": \"openclaw\", \"task\": 2341, \"at\": 1796995423.9986038}, {\"repo\": \"openclaw\", \"task\": 2340, \"at\": 1796996382.3509786}, {\"repo\": \"openclaw\", \"task\": 2339, \"at\": 1796996633.8861818}, {\"repo\": \"adk\", \"task\": 2346, \"at\": 1797008721.1400914}]"
+      },
+      {
+        "key": "dispatch_budget",
+        "value": "{\"date\": \"2026-12-11\", \"used\": {\"spec-kit\": 1, \"langfuse\": 4, \"adk\": 2, \"openclaw\": 3}}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2346\": {\"remaining\": 1, \"until\": 1797015921.1402352}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1796993962.4434454, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"generation\"}, {\"at\": 1796994575.1637852, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"review\"}, {\"at\": 1796994851.9660685, \"group\": \"repair\", \"task\": 2338, \"phase\": \"remediation\"}, {\"at\": 1796995103.4023216, \"group\": \"repair\", \"task\": 2338, \"phase\": \"rereview\"}, {\"at\": 1796995423.9987724, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"generation\"}, {\"at\": 1796996173.5330462, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"review\"}, {\"at\": 1796996382.351135, \"group\": \"new_fix\", \"task\": 2340, \"phase\": \"generation\"}, {\"at\": 1796996633.886316, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"generation\"}, {\"at\": 1796998243.1438842, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"review\"}, {\"at\": 1797000336.481193, \"group\": \"maintenance\", \"task\": 2344, \"phase\": \"generation\"}, {\"at\": 1797002534.3707058, \"group\": \"maintenance\", \"task\": 2345, \"phase\": \"generation\"}, {\"at\": 1797008721.1402352, \"group\": \"new_fix\", \"task\": 2346, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1796397970.2350743,
-        "kind": "judge"
-      },
-      {
-        "at": 1796397989.8575132,
-        "kind": "judge"
-      },
-      {
-        "at": 1796398002.125091,
-        "kind": "judge"
-      },
-      {
-        "at": 1796398400.3901763,
-        "kind": "judge"
-      },
-      {
-        "at": 1796398893.0700378,
-        "kind": "codex"
-      },
-      {
-        "at": 1796399611.9327724,
-        "kind": "judge"
-      },
-      {
-        "at": 1796399879.8263636,
-        "kind": "codex"
-      },
-      {
-        "at": 1796401061.2108333,
-        "kind": "judge"
-      },
-      {
-        "at": 1796401439.35889,
-        "kind": "judge"
-      },
-      {
-        "at": 1796403724.8155484,
-        "kind": "judge"
-      },
-      {
-        "at": 1796403772.7612562,
-        "kind": "codex"
-      },
       {
         "at": 1796410937.547467,
         "kind": "judge"
@@ -55752,6 +55708,10 @@
       {
         "at": 1797008678.9090784,
         "kind": "judge"
+      },
+      {
+        "at": 1797008721.140849,
+        "kind": "codex"
       }
     ]
   }
