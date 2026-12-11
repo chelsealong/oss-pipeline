@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797028263.861237,
+  "saved_at": 1797028322.0441008,
   "tables": {
     "tasks": [
       {
@@ -29832,10 +29832,10 @@
         "repo": "llama-index",
         "number": 24701,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1796386186.2282434,
-        "updated": 1797028221.740857,
-        "result": "The stale-copy behavior is still present, and no open PR fully fixes #24701. The report spans four independently managed copies. A complete fix requires upstream decisions about how deletion reaches external docstores and node dictionaries, how windows retain source identities, and how postprocessors receive authorization filters. A small change to one component would leave the reported leak in the others.",
+        "updated": 1797028321.6873856,
+        "result": "The stale-copy behavior remains in the current checkout, and no open PR fully fixes [#24701](https://github.com/run-llama/llama_index/issues/24701). The report spans four independently managed copies. A complete fix needs upstream decisions about deletion across external stores, source identity for windows, and authorization filters; a small fix to one component would leave the reported leak elsewhere.",
         "attempts": 2
       },
       {
@@ -54213,10 +54213,6 @@
         "value": "1797028033.1242723"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797028061.6196697, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -54233,72 +54229,68 @@
         "value": "1797028136.845531"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797028202.568296, \"state\": \"stalled\", \"pending_candidates\": 564, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 91, \"adk\": 0, \"langfuse\": 1, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 72, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 564}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 9265.755935907364, \"judge_tokens_spent_24h\": 73607, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797028202.5699432, \"tasks\": {\"fix\": {\"blocked\": 2, \"capacity_wait\": 2, \"done\": 3, \"skipped\": 3, \"validation_wait\": 3}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797028212.836271, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797028213.990175, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797028214.946083, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797028215.887177, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797028216.658419, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797028217.4960003, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797028218.2703893, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797028219.0985382, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797028220.079763, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797018861.141675, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797028221.7407057, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796950442.8861573, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797013550.3856812, \"autogpt\": 1796398869.404986}}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797028249.7122414"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2295\": {\"remaining\": 1, \"until\": 1797035451.2000873}}"
       },
       {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797011925.4224496, \"group\": \"new_fix\", \"task\": 2346, \"phase\": \"review\"}, {\"at\": 1797012030.5514896, \"group\": \"repair\", \"task\": 2346, \"phase\": \"remediation\"}, {\"at\": 1797013563.9879699, \"group\": \"new_fix\", \"task\": 2346, \"phase\": \"generation\"}, {\"at\": 1797018936.801067, \"group\": \"maintenance\", \"task\": 2347, \"phase\": \"generation\"}, {\"at\": 1797028251.2000873, \"group\": \"new_fix\", \"task\": 2295, \"phase\": \"generation\"}]"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797028251.6971118, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1797494317}]}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797028263.8415918, \"disk_free_bytes\": 84171186176, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15285985280, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "task:2295",
-        "value": "{\"started\": 1797028221.740915, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2295/attempt-2\", \"attempt\": 2, \"phase\": \"generation\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"generation_started\": 1796386442.5592017, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1797028257.4263484, \"last_execution_phase\": \"generation\", \"finished\": 1796386509.1698961}"
+        "key": "admission_health",
+        "value": "{\"at\": 1797028269.8225832, \"state\": \"active\", \"pending_candidates\": 564, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 91, \"adk\": 0, \"langfuse\": 1, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 72, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 564}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 18.60372519493103, \"judge_tokens_spent_24h\": 73607, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797028269.8260336, \"tasks\": {\"fix\": {\"blocked\": 2, \"capacity_wait\": 2, \"done\": 3, \"running\": 1, \"skipped\": 2, \"validation_wait\": 3}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797028277.5691016, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797028278.45629, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797028279.545935, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797028280.386569, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797028281.225502, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797028282.0033274, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797028282.7947338, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797028283.7268717, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797028284.8311412, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797028309.722483"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797028318.3134236"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54306,19 +54298,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797028259.6701412"
+        "value": "1797028319.7542853"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797028261.685907"
+        "value": "1797028319.9817708"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797028263.3122213"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797028320.6391091, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1797494317}]}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797028263.8415918, \"disk_free_bytes\": 84171186176, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15285985280, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797028320.6409276, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2295:2:generation",
+        "value": "{\"task\": 2295, \"repo\": \"llama-index\", \"attempt\": 2, \"phase\": \"generation\", \"at\": 1797028320.644392, \"seconds\": 69.446, \"tokens\": {\"totalTokens\": 295317, \"inputTokens\": 293174, \"cachedInputTokens\": 236544, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2143, \"reasoningOutputTokens\": 671}, \"first_event_ms\": 1797028263234, \"last_event_ms\": 1797028320639, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2295",
+        "value": "{\"started\": 1797028221.740915, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2295/attempt-2\", \"attempt\": 2, \"phase\": \"skipped\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"generation_started\": 1796386442.5592017, \"dispatch_paid_date\": \"2026-12-04\", \"phase_started\": 1797028257.4263484, \"last_execution_phase\": \"generation\", \"finished\": 1797028320.6474302}"
       }
     ],
     "calls": [
