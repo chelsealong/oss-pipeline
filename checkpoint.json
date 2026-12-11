@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1796988821.678959,
+  "saved_at": 1796988825.9133067,
   "tables": {
     "tasks": [
       {
@@ -53735,10 +53735,6 @@
         "value": "{\"at\": 1796977195.6068833, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2335/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2335/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip'\"}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8594",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8594\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxeAgiQ@2026-12-11T08:34:44Z\", \"author\": \"surajksharma07\", \"when\": \"2026-12-11T08:34:44Z\", \"kind\": \"comment\", \"assoc\": \"COLLABORATOR\", \"body\": \"Thanks for testing all of that on Linux @yjhannis, especially the grandchild case and the >150 KB output check. Your notes are right. communicate() raises ValueError if input is sent again after the first call, and the output collected so far is kept across retries. So _kill_execution still returns the partial stdout.\\n\\nOne thing to keep in mind. On Windows there's no process group, so terminate() and kill() only stop the direct child and a grandchild can keep running. That part is POSIX-only for now.\\n\\nAlso, the SIGKILL fix is already open in #8152 (same getattr(signal, \\\"SIGKILL\\\", signal.SIGTERM) change). So @chelsealong, it's probably cleanest to keep the PR focused on abort and cancel only. That means stepped communicate() with input=None on retries, a pre-spawn is_aborted check, polling when timeout_seconds=None, and the cancel event passed via a ContextVar so BaseCodeExecutor.execute_code doesn't change.\\n\\nPlease add regression tests for abort, cancel, timeout and normal completion with large output, and link this issue in the PR.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -54053,6 +54049,10 @@
       {
         "key": "worker_heartbeat",
         "value": "1796988783.4799411"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
