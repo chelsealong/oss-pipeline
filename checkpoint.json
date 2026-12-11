@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797000443.5039847,
+  "saved_at": 1797000460.2635584,
   "tables": {
     "tasks": [
       {
@@ -30469,10 +30469,10 @@
         "repo": "openclaw/openclaw",
         "number": 218427,
         "note": "{\"authors\": \"ci\", \"events\": [\"standing:needs proof:0655135f4ca5\"], \"screening_events\": [], \"is_issue\": false, \"head\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\"}",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1797000257.627475,
-        "updated": 1797000259.5384371,
-        "result": "",
+        "updated": 1797000460.249733,
+        "result": "VALIDATION_ENVIRONMENT: ClawSweeper requests production-path proof of the Feishu binding approval and failed-notice replay. This checkout has no live Feishu tenant or existing harness covering that flow. The current callback test mocks Feishu sends, and the SDK loopback test does not exercise binding, so neither establishes the requested proof.",
         "attempts": 1
       }
     ],
@@ -54030,10 +54030,6 @@
         "value": "{\"started\": 1796998962.468417, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1796998967.4507108, \"recovery_checked_at\": 1796999912.0632045}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1796999916.4057856, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -54098,28 +54094,8 @@
         "value": "1797000321.9132392"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2344\": {\"remaining\": 1, \"until\": 1797007536.481193}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1796993962.4434454, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"generation\"}, {\"at\": 1796994575.1637852, \"group\": \"new_fix\", \"task\": 2338, \"phase\": \"review\"}, {\"at\": 1796994851.9660685, \"group\": \"repair\", \"task\": 2338, \"phase\": \"remediation\"}, {\"at\": 1796995103.4023216, \"group\": \"repair\", \"task\": 2338, \"phase\": \"rereview\"}, {\"at\": 1796995423.9987724, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"generation\"}, {\"at\": 1796996173.5330462, \"group\": \"new_fix\", \"task\": 2341, \"phase\": \"review\"}, {\"at\": 1796996382.351135, \"group\": \"new_fix\", \"task\": 2340, \"phase\": \"generation\"}, {\"at\": 1796996633.886316, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"generation\"}, {\"at\": 1796998243.1438842, \"group\": \"new_fix\", \"task\": 2339, \"phase\": \"review\"}, {\"at\": 1797000336.481193, \"group\": \"maintenance\", \"task\": 2344, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2344",
-        "value": "{\"started\": 1797000259.5384622, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2344/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"remote_base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base_update\": {\"original_head\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797000341.3059647}"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1797000379.5735495, \"state\": \"active\", \"pending_candidates\": 492, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 89, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 3, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 492}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 43.0851047039032, \"judge_tokens_spent_24h\": 29646, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797000379.5742846, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 3, \"skipped\": 3, \"validation_wait\": 3}, \"respond\": {\"running\": 1}}}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797000439.477278"
       },
       {
         "key": "task:1772",
@@ -54166,10 +54142,6 @@
         "value": "{\"recovery_checked_at\": 1797000442.052661}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797000442.0789306"
-      },
-      {
         "key": "followup:task:57",
         "value": "{\"status\": \"needs_human\", \"task\": 57, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
@@ -54194,12 +54166,28 @@
         "value": "{\"recovery_checked_at\": 1797000442.9328532}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797000443.1110716, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1797494317}]}"
-      },
-      {
         "key": "followup:task:61",
         "value": "{\"status\": \"needs_human\", \"task\": 61, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797000443.4882846, \"disk_free_bytes\": 86895599616, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14984429568, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797000448.824702, \"state\": \"active\", \"pending_candidates\": 492, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 89, \"adk\": 0, \"langfuse\": 0, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 3, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 492}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 112.33646392822266, \"judge_tokens_spent_24h\": 29646, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797000448.8261578, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 3, \"skipped\": 3, \"validation_wait\": 3}, \"respond\": {\"running\": 1}}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797000454.4786494"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797000457.0793204"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54207,11 +54195,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797000443.2793498"
+        "value": "1797000458.3188515"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797000443.4882846, \"disk_free_bytes\": 86895599616, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14984429568, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797000458.6488156, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797000458.6503227, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2344:1:generation",
+        "value": "{\"task\": 2344, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797000458.6531332, \"seconds\": 122.173, \"tokens\": {\"totalTokens\": 721009, \"inputTokens\": 717659, \"cachedInputTokens\": 637184, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3350, \"reasoningOutputTokens\": 1503}, \"first_event_ms\": 1797000346948, \"last_event_ms\": 1797000458648, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2344",
+        "value": "{\"status\": \"needs_human\", \"task\": 2344, \"repo\": \"openclaw/openclaw\", \"number\": 218427, \"reason\": \"VALIDATION_ENVIRONMENT: ClawSweeper requests production-path proof of the Feishu binding approval and failed-notice replay. This checkout has no live Feishu tenant or existing harness covering that flow. The current callback test mocks Feishu sends, and the SDK loopback test does not exercise binding, so neither establishes the requested proof.\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"evidence_bundle\": \"2344-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2344",
+        "value": "{\"started\": 1797000259.5384622, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2344/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"remote_base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base_update\": {\"original_head\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"base\": \"0655135f4ca58c5c1cd9b619c7d25f036a366338\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797000341.3059647, \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"last_execution_phase\": \"generation\", \"finished\": 1797000459.4505687}"
       }
     ],
     "calls": [
