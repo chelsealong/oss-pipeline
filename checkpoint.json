@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797089148.0742967,
+  "saved_at": 1797089194.3557453,
   "tables": {
     "tasks": [
       {
@@ -30638,10 +30638,10 @@
         "repo": "llama-index",
         "number": 24883,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797089091.1705961,
-        "updated": 1797089098.2426267,
-        "result": "",
+        "updated": 1797089193.985239,
+        "result": "The reported bug is still present in this checkout, but open PRs #24360 and #23523 already change update_tool_calls to merge every delta by index. PR #24360 also tests interleaved chunks. The fix is taken.",
         "attempts": 1
       }
     ],
@@ -54495,24 +54495,12 @@
         "value": "[{\"at\": 1797031027.8935971, \"task\": 2348, \"phase\": \"screening-a36dfe43609e54ff6900\"}, {\"at\": 1797035493.9238963, \"task\": 2349, \"phase\": \"screening-725a8186ccff75f6505f\"}, {\"at\": 1797036657.9451118, \"task\": 2350, \"phase\": \"screening-efd28db404b04f822fb5\"}, {\"at\": 1797038501.2788534, \"task\": 2351, \"phase\": \"screening-2f1288a5eec1821a9d3a\"}, {\"at\": 1797052892.8518639, \"task\": 2352, \"phase\": \"screening-6e0514e632624d96f703\"}, {\"at\": 1797053377.8588495, \"task\": 2354, \"phase\": \"screening-f6801a68920f71e9060d\"}, {\"at\": 1797054057.034811, \"task\": 2355, \"phase\": \"screening-ec023d4a1cbf2bd6ed46\"}, {\"at\": 1797089104.3482916, \"task\": 2357, \"phase\": \"screening-f78973bda463e1e12539\"}]"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797089117.7050488, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797089117.7072856, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2357:1:screening-f78973bda463e1e12539",
         "value": "{\"task\": 2357, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"screening-f78973bda463e1e12539\", \"at\": 1797089117.7089171, \"seconds\": 13.362, \"tokens\": {\"totalTokens\": 19961, \"inputTokens\": 19909, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 52, \"reasoningOutputTokens\": 26}, \"first_event_ms\": 1797089114795, \"last_event_ms\": 1797089117705, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
       {
         "key": "candidate_capacity:adk",
         "value": "{\"at\": 1797089134.2928257, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797089134.4368427"
       },
       {
         "key": "candidate_capacity:langfuse",
@@ -54551,10 +54539,6 @@
         "value": "{\"date\": \"2026-12-12\", \"used\": {\"llama-index\": 6}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2357\": {\"remaining\": 1, \"until\": 1797096338.6930087}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797089104.3482916, \"group\": \"screening\", \"task\": 2357, \"phase\": \"screening-f78973bda463e1e12539\"}, {\"at\": 1797089138.6930087, \"group\": \"new_fix\", \"task\": 2357, \"phase\": \"generation\"}]"
       },
@@ -54575,12 +54559,16 @@
         "value": "{\"at\": 1797089143.3701212, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 5, \"running\": 1, \"skipped\": 4}, \"respond\": {\"skipped\": 1}}}"
       },
       {
+        "key": "worker_heartbeat",
+        "value": "1797089179.4422655"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797089145.080827"
+        "value": "1797089190.081957"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797089146.0822334"
+        "value": "1797089191.344289"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54588,11 +54576,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797089146.5858486"
+        "value": "1797089191.5211134"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797089193.6316257, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797089193.6340709, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2357:1:generation",
+        "value": "{\"task\": 2357, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797089193.63873, \"seconds\": 54.948, \"tokens\": {\"totalTokens\": 181558, \"inputTokens\": 180221, \"cachedInputTokens\": 141312, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1337, \"reasoningOutputTokens\": 260}, \"first_event_ms\": 1797089153537, \"last_event_ms\": 1797089193631, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2357",
-        "value": "{\"started\": 1797089098.2426708, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2357/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"phase_started\": 1797089148.0542407, \"screening_requests\": {\"f78973bda463e1e12539\": 1797089117.710348}, \"generation_started\": 1797089138.6927943, \"dispatch_paid_date\": \"2026-12-12\"}"
+        "value": "{\"started\": 1797089098.2426708, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2357/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"phase_started\": 1797089148.0542407, \"screening_requests\": {\"f78973bda463e1e12539\": 1797089117.710348}, \"generation_started\": 1797089138.6927943, \"dispatch_paid_date\": \"2026-12-12\", \"last_execution_phase\": \"generation\", \"finished\": 1797089193.641586}"
       }
     ],
     "calls": [
