@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797035242.165741,
+  "saved_at": 1797035284.9551857,
   "tables": {
     "tasks": [
       {
@@ -30521,10 +30521,10 @@
         "repo": "adk",
         "number": 8618,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1797031016.7939851,
-        "updated": 1797031021.1720283,
-        "result": "",
+        "updated": 1797035284.9353259,
+        "result": "The fix is complete, but the required tox matrix failed on Python 3.11–3.14. Each lane failed the same five workflow rehydration tests; those failures also reproduce with the original source. CONTRIBUTING.md requires the full multi-version suite before a PR, and its checklist calls for passing existing unit tests. The gate remains red. Full evidence: $OSS_TASK_CACHE/8618-evidence.txt.",
         "attempts": 1
       }
     ],
@@ -54058,10 +54058,6 @@
         "value": "[{\"at\": 1797031027.8935971, \"task\": 2348, \"phase\": \"screening-a36dfe43609e54ff6900\"}]"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797031041.7166076, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2348:1:screening-a36dfe43609e54ff6900",
         "value": "{\"task\": 2348, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-a36dfe43609e54ff6900\", \"at\": 1797031041.7181094, \"seconds\": 13.826, \"tokens\": {\"totalTokens\": 19633, \"inputTokens\": 19585, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 48, \"reasoningOutputTokens\": 22}, \"first_event_ms\": 1797031038942, \"last_event_ms\": 1797031041714, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
@@ -54082,16 +54078,8 @@
         "value": "{\"date\": \"2026-12-11\", \"used\": {\"spec-kit\": 1, \"langfuse\": 4, \"adk\": 3, \"openclaw\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2348\": {\"remaining\": 1, \"until\": 1797038261.911183}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797013563.9879699, \"group\": \"new_fix\", \"task\": 2346, \"phase\": \"generation\"}, {\"at\": 1797018936.801067, \"group\": \"maintenance\", \"task\": 2347, \"phase\": \"generation\"}, {\"at\": 1797028251.2000873, \"group\": \"new_fix\", \"task\": 2295, \"phase\": \"generation\"}, {\"at\": 1797031027.8935971, \"group\": \"screening\", \"task\": 2348, \"phase\": \"screening-a36dfe43609e54ff6900\"}, {\"at\": 1797031061.911183, \"group\": \"new_fix\", \"task\": 2348, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2348",
-        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\"}"
       },
       {
         "key": "publication_check:hermes",
@@ -54318,28 +54306,24 @@
         "value": "{\"started\": 1796998962.468417, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1796998967.4507108, \"recovery_checked_at\": 1797035042.390368}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797035180.9543374, \"state\": \"active\", \"pending_candidates\": 578, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 91, \"adk\": 0, \"langfuse\": 1, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 86, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 578}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 4119.031319856644, \"judge_tokens_spent_24h\": 71299, \"screening_calls_5h\": 1, \"screening_calls_24h\": 1, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8620\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8620\", \"title\": \"Document who may approve tool confirmations, and whether approver identity is in scope\", \"first_seen\": 1797033397.7055504, \"last_checked\": 1797034247.892861, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797035180.9558387, \"tasks\": {\"fix\": {\"blocked\": 2, \"capacity_wait\": 2, \"done\": 3, \"running\": 1, \"skipped\": 3, \"validation_wait\": 3}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1797035191.2120705"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797035234.5918708, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1797494317}]}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797035242.146374, \"disk_free_bytes\": 72105349120, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15250595840, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797035237.4709857"
+        "key": "admission_health",
+        "value": "{\"at\": 1797035247.058002, \"state\": \"active\", \"pending_candidates\": 578, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 91, \"adk\": 0, \"langfuse\": 1, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 86, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 578}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 4185.135509490967, \"judge_tokens_spent_24h\": 71299, \"screening_calls_5h\": 1, \"screening_calls_24h\": 1, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8602\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8602\", \"title\": \"FirestoreMemoryService silently drops memories in non-Latin scripts (keywords use [A-Za-z]+)\", \"first_seen\": 1796933993.2697213, \"last_checked\": 1796953661.5676005, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8595\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8595\", \"title\": \"Support Anthropic async tools (wait_20261101 + tool_result status) in AnthropicLlm\", \"first_seen\": 1796904443.4511344, \"last_checked\": 1796953664.0938437, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8620\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8620\", \"title\": \"Document who may approve tool confirmations, and whether approver identity is in scope\", \"first_seen\": 1797033397.7055504, \"last_checked\": 1797034247.892861, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797035238.4682927"
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797035247.0598402, \"tasks\": {\"fix\": {\"blocked\": 2, \"capacity_wait\": 2, \"done\": 3, \"running\": 1, \"skipped\": 3, \"validation_wait\": 3}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797035270.7515085"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54347,15 +54331,35 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797035239.920337"
+        "value": "1797035280.0438433"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797035240.748236"
+        "key": "watch_heartbeat",
+        "value": "1797035282.4944189"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797035242.146374, \"disk_free_bytes\": 72105349120, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15250595840, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
+        "key": "detector_heartbeat",
+        "value": "1797035283.469423"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797035284.597319, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1797494317}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797035284.6007006, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2348:1:generation",
+        "value": "{\"task\": 2348, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797035284.6189973, \"seconds\": 4222.71, \"tokens\": {\"totalTokens\": 13716972, \"inputTokens\": 13697745, \"cachedInputTokens\": 13576320, \"cacheWriteInputTokens\": 0, \"outputTokens\": 19227, \"reasoningOutputTokens\": 4436}, \"first_event_ms\": 1797031076250, \"last_event_ms\": 1797035284599, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2348",
+        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724}"
       }
     ],
     "calls": [
