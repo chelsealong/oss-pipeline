@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797053989.0044782,
+  "saved_at": 1797054045.0456614,
   "tables": {
     "tasks": [
       {
@@ -30586,10 +30586,10 @@
         "repo": "llama-index",
         "number": 24861,
         "note": "",
-        "status": "running",
+        "status": "human_wait",
         "created": 1797053043.8980007,
-        "updated": 1797053719.0301936,
-        "result": "",
+        "updated": 1797054045.0320835,
+        "result": "HUMAN_REVIEW_REQUIRED: CONTRIBUTING.md states, “we require human oversight for every contribution.” No named human has reviewed this exact patch. The tested draft remains in the checkout.",
         "attempts": 1
       },
       {
@@ -30604,6 +30604,19 @@
         "updated": 1797053715.8200235,
         "result": "HUMAN_REVIEW_REQUIRED: CONTRIBUTING.md, “How to Use AI when Contributing,” states “we require human oversight for every contribution.” The tested patch is preserved in the checkout, but no human has reviewed this exact patch.",
         "attempts": 1
+      },
+      {
+        "id": 2355,
+        "identity": "fix:llama-index:24864:",
+        "kind": "fix",
+        "repo": "llama-index",
+        "number": 24864,
+        "note": "",
+        "status": "queued",
+        "created": 1797054010.905756,
+        "updated": 1797054010.905756,
+        "result": "",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -54380,10 +54393,6 @@
         "value": "{\"started\": 1796998962.468417, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1796998967.4507108, \"recovery_checked_at\": 1797053453.323166}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797053713.113341, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2354:1:generation",
         "value": "{\"task\": 2354, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797053713.1209834, \"seconds\": 304.733, \"tokens\": {\"totalTokens\": 1619156, \"inputTokens\": 1610303, \"cachedInputTokens\": 1546112, \"cacheWriteInputTokens\": 0, \"outputTokens\": 8853, \"reasoningOutputTokens\": 2462}, \"first_event_ms\": 1797053418351, \"last_event_ms\": 1797053713111, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -54412,16 +54421,8 @@
         "value": "{\"date\": \"2026-12-12\", \"used\": {\"llama-index\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2353\": {\"remaining\": 1, \"until\": 1797060946.0422366}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797036657.9451118, \"group\": \"screening\", \"task\": 2350, \"phase\": \"screening-efd28db404b04f822fb5\"}, {\"at\": 1797038501.2788534, \"group\": \"screening\", \"task\": 2351, \"phase\": \"screening-2f1288a5eec1821a9d3a\"}, {\"at\": 1797052892.8518639, \"group\": \"screening\", \"task\": 2352, \"phase\": \"screening-6e0514e632624d96f703\"}, {\"at\": 1797052924.4391394, \"group\": \"new_fix\", \"task\": 2352, \"phase\": \"generation\"}, {\"at\": 1797053377.8588495, \"group\": \"screening\", \"task\": 2354, \"phase\": \"screening-f6801a68920f71e9060d\"}, {\"at\": 1797053408.3893673, \"group\": \"new_fix\", \"task\": 2354, \"phase\": \"generation\"}, {\"at\": 1797053746.0422366, \"group\": \"new_fix\", \"task\": 2353, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2353",
-        "value": "{\"started\": 1797053719.0302417, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2353/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"generation_started\": 1797053746.0420682, \"dispatch_paid_date\": \"2026-12-12\", \"phase_started\": 1797053750.7084682}"
       },
       {
         "key": "publication_check:hermes",
@@ -54440,48 +54441,88 @@
         "value": "{\"at\": 1797053922.5047522, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797053988.9911785, \"disk_free_bytes\": 86190751744, \"memory_bytes\": {\"MemTotal\": 16464265216, \"MemAvailable\": 15021801472, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1797053928.4840505, \"state\": \"active\", \"pending_candidates\": 660, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 94, \"adk\": 0, \"langfuse\": 3, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 163, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 660}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 7, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 182.43371105194092, \"judge_tokens_spent_24h\": 68079, \"screening_calls_5h\": 4, \"screening_calls_24h\": 6, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 2, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+        "value": "{\"at\": 1797053995.0262508, \"state\": \"active\", \"pending_candidates\": 660, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 94, \"adk\": 0, \"langfuse\": 3, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 163, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 660}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 7, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 248.97609543800354, \"judge_tokens_spent_24h\": 68079, \"screening_calls_5h\": 4, \"screening_calls_24h\": 6, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 2, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1797053928.4850729, \"tasks\": {\"fix\": {\"blocked\": 3, \"capacity_wait\": 2, \"done\": 3, \"human_wait\": 2, \"running\": 1, \"skipped\": 6, \"validation_wait\": 2}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
+        "value": "{\"at\": 1797053995.0270214, \"tasks\": {\"fix\": {\"blocked\": 3, \"capacity_wait\": 2, \"done\": 3, \"human_wait\": 2, \"running\": 1, \"skipped\": 6, \"validation_wait\": 2}, \"respond\": {\"skipped\": 1, \"validation_wait\": 2}}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797054030.6364207"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797054034.2589247"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797053969.449193, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054034.792875, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797053970.0759342, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1797054035.3966403, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797053970.7326798, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054036.1754315, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797053971.8307025, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054036.7828534, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797053972.4814827, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054037.7072804, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797053972.994383, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1797054038.3522441, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797053973.6617448, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054038.97474, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797053974.1699119, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797054039.638062, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797053974.9089231, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1797054040.4718444, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797054042.5880847, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797054042.5900087, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2353:1:generation",
+        "value": "{\"task\": 2353, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797054042.5958993, \"seconds\": 296.555, \"tokens\": {\"totalTokens\": 2000475, \"inputTokens\": 1989320, \"cachedInputTokens\": 1918976, \"cacheWriteInputTokens\": 0, \"outputTokens\": 11155, \"reasoningOutputTokens\": 3577}, \"first_event_ms\": 1797053756217, \"last_event_ms\": 1797054042588, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797054042.8069475"
+      },
+      {
+        "key": "followup:task:2353",
+        "value": "{\"status\": \"needs_human\", \"task\": 2353, \"repo\": \"llama-index\", \"number\": 24861, \"reason\": \"HUMAN_REVIEW_REQUIRED: CONTRIBUTING.md states, \\u201cwe require human oversight for every contribution.\\u201d No named human has reviewed this exact patch. The tested draft remains in the checkout.\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"patch_digest\": \"d76d8fc5aa9ed33281c341f4e4af2fb9ba5ec675e22c49ebc6d1f4fe0815eded\", \"evidence_bundle\": \"2353-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2353",
+        "value": "{\"started\": 1797053719.0302417, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2353/attempt-1\", \"attempt\": 1, \"phase\": \"human_wait\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"generation_started\": 1797053746.0420682, \"dispatch_paid_date\": \"2026-12-12\", \"phase_started\": 1797053750.7084682, \"patch_digest\": \"d76d8fc5aa9ed33281c341f4e4af2fb9ba5ec675e22c49ebc6d1f4fe0815eded\", \"last_execution_phase\": \"generation\", \"finished\": 1797054043.806113}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54489,27 +54530,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797053984.0564713"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797053984.932353"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797053985.632898"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1797053987.8054838"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797053988.6378934, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797053988.9911785, \"disk_free_bytes\": 86190751744, \"memory_bytes\": {\"MemTotal\": 16464265216, \"MemAvailable\": 15021801472, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "1797054044.2568095"
       }
     ],
     "calls": [
