@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797035346.6611044,
+  "saved_at": 1797035351.4611533,
   "tables": {
     "tasks": [
       {
@@ -54022,10 +54022,6 @@
         "value": "{\"started\": 1797018861.1418974, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2347/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"eb81c7140a2090b75167c7055cf1c3510e60b7ad\", \"remote_base\": \"eb81c7140a2090b75167c7055cf1c3510e60b7ad\", \"base_update\": {\"original_head\": \"eb81c7140a2090b75167c7055cf1c3510e60b7ad\", \"base\": \"eb81c7140a2090b75167c7055cf1c3510e60b7ad\", \"merged\": false, \"mergeable\": null, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797018941.0756974, \"last_execution_phase\": \"generation\", \"finished\": 1797019000.6761408}"
       },
       {
-        "key": "runner_restarts",
-        "value": "[]"
-      },
-      {
         "key": "followup:google/adk-python#8614",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8614\", \"events\": [{\"id\": \"IC_kwDOOSaYQ88AAAABxyIg8A@2026-12-11T21:43:40Z\", \"author\": \"LucaFrancoAtlas\", \"when\": \"2026-12-11T21:43:40Z\", \"kind\": \"comment\", \"assoc\": \"NONE\", \"body\": \"Thanks @chelsealong for offering to help, much appreciated!\\n\\nI already have a focused fix with a regression test ready: in `_confirmation.py`, a confirmation is treated as closed when it (or its original call) has an `INVOCATION_ABORTED` response, regardless of order. The late approval is dropped with a warning, so the cancelled tool does not run, and the sealed call keeps a single response (the abort error). Task-cancel without `abort_signal` is unchanged.\\n\\nThe new test fails on `main` (978e460) and passes with the fix; the related suites (runners, llm_flows, tool confirmation) pass with 1584 tests.\\n\\nMaintainers, may I open the PR for this? If you would prefer chelsealong to take it, I am happy to share the patch and test.\"}], \"reason\": \"Issue coordination requires a human response; no message sent.\"}"
       },
@@ -54364,6 +54360,10 @@
       {
         "key": "worker_heartbeat",
         "value": "1797035330.4982212"
+      },
+      {
+        "key": "runner_restarts",
+        "value": "[]"
       }
     ],
     "calls": [
