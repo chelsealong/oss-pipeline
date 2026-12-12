@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797089072.2436926,
+  "saved_at": 1797089098.266816,
   "tables": {
     "tasks": [
       {
@@ -30630,6 +30630,19 @@
         "updated": 1797054721.3728814,
         "result": "HUMAN_REVIEW_REQUIRED: CONTRIBUTING.md, “How to Use AI when Contributing” → “Accountability,” says “we require human oversight for every contribution.” The tested patch is preserved in the checkout for human review; no human attestation was provided.",
         "attempts": 1
+      },
+      {
+        "id": 2357,
+        "identity": "fix:llama-index:24883:",
+        "kind": "fix",
+        "repo": "llama-index",
+        "number": 24883,
+        "note": "",
+        "status": "running",
+        "created": 1797089091.1705961,
+        "updated": 1797089098.2426267,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -54262,10 +54275,6 @@
         "value": "{\"started\": 1797054051.3793907, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2355/attempt-1\", \"attempt\": 1, \"phase\": \"human_wait\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"phase_started\": 1797054094.8377538, \"screening_requests\": {\"ec023d4a1cbf2bd6ed46\": 1797054070.709428}, \"generation_started\": 1797054090.5016663, \"dispatch_paid_date\": \"2026-12-12\", \"patch_digest\": \"f8ae10c67b9fcadc138e87fd463194503104423c1eb4302c831803481dee0d74\", \"last_execution_phase\": \"generation\", \"finished\": 1797054416.3943348}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797018861.141675, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797054420.2572584, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796950442.8861573, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797036652.0353792, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "fix_sessions",
         "value": "[{\"repo\": \"llama-index\", \"task\": 2352, \"at\": 1797052924.4389906}, {\"repo\": \"llama-index\", \"task\": 2354, \"at\": 1797053408.3892264}, {\"repo\": \"llama-index\", \"task\": 2353, \"at\": 1797053746.042067}, {\"repo\": \"llama-index\", \"task\": 2355, \"at\": 1797054090.501665}, {\"repo\": \"llama-index\", \"task\": 2356, \"at\": 1797054445.8145223}]"
       },
@@ -54502,26 +54511,6 @@
         "value": "{\"at\": 1797089006.4001408, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797089011.106741, \"state\": \"stalled\", \"pending_candidates\": 763, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 97, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 261, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 763}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 34565.27865457535, \"judge_tokens_spent_24h\": 40391, \"screening_calls_5h\": 0, \"screening_calls_24h\": 7, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1, \"human_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797089011.1083255, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 5, \"skipped\": 4}, \"respond\": {\"skipped\": 1, \"validation_wait\": 1}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797089029.0329452, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797089059.3803709"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797089063.9324188"
-      },
-      {
         "key": "candidate_capacity:adk",
         "value": "{\"at\": 1797089064.6261022, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -54554,12 +54543,36 @@
         "value": "{\"at\": 1797089069.5197763, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797089070.0789442"
-      },
-      {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1797089070.2113523, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797089072.2233608, \"disk_free_bytes\": 85020884992, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15452782592, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797089077.2158773, \"state\": \"stalled\", \"pending_candidates\": 763, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 97, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 261, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 763}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 34631.389058589935, \"judge_tokens_spent_24h\": 40391, \"screening_calls_5h\": 0, \"screening_calls_24h\": 7, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797089077.217536, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 5, \"skipped\": 4}, \"respond\": {\"skipped\": 1}}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797089089.3835385"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797089089.4046226, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797089095.0795703"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797089096.1888993"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54567,11 +54580,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797089071.1943226"
+        "value": "1797089096.2764359"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797089072.2233608, \"disk_free_bytes\": 85020884992, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15452782592, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797018861.141675, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797089098.2424588, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796950442.8861573, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797036652.0353792, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2357",
+        "value": "{\"started\": 1797089098.2426708, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
