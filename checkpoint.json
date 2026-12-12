@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797115030.801772,
+  "saved_at": 1797115060.4113224,
   "tables": {
     "tasks": [
       {
@@ -30664,10 +30664,10 @@
         "repo": "adk",
         "number": 8643,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1797111752.8483324,
-        "updated": 1797111755.4087088,
-        "result": "",
+        "updated": 1797115060.393446,
+        "result": "The fix is complete, but CONTRIBUTING.md:272-278 requires the full tox matrix before a PR. Python 3.11–3.14 each failed the same five workflow rehydration tests. Those failures reproduced with only my source edit removed, but the required gate remains red. Base: 1ae8dd33ed91f2d3d3cd4cafbea8f98f16ff357e. Patch SHA-256: 7c702e118473c2a3f6d2ead56c05739e896919ce55cbf5ccd224344bbe7e523a. Full evidence: $OSS_TASK_CACHE/8643-evidence.txt.",
         "attempts": 1
       }
     ],
@@ -54345,10 +54345,6 @@
         "value": "{\"at\": 1797105440.5931382, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2358/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2358/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13/pip'\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797110839.1941836, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -54541,16 +54537,8 @@
         "value": "{\"date\": \"2026-12-12\", \"used\": {\"llama-index\": 6, \"adk\": 2}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2359\": {\"remaining\": 1, \"until\": 1797118980.5575633}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797102129.356139, \"group\": \"new_fix\", \"task\": 2358, \"phase\": \"generation\"}, {\"at\": 1797111780.5575633, \"group\": \"new_fix\", \"task\": 2359, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2359",
-        "value": "{\"started\": 1797111755.408736, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2359/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"1ae8dd33ed91f2d3d3cd4cafbea8f98f16ff357e\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8643#issuecomment-7660475830\", \"generation_started\": 1797111780.557375, \"dispatch_paid_date\": \"2026-12-12\", \"phase_started\": 1797111786.4756103}"
       },
       {
         "key": "coordination:google/adk-python#8641",
@@ -54649,12 +54637,28 @@
         "value": "1797112190.024821"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797115014.0772483, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1797656651}]}"
+        "key": "worker_heartbeat",
+        "value": "1797115052.9942656"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797115022.9915142"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797115060.3025339, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797115060.3043635, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2359:1:generation",
+        "value": "{\"task\": 2359, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797115060.3193815, \"seconds\": 3279.763, \"tokens\": {\"totalTokens\": 18054140, \"inputTokens\": 18029510, \"cachedInputTokens\": 17904384, \"cacheWriteInputTokens\": 0, \"outputTokens\": 24630, \"reasoningOutputTokens\": 6346}, \"first_event_ms\": 1797111790903, \"last_event_ms\": 1797115060303, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2359",
+        "value": "{\"started\": 1797111755.408736, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2359/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"1ae8dd33ed91f2d3d3cd4cafbea8f98f16ff357e\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8643#issuecomment-7660475830\", \"generation_started\": 1797111780.557375, \"dispatch_paid_date\": \"2026-12-12\", \"phase_started\": 1797111786.4756103, \"patch_digest\": \"61f1b6059e3ce1c44f03e50bee54ebb50e6085b39c6037d4395e4b0a55b4a8e0\", \"last_execution_phase\": \"generation\", \"finished\": 1797115060.3523264}"
       }
     ],
     "calls": [
