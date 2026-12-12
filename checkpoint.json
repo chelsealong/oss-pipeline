@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797089143.3249288,
+  "saved_at": 1797089148.0742967,
   "tables": {
     "tasks": [
       {
@@ -54487,14 +54487,6 @@
         "value": "{\"at\": 1797089006.4001408, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797089077.2158773, \"state\": \"stalled\", \"pending_candidates\": 763, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 97, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 261, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 763}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 34631.389058589935, \"judge_tokens_spent_24h\": 40391, \"screening_calls_5h\": 0, \"screening_calls_24h\": 7, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797089077.217536, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 5, \"skipped\": 4}, \"respond\": {\"skipped\": 1}}}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797018861.141675, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797089098.2424588, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1796950442.8861573, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797036652.0353792, \"autogpt\": 1796398869.404986}}"
       },
@@ -54513,10 +54505,6 @@
       {
         "key": "usage:2357:1:screening-f78973bda463e1e12539",
         "value": "{\"task\": 2357, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"screening-f78973bda463e1e12539\", \"at\": 1797089117.7089171, \"seconds\": 13.362, \"tokens\": {\"totalTokens\": 19961, \"inputTokens\": 19909, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 52, \"reasoningOutputTokens\": 26}, \"first_event_ms\": 1797089114795, \"last_event_ms\": 1797089117705, \"model\": null, \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797089133.70662"
       },
       {
         "key": "candidate_capacity:adk",
@@ -54555,10 +54543,6 @@
         "value": "{\"at\": 1797089138.4494677, \"disk_free_bytes\": 84098191360, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15249920000, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "task:2357",
-        "value": "{\"started\": 1797089098.2426708, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2357/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"phase_started\": 1797089110.256608, \"screening_requests\": {\"f78973bda463e1e12539\": 1797089117.710348}, \"generation_started\": 1797089138.6927943, \"dispatch_paid_date\": \"2026-12-12\"}"
-      },
-      {
         "key": "fix_sessions",
         "value": "[{\"repo\": \"llama-index\", \"task\": 2357, \"at\": 1797089138.692793}]"
       },
@@ -54583,8 +54567,20 @@
         "value": "{\"at\": 1797089139.6292958, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1797089143.3686886, \"state\": \"active\", \"pending_candidates\": 763, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 97, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 261, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 763}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 2, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 4.663518190383911, \"judge_tokens_spent_24h\": 40391, \"screening_calls_5h\": 1, \"screening_calls_24h\": 8, \"task_start_limits_reached\": {\"llama-index\": {\"used\": 6, \"limit\": 6}}, \"recent_wait_tasks_24h\": {\"human_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797089143.3701212, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 5, \"running\": 1, \"skipped\": 4}, \"respond\": {\"skipped\": 1}}}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797089140.0807133"
+        "value": "1797089145.080827"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797089146.0822334"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -54592,7 +54588,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797089141.4720178"
+        "value": "1797089146.5858486"
+      },
+      {
+        "key": "task:2357",
+        "value": "{\"started\": 1797089098.2426708, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2357/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"abf5e30743f8c2c46fce69c9a935091e10423fb9\", \"phase_started\": 1797089148.0542407, \"screening_requests\": {\"f78973bda463e1e12539\": 1797089117.710348}, \"generation_started\": 1797089138.6927943, \"dispatch_paid_date\": \"2026-12-12\"}"
       }
     ],
     "calls": [
