@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797144428.115916,
+  "saved_at": 1797144463.531494,
   "tables": {
     "tasks": [
       {
@@ -30807,10 +30807,10 @@
         "repo": "adk",
         "number": 8650,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797144327.1453257,
-        "updated": 1797144329.516639,
-        "result": "",
+        "updated": 1797144463.2450566,
+        "result": "The reported bug is not present at base ca937f769cd52d42bbdb5ee87c51d3014f79171b. SqliteSessionService holds _schema_lock for the full use of its shared in-memory connection. In the reported concurrent append scenario, the second operation waited; both appends succeeded, and each session retained its event and state. No source change is warranted.",
         "attempts": 1
       }
     ],
@@ -54828,10 +54828,6 @@
         "value": "{\"at\": 1797143773.4084475, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797143879.3061287, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2369:1:generation",
         "value": "{\"task\": 2369, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797143879.3262017, \"seconds\": 3732.519, \"tokens\": {\"totalTokens\": 17120278, \"inputTokens\": 17096377, \"cachedInputTokens\": 16989440, \"cacheWriteInputTokens\": 0, \"outputTokens\": 23901, \"reasoningOutputTokens\": 7134}, \"first_event_ms\": 1797140156926, \"last_event_ms\": 1797143879304, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -54932,32 +54928,8 @@
         "value": "{\"date\": \"2026-12-13\", \"used\": {\"llama-index\": 2, \"openclaw\": 2, \"adk\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2370\": {\"remaining\": 1, \"until\": 1797151556.9392524}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797127436.4901469, \"group\": \"screening\", \"task\": 2362, \"phase\": \"screening-b99a26d4dc56a2007f2f\"}, {\"at\": 1797127518.57097, \"group\": \"new_fix\", \"task\": 2362, \"phase\": \"generation\"}, {\"at\": 1797128524.0624585, \"group\": \"new_fix\", \"task\": 2363, \"phase\": \"generation\"}, {\"at\": 1797129310.4949815, \"group\": \"new_fix\", \"task\": 2363, \"phase\": \"review\"}, {\"at\": 1797130489.3190043, \"group\": \"screening\", \"task\": 2364, \"phase\": \"screening-4e01ec3ec98b96290051\"}, {\"at\": 1797130502.3643894, \"group\": \"screening\", \"task\": 2364, \"phase\": \"screening-a2e85d385e1da59d0e03\"}, {\"at\": 1797130989.238299, \"group\": \"maintenance\", \"task\": 2365, \"phase\": \"generation\"}, {\"at\": 1797131208.7193708, \"group\": \"screening\", \"task\": 2366, \"phase\": \"screening-6616049c6db6ef9c8b77\"}, {\"at\": 1797131296.594458, \"group\": \"maintenance\", \"task\": 2366, \"phase\": \"generation\"}, {\"at\": 1797131380.032931, \"group\": \"maintenance\", \"task\": 2366, \"phase\": \"reply-review\"}, {\"at\": 1797131456.213054, \"group\": \"repair\", \"task\": 2366, \"phase\": \"description-remediation\"}, {\"at\": 1797131495.8827918, \"group\": \"maintenance\", \"task\": 2366, \"phase\": \"reply-rereview\"}, {\"at\": 1797131928.4935973, \"group\": \"screening\", \"task\": 2367, \"phase\": \"screening-24ec072c188c791a6f8a\"}, {\"at\": 1797136448.4486403, \"group\": \"new_fix\", \"task\": 2368, \"phase\": \"generation\"}, {\"at\": 1797139917.298399, \"group\": \"screening\", \"task\": 2367, \"phase\": \"screening-c526dced72827343705b\"}, {\"at\": 1797140146.8086927, \"group\": \"new_fix\", \"task\": 2369, \"phase\": \"generation\"}, {\"at\": 1797144356.9392524, \"group\": \"new_fix\", \"task\": 2370, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2370",
-        "value": "{\"started\": 1797144329.516676, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2370/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"ca937f769cd52d42bbdb5ee87c51d3014f79171b\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8650#issuecomment-7667669712\", \"generation_started\": 1797144356.9390783, \"dispatch_paid_date\": \"2026-12-13\", \"phase_started\": 1797144362.5718246}"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1797144367.1165695, \"state\": \"active\", \"pending_candidates\": 555, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 105, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 45, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 555}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 10.168051719665527, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 8, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797144367.1176531, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"running\": 1, \"skipped\": 8}, \"respond\": {\"done\": 1, \"skipped\": 1, \"triage_wait\": 1, \"validation_wait\": 1}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797144381.1006424, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797144381.9113178, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
@@ -54988,12 +54960,56 @@
         "value": "{\"at\": 1797144388.0637841, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797144428.075629, \"disk_free_bytes\": 84306259968, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15307362304, \"SwapTotal\": 3221221376, \"SwapFree\": 3221151744}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797144432.880898, \"state\": \"active\", \"pending_candidates\": 556, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 105, \"adk\": 0, \"langfuse\": 5, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 46, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 556}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 75.93222689628601, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 8, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797144432.882039, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"running\": 1, \"skipped\": 8}, \"respond\": {\"done\": 1, \"skipped\": 1, \"triage_wait\": 1, \"validation_wait\": 1}}}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1797144422.134513"
+        "value": "1797144452.137676"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797144423.2141964"
+        "value": "1797144461.4567776"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797144461.7230284"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797144462.2924895, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797144463.0999978, \"windows\": [{\"name\": \"primary\", \"used_percent\": 8, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797144463.1017191, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2370:1:generation",
+        "value": "{\"task\": 2370, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797144463.1067133, \"seconds\": 106.169, \"tokens\": {\"totalTokens\": 424456, \"inputTokens\": 421067, \"cachedInputTokens\": 363648, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3389, \"reasoningOutputTokens\": 1030}, \"first_event_ms\": 1797144371799, \"last_event_ms\": 1797144463099, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2370",
+        "value": "{\"started\": 1797144329.516676, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2370/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"ca937f769cd52d42bbdb5ee87c51d3014f79171b\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8650#issuecomment-7667669712\", \"generation_started\": 1797144356.9390783, \"dispatch_paid_date\": \"2026-12-13\", \"phase_started\": 1797144362.5718246, \"last_execution_phase\": \"generation\", \"finished\": 1797144463.1090064}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797144463.1194873, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55001,19 +55017,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797144423.2456532"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797144424.9299946, \"windows\": [{\"name\": \"primary\", \"used_percent\": 8, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1797144426.7223876"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797144428.075629, \"disk_free_bytes\": 84306259968, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15307362304, \"SwapTotal\": 3221221376, \"SwapFree\": 3221151744}, \"memory_events\": null}"
+        "value": "1797144463.2792764"
       }
     ],
     "calls": [
