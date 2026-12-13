@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797173626.7864468,
+  "saved_at": 1797173631.4605348,
   "tables": {
     "tasks": [
       {
@@ -30846,10 +30846,10 @@
         "repo": "spec-kit",
         "number": 5831,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797173546.661477,
-        "updated": 1797173549.0364995,
-        "result": "",
+        "updated": 1797173627.4605966,
+        "result": "#5831 requests a substantial new feature across function catalogs, CLI commands, bundle manifests, installation, and docs. The current checkout still lacks these features, but the issue has no maintainer comments or agreement. CONTRIBUTING.md says large CLI changes must be discussed and agreed upon by maintainers before a PR; #5303 explicitly left catalogs and bundles out of scope. No code was changed.",
         "attempts": 1
       }
     ],
@@ -55007,10 +55007,6 @@
         "value": "{\"at\": 1797173566.1637251, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 2, \"running\": 1, \"skipped\": 10}, \"respond\": {\"done\": 1, \"skipped\": 2, \"validation_wait\": 1}}}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797173572.4173868, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2373:1:screening-e363cb21fd647f6e7252",
         "value": "{\"task\": 2373, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"screening-e363cb21fd647f6e7252\", \"at\": 1797173572.4192617, \"seconds\": 16.729, \"tokens\": {\"totalTokens\": 20018, \"inputTokens\": 19993, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 25, \"reasoningOutputTokens\": 0}, \"first_event_ms\": 1797173570441, \"last_event_ms\": 1797173572414, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
@@ -55023,16 +55019,8 @@
         "value": "{\"date\": \"2026-12-13\", \"used\": {\"llama-index\": 4, \"openclaw\": 2, \"adk\": 3, \"spec-kit\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2373\": {\"remaining\": 1, \"until\": 1797180776.3474274}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797159066.00016, \"group\": \"new_fix\", \"task\": 2371, \"phase\": \"generation\"}, {\"at\": 1797159268.3972929, \"group\": \"new_fix\", \"task\": 2372, \"phase\": \"generation\"}, {\"at\": 1797173555.6910164, \"group\": \"screening\", \"task\": 2373, \"phase\": \"screening-e363cb21fd647f6e7252\"}, {\"at\": 1797173576.3474274, \"group\": \"new_fix\", \"task\": 2373, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2373",
-        "value": "{\"started\": 1797173549.0365238, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2373/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"425e9b14305d3e19547f36b9371c849c96fe6a74\", \"phase_started\": 1797173580.8502595, \"screening_requests\": {\"e363cb21fd647f6e7252\": 1797173572.4208453}, \"generation_started\": 1797173576.3472779, \"dispatch_paid_date\": \"2026-12-13\"}"
       },
       {
         "key": "candidate_capacity:adk",
@@ -55075,8 +55063,12 @@
         "value": "1797173618.8800578"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797173626.7719724, \"disk_free_bytes\": 85071306752, \"memory_bytes\": {\"MemTotal\": 16759283712, \"MemAvailable\": 15383298048, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "watch_heartbeat",
-        "value": "1797173621.979576"
+        "value": "1797173626.9972205"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55084,19 +55076,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797173622.1939728"
+        "value": "1797173627.2099888"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797173622.6063123, \"windows\": [{\"name\": \"primary\", \"used_percent\": 12, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797173627.3247075, \"windows\": [{\"name\": \"primary\", \"used_percent\": 12, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797173627.3283737, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2373:1:generation",
+        "value": "{\"task\": 2373, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797173627.3320138, \"seconds\": 50.986, \"tokens\": {\"totalTokens\": 274999, \"inputTokens\": 273230, \"cachedInputTokens\": 223744, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1769, \"reasoningOutputTokens\": 432}, \"first_event_ms\": 1797173585634, \"last_event_ms\": 1797173627324, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2373",
+        "value": "{\"started\": 1797173549.0365238, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2373/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"425e9b14305d3e19547f36b9371c849c96fe6a74\", \"phase_started\": 1797173580.8502595, \"screening_requests\": {\"e363cb21fd647f6e7252\": 1797173572.4208453}, \"generation_started\": 1797173576.3472779, \"dispatch_paid_date\": \"2026-12-13\", \"last_execution_phase\": \"generation\", \"finished\": 1797173627.3354137}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797173625.7595565"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797173626.7719724, \"disk_free_bytes\": 85071306752, \"memory_bytes\": {\"MemTotal\": 16759283712, \"MemAvailable\": 15383298048, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "1797173630.7597523"
       }
     ],
     "calls": [
