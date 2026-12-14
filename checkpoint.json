@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797287234.618893,
+  "saved_at": 1797287242.5424187,
   "tables": {
     "tasks": [
       {
@@ -31067,11 +31067,11 @@
         "repo": "openclaw",
         "number": 222695,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797286319.1178021,
-        "updated": 1797287234.5441608,
+        "updated": 1797287242.5141795,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2391,
@@ -55249,10 +55249,6 @@
         "value": "{\"date\": \"2026-12-14\", \"used\": {\"llama-index\": 1, \"openclaw\": 6, \"spec-kit\": 1}}"
       },
       {
-        "key": "usage:2390:1:screening-b1b862db10b56e3f2ee0",
-        "value": "{\"task\": 2390, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-b1b862db10b56e3f2ee0\", \"at\": 1797286331.928639, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2389:1:generation",
         "value": "{\"task\": 2389, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797286386.8883057, \"seconds\": 229.469, \"tokens\": {\"totalTokens\": 1255809, \"inputTokens\": 1247626, \"cachedInputTokens\": 1193338, \"cacheWriteInputTokens\": 0, \"outputTokens\": 8183, \"reasoningOutputTokens\": 3748}, \"first_event_ms\": 1797286167911, \"last_event_ms\": 1797286386882, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -55441,44 +55437,12 @@
         "value": "{\"at\": 1797287126.6760118, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797287170.8477602, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797287171.745746, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
         "key": "usage:2391:1:screening-1082ad7b327433115607",
         "value": "{\"task\": 2391, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-1082ad7b327433115607\", \"at\": 1797287172.043986, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2389\": {\"remaining\": 1, \"until\": 1797293753.1587336}}"
-      },
-      {
         "key": "task:2391",
         "value": "{\"started\": 1797287157.7242393, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797288072.0534887, \"folder\": \"jobs/2391/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797287172.0789921}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797287172.5668406, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797287173.490051, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797287174.3637924, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797287175.4748318, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797287176.5307126, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
@@ -55505,20 +55469,32 @@
         "value": "{\"at\": 1797287209.076859, \"tasks\": {\"fix\": {\"blocked\": 2, \"human_wait\": 1, \"running\": 1, \"skipped\": 7, \"triage_wait\": 2, \"validation_wait\": 3}, \"respond\": {}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797287219.8758655"
-      },
-      {
         "key": "codex_quota",
         "value": "{\"at\": 1797287223.8071856, \"windows\": [{\"name\": \"primary\", \"used_percent\": 24, \"resets_at\": 1797656651}]}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797287234.5440488, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797287234.8790133"
+      },
+      {
         "key": "watch_heartbeat",
-        "value": "1797287224.3096561"
+        "value": "1797287236.9846382"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797287232.6932776"
+        "value": "1797287237.6936402"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797287237.7744062, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797287238.8995178, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55526,15 +55502,39 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797287234.01247"
+        "value": "1797287238.9515686"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797287234.5440488, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797287239.6697462, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797287240.3788507, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797287241.0057945, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797287241.6516085, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797287242.4736884, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "usage:2390:1:screening-b1b862db10b56e3f2ee0",
+        "value": "{\"task\": 2390, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-b1b862db10b56e3f2ee0\", \"at\": 1797287242.500211, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2389\": {\"remaining\": 1, \"until\": 1797293753.1587336}}"
       },
       {
         "key": "task:2390",
-        "value": "{\"started\": 1797287234.5442116, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797286331.9319265}"
+        "value": "{\"started\": 1797287234.5442116, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797288142.5034688, \"folder\": \"jobs/2390/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797287242.5101295}"
       }
     ],
     "calls": [
