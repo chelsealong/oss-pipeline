@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797286325.5358841,
+  "saved_at": 1797286331.9475768,
   "tables": {
     "tasks": [
       {
@@ -31067,11 +31067,11 @@
         "repo": "openclaw",
         "number": 222695,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797286319.1178021,
-        "updated": 1797286325.5145395,
-        "result": "",
-        "attempts": 1
+        "updated": 1797286331.9330738,
+        "result": "screening budget reached; retain pending work",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -55332,10 +55332,6 @@
         "value": "{\"date\": \"2026-12-14\", \"used\": {\"llama-index\": 1, \"openclaw\": 6, \"spec-kit\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2389\": {\"remaining\": 1, \"until\": 1797293357.420305}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797272635.3277476, \"group\": \"screening\", \"task\": 2379, \"phase\": \"screening-0ac051cd424d58955d20\"}, {\"at\": 1797272711.149292, \"group\": \"new_fix\", \"task\": 2379, \"phase\": \"generation\"}, {\"at\": 1797272980.741839, \"group\": \"new_fix\", \"task\": 2381, \"phase\": \"generation\"}, {\"at\": 1797273267.0449712, \"group\": \"screening\", \"task\": 2382, \"phase\": \"screening-ae0e384282a8a2c2551d\"}, {\"at\": 1797273344.360413, \"group\": \"new_fix\", \"task\": 2382, \"phase\": \"generation\"}, {\"at\": 1797273838.497152, \"group\": \"screening\", \"task\": 2384, \"phase\": \"screening-2ad253ba07d557c2f146\"}, {\"at\": 1797275567.3363295, \"group\": \"screening\", \"task\": 2383, \"phase\": \"screening-a16471f63ac374d2e18b\"}, {\"at\": 1797275659.653599, \"group\": \"new_fix\", \"task\": 2385, \"phase\": \"generation\"}, {\"at\": 1797276646.8491013, \"group\": \"new_fix\", \"task\": 2386, \"phase\": \"generation\"}, {\"at\": 1797276920.9209895, \"group\": \"screening\", \"task\": 2387, \"phase\": \"screening-94c59b013054866f3cf8\"}, {\"at\": 1797279779.4913747, \"group\": \"new_fix\", \"task\": 2388, \"phase\": \"generation\"}, {\"at\": 1797280883.9988053, \"group\": \"new_fix\", \"task\": 2388, \"phase\": \"review\"}, {\"at\": 1797286140.4357069, \"group\": \"screening\", \"task\": 2389, \"phase\": \"screening-395bc29d8e11f647d8f8\"}, {\"at\": 1797286157.420305, \"group\": \"new_fix\", \"task\": 2389, \"phase\": \"generation\"}]"
       },
@@ -55476,12 +55472,16 @@
         "value": "1797286319.5395124"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797286325.5144181, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
+      },
+      {
         "key": "codex_quota",
-        "value": "{\"at\": 1797286321.9053006, \"windows\": [{\"name\": \"primary\", \"used_percent\": 24, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797286325.6027176, \"windows\": [{\"name\": \"primary\", \"used_percent\": 24, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797286322.6061525"
+        "value": "1797286327.6062584"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55489,19 +55489,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797286324.0221496"
+        "value": "1797286328.8762724"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797286324.1281087"
+        "value": "1797286329.1425605"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797286325.5144181, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
+        "key": "usage:2390:1:screening-b1b862db10b56e3f2ee0",
+        "value": "{\"task\": 2390, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-b1b862db10b56e3f2ee0\", \"at\": 1797286331.928639, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2389\": {\"remaining\": 1, \"until\": 1797293357.420305}}"
       },
       {
         "key": "task:2390",
-        "value": "{\"started\": 1797286325.5145638, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "{\"started\": 1797286325.5145638, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797287231.9301326, \"folder\": \"jobs/2390/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797286331.9319265}"
       }
     ],
     "calls": [
