@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797275530.7197964,
+  "saved_at": 1797275554.7100396,
   "tables": {
     "tasks": [
       {
@@ -30963,10 +30963,10 @@
         "repo": "openclaw",
         "number": 222587,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1797273116.7194343,
-        "updated": 1797273255.4384444,
-        "result": "",
+        "updated": 1797275554.4506216,
+        "result": "VALIDATION_ENVIRONMENT: The Telegram E2E skill (.agents/skills/openclaw-testing/SKILL.md) says “Telegram claims require Test Server userbot proof with Convex-leased credentials.” The prescribed doctor could not load an authenticated Convex launcher (all routes UNAVAILABLE). The completed patch is preserved for that validation.",
         "attempts": 1
       },
       {
@@ -55078,10 +55078,6 @@
         "value": "{\"date\": \"2026-12-14\", \"used\": {\"llama-index\": 1, \"openclaw\": 3}}"
       },
       {
-        "key": "task:2382",
-        "value": "{\"started\": 1797273255.438476, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2382/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"c4257dec4f0e62ec0751b2752563ad44ad898927\", \"phase_started\": 1797273348.8516352, \"screening_requests\": {\"ae0e384282a8a2c2551d\": 1797273277.9462667}, \"generation_started\": 1797273344.3602285, \"dispatch_paid_date\": \"2026-12-14\"}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797273255.4383056, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797247436.3478296, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797273830.292993, \"autogpt\": 1796398869.404986}}"
       },
@@ -55094,16 +55090,8 @@
         "value": "[{\"at\": 1797260550.206599, \"group\": \"screening\", \"task\": 2378, \"phase\": \"screening-124ee6a63f6f22aac178\"}, {\"at\": 1797260586.8368287, \"group\": \"new_fix\", \"task\": 2378, \"phase\": \"generation\"}, {\"at\": 1797272635.3277476, \"group\": \"screening\", \"task\": 2379, \"phase\": \"screening-0ac051cd424d58955d20\"}, {\"at\": 1797272711.149292, \"group\": \"new_fix\", \"task\": 2379, \"phase\": \"generation\"}, {\"at\": 1797272980.741839, \"group\": \"new_fix\", \"task\": 2381, \"phase\": \"generation\"}, {\"at\": 1797273267.0449712, \"group\": \"screening\", \"task\": 2382, \"phase\": \"screening-ae0e384282a8a2c2551d\"}, {\"at\": 1797273344.360413, \"group\": \"new_fix\", \"task\": 2382, \"phase\": \"generation\"}, {\"at\": 1797273838.497152, \"group\": \"screening\", \"task\": 2384, \"phase\": \"screening-2ad253ba07d557c2f146\"}]"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797273855.4552064, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2384:1:screening-2ad253ba07d557c2f146",
         "value": "{\"task\": 2384, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-2ad253ba07d557c2f146\", \"at\": 1797273855.458406, \"seconds\": 16.963, \"tokens\": {\"totalTokens\": 19866, \"inputTokens\": 19759, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 107, \"reasoningOutputTokens\": 80}, \"first_event_ms\": 1797273851693, \"last_event_ms\": 1797273855435, \"model\": null, \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2382\": {\"remaining\": 1, \"until\": 1797280544.360413}}"
       },
       {
         "key": "task:2384",
@@ -55282,14 +55270,6 @@
         "value": "{\"at\": 1797275439.6850631, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797275469.7758625, \"state\": \"active\", \"pending_candidates\": 529, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 117, \"adk\": 0, \"langfuse\": 12, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 529}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1631.2683696746826, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 6, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797275469.821494, \"tasks\": {\"fix\": {\"human_wait\": 1, \"queued\": 2, \"running\": 1, \"skipped\": 3, \"validation_wait\": 2}, \"respond\": {}}}"
-      },
-      {
         "key": "candidate_capacity:adk",
         "value": "{\"at\": 1797275503.7014925, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -55326,16 +55306,28 @@
         "value": "{\"at\": 1797275509.659906, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797275530.7031403, \"disk_free_bytes\": 76338630656, \"memory_bytes\": {\"MemTotal\": 16760324096, \"MemAvailable\": 15597121536, \"SwapTotal\": 3221221376, \"SwapFree\": 2838073344}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797275535.346925, \"state\": \"active\", \"pending_candidates\": 530, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 117, \"adk\": 0, \"langfuse\": 13, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 530}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1696.839961528778, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 6, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797275535.3490026, \"tasks\": {\"fix\": {\"human_wait\": 1, \"queued\": 2, \"running\": 1, \"skipped\": 3, \"validation_wait\": 2}, \"respond\": {}}}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1797275526.397596"
+        "value": "1797275541.3991997"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797275549.94062"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797275526.6068826"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797275527.8565261, \"windows\": [{\"name\": \"primary\", \"used_percent\": 23, \"resets_at\": 1797656651}]}"
+        "value": "1797275551.607452"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55343,15 +55335,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797275528.264762"
+        "value": "1797275553.17219"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797275529.730027"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797275553.3995516, \"windows\": [{\"name\": \"primary\", \"used_percent\": 23, \"resets_at\": 1797656651}]}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797275530.7031403, \"disk_free_bytes\": 76338630656, \"memory_bytes\": {\"MemTotal\": 16760324096, \"MemAvailable\": 15597121536, \"SwapTotal\": 3221221376, \"SwapFree\": 2838073344}, \"memory_events\": null}"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797275553.4266798, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2382:1:generation",
+        "value": "{\"task\": 2382, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797275553.5097468, \"seconds\": 2209.151, \"tokens\": {\"totalTokens\": 13926587, \"inputTokens\": 13908589, \"cachedInputTokens\": 13775082, \"cacheWriteInputTokens\": 0, \"outputTokens\": 17998, \"reasoningOutputTokens\": 6024}, \"first_event_ms\": 1797273354323, \"last_event_ms\": 1797275553408, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2382",
+        "value": "{\"status\": \"needs_human\", \"task\": 2382, \"repo\": \"openclaw\", \"number\": 222587, \"reason\": \"VALIDATION_ENVIRONMENT: The Telegram E2E skill (.agents/skills/openclaw-testing/SKILL.md) says \\u201cTelegram claims require Test Server userbot proof with Convex-leased credentials.\\u201d The prescribed doctor could not load an authenticated Convex launcher (all routes UNAVAILABLE). The completed patch is preserved for that validation.\", \"base\": \"c4257dec4f0e62ec0751b2752563ad44ad898927\", \"patch_digest\": \"0c64d229dead8f2caaf93e4e885e25a381829753fc850cb627eb8f73f3a4ab61\", \"evidence_bundle\": \"2382-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2382",
+        "value": "{\"started\": 1797273255.438476, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2382/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"c4257dec4f0e62ec0751b2752563ad44ad898927\", \"phase_started\": 1797273348.8516352, \"screening_requests\": {\"ae0e384282a8a2c2551d\": 1797273277.9462667}, \"generation_started\": 1797273344.3602285, \"dispatch_paid_date\": \"2026-12-14\", \"patch_digest\": \"0c64d229dead8f2caaf93e4e885e25a381829753fc850cb627eb8f73f3a4ab61\", \"last_execution_phase\": \"generation\", \"finished\": 1797275553.9590552}"
       }
     ],
     "calls": [
