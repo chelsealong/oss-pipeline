@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797288148.2001512,
+  "saved_at": 1797288154.170129,
   "tables": {
     "tasks": [
       {
@@ -31067,10 +31067,10 @@
         "repo": "openclaw",
         "number": 222695,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797286319.1178021,
-        "updated": 1797288147.3131015,
-        "result": "screening budget reached; retain pending work",
+        "updated": 1797288154.0229466,
+        "result": "already has PR(s): ['closing-ref PR#222725(OPEN)', 'xref PR#222725(OPEN)']",
         "attempts": 1
       },
       {
@@ -55457,20 +55457,8 @@
         "value": "{\"task\": 2391, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-1082ad7b327433115607\", \"at\": 1797288079.7709296, \"seconds\": 0.005, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2391",
         "value": "{\"started\": 1797288073.833558, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797288979.7721415, \"folder\": \"jobs/2391/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797288079.7741416}"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1797288082.9310203, \"state\": \"waiting\", \"pending_candidates\": 531, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 118, \"adk\": 0, \"langfuse\": 13, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 531}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 793.3554515838623, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 9, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797288082.9319968, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"skipped\": 7, \"triage_wait\": 2, \"validation_wait\": 3}, \"respond\": {}}}"
       },
       {
         "key": "candidate_capacity:adk",
@@ -55513,12 +55501,20 @@
         "value": "{\"at\": 1797288129.206096, \"windows\": [{\"name\": \"primary\", \"used_percent\": 24, \"resets_at\": 1797656651}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797288135.1066291"
-      },
-      {
         "key": "runner_resources",
         "value": "{\"at\": 1797288143.4648845, \"disk_free_bytes\": 86794579968, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15047720960, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797288147.3130176, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797288148.2292168, \"state\": \"active\", \"pending_candidates\": 531, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 118, \"adk\": 0, \"langfuse\": 13, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 531}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 858.6519818305969, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 9, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1, \"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797288148.230255, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"human_wait\": 1, \"running\": 1, \"skipped\": 7, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {}}}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55526,23 +55522,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797288144.5862985"
+        "value": "1797288149.0855443"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797288147.3130176, \"comfyui\": 1795838430.4489846, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797260543.2559438, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797286134.4183834, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
-      },
-      {
-        "key": "task:2390",
-        "value": "{\"started\": 1797288147.3131251, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797287242.5101295}"
+        "key": "worker_heartbeat",
+        "value": "1797288150.1079922"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797288147.3446345"
+        "value": "1797288152.3593419"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797288147.7424624"
+        "value": "1797288152.742633"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2390",
+        "value": "{\"started\": 1797288147.3131251, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797288154.0221238}"
       }
     ],
     "calls": [
