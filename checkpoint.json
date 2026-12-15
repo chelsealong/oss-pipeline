@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797307964.652799,
+  "saved_at": 1797307971.9083116,
   "tables": {
     "tasks": [
       {
@@ -31184,11 +31184,11 @@
         "repo": "openclaw",
         "number": 222885,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797307961.350119,
-        "updated": 1797307962.5994353,
-        "result": "",
-        "attempts": 1
+        "updated": 1797307971.8886728,
+        "result": "screening budget reached; retain pending work",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -55529,10 +55529,6 @@
         "value": "{\"task\": 2398, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-418b4b7ec3fc891197df\", \"at\": 1797307485.4004445, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2398",
         "value": "{\"started\": 1797307477.7014925, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797308385.402548, \"folder\": \"jobs/2398/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797307485.4071774}"
       },
@@ -55595,14 +55591,6 @@
       {
         "key": "prwatch_heartbeat",
         "value": "1797307789.3800027"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1797307894.6529875, \"state\": \"waiting\", \"pending_candidates\": 531, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 118, \"adk\": 0, \"langfuse\": 13, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 531}, \"screening_wait_tasks\": 1, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 12, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1090.4948511123657, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 14, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797307894.6553602, \"tasks\": {\"fix\": {\"blocked\": 3, \"done\": 1, \"human_wait\": 2, \"skipped\": 10, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {\"skipped\": 2}}}"
       },
       {
         "key": "candidate_capacity:adk",
@@ -55713,14 +55701,6 @@
         "value": "{\"at\": 1797307959.3611827, \"disk_free_bytes\": 85012574208, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15408173056, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797307960.0811017"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1797307961.103514"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1797307962.363177"
       },
@@ -55729,8 +55709,12 @@
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797307962.59931, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797300212.596057, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797291022.9652143, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797276914.3609233, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "task:2399",
-        "value": "{\"started\": 1797307962.5994668, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "key": "admission_health",
+        "value": "{\"at\": 1797307964.6858203, \"state\": \"active\", \"pending_candidates\": 531, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 118, \"adk\": 0, \"langfuse\": 13, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 531}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 12, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1160.527467250824, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 14, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 2, \"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797307964.6877322, \"tasks\": {\"fix\": {\"blocked\": 3, \"done\": 1, \"human_wait\": 2, \"running\": 1, \"skipped\": 10, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {\"skipped\": 2}}}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55738,7 +55722,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797307962.6583226"
+        "value": "1797307967.5755265"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797307971.103692"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797307971.3937624"
+      },
+      {
+        "key": "usage:2399:1:screening-f788cecb8bcc6a081254",
+        "value": "{\"task\": 2399, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-f788cecb8bcc6a081254\", \"at\": 1797307971.8764298, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2399",
+        "value": "{\"started\": 1797307962.5994668, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797308871.8784764, \"folder\": \"jobs/2399/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797307971.882999}"
       }
     ],
     "calls": [
