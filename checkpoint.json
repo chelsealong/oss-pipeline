@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797350437.0104628,
+  "saved_at": 1797350443.4132588,
   "tables": {
     "tasks": [
       {
@@ -31340,11 +31340,11 @@
         "repo": "adk",
         "number": 8688,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797341186.22654,
-        "updated": 1797349390.3159528,
+        "updated": 1797350438.89715,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2412,
@@ -55786,20 +55786,12 @@
         "value": "{\"started\": 1797346999.0222712, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2408/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"screening-88db268107bbe3db4599\", \"finished\": 1797347021.1078422, \"phase_started\": 1797347014.0372825, \"screening_requests\": {\"88db268107bbe3db4599\": 1797347021.0963976}}"
       },
       {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "admission_warning_at",
         "value": "1797349218.825662"
       },
       {
         "key": "usage:2411:1:screening-b551d1e3d92110fb99fa",
         "value": "{\"task\": 2411, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-b551d1e3d92110fb99fa\", \"at\": 1797349390.3099003, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
-        "key": "task:2411",
-        "value": "{\"started\": 1797349383.6742337, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797350290.311428, \"folder\": \"jobs/2411/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797349390.314441}"
       },
       {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
@@ -55918,10 +55910,6 @@
         "value": "{\"started\": 1797318038.2866013, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797318045.0503147, \"recovery_checked_at\": 1797350083.4641743}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797350115.7233975, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797300212.596057, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797349383.6741338, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "usage:2405:1:screening-c76282ba4a72ea98cf6d",
         "value": "{\"task\": 2405, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-c76282ba4a72ea98cf6d\", \"at\": 1797350122.5787878, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -55940,14 +55928,6 @@
       {
         "key": "throughput_24h",
         "value": "{\"at\": 1797350220.1409712, \"tasks\": {\"fix\": {\"blocked\": 3, \"capacity_wait\": 3, \"done\": 2, \"human_wait\": 1, \"skipped\": 15, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {\"blocked\": 1, \"done\": 2, \"skipped\": 2, \"triage_wait\": 1}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797350260.6123147, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797350261.3824027, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
@@ -56062,10 +56042,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 61, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797350435.3020434, \"windows\": [{\"name\": \"primary\", \"used_percent\": 40, \"resets_at\": 1797656651}]}"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1797350435.768477"
       },
@@ -56078,12 +56054,40 @@
         "value": "1797350435.846496"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797350435.8783672"
-      },
-      {
         "key": "runner_resources",
         "value": "{\"at\": 1797350436.9890459, \"disk_free_bytes\": 85119508480, \"memory_bytes\": {\"MemTotal\": 16764653568, \"MemAvailable\": 15420592128, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797350438.858218, \"windows\": [{\"name\": \"primary\", \"used_percent\": 40, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797350438.8616438, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797350115.7233975, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797300212.596057, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797350438.8970456, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2411",
+        "value": "{\"started\": 1797350438.897199, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797349390.314441}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797350440.8811874"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797350441.9660294, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797350443.105211, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       }
     ],
     "calls": [
