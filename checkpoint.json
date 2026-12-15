@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797314700.0533836,
+  "saved_at": 1797314743.9203074,
   "tables": {
     "tasks": [
       {
@@ -31184,7 +31184,7 @@
         "repo": "openclaw",
         "number": 222885,
         "note": "",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797307961.350119,
         "updated": 1797313835.740447,
         "result": "screening budget reached; retain pending work",
@@ -31197,7 +31197,7 @@
         "repo": "openclaw",
         "number": 222897,
         "note": "",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797309492.1452153,
         "updated": 1797313819.6955569,
         "result": "screening budget reached; retain pending work",
@@ -55524,10 +55524,6 @@
         "value": "1797312941.9351256"
       },
       {
-        "key": "usage:2402:1:screening-66e18c2252ce81230e8f",
-        "value": "{\"task\": 2402, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-66e18c2252ce81230e8f\", \"at\": 1797313782.8401392, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2400:1:screening-52bc561a9e7ece664ec9",
         "value": "{\"task\": 2400, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-52bc561a9e7ece664ec9\", \"at\": 1797313819.6866558, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -55708,44 +55704,8 @@
         "value": "{\"at\": 1797314611.2660468, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797314667.6703522, \"windows\": [{\"name\": \"primary\", \"used_percent\": 33, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797314667.6736214, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797314674.0497682, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797314675.0073636, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797314676.0354588, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797314677.0132818, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797314677.5728228, \"disk_free_bytes\": 84841205760, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15376568320, \"SwapTotal\": 3221221376, \"SwapFree\": 2991964160}, \"memory_events\": null}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797314677.8495166, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797314678.789192, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:dify",
@@ -55788,12 +55748,52 @@
         "value": "[{\"at\": 1797299625.627184, \"group\": \"screening\", \"task\": 2395, \"phase\": \"screening-9f9b810bb4c08334ebba\"}, {\"at\": 1797299693.1916692, \"group\": \"new_fix\", \"task\": 2395, \"phase\": \"generation\"}, {\"at\": 1797300221.0997028, \"group\": \"screening\", \"task\": 2396, \"phase\": \"screening-b5b7c0812254c646443f\"}, {\"at\": 1797300259.942225, \"group\": \"new_fix\", \"task\": 2396, \"phase\": \"generation\"}, {\"at\": 1797300383.9534438, \"group\": \"new_fix\", \"task\": 2395, \"phase\": \"review\"}, {\"at\": 1797300938.7517622, \"group\": \"repair\", \"task\": 2395, \"phase\": \"remediation\"}, {\"at\": 1797301569.2007065, \"group\": \"repair\", \"task\": 2395, \"phase\": \"rereview\"}, {\"at\": 1797306804.1487138, \"group\": \"screening\", \"task\": 2397, \"phase\": \"screening-c103f9c38609954333a2\"}, {\"at\": 1797309308.9024694, \"group\": \"screening\", \"task\": 2398, \"phase\": \"screening-418b4b7ec3fc891197df\"}, {\"at\": 1797311414.2757056, \"group\": \"screening\", \"task\": 2401, \"phase\": \"screening-866b4806346cee411ff8\"}, {\"at\": 1797311480.9622476, \"group\": \"new_fix\", \"task\": 2401, \"phase\": \"generation\"}, {\"at\": 1797314695.0397527, \"group\": \"screening\", \"task\": 2402, \"phase\": \"screening-66e18c2252ce81230e8f\"}]"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797314696.2665305"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797314708.1719894, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2402:1:screening-66e18c2252ce81230e8f",
+        "value": "{\"task\": 2402, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-66e18c2252ce81230e8f\", \"at\": 1797314708.1748397, \"seconds\": 13.136, \"tokens\": {\"totalTokens\": 20618, \"inputTokens\": 20575, \"cachedInputTokens\": 10752, \"cacheWriteInputTokens\": 0, \"outputTokens\": 43, \"reasoningOutputTokens\": 17}, \"first_event_ms\": 1797314705154, \"last_event_ms\": 1797314708169, \"model\": null, \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "task:2402",
+        "value": "{\"started\": 1797314687.6944127, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2402/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797313782.847502, \"phase_started\": 1797314700.0317564, \"screening_requests\": {\"66e18c2252ce81230e8f\": 1797314708.176662}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797314716.0714908, \"windows\": [{\"name\": \"primary\", \"used_percent\": 33, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797314729.5194879"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797314697.8651657"
+        "value": "1797314738.0517921"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797314738.8828044, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797314739.927025, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797314740.7863047, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797314741.2673948"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797314741.6953878, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797314742.5388722, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -55801,15 +55801,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797314698.0065124"
+        "value": "1797314742.707829"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797314699.5143316"
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797314743.3770566, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2402",
-        "value": "{\"started\": 1797314687.6944127, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2402/attempt-1\", \"attempt\": 1, \"phase\": \"screening-66e18c2252ce81230e8f\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797313782.847502, \"phase_started\": 1797314700.0317564}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797314743.8960037, \"disk_free_bytes\": 84665319424, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15300526080, \"SwapTotal\": 3221221376, \"SwapFree\": 2991976448}, \"memory_events\": null}"
       }
     ],
     "calls": [
