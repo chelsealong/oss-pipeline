@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797359516.9781156,
+  "saved_at": 1797359562.1021247,
   "tables": {
     "tasks": [
       {
@@ -31340,11 +31340,11 @@
         "repo": "adk",
         "number": 8688,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797341186.22654,
-        "updated": 1797358657.1800013,
+        "updated": 1797359562.0828736,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2412,
@@ -55811,10 +55811,6 @@
         "value": "{\"task\": 2411, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-b551d1e3d92110fb99fa\", \"at\": 1797358657.1725957, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2411",
-        "value": "{\"started\": 1797358650.309724, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797359557.1744623, \"folder\": \"jobs/2411/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797358657.1780255}"
-      },
-      {
         "key": "task:1772",
         "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1797358970.493169}"
       },
@@ -55991,10 +55987,6 @@
         "value": "{\"started\": 1797359042.4553716, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2413/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"500475545686335e9eaae639caea78f4cab5c1d2\", \"last_execution_phase\": \"generation\", \"finished\": 1797359142.0301983, \"phase_started\": 1797359094.467917, \"screening_requests\": {\"5a8753acc518f8826ecb\": 1797359065.458371}, \"generation_started\": 1797359088.290177, \"dispatch_paid_date\": \"2026-12-15\"}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797359219.916295, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797359042.455245, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797358650.3096004, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1797359225.9047182"
       },
@@ -56043,64 +56035,68 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8688\", \"title\": \"Proposal: hide uninstalled extras from dir() in agents/tools/sessions/plugins\", \"first_seen\": 1797341186.2066371, \"last_checked\": 1797359274.961329, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797359455.7310743, \"state\": \"waiting\", \"pending_candidates\": 720, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 122, \"adk\": 0, \"langfuse\": 22, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 176, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 720}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 367.428439617157, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 2, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2, \"human_wait\": 1, \"capacity_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8687\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8687\", \"title\": \"would a demo video sample fit under contributing samples\", \"first_seen\": 1797325131.1285112, \"last_checked\": 1797359260.1159058, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8688\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8688\", \"title\": \"Proposal: hide uninstalled extras from dir() in agents/tools/sessions/plugins\", \"first_seen\": 1797341186.2066371, \"last_checked\": 1797359274.961329, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797359455.733074, \"tasks\": {\"fix\": {\"blocked\": 3, \"capacity_wait\": 3, \"done\": 2, \"human_wait\": 1, \"skipped\": 16, \"triage_wait\": 1, \"validation_wait\": 2}, \"respond\": {\"blocked\": 1, \"done\": 2, \"skipped\": 2, \"triage_wait\": 1}}}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797359516.957348, \"disk_free_bytes\": 84925001728, \"memory_bytes\": {\"MemTotal\": 16764653568, \"MemAvailable\": 15394852864, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797359458.4893715, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797359518.8609474, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797359522.0704436, \"state\": \"waiting\", \"pending_candidates\": 720, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 122, \"adk\": 0, \"langfuse\": 22, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 176, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 720}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 433.76754927635193, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 2, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2, \"human_wait\": 1, \"capacity_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8677\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8677\", \"title\": \"BigQuery unit tests fail with google-cloud-bigquery 3.47.2 (universe domain check on mocked credentials)\", \"first_seen\": 1797273824.2572448, \"last_checked\": 1797273941.4367054, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8687\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8687\", \"title\": \"would a demo video sample fit under contributing samples\", \"first_seen\": 1797325131.1285112, \"last_checked\": 1797359260.1159058, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8688\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8688\", \"title\": \"Proposal: hide uninstalled extras from dir() in agents/tools/sessions/plugins\", \"first_seen\": 1797341186.2066371, \"last_checked\": 1797359274.961329, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797359522.0723033, \"tasks\": {\"fix\": {\"blocked\": 3, \"capacity_wait\": 3, \"done\": 2, \"human_wait\": 1, \"skipped\": 16, \"triage_wait\": 1, \"validation_wait\": 2}, \"respond\": {\"blocked\": 1, \"done\": 2, \"skipped\": 2, \"triage_wait\": 1}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797359473.7901895, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359537.0792696, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797359474.7534573, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1797359538.137987, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797359475.8621895, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359538.9225438, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797359477.875263, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359539.85269, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797359478.655087, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359540.6680052, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797359479.617256, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1797359541.6149807, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797359480.4544232, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359542.3946228, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797359481.3005984, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797359543.1921704, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797359482.3104942, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1797359544.103096, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797359512.0569515"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797359512.4466157"
+        "value": "1797359557.061853"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797359512.7684994"
+        "value": "1797359557.7695203"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797359558.0869076"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -56108,11 +56104,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797359514.2138755"
+        "value": "1797359559.6141837"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797359516.957348, \"disk_free_bytes\": 84925001728, \"memory_bytes\": {\"MemTotal\": 16764653568, \"MemAvailable\": 15394852864, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797359219.916295, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797359042.455245, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797359562.0827928, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2411",
+        "value": "{\"started\": 1797359562.082912, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797358657.1780255}"
       }
     ],
     "calls": [
