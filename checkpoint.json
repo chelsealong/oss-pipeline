@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797408089.1466243,
+  "saved_at": 1797408094.7301846,
   "tables": {
     "tasks": [
       {
@@ -31561,10 +31561,10 @@
         "repo": "llama-index",
         "number": 24945,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797408008.9554176,
-        "updated": 1797408011.63761,
-        "result": "",
+        "updated": 1797408093.92062,
+        "result": "Open PR #24946 by the issue author fixes the same IBM update_tool_calls helper and includes regression tests for both interleaved deltas and multiple deltas in one chunk. A competing implementation would duplicate that work.",
         "attempts": 1
       }
     ],
@@ -56386,10 +56386,6 @@
         "value": "{\"at\": 1797408028.182917, \"tasks\": {\"fix\": {\"capacity_wait\": 2, \"done\": 1, \"running\": 1, \"skipped\": 14}, \"respond\": {\"blocked\": 1, \"skipped\": 2, \"validation_wait\": 1}}}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797408035.9452367, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2428:1:screening-97af9323747d401cddda",
         "value": "{\"task\": 2428, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"screening-97af9323747d401cddda\", \"at\": 1797408035.946645, \"seconds\": 18.056, \"tokens\": {\"totalTokens\": 19809, \"inputTokens\": 19761, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 48, \"reasoningOutputTokens\": 20}, \"first_event_ms\": 1797408032502, \"last_event_ms\": 1797408035943, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
@@ -56404,10 +56400,6 @@
       {
         "key": "dispatch_budget",
         "value": "{\"date\": \"2026-12-16\", \"used\": {\"openclaw\": 2, \"adk\": 1, \"llama-index\": 1}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2428\": {\"remaining\": 1, \"until\": 1797415257.0849867}}"
       },
       {
         "key": "codex_allocations",
@@ -56442,10 +56434,6 @@
         "value": "{\"at\": 1797408062.1380875, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2428",
-        "value": "{\"started\": 1797408011.6376438, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2428/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"500475545686335e9eaae639caea78f4cab5c1d2\", \"phase_started\": 1797408062.5757732, \"screening_requests\": {\"97af9323747d401cddda\": 1797408035.9481478}, \"generation_started\": 1797408057.0847712, \"dispatch_paid_date\": \"2026-12-16\"}"
-      },
-      {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1797408063.0056415, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
@@ -56454,8 +56442,12 @@
         "value": "1797408084.2648318"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797408089.08955, \"disk_free_bytes\": 84127039488, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15371046912, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797408085.1009345"
+        "value": "1797408090.1010633"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -56463,19 +56455,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797408086.6884754"
+        "value": "1797408091.7399104"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797408087.027679, \"windows\": [{\"name\": \"primary\", \"used_percent\": 44, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797408092.8107495, \"windows\": [{\"name\": \"primary\", \"used_percent\": 44, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797408092.8150084, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2428:1:generation",
+        "value": "{\"task\": 2428, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797408092.8175504, \"seconds\": 35.734, \"tokens\": {\"totalTokens\": 117662, \"inputTokens\": 116758, \"cachedInputTokens\": 89266, \"cacheWriteInputTokens\": 0, \"outputTokens\": 904, \"reasoningOutputTokens\": 141}, \"first_event_ms\": 1797408068268, \"last_event_ms\": 1797408092810, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2428",
+        "value": "{\"started\": 1797408011.6376438, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2428/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"500475545686335e9eaae639caea78f4cab5c1d2\", \"phase_started\": 1797408062.5757732, \"screening_requests\": {\"97af9323747d401cddda\": 1797408035.9481478}, \"generation_started\": 1797408057.0847712, \"dispatch_paid_date\": \"2026-12-16\", \"last_execution_phase\": \"generation\", \"finished\": 1797408092.820313}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797408088.1012669"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797408089.08955, \"disk_free_bytes\": 84127039488, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15371046912, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "1797408093.1203861"
       }
     ],
     "calls": [
