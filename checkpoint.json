@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797402921.8179607,
+  "saved_at": 1797402927.8988445,
   "tables": {
     "tasks": [
       {
@@ -31535,11 +31535,11 @@
         "repo": "adk",
         "number": 8705,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797402917.8724294,
-        "updated": 1797402921.8034942,
-        "result": "",
-        "attempts": 1
+        "updated": 1797402927.8848758,
+        "result": "screening budget reached; retain pending work",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -56268,10 +56268,6 @@
         "value": "{\"task\": 2425, \"repo\": \"llama-index\", \"attempt\": 1, \"phase\": \"screening-45bb3c8a53af09010d68\", \"at\": 1797402836.928612, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2425",
         "value": "{\"started\": 1797402827.8937392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797403736.9295528, \"folder\": \"jobs/2425/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797402836.9311173}"
       },
@@ -56400,12 +56396,16 @@
         "value": "{\"at\": 1797402899.2172055, \"tasks\": {\"fix\": {\"capacity_wait\": 5, \"done\": 2, \"skipped\": 12, \"triage_wait\": 1}, \"respond\": {\"blocked\": 1, \"done\": 2, \"skipped\": 2, \"validation_wait\": 1}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797402912.7306902"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797398555.258722, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797402827.8935938, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797402921.8033707, \"autogpt\": 1796398869.404986}}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797402916.8689559"
+        "value": "1797402922.8822997"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797402925.314638"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -56413,23 +56413,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797402917.006336"
+        "value": "1797402926.6882956"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797402927.7320614"
       },
       {
         "key": "coordination:google/adk-python#8705",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8705\", \"title\": \"AnthropicLlm executes incomplete tool calls with default arguments when an SSE stream ends prematurely\", \"first_seen\": 1797402917.8637023, \"last_checked\": 1797402917.8637025, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8705\", \"title\": \"AnthropicLlm executes incomplete tool calls with default arguments when an SSE stream ends prematurely\", \"first_seen\": 1797402917.8637023, \"last_checked\": 1797402927.8733654, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797402920.3145375"
+        "key": "usage:2426:1:screening-9c874966ed199551af9d",
+        "value": "{\"task\": 2426, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-9c874966ed199551af9d\", \"at\": 1797402927.881234, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797398555.258722, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797402827.8935938, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797333150.156335, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797402921.8033707, \"autogpt\": 1796398869.404986}}"
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2426",
-        "value": "{\"started\": 1797402921.803517, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "{\"started\": 1797402921.803517, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797403827.882232, \"folder\": \"jobs/2426/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797402927.8837671}"
       }
     ],
     "calls": [
