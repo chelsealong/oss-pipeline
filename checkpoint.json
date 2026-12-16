@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797417021.7811375,
+  "saved_at": 1797417033.5967948,
   "tables": {
     "tasks": [
       {
@@ -31574,7 +31574,7 @@
         "repo": "adk",
         "number": 8713,
         "note": "",
-        "status": "execution_wait",
+        "status": "retry_wait",
         "created": 1797411163.807592,
         "updated": 1797416982.6276164,
         "result": "Command 'Codex review' timed out after 1200 seconds",
@@ -56558,10 +56558,6 @@
         "value": "1797416253.6317518"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797416982.4729483, \"windows\": [{\"name\": \"primary\", \"used_percent\": 45, \"resets_at\": 1797656651}]}"
-      },
-      {
         "key": "usage:2429:1:review",
         "value": "{\"task\": 2429, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1797416982.4800496, \"seconds\": 1209.28, \"tokens\": {\"totalTokens\": 1929477, \"inputTokens\": 1923603, \"cachedInputTokens\": 1849503, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5874, \"reasoningOutputTokens\": 2186}, \"first_event_ms\": 1797415782465, \"last_event_ms\": 1797416883181, \"model\": \"gpt-6-sol\", \"complete\": false, \"usage_available\": true}"
       },
@@ -56570,12 +56566,20 @@
         "value": "{}"
       },
       {
-        "key": "task:2429",
-        "value": "{\"started\": 1797411164.295752, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2429/attempt-1\", \"attempt\": 1, \"phase\": \"execution_wait\", \"base\": \"0505b0a8812282d2a37490708cbb0111e79cffe1\", \"phase_started\": 1797415777.7811322, \"screening_requests\": {\"57c5df0a1ace033af5cd\": 1797411184.643952}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8713#issuecomment-7764693297\", \"generation_started\": 1797411204.6544523, \"dispatch_paid_date\": \"2026-12-16\", \"last_execution_phase\": \"review\", \"finished\": 1797416982.514802}"
+        "key": "worker_heartbeat",
+        "value": "1797417021.781853"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797417006.7046885"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797417026.3118992, \"windows\": [{\"name\": \"primary\", \"used_percent\": 45, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "cleanup:2429",
+        "value": "{\"at\": 1797417033.4007516, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2429/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2429/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipInstall/5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb/pip-26.3.1.dist\"}"
+      },
+      {
+        "key": "task:2429",
+        "value": "{\"started\": 1797411164.295752, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797417333.5714867, \"folder\": \"jobs/2429/attempt-1\", \"attempt\": 1, \"phase\": \"execution_wait\", \"base\": \"0505b0a8812282d2a37490708cbb0111e79cffe1\", \"phase_started\": 1797415777.7811322, \"screening_requests\": {\"57c5df0a1ace033af5cd\": 1797411184.643952}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8713#issuecomment-7764693297\", \"generation_started\": 1797411204.6544523, \"dispatch_paid_date\": \"2026-12-16\", \"last_execution_phase\": \"review\", \"finished\": 1797416982.514802, \"resume_progress\": {\"bundle\": \"2429-1.json\", \"sha256\": \"a6623cb640222469b0d9566c9b5bc9363f0ebbec1d344fa2c4324e87e28ca358\", \"base\": \"0505b0a8812282d2a37490708cbb0111e79cffe1\", \"phase\": \"review\"}, \"timeout_continuations\": 1}"
       }
     ],
     "calls": [
