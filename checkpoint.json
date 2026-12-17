@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797489110.1261911,
+  "saved_at": 1797489150.7533953,
   "tables": {
     "tasks": [
       {
@@ -32068,11 +32068,24 @@
         "repo": "openclaw/openclaw",
         "number": 191745,
         "note": "{\"authors\": \"ci\", \"events\": [\"standing:needs proof:196704dbb5c6\"], \"screening_events\": [], \"is_issue\": false, \"head\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\"}",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1797488795.5870569,
-        "updated": 1797488969.7640188,
-        "result": "",
+        "updated": 1797489150.7312694,
+        "result": "VALIDATION_ENVIRONMENT: PR #191745 still requires a real Gateway trace showing a call finalized after startup-root release, with a generated and delivered model summary. This isolated checkout has no provider or telephony credentials, and paid API calls are prohibited. The existing PR description already discloses this gap, so another reply would duplicate it.",
         "attempts": 1
+      },
+      {
+        "id": 2468,
+        "identity": "respond:openclaw/openclaw:209524:c9bb95328ff4c97031de",
+        "kind": "respond",
+        "repo": "openclaw/openclaw",
+        "number": 209524,
+        "note": "{\"authors\": \"ci, clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB0MJ30w@2026-12-17T06:29:52Z\", \"standing:waiting on author:12262a189b00\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB0MJ30w@2026-12-17T06:29:52Z\"], \"is_issue\": false, \"head\": \"12262a189b00e2a611985d7e36247998b2a7f4fc\"}",
+        "status": "queued",
+        "created": 1797489144.6142974,
+        "updated": 1797489144.6142974,
+        "result": "",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -57325,10 +57338,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1797488770.634181"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1797488779.1759832}"
       },
@@ -57353,10 +57362,6 @@
         "value": "{\"started\": 1797488799.2563052, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797489704.998941, \"folder\": \"jobs/2465/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797488805.001776}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797488963.506672, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2466:1:generation",
         "value": "{\"task\": 2466, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797488963.5118148, \"seconds\": 63.942, \"tokens\": {\"totalTokens\": 485337, \"inputTokens\": 483152, \"cachedInputTokens\": 428105, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2185, \"reasoningOutputTokens\": 788}, \"first_event_ms\": 1797488908737, \"last_event_ms\": 1797488963504, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -57369,24 +57374,8 @@
         "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797488969.7638853, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797413287.6122303, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797433146.7049277, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797489049.2068079, \"state\": \"active\", \"pending_candidates\": 625, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 57, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 625}, \"screening_wait_tasks\": 3, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 13, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 149.62559175491333, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8705\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8705\", \"title\": \"AnthropicLlm executes incomplete tool calls with default arguments when an SSE stream ends prematurely\", \"first_seen\": 1797402917.8637023, \"last_checked\": 1797403141.6450887, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8704\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8704\", \"title\": \"build(deps): widen websockets upper bound to <18 to allow v16 and v17\", \"first_seen\": 1797399254.953399, \"last_checked\": 1797403159.4889767, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797489049.2082326, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 28, \"validation_wait\": 2}, \"respond\": {\"blocked\": 5, \"running\": 1, \"skipped\": 6, \"triage_wait\": 3, \"validation_wait\": 2}}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2467\": {\"remaining\": 1, \"until\": 1797496260.1003091}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797487009.5193331, \"group\": \"screening\", \"task\": 2454, \"phase\": \"screening-ca3419278afa14a5b067\"}, {\"at\": 1797487031.8744328, \"group\": \"screening\", \"task\": 2455, \"phase\": \"screening-27c4a695029b8397b67e\"}, {\"at\": 1797487371.919659, \"group\": \"screening\", \"task\": 2456, \"phase\": \"screening-f04f31a0fe7e9757e1b2\"}, {\"at\": 1797487472.9762547, \"group\": \"maintenance\", \"task\": 2456, \"phase\": \"generation\"}, {\"at\": 1797487552.6537042, \"group\": \"maintenance\", \"task\": 2456, \"phase\": \"reply-review\"}, {\"at\": 1797487623.5448358, \"group\": \"screening\", \"task\": 2457, \"phase\": \"screening-d24a77561f9189a18d0f\"}, {\"at\": 1797487729.2345233, \"group\": \"screening\", \"task\": 2458, \"phase\": \"screening-41859e4c3d3b2c752612\"}, {\"at\": 1797487823.8278816, \"group\": \"maintenance\", \"task\": 2458, \"phase\": \"generation\"}, {\"at\": 1797488012.3479764, \"group\": \"maintenance\", \"task\": 2459, \"phase\": \"generation\"}, {\"at\": 1797488167.7169778, \"group\": \"maintenance\", \"task\": 2460, \"phase\": \"generation\"}, {\"at\": 1797488272.7693563, \"group\": \"screening\", \"task\": 2461, \"phase\": \"screening-bfc0bef430d8b678a197\"}, {\"at\": 1797488379.918394, \"group\": \"maintenance\", \"task\": 2462, \"phase\": \"generation\"}, {\"at\": 1797488899.570783, \"group\": \"maintenance\", \"task\": 2466, \"phase\": \"generation\"}, {\"at\": 1797489060.1003091, \"group\": \"maintenance\", \"task\": 2467, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2467",
-        "value": "{\"started\": 1797488969.76405, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2467/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"remote_base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"base_update\": {\"original_head\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797489064.5054388}"
       },
       {
         "key": "candidate_capacity:adk",
@@ -57425,20 +57414,44 @@
         "value": "{\"at\": 1797489100.3046334, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797489103.5783253, \"windows\": [{\"name\": \"primary\", \"used_percent\": 50, \"resets_at\": 1797656651}]}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797489110.1097171, \"disk_free_bytes\": 83172573184, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15255470080, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797489105.3150322"
+        "key": "admission_health",
+        "value": "{\"at\": 1797489115.6877625, \"state\": \"active\", \"pending_candidates\": 625, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 57, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 625}, \"screening_wait_tasks\": 3, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 14, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 55.57772421836853, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8705\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8705\", \"title\": \"AnthropicLlm executes incomplete tool calls with default arguments when an SSE stream ends prematurely\", \"first_seen\": 1797402917.8637023, \"last_checked\": 1797403141.6450887, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8704\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8704\", \"title\": \"build(deps): widen websockets upper bound to <18 to allow v16 and v17\", \"first_seen\": 1797399254.953399, \"last_checked\": 1797403159.4889767, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797489107.3522456"
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797489115.6889472, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 28, \"validation_wait\": 2}, \"respond\": {\"blocked\": 5, \"running\": 1, \"skipped\": 6, \"triage_wait\": 3, \"validation_wait\": 2}}}"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1797489126.3436587"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797489108.3652806"
+        "value": "1797489140.3336105"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797489140.5893764"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797489147.3530102"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797489148.146991, \"windows\": [{\"name\": \"primary\", \"used_percent\": 50, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797489148.1937835, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2467:1:generation",
+        "value": "{\"task\": 2467, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797489148.1990001, \"seconds\": 88.1, \"tokens\": {\"totalTokens\": 580632, \"inputTokens\": 578090, \"cachedInputTokens\": 524820, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2542, \"reasoningOutputTokens\": 1026}, \"first_event_ms\": 1797489070082, \"last_event_ms\": 1797489148147, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -57446,11 +57459,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797489109.615408"
+        "value": "1797489148.7048206"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797489110.1097171, \"disk_free_bytes\": 83172573184, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15255470080, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "followup:task:2467",
+        "value": "{\"status\": \"needs_human\", \"task\": 2467, \"repo\": \"openclaw/openclaw\", \"number\": 191745, \"reason\": \"VALIDATION_ENVIRONMENT: PR #191745 still requires a real Gateway trace showing a call finalized after startup-root release, with a generated and delivered model summary. This isolated checkout has no provider or telephony credentials, and paid API calls are prohibited. The existing PR description already discloses this gap, so another reply would duplicate it.\", \"base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"evidence_bundle\": \"2467-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2467",
+        "value": "{\"started\": 1797488969.76405, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2467/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"remote_base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"base_update\": {\"original_head\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"base\": \"196704dbb5c67b7a1f3e806a8c5a7ffda36a461a\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797489064.5054388, \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"last_execution_phase\": \"generation\", \"finished\": 1797489149.5110755}"
       }
     ],
     "calls": [
