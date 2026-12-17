@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797533412.4120607,
+  "saved_at": 1797533426.4742708,
   "tables": {
     "tasks": [
       {
@@ -32146,11 +32146,11 @@
         "repo": "openclaw/openclaw",
         "number": 209524,
         "note": "{\"authors\": \"vinny4820\", \"events\": [\"IC_kwDOQb6kR88AAAAB0M-oNg@2026-12-17T07:11:29Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB0M-oNg@2026-12-17T07:11:29Z\"], \"is_issue\": false, \"head\": \"12262a189b00e2a611985d7e36247998b2a7f4fc\"}",
-        "status": "queued",
+        "status": "running",
         "created": 1797491630.0642483,
-        "updated": 1797532439.2292004,
+        "updated": 1797533426.461161,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2474,
@@ -32237,7 +32237,7 @@
         "repo": "openclaw",
         "number": 226041,
         "note": "",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797516414.7897213,
         "updated": 1797532420.5475094,
         "result": "screening budget reached; retain pending work",
@@ -57691,10 +57691,6 @@
         "value": "{\"task\": 2473, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-933dc1f976292c608e42\", \"at\": 1797532439.2242117, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2473",
-        "value": "{\"started\": 1797532434.4445968, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797533339.22549, \"folder\": \"jobs/2473/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797532439.227962}"
-      },
-      {
         "key": "usage:2477:1:screening-7a887d5473cfc63b543d",
         "value": "{\"task\": 2477, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-7a887d5473cfc63b543d\", \"at\": 1797532458.8125703, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -57891,44 +57887,12 @@
         "value": "{\"at\": 1797533226.7082841, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797533359.8351145, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797533360.640846, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797533361.4196284, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797533362.1248467, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797533362.7581084, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797533363.4358122, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797533365.0589852, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "candidate_capacity:autogpt",
         "value": "{\"at\": 1797533365.8200705, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1797533366.6222382, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797533379.5582132, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "health",
@@ -57959,10 +57923,6 @@
         "value": "{\"at\": 1797533402.2040713, \"disk_free_bytes\": 78010740736, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15274745856, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797533404.0050714, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797527844.8152766, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "admission_health",
         "value": "{\"at\": 1797533406.4388072, \"state\": \"active\", \"pending_candidates\": 579, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 144, \"adk\": 0, \"langfuse\": 35, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 579}, \"screening_wait_tasks\": 3, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 10, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 698.4426200389862, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
@@ -57971,16 +57931,52 @@
         "value": "{\"at\": 1797533406.4795263, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 1, \"queued\": 1, \"running\": 1, \"skipped\": 17, \"triage_wait\": 2, \"validation_wait\": 1}, \"respond\": {\"blocked\": 8, \"queued\": 1, \"skipped\": 10, \"triage_wait\": 1, \"validation_wait\": 3}}}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797533409.0848942"
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2487",
+        "value": "{\"started\": 1797533404.0051658, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797533412.2091753}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797533417.5862293, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797533410.3854766"
+        "value": "1797533420.496312"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797533421.274518, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797533422.0268316, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797533423.0544496, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797533423.7407994, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797533424.0851355"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797533424.4023116, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797533425.1079795, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797533410.599322"
+        "value": "1797533425.6015484"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -57988,15 +57984,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797533410.6581903"
+        "value": "1797533425.6086981"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797533425.7979703, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2487",
-        "value": "{\"started\": 1797533404.0051658, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797533412.2091753}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797533426.4610868, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797527844.8152766, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2473",
+        "value": "{\"started\": 1797533426.4611819, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797532439.227962}"
       }
     ],
     "calls": [
