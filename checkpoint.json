@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797492621.0608802,
+  "saved_at": 1797492644.741425,
   "tables": {
     "tasks": [
       {
@@ -32164,6 +32164,19 @@
         "updated": 1797492448.8019733,
         "result": "screening budget reached; retain pending work",
         "attempts": 0
+      },
+      {
+        "id": 2475,
+        "identity": "fix:llama-index:24973:",
+        "kind": "fix",
+        "repo": "llama-index",
+        "number": 24973,
+        "note": "",
+        "status": "running",
+        "created": 1797492640.218259,
+        "updated": 1797492644.6599529,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -57428,10 +57441,6 @@
         "value": "{\"at\": 1797492414.1702213, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797491090.415435, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797413287.6122303, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797492440.3675997, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "usage:2474:1:screening-fa9c37bdf3faf0f6fdea",
         "value": "{\"task\": 2474, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-fa9c37bdf3faf0f6fdea\", \"at\": 1797492448.7903156, \"seconds\": 0.005, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -57528,64 +57537,60 @@
         "value": "{\"at\": 1797492552.9066224, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797492555.090067, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797492556.1574454, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797492556.9300144, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797492557.8170729, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797492558.6357195, \"allowed\": true, \"reason\": \"\"}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797492620.9156845, \"disk_free_bytes\": 74568450048, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 7037804544, \"SwapTotal\": 3221221376, \"SwapFree\": 2761805824}, \"memory_events\": null}"
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1797492559.4218707, \"state\": \"active\", \"pending_candidates\": 637, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 69, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 637}, \"screening_wait_tasks\": 5, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 18, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1379.5299799442291, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8733\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8733\", \"title\": \"RemoteA2aAgent builds the A2A debug log strings for every streamed item, even with DEBUG disabled\", \"first_seen\": 1797492437.2040563, \"last_checked\": 1797492498.8331885, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1797492627.2708616, \"state\": \"active\", \"pending_candidates\": 638, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 1, \"spec-kit\": 0, \"openclaw\": 69, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 638}, \"screening_wait_tasks\": 5, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 18, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1447.381267786026, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8733\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8733\", \"title\": \"RemoteA2aAgent builds the A2A debug log strings for every streamed item, even with DEBUG disabled\", \"first_seen\": 1797492437.2040563, \"last_checked\": 1797492498.8331885, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1797492559.562154, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 25, \"triage_wait\": 1, \"validation_wait\": 2}, \"respond\": {\"blocked\": 7, \"queued\": 2, \"running\": 1, \"skipped\": 6, \"triage_wait\": 4, \"validation_wait\": 3}}}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797492559.5575533, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797492560.4178271, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797492561.2153924, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797492562.1331592, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1797492627.3195717, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 25, \"triage_wait\": 1, \"validation_wait\": 2}, \"respond\": {\"blocked\": 7, \"queued\": 2, \"running\": 1, \"skipped\": 6, \"triage_wait\": 4, \"validation_wait\": 3}}}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797492607.4426339"
+        "value": "1797492631.5488415"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797492611.9230883"
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797492632.5767977, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797492633.4696229, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797492634.2757263, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797492635.0384865, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797492635.7906003, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797492636.575647, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797492637.346141, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797492638.1369328, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797492639.2028975, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797492617.3146322, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1797656651}]}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1797492618.6119285"
+        "value": "{\"at\": 1797492639.6475232, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -57593,11 +57598,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797492620.2207341"
+        "value": "1797492640.1995287"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797492620.9156845, \"disk_free_bytes\": 74568450048, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 7037804544, \"SwapTotal\": 3221221376, \"SwapFree\": 2761805824}, \"memory_events\": null}"
+        "key": "worker_heartbeat",
+        "value": "1797492641.9269028"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797492643.6136703"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797491090.415435, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797492644.6597993, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797492440.3675997, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2475",
+        "value": "{\"started\": 1797492644.659983, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
