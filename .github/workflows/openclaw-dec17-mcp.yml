@@ -1,0 +1,66 @@
+{
+  "name": "OpenClaw December 17 MCP validation",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/openclaw-dec17-mcp.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "validate": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "name": "PR ${{ matrix.pr }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "198173",
+              "ref": "af8e7b02c62bee34e979cd987260a3b8cf167185",
+              "tests": "src/agents/agent-bundle-mcp-runtime-config.test.ts src/agents/tools-effective-inventory.cold-provider.test.ts src/gateway/server-methods/tools-effective.test.ts ui/src/pages/chat/components/chat-composer-menu.test.tsx",
+              "browser": "0"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "chelsealong/openclaw",
+            "ref": "${{ matrix.ref }}",
+            "path": "openclaw",
+            "persist-credentials": false,
+            "fetch-depth": 2
+          }
+        },
+        {
+          "name": "Validate exact repair in a credential-free container",
+          "env": {
+            "TESTS": "${{ matrix.tests }}",
+            "BROWSER": "${{ matrix.browser }}"
+          },
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS -e BROWSER node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^2 HEAD)\ngit diff --check HEAD^2 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\nif [ \"$BROWSER\" = \"1\" ]; then\n  pnpm exec playwright install --with-deps chromium\n  export OSS_PROOF_STAGE=settled\n  export OSS_TASK_CACHE=/work/.dec17-proof\n  pnpm test:ui:e2e ui/src/e2e/browser-talk-voice-selection.e2e.test.ts -t \"presents provider setup\"\nfi\n'"
+        },
+        {
+          "name": "Save Talk UI screenshot",
+          "if": "matrix.browser == '1'",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "talk-setup-visual-proof",
+            "path": "openclaw/.dec17-proof/pr-evidence/*.png",
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
