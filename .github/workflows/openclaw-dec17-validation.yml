@@ -1,0 +1,64 @@
+{
+  "name": "OpenClaw December 17 repair validation",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/openclaw-dec17-validation.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "validate": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "name": "PR ${{ matrix.pr }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "205629",
+              "ref": "9ac4b583b21d3da1fce667930e99cf90caa08c86",
+              "tests": "extensions/deep-research/src/portable.test.ts"
+            },
+            {
+              "pr": "202424",
+              "ref": "7895ec06f926754c5d744083346f653fea509c65",
+              "tests": "src/skills/discovery/command-specs.bundle-files.test.ts"
+            },
+            {
+              "pr": "161925",
+              "ref": "f72e72035dc854de826d0eab4d527b4c8f32b030",
+              "tests": ""
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "chelsealong/openclaw",
+            "ref": "${{ matrix.ref }}",
+            "path": "openclaw",
+            "persist-credentials": false,
+            "fetch-depth": 2
+          }
+        },
+        {
+          "name": "Validate exact repair in a credential-free container",
+          "env": {
+            "TESTS": "${{ matrix.tests }}"
+          },
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^2 HEAD)\ngit diff --check HEAD^2 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  mapfile -t tsfiles < <(printf '%s\\n' \"${changed[@]}\" | awk '/\\.tsx?$/')\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\n'"
+        }
+      ]
+    }
+  }
+}
