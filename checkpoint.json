@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797544408.9001424,
+  "saved_at": 1797544468.1184642,
   "tables": {
     "tasks": [
       {
@@ -32380,11 +32380,11 @@
         "repo": "openclaw/openclaw",
         "number": 226351,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB0iWDmg@2026-12-17T21:05:48Z\", \"IC_kwDOQb6kR88AAAAB0inF8A@2026-12-17T21:05:01Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB0iWDmg@2026-12-17T21:05:48Z\", \"IC_kwDOQb6kR88AAAAB0inF8A@2026-12-17T21:05:01Z\"], \"is_issue\": false, \"head\": \"295d0cb6c3509d6b172647be54874790cf08a9d2\"}",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797541736.962776,
-        "updated": 1797543567.410473,
+        "updated": 1797544468.1023536,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2492,
@@ -57835,10 +57835,6 @@
         "value": "{\"task\": 2491, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-8ad7acf69b369264b5ee\", \"at\": 1797543567.4047801, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2491",
-        "value": "{\"started\": 1797543561.7871988, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797544467.406202, \"folder\": \"jobs/2491/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797543567.409006}"
-      },
-      {
         "key": "usage:2480:1:screening-0bba1c0d94b145751c4d",
         "value": "{\"task\": 2480, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-0bba1c0d94b145751c4d\", \"at\": 1797543597.6785614, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -58019,10 +58015,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797544083.1622167, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797527844.8152766, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "usage:2493:1:screening-90398078d5f530135bdb",
         "value": "{\"task\": 2493, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-90398078d5f530135bdb\", \"at\": 1797544091.4436493, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -58047,60 +58039,68 @@
         "value": "1797544232.5071473"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797544408.8835344, \"disk_free_bytes\": 84797870080, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15364501504, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1797544347.9059598, \"state\": \"stalled\", \"pending_candidates\": 581, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 145, \"adk\": 0, \"langfuse\": 36, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 581}, \"screening_wait_tasks\": 4, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 13, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2047.2279551029205, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 5, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1797544413.2843385, \"state\": \"stalled\", \"pending_candidates\": 581, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 145, \"adk\": 0, \"langfuse\": 36, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 581}, \"screening_wait_tasks\": 4, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 13, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2112.6059143543243, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 5, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1797544347.9073343, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 2, \"skipped\": 16, \"triage_wait\": 2}, \"respond\": {\"blocked\": 8, \"skipped\": 11, \"triage_wait\": 2, \"validation_wait\": 5}}}"
+        "value": "{\"at\": 1797544413.285841, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 2, \"skipped\": 16, \"triage_wait\": 2}, \"respond\": {\"blocked\": 8, \"skipped\": 11, \"triage_wait\": 2, \"validation_wait\": 5}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797544355.7576258, \"windows\": [{\"name\": \"primary\", \"used_percent\": 60, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797544416.098875, \"windows\": [{\"name\": \"primary\", \"used_percent\": 60, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797544356.856839, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544430.9277632, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797544357.49077, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1797544431.5814242, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797544358.6246076, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544432.2226858, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797544359.2192984, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544432.8791287, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797544359.8359265, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544433.5027182, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797544360.609411, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544434.2293, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797544361.236262, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544434.8285925, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797544361.854766, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797544435.9980216, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797544362.613269, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797544405.9267159"
+        "value": "{\"at\": 1797544436.7644975, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797544405.9839056"
+        "value": "1797544465.9850938"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797544466.2865527"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797544467.1613948"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -58108,15 +58108,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797544407.4964175"
+        "value": "1797544467.4263341"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797544408.3065534"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797544468.1022894, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797527844.8152766, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797544408.8835344, \"disk_free_bytes\": 84797870080, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15364501504, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
+        "key": "task:2491",
+        "value": "{\"started\": 1797544468.1023955, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797543567.409006}"
       }
     ],
     "calls": [
