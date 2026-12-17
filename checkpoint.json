@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797489643.9804285,
+  "saved_at": 1797489713.381768,
   "tables": {
     "tasks": [
       {
@@ -32042,7 +32042,7 @@
         "repo": "openclaw/openclaw",
         "number": 202424,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB0L34qA@2026-12-17T06:24:18Z\", \"IC_kwDOQb6kR88AAAABo3kS7w@2026-12-17T06:23:31Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB0L34qA@2026-12-17T06:24:18Z\", \"IC_kwDOQb6kR88AAAABo3kS7w@2026-12-17T06:23:31Z\"], \"is_issue\": false, \"head\": \"7895ec06f926754c5d744083346f653fea509c65\"}",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797488791.4249334,
         "updated": 1797488805.0034597,
         "result": "screening budget reached; retain pending work",
@@ -57200,22 +57200,6 @@
         "value": "{\"at\": 1797488632.4142423, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "task:219",
-        "value": "{\"recovery_checked_at\": 1797488779.1759832}"
-      },
-      {
-        "key": "recovery_audit:219",
-        "value": "{\"at\": 1797488779.773012, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "task:222",
-        "value": "{\"recovery_checked_at\": 1797488779.774879}"
-      },
-      {
-        "key": "recovery_audit:222",
-        "value": "{\"at\": 1797488780.2952511, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
         "key": "usage:2465:1:screening-6b23d5d880d4d3832107",
         "value": "{\"task\": 2465, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-6b23d5d880d4d3832107\", \"at\": 1797488804.9972181, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -57376,14 +57360,6 @@
         "value": "{\"at\": 1797489575.809488, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797489580.156398, \"state\": \"active\", \"pending_candidates\": 626, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 58, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 626}, \"screening_wait_tasks\": 4, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 15, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 328.00790095329285, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797489580.1585732, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 28, \"validation_wait\": 2}, \"respond\": {\"blocked\": 6, \"running\": 1, \"skipped\": 6, \"triage_wait\": 4, \"validation_wait\": 3}}}"
-      },
-      {
         "key": "codex_review_leases",
         "value": "{\"2470\": {\"remaining\": 1, \"until\": 1797496807.6831937}}"
       },
@@ -57394,58 +57370,6 @@
       {
         "key": "task:2470",
         "value": "{\"started\": 1797489513.8500998, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2470/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"af8e7b02c62bee34e979cd987260a3b8cf167185\", \"remote_base\": \"af8e7b02c62bee34e979cd987260a3b8cf167185\", \"base_update\": {\"original_head\": \"af8e7b02c62bee34e979cd987260a3b8cf167185\", \"base\": \"af8e7b02c62bee34e979cd987260a3b8cf167185\", \"merged\": false, \"mergeable\": null, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797489612.0496361}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797489628.400535"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797489629.6044943, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797489630.461712, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797489631.13282, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797489632.0447323, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797489632.8049576, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797489633.542162, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797489634.3310559, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797489635.0798573, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797489635.5422804"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797489636.0342064, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "discovery_triage_ready:openclaw",
-        "value": "{\"215672\": true, \"215674\": true, \"215698\": true, \"215703\": true, \"215707\": true, \"215712\": true, \"215713\": true, \"215732\": true, \"215734\": true, \"215749\": true, \"215755\": true, \"215771\": true, \"215790\": true, \"215819\": true, \"215833\": true, \"215846\": true, \"215862\": true, \"215897\": true, \"215957\": true, \"215977\": true, \"215987\": true, \"215994\": true, \"216002\": true, \"216034\": true, \"216060\": true, \"216066\": true, \"216072\": true, \"216079\": true, \"216096\": true, \"216103\": true, \"216110\": true, \"216112\": true, \"216157\": true, \"216163\": true, \"216194\": true, \"216232\": true, \"216234\": true, \"216251\": true, \"216308\": true, \"216329\": true, \"216332\": true, \"216366\": true, \"216373\": true, \"216397\": true, \"216401\": true, \"216409\": true, \"216412\": true, \"216417\": true, \"216424\": true, \"216426\": true, \"216435\": true, \"216464\": true, \"216468\": true, \"216476\": true, \"216497\": true, \"216516\": true, \"216519\": true, \"216527\": true, \"216557\": true, \"216559\": true, \"216575\": true, \"216584\": true, \"216590\": true, \"216606\": true, \"216626\": true, \"216632\": true, \"216683\": true, \"216729\": true, \"216776\": true, \"216806\": true, \"216825\": true, \"216827\": true, \"216857\": true, \"216859\": true, \"216888\": true, \"216940\": true, \"216955\": true, \"216993\": true, \"217003\": true, \"217185\": true, \"217186\": true, \"217248\": true, \"217269\": true, \"217270\": true, \"217292\": true, \"217310\": true, \"217318\": true, \"217338\": true, \"217364\": true, \"217370\": true, \"217386\": true, \"217433\": true, \"217476\": true, \"217540\": true, \"217582\": true, \"217608\": true, \"217632\": true, \"217717\": true, \"217720\": true, \"217726\": true, \"217748\": true, \"217765\": true, \"217767\": true, \"217785\": true, \"217877\": true, \"217889\": true, \"217920\": true, \"218034\": true, \"218094\": true, \"218109\": true, \"218142\": true, \"218143\": true, \"218148\": true, \"218150\": true, \"218168\": true, \"218190\": true, \"218205\": true, \"218216\": true, \"218236\": true, \"218254\": true, \"218256\": true, \"218277\": true, \"218342\": true, \"218349\": true, \"218392\": true, \"218399\": true, \"218400\": true, \"218401\": true, \"218403\": true, \"218417\": true, \"218433\": true, \"218435\": true, \"218446\": true, \"218464\": true, \"218477\": true, \"218480\": true, \"218530\": true, \"218555\": true, \"218556\": true, \"218568\": true, \"218574\": true, \"218590\": true, \"218598\": true, \"218601\": true, \"218663\": true, \"218699\": true, \"218710\": true, \"218729\": true, \"218732\": true, \"218744\": true, \"218749\": true, \"218754\": true, \"218774\": true, \"218787\": true, \"218792\": true, \"218812\": true, \"218829\": true, \"218842\": true, \"218857\": true, \"218910\": true, \"218920\": true, \"218948\": true, \"218952\": true, \"218962\": true, \"219012\": true, \"219013\": true, \"219015\": true, \"219030\": true, \"219049\": true, \"219052\": true, \"219110\": true, \"219120\": true, \"219127\": true, \"219146\": true, \"219161\": true, \"219212\": true, \"219242\": true, \"219264\": true, \"219293\": true, \"219299\": true, \"219336\": true, \"219352\": true, \"219364\": true, \"219367\": true, \"219380\": true, \"219393\": true, \"219407\": true, \"219417\": true, \"219419\": true, \"219434\": true, \"219448\": true, \"219751\": true, \"219752\": true, \"219847\": true, \"219898\": true, \"219972\": true, \"219976\": true, \"219981\": true, \"219985\": true, \"220000\": true, \"220023\": true, \"220063\": true, \"220141\": true, \"220251\": true, \"220253\": true, \"220254\": true, \"220255\": true, \"220258\": true, \"220259\": true, \"220309\": true, \"220344\": true, \"220484\": true, \"220563\": true, \"220707\": true, \"220830\": true, \"220865\": true, \"220945\": true, \"221057\": true, \"221172\": true, \"221331\": true, \"221413\": true, \"221437\": true, \"221444\": true, \"221493\": true, \"221552\": true, \"221567\": true, \"221569\": true, \"221686\": true, \"221716\": true, \"221749\": true, \"221750\": true, \"221765\": true, \"221801\": true, \"221828\": true, \"221876\": true, \"221886\": true, \"221918\": true, \"221997\": true, \"221998\": true, \"222001\": true, \"222012\": true, \"222014\": true, \"222029\": true, \"222039\": true, \"222043\": true, \"222050\": true, \"222052\": true, \"222053\": true, \"222055\": true, \"222064\": true, \"222065\": true, \"222072\": true, \"222075\": true, \"222084\": true, \"222088\": true, \"222110\": true, \"222118\": true, \"222124\": true, \"222129\": true, \"222149\": true, \"222178\": true, \"222252\": true, \"222270\": true, \"222307\": true, \"222376\": true, \"222386\": true, \"222387\": true, \"222401\": true, \"222456\": true, \"222458\": true, \"222473\": true, \"222478\": true, \"222494\": true, \"222515\": true, \"222524\": true, \"222527\": true, \"222539\": true, \"222556\": true, \"222567\": true, \"222587\": true, \"222598\": true, \"222601\": true, \"222639\": true, \"222642\": true, \"222695\": true, \"222701\": true, \"222754\": true, \"222821\": true, \"222872\": true, \"222878\": true, \"222885\": true, \"222897\": true, \"222911\": true, \"222914\": true, \"222945\": true, \"222949\": true, \"222956\": true, \"222976\": true, \"222977\": true, \"222980\": true, \"222984\": true, \"222990\": true, \"222998\": true, \"222999\": true, \"223010\": true, \"223021\": true, \"223032\": true, \"223042\": true, \"223063\": true, \"223085\": true, \"223093\": true, \"223109\": true, \"223110\": true, \"223112\": true, \"223144\": true, \"223154\": true, \"223167\": true, \"223173\": true, \"223193\": true, \"223227\": true, \"223259\": true, \"223267\": true, \"223305\": true, \"223317\": true, \"223333\": true, \"223334\": true, \"223357\": true, \"223360\": true, \"223366\": true, \"223369\": true, \"223427\": true, \"223455\": true, \"223462\": true, \"223511\": true, \"223520\": true, \"223544\": true, \"223545\": true, \"223602\": true, \"223606\": true, \"223626\": true, \"223655\": true, \"223716\": true, \"223735\": true, \"223761\": true, \"223795\": true, \"223801\": true, \"223803\": true, \"223807\": true, \"223845\": true, \"223875\": true, \"223957\": true, \"223984\": true, \"224013\": true, \"224022\": true, \"224058\": true, \"224066\": true, \"224149\": true, \"224162\": true, \"224210\": true, \"224256\": true, \"224299\": true, \"224336\": true, \"224350\": true, \"224376\": true, \"224419\": true, \"224443\": true, \"224445\": true, \"224461\": true, \"224503\": true, \"224564\": true, \"224586\": true, \"224592\": true, \"224620\": true, \"224631\": true, \"224674\": true, \"224677\": true, \"224694\": true, \"224812\": true, \"224905\": true, \"224907\": true, \"224934\": true, \"224944\": true, \"224984\": true, \"225075\": true, \"225099\": true, \"225101\": true, \"225172\": true, \"225238\": true, \"225265\": true, \"225294\": true, \"225297\": true, \"225298\": true, \"225325\": true, \"225340\": true, \"225352\": true, \"225514\": true, \"225588\": true, \"225644\": true, \"225651\": true, \"225681\": true}"
-      },
-      {
-        "key": "discovery_last_success",
-        "value": "1797489640.0475605"
       },
       {
         "key": "task:166",
@@ -57466,10 +57390,6 @@
       {
         "key": "task:171",
         "value": "{\"recovery_checked_at\": 1797489641.323257}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797489641.6746385, \"windows\": [{\"name\": \"primary\", \"used_percent\": 51, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "followup:task:171",
@@ -57512,16 +57432,96 @@
         "value": "{\"recovery_checked_at\": 1797489643.1684046}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797489643.370312"
-      },
-      {
         "key": "followup:task:177",
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1797489648.795499, \"state\": \"active\", \"pending_candidates\": 626, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 140, \"adk\": 0, \"langfuse\": 28, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 58, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 626}, \"screening_wait_tasks\": 4, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 16, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 41.10133218765259, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5, \"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8715\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8715\", \"title\": \"SqliteSessionService._is_migration_needed never closes its sqlite3 connection\", \"first_seen\": 1797415784.251959, \"last_checked\": 1797419866.0044491, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8714\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8714\", \"title\": \"LiteLlm drops refusal-only responses in both streaming and non-streaming modes, leaving empty final events and session history\", \"first_seen\": 1797411701.0098116, \"last_checked\": 1797419868.4768896, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797489648.7978647, \"tasks\": {\"fix\": {\"capacity_wait\": 1, \"done\": 1, \"skipped\": 28, \"validation_wait\": 2}, \"respond\": {\"blocked\": 6, \"running\": 1, \"skipped\": 6, \"triage_wait\": 4, \"validation_wait\": 3}}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797489690.8951426, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797489691.6333227, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797489692.3101807, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797489693.0014298, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797489693.8360515, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797489694.7409441, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797489695.66686, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797489696.9108272, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797489697.9920876, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797489708.1830688"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797489708.37226"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797489710.6216712"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797489710.8558614, \"windows\": [{\"name\": \"primary\", \"used_percent\": 51, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "task:219",
+        "value": "{\"recovery_checked_at\": 1797489711.222898}"
+      },
+      {
+        "key": "discovery_triage_ready:openclaw",
+        "value": "{\"215672\": true, \"215674\": true, \"215698\": true, \"215703\": true, \"215707\": true, \"215712\": true, \"215713\": true, \"215732\": true, \"215734\": true, \"215749\": true, \"215755\": true, \"215771\": true, \"215790\": true, \"215819\": true, \"215833\": true, \"215846\": true, \"215862\": true, \"215897\": true, \"215957\": true, \"215977\": true, \"215987\": true, \"215994\": true, \"216002\": true, \"216034\": true, \"216060\": true, \"216066\": true, \"216072\": true, \"216079\": true, \"216096\": true, \"216103\": true, \"216110\": true, \"216112\": true, \"216157\": true, \"216163\": true, \"216194\": true, \"216232\": true, \"216234\": true, \"216251\": true, \"216308\": true, \"216329\": true, \"216332\": true, \"216366\": true, \"216373\": true, \"216397\": true, \"216401\": true, \"216409\": true, \"216412\": true, \"216417\": true, \"216424\": true, \"216426\": true, \"216435\": true, \"216464\": true, \"216468\": true, \"216476\": true, \"216497\": true, \"216516\": true, \"216519\": true, \"216527\": true, \"216557\": true, \"216559\": true, \"216575\": true, \"216584\": true, \"216590\": true, \"216606\": true, \"216626\": true, \"216632\": true, \"216683\": true, \"216729\": true, \"216776\": true, \"216806\": true, \"216825\": true, \"216827\": true, \"216857\": true, \"216859\": true, \"216888\": true, \"216940\": true, \"216955\": true, \"216993\": true, \"217003\": true, \"217185\": true, \"217186\": true, \"217248\": true, \"217269\": true, \"217270\": true, \"217292\": true, \"217310\": true, \"217318\": true, \"217338\": true, \"217364\": true, \"217370\": true, \"217386\": true, \"217433\": true, \"217476\": true, \"217540\": true, \"217582\": true, \"217608\": true, \"217632\": true, \"217717\": true, \"217720\": true, \"217726\": true, \"217748\": true, \"217765\": true, \"217767\": true, \"217785\": true, \"217877\": true, \"217889\": true, \"217920\": true, \"218034\": true, \"218094\": true, \"218109\": true, \"218142\": true, \"218143\": true, \"218148\": true, \"218150\": true, \"218168\": true, \"218190\": true, \"218205\": true, \"218216\": true, \"218236\": true, \"218254\": true, \"218256\": true, \"218277\": true, \"218342\": true, \"218349\": true, \"218392\": true, \"218399\": true, \"218400\": true, \"218401\": true, \"218403\": true, \"218417\": true, \"218433\": true, \"218435\": true, \"218446\": true, \"218464\": true, \"218477\": true, \"218480\": true, \"218530\": true, \"218555\": true, \"218556\": true, \"218568\": true, \"218574\": true, \"218590\": true, \"218598\": true, \"218601\": true, \"218663\": true, \"218699\": true, \"218710\": true, \"218729\": true, \"218732\": true, \"218744\": true, \"218749\": true, \"218754\": true, \"218774\": true, \"218787\": true, \"218792\": true, \"218812\": true, \"218829\": true, \"218842\": true, \"218857\": true, \"218910\": true, \"218920\": true, \"218948\": true, \"218952\": true, \"218962\": true, \"219012\": true, \"219013\": true, \"219015\": true, \"219030\": true, \"219049\": true, \"219052\": true, \"219110\": true, \"219120\": true, \"219127\": true, \"219146\": true, \"219161\": true, \"219212\": true, \"219242\": true, \"219264\": true, \"219293\": true, \"219299\": true, \"219336\": true, \"219352\": true, \"219364\": true, \"219367\": true, \"219380\": true, \"219393\": true, \"219407\": true, \"219417\": true, \"219419\": true, \"219434\": true, \"219448\": true, \"219751\": true, \"219752\": true, \"219847\": true, \"219898\": true, \"219972\": true, \"219976\": true, \"219981\": true, \"219985\": true, \"220000\": true, \"220023\": true, \"220063\": true, \"220141\": true, \"220251\": true, \"220253\": true, \"220254\": true, \"220255\": true, \"220258\": true, \"220259\": true, \"220309\": true, \"220344\": true, \"220484\": true, \"220563\": true, \"220707\": true, \"220830\": true, \"220865\": true, \"220945\": true, \"221057\": true, \"221172\": true, \"221331\": true, \"221413\": true, \"221437\": true, \"221444\": true, \"221493\": true, \"221552\": true, \"221567\": true, \"221569\": true, \"221686\": true, \"221716\": true, \"221749\": true, \"221750\": true, \"221765\": true, \"221801\": true, \"221828\": true, \"221876\": true, \"221886\": true, \"221918\": true, \"221997\": true, \"221998\": true, \"222001\": true, \"222012\": true, \"222014\": true, \"222029\": true, \"222039\": true, \"222043\": true, \"222050\": true, \"222052\": true, \"222053\": true, \"222055\": true, \"222064\": true, \"222065\": true, \"222072\": true, \"222075\": true, \"222084\": true, \"222088\": true, \"222110\": true, \"222118\": true, \"222124\": true, \"222129\": true, \"222149\": true, \"222178\": true, \"222252\": true, \"222270\": true, \"222307\": true, \"222376\": true, \"222386\": true, \"222387\": true, \"222401\": true, \"222456\": true, \"222458\": true, \"222473\": true, \"222478\": true, \"222494\": true, \"222515\": true, \"222524\": true, \"222527\": true, \"222539\": true, \"222556\": true, \"222567\": true, \"222587\": true, \"222598\": true, \"222601\": true, \"222639\": true, \"222642\": true, \"222695\": true, \"222701\": true, \"222754\": true, \"222821\": true, \"222872\": true, \"222878\": true, \"222885\": true, \"222897\": true, \"222911\": true, \"222914\": true, \"222945\": true, \"222949\": true, \"222956\": true, \"222976\": true, \"222977\": true, \"222980\": true, \"222984\": true, \"222990\": true, \"222998\": true, \"222999\": true, \"223010\": true, \"223021\": true, \"223032\": true, \"223042\": true, \"223063\": true, \"223085\": true, \"223093\": true, \"223109\": true, \"223110\": true, \"223112\": true, \"223144\": true, \"223154\": true, \"223167\": true, \"223173\": true, \"223193\": true, \"223227\": true, \"223259\": true, \"223267\": true, \"223305\": true, \"223317\": true, \"223333\": true, \"223334\": true, \"223357\": true, \"223360\": true, \"223366\": true, \"223369\": true, \"223427\": true, \"223455\": true, \"223462\": true, \"223511\": true, \"223520\": true, \"223544\": true, \"223545\": true, \"223602\": true, \"223606\": true, \"223626\": true, \"223655\": true, \"223716\": true, \"223735\": true, \"223761\": true, \"223795\": true, \"223801\": true, \"223803\": true, \"223807\": true, \"223845\": true, \"223875\": true, \"223957\": true, \"223984\": true, \"224013\": true, \"224022\": true, \"224058\": true, \"224066\": true, \"224149\": true, \"224162\": true, \"224210\": true, \"224256\": true, \"224299\": true, \"224336\": true, \"224350\": true, \"224376\": true, \"224419\": true, \"224443\": true, \"224445\": true, \"224461\": true, \"224503\": true, \"224564\": true, \"224586\": true, \"224592\": true, \"224620\": true, \"224631\": true, \"224674\": true, \"224677\": true, \"224694\": true, \"224812\": true, \"224905\": true, \"224907\": true, \"224934\": true, \"224944\": true, \"224984\": true, \"225075\": true, \"225099\": true, \"225101\": true, \"225172\": true, \"225238\": true, \"225265\": true, \"225294\": true, \"225297\": true, \"225298\": true, \"225325\": true, \"225340\": true, \"225352\": true, \"225514\": true, \"225588\": true, \"225644\": true, \"225651\": true, \"225681\": true}"
+      },
+      {
+        "key": "discovery_last_success",
+        "value": "1797489711.3195982"
+      },
+      {
+        "key": "recovery_audit:219",
+        "value": "{\"at\": 1797489712.0277746, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:222",
+        "value": "{\"recovery_checked_at\": 1797489712.1526659}"
+      },
+      {
+        "key": "recovery_audit:222",
+        "value": "{\"at\": 1797489712.7004173, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
         "key": "runner_resources",
-        "value": "{\"at\": 1797489643.9589431, \"disk_free_bytes\": 83138781184, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15311372288, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1797489713.3453338, \"disk_free_bytes\": 78300114944, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 14269337600, \"SwapTotal\": 3221221376, \"SwapFree\": 3221176320}, \"memory_events\": null}"
       }
     ],
     "calls": [
