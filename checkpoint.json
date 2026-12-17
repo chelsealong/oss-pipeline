@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797525837.866954,
+  "saved_at": 1797525891.8954709,
   "tables": {
     "tasks": [
       {
@@ -32263,10 +32263,10 @@
         "repo": "adk",
         "number": 8740,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1797521059.2184267,
-        "updated": 1797521059.3153234,
-        "result": "",
+        "updated": 1797525891.663213,
+        "result": "CONTRIBUTING.md:298–304 requires the full tox suite before a PR. Python 3.11–3.13 passed, but Python 3.14 failed tests/unittests/telemetry/test_instrumentation.py::test_collection_reaches_concurrently_spawned_tasks. That test passed when rerun alone with my source edit removed, so I cannot establish the failure as a baseline issue. The required gate remains red.",
         "attempts": 1
       },
       {
@@ -57543,10 +57543,6 @@
         "value": "{\"status\": \"sent\", \"task\": 2482, \"at\": 1797521070.2374105, \"url\": \"https://github.com/google/adk-python/issues/8740#issuecomment-7810842036\"}"
       },
       {
-        "key": "task:2482",
-        "value": "{\"started\": 1797521059.3153636, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2482/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"c5571403a160233a60d2d5cb39a7a78bfa869da8\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8740#issuecomment-7810842036\", \"generation_started\": 1797521089.4451358, \"dispatch_paid_date\": \"2026-12-17\", \"phase_started\": 1797521098.8165867}"
-      },
-      {
         "key": "coordination:google/adk-python#8740",
         "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/8740#issuecomment-7810842036\", \"comment_id\": 7810842036, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
@@ -57561,10 +57557,6 @@
       {
         "key": "usage:2483:1:screening-e4e71e85389045c365a2",
         "value": "{\"task\": 2483, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-e4e71e85389045c365a2\", \"at\": 1797523711.40647, \"seconds\": 13.592, \"tokens\": {\"totalTokens\": 20395, \"inputTokens\": 20355, \"cachedInputTokens\": 10880, \"cacheWriteInputTokens\": 0, \"outputTokens\": 40, \"reasoningOutputTokens\": 15}, \"first_event_ms\": 1797523709054, \"last_event_ms\": 1797523711402, \"model\": null, \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797524525.5316737, \"source\": \"completed task phase\"}"
       },
       {
         "key": "usage:2483:1:generation",
@@ -57629,10 +57621,6 @@
       {
         "key": "dispatch_budget",
         "value": "{\"date\": \"2026-12-17\", \"used\": {\"adk\": 2, \"openclaw\": 4}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2482\": {\"remaining\": 1, \"until\": 1797528289.4453642}, \"2484\": {\"remaining\": 1, \"until\": 1797532114.4949682}}"
       },
       {
         "key": "codex_allocations",
@@ -57807,60 +57795,64 @@
         "value": "{\"at\": 1797525560.730894, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797525776.582294, \"state\": \"active\", \"pending_candidates\": 579, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 144, \"adk\": 0, \"langfuse\": 35, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 579}, \"screening_wait_tasks\": 5, \"active_tasks\": 3, \"running_tasks\": 2, \"queued_tasks\": 1, \"codex_calls_5h\": 7, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 862.0741541385651, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 2, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797525776.5842485, \"tasks\": {\"fix\": {\"done\": 1, \"queued\": 1, \"running\": 2, \"skipped\": 17, \"triage_wait\": 2, \"validation_wait\": 1}, \"respond\": {\"blocked\": 8, \"skipped\": 9, \"triage_wait\": 3, \"validation_wait\": 3}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797525800.6431732, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797525801.6551752, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797525802.8776371, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797525803.794763, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797525804.5705836, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797525808.0392318, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797525809.3284862, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797525810.2277536, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797525811.2232606, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1797525831.1758761"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797525831.2257342"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797525837.8455868, \"disk_free_bytes\": 62697758720, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 13010546688, \"SwapTotal\": 3221221376, \"SwapFree\": 820686848}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797525843.4951286, \"state\": \"active\", \"pending_candidates\": 579, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 144, \"adk\": 0, \"langfuse\": 35, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 579}, \"screening_wait_tasks\": 5, \"active_tasks\": 3, \"running_tasks\": 2, \"queued_tasks\": 1, \"codex_calls_5h\": 7, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 928.9874105453491, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 2, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797525843.4966722, \"tasks\": {\"fix\": {\"done\": 1, \"queued\": 1, \"running\": 2, \"skipped\": 17, \"triage_wait\": 2, \"validation_wait\": 1}, \"respond\": {\"blocked\": 8, \"skipped\": 9, \"triage_wait\": 3, \"validation_wait\": 3}}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797525865.0720413, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797525865.9563596, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797525866.9429646, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797525868.1600235, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797525868.9080858, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797525869.8477755, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797525870.88317, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797525871.8805315, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797525872.8374608, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797525887.9026318"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797525833.2347262"
+        "value": "1797525888.235776"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -57868,19 +57860,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797525834.785069"
+        "value": "1797525889.6784472"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797525835.7263486, \"windows\": [{\"name\": \"primary\", \"used_percent\": 55, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797525890.7806125, \"windows\": [{\"name\": \"primary\", \"used_percent\": 55, \"resets_at\": 1797656651}]}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797525836.396089"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797525890.810782, \"source\": \"completed task phase\"}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797525837.8455868, \"disk_free_bytes\": 62697758720, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 13010546688, \"SwapTotal\": 3221221376, \"SwapFree\": 820686848}, \"memory_events\": null}"
+        "key": "usage:2482:1:generation",
+        "value": "{\"task\": 2482, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797525890.888825, \"seconds\": 4801.445, \"tokens\": {\"totalTokens\": 8897563, \"inputTokens\": 8882287, \"cachedInputTokens\": 8802714, \"cacheWriteInputTokens\": 0, \"outputTokens\": 15276, \"reasoningOutputTokens\": 3181}, \"first_event_ms\": 1797521109554, \"last_event_ms\": 1797525890793, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2484\": {\"remaining\": 1, \"until\": 1797532114.4949682}}"
+      },
+      {
+        "key": "task:2482",
+        "value": "{\"started\": 1797521059.3153636, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2482/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"c5571403a160233a60d2d5cb39a7a78bfa869da8\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8740#issuecomment-7810842036\", \"generation_started\": 1797521089.4451358, \"dispatch_paid_date\": \"2026-12-17\", \"phase_started\": 1797521098.8165867, \"patch_digest\": \"1c91318538cb6129a2cf75eafbb085327098df60a78a8ff6b057348a89310c77\", \"last_execution_phase\": \"generation\", \"finished\": 1797525891.176339}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797525891.265981"
       }
     ],
     "calls": [
