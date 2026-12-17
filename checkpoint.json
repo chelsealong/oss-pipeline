@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797517259.841195,
+  "saved_at": 1797517300.907611,
   "tables": {
     "tasks": [
       {
@@ -32242,6 +32242,19 @@
         "updated": 1797516427.5596597,
         "result": "screening budget reached; retain pending work",
         "attempts": 0
+      },
+      {
+        "id": 2481,
+        "identity": "fix:openclaw:226064:",
+        "kind": "fix",
+        "repo": "openclaw",
+        "number": 226064,
+        "note": "",
+        "status": "running",
+        "created": 1797517297.1980739,
+        "updated": 1797517300.887105,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -57434,10 +57447,6 @@
         "value": "{\"task\": 2469, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-dabaa5d326e0a1bac804\", \"at\": 1797506480.5086436, \"seconds\": 10.939, \"tokens\": {\"totalTokens\": 19463, \"inputTokens\": 19439, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 24, \"reasoningOutputTokens\": 0}, \"first_event_ms\": 1797506478578, \"last_event_ms\": 1797506480409, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1797515999.102617, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
         "key": "fix_sessions",
         "value": "[{\"repo\": \"openclaw\", \"task\": 2478, \"at\": 1797516111.7726452}]"
       },
@@ -57674,10 +57683,6 @@
         "value": "{\"started\": 1797517077.430582, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797517985.6774974, \"folder\": \"jobs/2479/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797517085.6814241}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797517099.850119, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797496296.438336, \"autogpt\": 1796398869.404986}}"
-      },
-      {
         "key": "usage:2477:1:screening-7a887d5473cfc63b543d",
         "value": "{\"task\": 2477, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-7a887d5473cfc63b543d\", \"at\": 1797517107.3998237, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -57706,64 +57711,68 @@
         "value": "{\"at\": 1797517126.2106202, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797517175.0519335, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797517176.1356478, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797517177.1043727, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797517178.3220186, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797517179.2153327, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797517180.069212, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797517185.9826624, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797517186.818186, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797517188.0362854, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797517198.1064322"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797517259.8215506, \"disk_free_bytes\": 84993626112, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15446683648, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1797517198.458156, \"state\": \"waiting\", \"pending_candidates\": 576, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 144, \"adk\": 0, \"langfuse\": 32, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 0, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 576}, \"screening_wait_tasks\": 6, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1086.6740925312042, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1797517265.1601357, \"state\": \"waiting\", \"pending_candidates\": 577, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 144, \"adk\": 0, \"langfuse\": 32, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 1, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 577}, \"screening_wait_tasks\": 6, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1153.3758943080902, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 5}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8725\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8725\", \"title\": \"[Feature Request] HydraDB-powered shared experience graphs and temporal GraphRAG for multi-agent collective intelligence\", \"first_seen\": 1797431908.9642184, \"last_checked\": 1797431908.9642186, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8737\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8737\", \"title\": \"state_delta with frozenset of non-UTF-8 bytes crashes JSON serialization\", \"first_seen\": 1797497710.2004464, \"last_checked\": 1797497710.200447, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8736\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8736\", \"title\": \"FunctionTool silently drops extra arguments meant for **kwargs\", \"first_seen\": 1797497712.694421, \"last_checked\": 1797497712.6944215, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1797517198.4597492, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 23, \"triage_wait\": 3, \"validation_wait\": 2}, \"respond\": {\"blocked\": 8, \"skipped\": 9, \"triage_wait\": 3, \"validation_wait\": 3}}}"
+        "value": "{\"at\": 1797517265.161945, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 23, \"triage_wait\": 3, \"validation_wait\": 2}, \"respond\": {\"blocked\": 8, \"skipped\": 9, \"triage_wait\": 3, \"validation_wait\": 3}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797517206.187368, \"windows\": [{\"name\": \"primary\", \"used_percent\": 54, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797517266.4733906, \"windows\": [{\"name\": \"primary\", \"used_percent\": 54, \"resets_at\": 1797656651}]}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797517287.6035845"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1797517287.994085, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797517288.8117576, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797517289.8817968, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797517290.7799914, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797517291.734731, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797517292.4303505, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797517293.407531, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797517294.119, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797517249.6865914"
+        "value": "1797517294.6927485"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797517255.6438282"
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797517294.9179733, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797517296.0454874, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -57771,11 +57780,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797517257.3114228"
+        "value": "1797517296.975347"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797517259.8215506, \"disk_free_bytes\": 84993626112, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15446683648, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "detector_heartbeat",
+        "value": "1797517300.6448848"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797517300.8869174, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797497200.2905428, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797496296.438336, \"autogpt\": 1796398869.404986}}"
+      },
+      {
+        "key": "task:2481",
+        "value": "{\"started\": 1797517300.8871565, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
