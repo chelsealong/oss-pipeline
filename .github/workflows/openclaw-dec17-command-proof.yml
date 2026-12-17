@@ -1,0 +1,45 @@
+{
+  "name": "OpenClaw December 17 command discovery Gateway proof",
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "proof": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "chelsealong/openclaw",
+            "ref": "7895ec06f926754c5d744083346f653fea509c65",
+            "persist-credentials": false,
+            "path": "openclaw"
+          }
+        },
+        {
+          "name": "Exercise shipped CLI against real local Gateway",
+          "run": "docker run --rm -i -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work node:24.22.3-bookworm bash -se <<'VALIDATE'\nset -euo pipefail\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\npnpm build\npython3 - <<'PY'\nimport json, os, pathlib, signal, subprocess, tempfile, time\nroot=pathlib.Path(tempfile.mkdtemp(prefix='oss-command-proof-'))\nevidence=pathlib.Path('rpc-proof');evidence.mkdir()\ncli=['node',str(pathlib.Path('openclaw.mjs').resolve())]\nresults=[]\nfor index,mode in enumerate(('file','array','overlap','symlink')):\n    case=root/mode;workspace=case/'workspace';bundle=workspace/'bundle'\n    folder=bundle/('commands' if mode=='overlap' else 'extra')\n    folder.mkdir(parents=True);(bundle/'.claude-plugin').mkdir()\n    name='nov28_review';unselected='nov28_unselected'\n    (folder/(name+'.md')).write_text('---\\ndescription: Local fixture command\\n---\\nReview fixture only.\\n')\n    declared='./'+folder.name+'/'+name+'.md'\n    manifest={'name':'oss-fixture'}\n    if mode=='array':manifest['commands']=[declared]\n    elif mode!='symlink':manifest['commands']=declared\n    if mode in ('file','array'):(folder/(unselected+'.md')).write_text('Not selected.\\n')\n    if mode=='symlink':(bundle/'commands').symlink_to(folder,target_is_directory=True)\n    (bundle/'.claude-plugin/plugin.json').write_text(json.dumps(manifest))\n    port=19487+index;token='isolated-local-fixture-only'\n    config=case/'config.json';state=case/'state';state.mkdir()\n    config.write_text(json.dumps({\n        'gateway':{'mode':'local','port':port,'bind':'loopback',\n                   'auth':{'mode':'token','token':token}},\n        'agents':{'defaults':{'workspace':str(workspace)}},\n        'plugins':{'allow':['oss-fixture'],'load':{'paths':[str(bundle)]},\n                   'entries':{'oss-fixture':{'enabled':True}}}}))\n    env=dict(os.environ,OPENCLAW_STATE_DIR=str(state),OPENCLAW_CONFIG_PATH=str(config))\n    for key in list(env):\n        if key.endswith(('API_KEY','TOKEN','SECRET')):env.pop(key,None)\n    log=(evidence/(mode+'-gateway.log')).open('w')\n    proc=subprocess.Popen(cli+['gateway','run','--allow-unconfigured'],env=env,\n                          stdout=log,stderr=subprocess.STDOUT,start_new_session=True)\n    try:\n        command=cli+['gateway','call','commands.list','--url',f'ws://127.0.0.1:{port}',\n                     '--token',token,'--params',json.dumps({'agentId':'main'}),'--json']\n        last=None\n        for _ in range(30):\n            if proc.poll() is not None:raise RuntimeError(mode+' Gateway exited before RPC')\n            last=subprocess.run(command,env=env,capture_output=True,text=True,timeout=30)\n            if last.returncode==0:break\n            time.sleep(2)\n        assert last is not None and last.returncode==0,(mode,last.stderr if last else '')\n        (evidence/(mode+'-commands-list.json')).write_text(last.stdout)\n        response=json.loads(last.stdout);data=response.get('result',response)\n        commands=data['commands']\n        selected=[c for c in commands if c.get('name')==name or '/'+name in c.get('textAliases',[])]\n        assert len(selected)==1,(mode,selected)\n        assert not any(c.get('name')==unselected or '/'+unselected in c.get('textAliases',[]) for c in commands)\n        results.append({'case':mode,'selected_count':len(selected),'unselected_count':0,\n                        'command':selected[0],'rpc':'commands.list','exit_code':last.returncode})\n    finally:\n        os.killpg(proc.pid,signal.SIGTERM)\n        try:proc.wait(timeout=20)\n        except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait()\n        log.close()\nreport={'head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),\n        'model_calls':0,'results':results}\n(evidence/'summary.json').write_text(json.dumps(report,indent=2))\nprint(json.dumps(report,indent=2))\nPY\n\nVALIDATE\n"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "openclaw-dec17-command-gateway-proof",
+            "path": "openclaw/rpc-proof/",
+            "retention-days": 7
+          }
+        }
+      ]
+    }
+  },
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/openclaw-dec17-command-proof.yml"
+      ]
+    }
+  }
+}
