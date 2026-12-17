@@ -31,11 +31,6 @@
               "pr": "202424",
               "ref": "7895ec06f926754c5d744083346f653fea509c65",
               "tests": "src/skills/discovery/command-specs.bundle-files.test.ts"
-            },
-            {
-              "pr": "161925",
-              "ref": "f72e72035dc854de826d0eab4d527b4c8f32b030",
-              "tests": ""
             }
           ]
         }
@@ -56,7 +51,7 @@
           "env": {
             "TESTS": "${{ matrix.tests }}"
           },
-          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^2 HEAD)\ngit diff --check HEAD^2 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  mapfile -t tsfiles < <(printf '%s\\n' \"${changed[@]}\" | awk '/\\.tsx?$/')\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\n'"
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^2 HEAD)\ngit diff --check HEAD^2 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\n'"
         }
       ]
     }
