@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797590519.5992303,
+  "saved_at": 1797590568.6201653,
   "tables": {
     "tasks": [
       {
@@ -32523,11 +32523,11 @@
         "repo": "adk",
         "number": 8764,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797578697.093006,
-        "updated": 1797589664.8938951,
+        "updated": 1797590568.6056144,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2503,
@@ -58196,20 +58196,12 @@
         "value": "{\"task\": 2502, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-a4a126f61fe00c00b7ef\", \"at\": 1797589664.890513, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2502",
-        "value": "{\"started\": 1797589658.5769403, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797590564.8914087, \"folder\": \"jobs/2502/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797589664.893016}"
-      },
-      {
         "key": "usage:2503:1:screening-4356c205b1a3c682299b",
         "value": "{\"task\": 2503, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-4356c205b1a3c682299b\", \"at\": 1797589688.1135545, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
         "key": "task:2503",
         "value": "{\"started\": 1797589681.681302, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797590588.1144302, \"folder\": \"jobs/2503/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797589688.1159463}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797580465.099472, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797589712.369198, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797589681.6811936, \"autogpt\": 1796398869.404986}}"
       },
       {
         "key": "codex_review_leases",
@@ -58412,50 +58404,6 @@
         "value": "1797590386.951598"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797590459.014579, \"state\": \"stalled\", \"pending_candidates\": 728, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 147, \"adk\": 0, \"langfuse\": 76, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 105, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 728}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 14, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 9902.597709655762, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 2, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8765\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8765\", \"title\": \"Interactions API streaming debug logs omit completion status and error details\", \"first_seen\": 1797580543.4257805, \"last_checked\": 1797590223.2503114, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797590225.6599288, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797590459.0158622, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 3, \"skipped\": 14, \"triage_wait\": 2}, \"respond\": {\"done\": 1, \"execution_wait\": 1, \"skipped\": 9, \"validation_wait\": 4}}}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797590481.059695, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797590481.7484376, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797590482.5040586, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797590483.1860373, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797590483.719116, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797590484.4705918, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797590485.0433953, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797590485.7085102, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797590486.4523652, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1797590498.5721912, \"source\": \"authenticated probe\"}"
       },
@@ -58468,8 +58416,64 @@
         "value": "{\"at\": 1797590511.7188716, \"windows\": [{\"name\": \"primary\", \"used_percent\": 64, \"resets_at\": 1797656651}]}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797590519.5808957, \"disk_free_bytes\": 88318529536, \"memory_bytes\": {\"MemTotal\": 16464269312, \"MemAvailable\": 15153098752, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797590524.2282407, \"state\": \"stalled\", \"pending_candidates\": 728, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 147, \"adk\": 0, \"langfuse\": 76, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 105, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 728}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 14, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 9967.811038970947, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"capacity_wait\": 2, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8765\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8765\", \"title\": \"Interactions API streaming debug logs omit completion status and error details\", \"first_seen\": 1797580543.4257805, \"last_checked\": 1797590223.2503114, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797590225.6599288, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797590524.229419, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 3, \"skipped\": 14, \"triage_wait\": 2}, \"respond\": {\"done\": 1, \"execution_wait\": 1, \"skipped\": 9, \"validation_wait\": 4}}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797590543.3231976, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797590543.994667, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797590544.6462774, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797590545.2977948, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797590545.9154055, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797590546.5975657, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:dify",
+        "value": "{\"at\": 1797590547.30443, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:autogpt",
+        "value": "{\"at\": 1797590547.9601042, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797590548.7602186, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797590562.5893984"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797590563.7988904"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797590515.022843"
+        "value": "1797590565.023962"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -58477,19 +58481,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797590516.2121913"
+        "value": "1797590566.013236"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797590517.5853007"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797580465.099472, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1796993949.6835933, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797589712.369198, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797409194.0548835, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797590568.6055558, \"autogpt\": 1796398869.404986}}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797590517.6578171"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797590519.5808957, \"disk_free_bytes\": 88318529536, \"memory_bytes\": {\"MemTotal\": 16464269312, \"MemAvailable\": 15153098752, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "task:2502",
+        "value": "{\"started\": 1797590568.605637, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797589664.893016}"
       }
     ],
     "calls": [
