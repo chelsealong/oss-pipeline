@@ -56,7 +56,7 @@
           "name": "Verify patched source tree",
           "working-directory": "spec",
           "shell": "bash",
-          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5134.patch\ngit apply --cached ../patches/5134.patch\ntest \"$(git write-tree)\" = \"7e68d28e1e525ea11538aaf0f0e03ff24de39f8d\"\ngit checkout-index --force --all\npython .github/scripts/check_file_helper_migration.py --base HEAD --head 7e68d28e1e525ea11538aaf0f0e03ff24de39f8d"
+          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5134.patch\ngit apply --cached ../patches/5134.patch\ntest \"$(git write-tree)\" = \"850352fe92f2fb4223d7237fe955e95dadd71ebe\"\ngit checkout-index --force --all\npython .github/scripts/check_file_helper_migration.py --base HEAD --head 850352fe92f2fb4223d7237fe955e95dadd71ebe"
         },
         {
           "name": "Run regression suite",
