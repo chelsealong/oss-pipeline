@@ -1,0 +1,66 @@
+{
+  "name": "Hermes full type ratchet",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/hermes-review-ty.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "check": {
+      "name": "PR ${{ matrix.pr }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "93386",
+              "sha": "f78daef67eb2c866bf73cafe6e233e5bde3bb4ce",
+              "base": "db233300833e0a3db4927e59171af5df15e2b3fd"
+            },
+            {
+              "pr": "76514",
+              "sha": "5e94765a05813d841f8aac32f5a32fd45a801bb2",
+              "base": "db233300833e0a3db4927e59171af5df15e2b3fd"
+            },
+            {
+              "pr": "81134",
+              "sha": "e494282bf673b374835d8ae4a176130046f8008d",
+              "base": "db233300833e0a3db4927e59171af5df15e2b3fd"
+            }
+          ]
+        }
+      },
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 17,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "repository": "chelsealong/hermes-agent",
+            "ref": "${{ matrix.sha }}",
+            "fetch-depth": 2
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.14"
+          }
+        },
+        {
+          "name": "Check types against the merge parent",
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD^2)\" = \"${{ matrix.base }}\"\npython -m pip install 'ty==1.4.0' 'ruff==0.15.22'\nexport RAYON_NUM_THREADS=2\npython scripts/check --only ty --base \"${{ matrix.base }}\"\n"
+        }
+      ]
+    }
+  }
+}
