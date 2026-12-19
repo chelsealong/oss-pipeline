@@ -1,0 +1,69 @@
+{
+  "name": "Postgres plugin metadata regression",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/openclaw-dec19-pg.yml",
+        "202906.patch"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "validate": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "name": "PR ${{ matrix.pr }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "202906",
+              "ref": "4e3b049fcd3af390bba75959abcafffcabd86dd3",
+              "tree": "97c8d2df59e623a524f61abf97cb2ca4a49364d9"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "*.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "openclaw/openclaw",
+            "ref": "${{ matrix.ref }}",
+            "path": "openclaw",
+            "persist-credentials": false,
+            "fetch-depth": 2
+          }
+        },
+        {
+          "name": "Check exact Git tree",
+          "run": "cd openclaw\ngit apply --index ../patches/${{ matrix.pr }}.patch\ntest \"$(git write-tree)\" = \"${{ matrix.tree }}\"\ngit diff --cached --stat"
+        },
+        {
+          "name": "Prepare tools and isolated PostgreSQL",
+          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work node:24.22.3-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.15.0\n pnpm install --frozen-lockfile'\ndocker commit prep local-check >/dev/null\ndocker run --detach --network none --name pg --shm-size=1g --user postgres pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d bash -ec '\n initdb -A trust -U postgres -D /tmp/pg >/dev/null\n exec postgres -D /tmp/pg -h 127.0.0.1 -c max_locks_per_transaction=512'\ntimeout 60s docker exec pg bash -c 'until pg_isready -U postgres; do sleep 1; done'\ndocker exec pg psql -U postgres -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION unaccent; CREATE EXTENSION pg_trgm; CREATE EXTENSION vector;'"
+        },
+        {
+          "name": "Check behavior and run type checks",
+          "run": "set -euo pipefail\ndocker run --rm -i --network container:pg -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nfile=src/plugins/plugin-state-migration-readiness.postgres.test.ts\nsrc=src/state/openclaw-state-read-operation.ts\npgtest() {\n node scripts/test-database-conformance.mjs --engine postgres --connection postgresql://postgres@127.0.0.1:5432/postgres -- \"$file\"\n}\ngit diff --check --cached\npnpm exec oxfmt --check \"$file\" || pnpm exec oxfmt --stdin-filepath=\"$file\" < \"$file\" | diff -u \"$file\" - || true\npnpm exec oxlint \"$file\" || true\ncp \"$src\" /tmp/base.ts\nsed -i '344{ /!isStatePostgres()/d; }' \"$src\"\n! cmp -s /tmp/base.ts \"$src\"\nif pgtest; then echo 'Control unexpectedly passed';rc=1; else rc=0;fi\ncp /tmp/base.ts \"$src\"\ngit diff --exit-code\npgtest\npnpm exec oxfmt --check \"$file\"\npnpm exec oxlint \"$file\"\npnpm tsgo:core\nexit \"$rc\"\nTEST"
+        }
+      ]
+    }
+  }
+}
