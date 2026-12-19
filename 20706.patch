@@ -31,7 +31,7 @@ index ca485fa..eb23aeb 100644
      const worker = startWorker();
      const exploding = {
 diff --git a/web/src/features/traces/hooks/useIOPreviewParser.ts b/web/src/features/traces/hooks/useIOPreviewParser.ts
-index 2c56121..1ddf58c 100644
+index 2c56121..ceb9b04 100644
 --- a/web/src/features/traces/hooks/useIOPreviewParser.ts
 +++ b/web/src/features/traces/hooks/useIOPreviewParser.ts
 @@ -1,4 +1,6 @@
@@ -95,7 +95,7 @@ index 2c56121..1ddf58c 100644
 +  useEffect(() => {
 +    if (!output) return;
 +    let active = true;
-+    void parsePreviewEnvelope(output, hasPreparedOutput ? "envelope" : "full")
++    parsePreviewEnvelope(output, hasPreparedOutput ? "envelope" : "full")
 +      .then((value) => {
 +        if (active) setPreview({ wire: output, hasPreparedOutput, value });
 +      })
