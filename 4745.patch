@@ -1,0 +1,807 @@
+diff --git a/src/specify_cli/bundles/primitives.py b/src/specify_cli/bundles/primitives.py
+index af34c76..2cb92d2 100644
+--- a/src/specify_cli/bundles/primitives.py
++++ b/src/specify_cli/bundles/primitives.py
+@@ -310,7 +310,7 @@ class _PresetKindManager:
+ 
+     def is_installed(self, component: ComponentRef) -> bool:
+         try:
+-            return self._manager.get_pack(component.id) is not None
++            return self._manager.registry.is_installed(component.id)
+         except Exception:  # noqa: BLE001
+             return False
+ 
+@@ -401,11 +401,16 @@ class _PresetKindManager:
+ 
+     def remove(self, component: ComponentRef) -> None:
+         try:
+-            self._manager.remove(component.id)
++            removed = self._manager.remove(component.id)
+         except Exception as exc:
+             raise BundlerError(
+                 f"Failed to remove preset '{component.id}': {exc}"
+             ) from exc
++        if not removed:
++            raise BundlerError(
++                f"Failed to remove preset '{component.id}': removal was "
++                "refused (unsafe registry id or unexpected on-disk target)."
++            )
+ 
+ 
+ class _ExtensionKindManager:
+@@ -513,11 +518,16 @@ class _ExtensionKindManager:
+ 
+     def remove(self, component: ComponentRef) -> None:
+         try:
+-            self._manager.remove(component.id)
++            removed = self._manager.remove(component.id)
+         except Exception as exc:
+             raise BundlerError(
+                 f"Failed to remove extension '{component.id}': {exc}"
+             ) from exc
++        if not removed:
++            raise BundlerError(
++                f"Failed to remove extension '{component.id}': removal was "
++                "refused (unsafe registry id or unexpected on-disk target)."
++            )
+ 
+ 
+ class _WorkflowKindManager:
+diff --git a/src/specify_cli/extensions/__init__.py b/src/specify_cli/extensions/__init__.py
+index dc0ab5a..5270ed6 100644
+--- a/src/specify_cli/extensions/__init__.py
++++ b/src/specify_cli/extensions/__init__.py
+@@ -49,6 +49,7 @@ from .._invocation_style import is_dollar_skills_agent, is_slash_skills_agent
+ from .._utils import dump_frontmatter, relative_extension_path_violation, version_satisfies
+ from ..catalogs import CatalogEntry as BaseCatalogEntry
+ from ..catalogs import CatalogStackBase
++from ..file_helper import FileHelper, FileHelperError
+ from ..integration_state import (
+     INTEGRATION_STATE_SCHEMA,
+     default_integration_key,
+@@ -2670,6 +2671,13 @@ class ExtensionManager:
+             # Clear any stale backup from a previous remove so that only the
+             # backup produced by the current remove() call is restored later.
+             backup_config_dir = self.extensions_dir / ".backup" / manifest.id
++            try:
++                with FileHelper(self.extensions_dir) as files:
++                    files.directory_exists(".backup")
++            except (FileHelperError, OSError) as exc:
++                raise ExtensionError(
++                    f"Refusing to reinstall '{manifest.id}': unsafe backup directory: {exc}"
++                ) from exc
+             # Check is_symlink first: is_dir() follows symlinks so a
+             # symlink-to-directory would pass, but rmtree() raises on them.
+             try:
+@@ -2680,6 +2688,11 @@ class ExtensionManager:
+                 elif backup_config_dir.exists():
+                     backup_config_dir.unlink()
+                 did_remove = self.remove(manifest.id)
++                if not did_remove:
++                    raise ExtensionError(
++                        f"Refusing to reinstall '{manifest.id}': existing "
++                        f"installation could not be safely removed"
++                    )
+             finally:
+                 after_file_change(dest_dir)
+                 after_file_change(backup_config_dir)
+@@ -3647,6 +3660,42 @@ class ExtensionManager:
+         if not self.registry.is_installed(extension_id):
+             return False
+ 
++        # A registered extension_id is trusted only as far as the registry
++        # file itself is trustworthy; validate it as a single, well-formed
++        # path component before it is used to construct removal/backup
++        # targets, and refuse a target that is not a real directory (e.g. a
++        # symlink planted to redirect the deletion elsewhere).
++        if not VALID_EXTENSION_ARTIFACT_NAME_PATTERN.fullmatch(extension_id):
++            return False
++        extension_dir = self.extensions_dir / extension_id
++        backup = Path(".backup") / extension_id
++        backup_dir = self.extensions_dir / backup
++        config_files: tuple[Path, ...] = ()
++        try:
++            # Storage itself may be linked. Never follow a link beneath it
++            # when checking an installation or a destination for its configs.
++            with FileHelper(self.extensions_dir) as files:
++                if files.directory_exists(extension_id) and not keep_config:
++                    files.directory_exists(backup)
++                    config_files = files.iterdir(
++                        extension_id,
++                        select=lambda name: (
++                            Path(name).match("*-config.yml")
++                            or Path(name).match("*-config.local.yml")
++                        ),
++                    )
++                    for config in config_files:
++                        if not stat.S_ISREG(files.stat(config).st_mode):
++                            return False
++                        try:
++                            destination = files.stat(backup / config.name)
++                        except FileNotFoundError:
++                            continue
++                        if not stat.S_ISREG(destination.st_mode):
++                            return False
++        except (FileHelperError, OSError):
++            return False
++
+         # Get registered commands and skills before removal
+         metadata = self.registry.get(extension_id)
+         registered_commands = (
+@@ -3659,14 +3708,13 @@ class ExtensionManager:
+         else:
+             registered_skills = []
+ 
+-        extension_dir = self.extensions_dir / extension_id
+-
+         # Recorded locations remain authoritative even when a skills directory moves.
+         from ._skill_resources import retire_skill_resources
+ 
+         hashes = copy.deepcopy(metadata.get("skill_resource_hashes", {})) if metadata else {}
+         if not isinstance(hashes, dict):
+             hashes = {}
++
+         # Unregister commands from all AI agents
+         if registered_commands:
+             safe_commands = dict(registered_commands)
+@@ -3723,13 +3771,9 @@ class ExtensionManager:
+             if extension_dir.exists():
+                 # Use subdirectory per extension to avoid name accumulation
+                 # (e.g., jira-jira-config.yml on repeated remove/install cycles)
+-                backup_dir = self.extensions_dir / ".backup" / extension_id
+                 backup_dir.mkdir(parents=True, exist_ok=True)
+ 
+-                # Backup both primary and local override config files
+-                config_files = list(extension_dir.glob("*-config.yml")) + list(
+-                    extension_dir.glob("*-config.local.yml")
+-                )
++                # Copy only the primary and local configs checked before removal.
+                 for config_file in config_files:
+                     backup_path = backup_dir / config_file.name
+                     shutil.copy2(config_file, backup_path)
+diff --git a/src/specify_cli/extensions/_command_update_transaction.py b/src/specify_cli/extensions/_command_update_transaction.py
+index 04bd610..583a03e 100644
+--- a/src/specify_cli/extensions/_command_update_transaction.py
++++ b/src/specify_cli/extensions/_command_update_transaction.py
+@@ -577,7 +577,11 @@ def run_update_command(extension: str | None) -> None:
+ 
+                     # 7. Remove old extension (handles command file cleanup and registry removal)
+                     installation_modified = True
+-                    manager.remove(extension_id, keep_config=True)
++                    if manager.remove(extension_id, keep_config=True) is False:
++                        installation_modified = False
++                        raise RuntimeError(
++                            f"Could not safely remove existing '{extension_id}'"
++                        )
+ 
+                     # 8. Install new version
+                     _ = manager.install_from_zip(
+diff --git a/src/specify_cli/presets/_manager.py b/src/specify_cli/presets/_manager.py
+index cf6c61f..a46e0ab 100644
+--- a/src/specify_cli/presets/_manager.py
++++ b/src/specify_cli/presets/_manager.py
+@@ -15,6 +15,7 @@ from .._init_options import is_ai_skills_enabled, resolve_active_agent_for_regis
+ from .._install_ignore import load_install_ignore
+ from .._utils import version_satisfies
+ from ..extensions import REINSTALL_COMMAND, normalize_priority
++from ..file_helper import FileHelper, FileHelperError
+ from ..shared_infra import (
+     _ensure_safe_shared_destination,
+     _ensure_safe_shared_directory,
+@@ -408,8 +409,11 @@ class PresetManager(_PresetCommandMethods, _PresetSkillMethods):
+         ignore_fn = load_install_ignore(source_dir, ".presetignore", PresetValidationError)
+         before_file_change(dest_dir, removal=True)
+         try:
+-            if installed:
+-                self.remove(manifest.id)
++            if installed and not self.remove(manifest.id):
++                raise PresetError(
++                    f"Refusing to reinstall '{manifest.id}': existing "
++                    f"installation could not be safely removed"
++                )
+             if dest_dir.exists():
+                 shutil.rmtree(dest_dir)
+             shutil.copytree(source_dir, dest_dir, ignore=ignore_fn)
+@@ -681,6 +685,22 @@ class PresetManager(_PresetCommandMethods, _PresetSkillMethods):
+         if not self.registry.is_installed(pack_id):
+             return False
+ 
++        # A registered pack_id is trusted only as far as the registry file
++        # itself is trustworthy; validate it as a single, well-formed path
++        # component before it is used to construct the removal target, and
++        # refuse a target that is not a real directory (e.g. a symlink
++        # planted to redirect the deletion elsewhere).
++        if not PresetResolver._is_safe_registry_id(pack_id):
++            return False
++        pack_dir = self.presets_dir / pack_id
++        try:
++            # A linked storage root is valid, but the registered entry must
++            # be an ordinary directory or already absent.
++            with FileHelper(self.presets_dir) as files:
++                files.directory_exists(pack_id)
++        except (FileHelperError, OSError):
++            return False
++
+         metadata = self.registry.get(pack_id)
+         # Restore original skills when preset is removed
+         registered_skills = metadata.get("registered_skills", []) if metadata else []
+@@ -709,7 +729,6 @@ class PresetManager(_PresetCommandMethods, _PresetSkillMethods):
+                 fallback_agent=fallback_agent,
+             )
+         registered_commands = metadata.get("registered_commands", {}) if metadata else {}
+-        pack_dir = self.presets_dir / pack_id
+ 
+         # Record which historical agents this preset's registered_commands
+         # actually targeted, *before* any filtering below, so post-removal
+diff --git a/src/specify_cli/presets/_manifest.py b/src/specify_cli/presets/_manifest.py
+index e2a244a..47c1607 100644
+--- a/src/specify_cli/presets/_manifest.py
++++ b/src/specify_cli/presets/_manifest.py
+@@ -297,13 +297,13 @@ class PresetManifest:
+             # Validate template name format
+             if tmpl["type"] == "command":
+                 # Commands use dot notation (e.g. speckit.specify)
+-                if not re.match(r'^[a-z0-9.-]+$', tmpl["name"]):
++                if not re.fullmatch(r'[a-z0-9.-]+', tmpl["name"]):
+                     raise PresetValidationError(
+                         f"Invalid command name '{tmpl['name']}': "
+                         "must be lowercase alphanumeric with hyphens and dots only"
+                     )
+             else:
+-                if not re.match(r'^[a-z0-9-]+$', tmpl["name"]):
++                if not re.fullmatch(r'[a-z0-9-]+', tmpl["name"]):
+                     raise PresetValidationError(
+                         f"Invalid template name '{tmpl['name']}': "
+                         "must be lowercase alphanumeric with hyphens only"
+diff --git a/tests/specify_cli/bundles/test_primitives.py b/tests/specify_cli/bundles/test_primitives.py
+index 274c2f6..525ba89 100644
+--- a/tests/specify_cli/bundles/test_primitives.py
++++ b/tests/specify_cli/bundles/test_primitives.py
+@@ -406,6 +406,67 @@ def test_default_installer_threads_allow_network(tmp_path: Path):
+         installer.install(tmp_path, _component("workflows"))
+ 
+ 
++def test_extension_remove_propagates_refusal_as_bundler_error(tmp_path: Path):
++    """A tampered registry/symlinked target must fail the bundle removal, not
++    silently report success while leaving the extension installed on disk.
++
++    ``ExtensionManager.remove()`` returns ``False`` when it refuses to act on
++    an unsafe target; the bundle adapter must surface that refusal instead of
++    discarding it, or ``remove_bundle()`` would record the component as
++    uninstalled while it is still on disk.
++    """
++    manager = primitive_manager("extensions", tmp_path)
++    manager._manager.registry.add("test-ext", {"version": "1.0.0"})
++
++    ext_dir = tmp_path / ".specify" / "extensions" / "test-ext"
++    ext_dir.parent.mkdir(parents=True, exist_ok=True)
++    real_target = tmp_path / "real-target"
++    real_target.mkdir()
++    ext_dir.symlink_to(real_target, target_is_directory=True)
++
++    with pytest.raises(BundlerError, match="removal was refused"):
++        manager.remove(_component("extensions", "test-ext"))
++
++    assert ext_dir.is_symlink()
++    assert manager._manager.registry.is_installed("test-ext")
++
++
++def test_preset_remove_propagates_refusal_as_bundler_error(tmp_path: Path):
++    """Mirrors ``test_extension_remove_propagates_refusal_as_bundler_error``:
++    ``PresetManager.remove()`` also returns ``False`` on an unsafe target, and
++    the bundle adapter must surface that refusal rather than discarding it.
++    """
++    manager = primitive_manager("presets", tmp_path)
++    manager._manager.registry.add("test-preset", {"version": "1.0.0"})
++
++    pack_dir = tmp_path / ".specify" / "presets" / "test-preset"
++    pack_dir.parent.mkdir(parents=True, exist_ok=True)
++    real_target = tmp_path / "real-target"
++    real_target.mkdir()
++    pack_dir.symlink_to(real_target, target_is_directory=True)
++
++    with pytest.raises(BundlerError, match="removal was refused"):
++        manager.remove(_component("presets", "test-preset"))
++
++    assert pack_dir.is_symlink()
++    assert manager._manager.registry.is_installed("test-preset")
++
++
++def test_preset_is_installed_uses_registry_for_corrupt_symlink_target(tmp_path: Path):
++    """``remove_bundle()`` only calls ``remove()`` when ``is_installed()`` is
++    true, so a registered preset behind a symlink must still count as installed.
++    """
++    manager = primitive_manager("presets", tmp_path)
++    manager._manager.registry.add("test-preset", {"version": "1.0.0"})
++    pack_dir = tmp_path / ".specify" / "presets" / "test-preset"
++    pack_dir.parent.mkdir(parents=True, exist_ok=True)
++    real_target = tmp_path / "real-target"
++    real_target.mkdir()
++    pack_dir.symlink_to(real_target, target_is_directory=True)
++
++    assert manager.is_installed(_component("presets", "test-preset"))
++
++
+ @pytest.mark.parametrize("kind", ["presets", "extensions", "workflows", "steps"])
+ def test_offline_refresh_explains_component_needs_network(tmp_path: Path, kind: str):
+     installer = DefaultPrimitiveInstaller(allow_network=False)
+diff --git a/tests/specify_cli/extensions/test_command_update_transaction.py b/tests/specify_cli/extensions/test_command_update_transaction.py
+index 15194ba..7f78004 100644
+--- a/tests/specify_cli/extensions/test_command_update_transaction.py
++++ b/tests/specify_cli/extensions/test_command_update_transaction.py
+@@ -2230,6 +2230,27 @@ def test_extension_update_partial_skill_backup_preserves_live_skills(
+     assert _update_backup_dirs(project_dir) == []
+ 
+ 
++
++def test_extension_update_aborts_when_removal_refused(project_dir, monkeypatch):
++    """A refused remove() (returns False) must abort the update before install."""
++    monkeypatch.chdir(project_dir)
++    monkeypatch.setattr(ExtensionManager, "list_installed", lambda self: [{"id": "test-ext", "name": "Test Ext", "version": "1.0.0"}])
++    monkeypatch.setattr(ExtensionRegistry, "get", lambda self, ext_id: {"version": "1.0.0", "enabled": True})
++    mock_zip = project_dir / "mock.zip"
++    _write_update_zip(mock_zip)
++    monkeypatch.setattr(ExtensionCatalog, "download_extension", lambda self, ext_id: mock_zip)
++    monkeypatch.setattr(ExtensionCatalog, "get_extension_info", lambda self, ext_id: {"id": "test-ext", "name": "Test Ext", "version": "1.1.0", "download_url": "https://example.com/ext.zip"})
++    monkeypatch.setattr(ExtensionManager, "remove", lambda self, ext_id, keep_config=False: False)
++    installs = []
++    monkeypatch.setattr(ExtensionManager, "install_from_zip", lambda *a, **k: installs.append(1))
++    monkeypatch.setattr("typer.confirm", lambda _: True)
++
++    result = runner.invoke(app, ["extension", "update", "test-ext"], obj={"project_root": project_dir})
++
++    assert result.exit_code == 1
++    assert "Could not safely remove" in result.output
++    assert installs == []
++
+ def test_update_rollback_native_resource_primary_and_alias(project_dir, monkeypatch):
+     monkeypatch.chdir(project_dir)
+     (project_dir / ".specify/init-options.json").write_text('{"ai":"claude","ai_skills":false}')
+diff --git a/tests/specify_cli/presets/test_manager.py b/tests/specify_cli/presets/test_manager.py
+index ff1738a..f6ee73c 100644
+--- a/tests/specify_cli/presets/test_manager.py
++++ b/tests/specify_cli/presets/test_manager.py
+@@ -1,6 +1,7 @@
+ """Tests for preset installation and removal in specify_cli.presets._manager."""
+ 
+ import json
++import shutil
+ import tarfile
+ import zipfile
+ from pathlib import Path
+@@ -406,6 +407,121 @@ class TestPresetManager:
+         result = manager.remove("nonexistent")
+         assert result is False
+ 
++    def test_remove_rejects_unsafe_registry_id(self, project_dir):
++        """A tampered registry entry must not reach path construction.
++
++        The registry file is user-editable JSON; an id like ``../outside``
++        would otherwise let ``remove()`` build a deletion target outside
++        ``.specify/presets``.
++        """
++        manager = PresetManager(project_dir)
++        unsafe_id = "../outside-target"
++        manager.registry.add(unsafe_id, {"version": "1.0.0"})
++        assert manager.registry.is_installed(unsafe_id)
++
++        outside_target = project_dir / ".specify" / "outside-target"
++        outside_target.mkdir()
++        (outside_target / "keep.txt").write_text("do not delete")
++
++        result = manager.remove(unsafe_id)
++
++        assert result is False
++        assert outside_target.exists()
++        assert (outside_target / "keep.txt").exists()
++        # Refused before the registry entry was mutated.
++        assert manager.registry.is_installed(unsafe_id)
++
++    def test_remove_refuses_symlinked_preset_dir(self, project_dir):
++        """A symlinked preset directory must fail explicitly, not be deleted."""
++        manager = PresetManager(project_dir)
++        manager.registry.add("test-pack", {"version": "1.0.0"})
++
++        real_target = project_dir.parent / "real-target"
++        real_target.mkdir()
++        (real_target / "important.txt").write_text("do not delete")
++
++        pack_dir = project_dir / ".specify" / "presets" / "test-pack"
++        pack_dir.symlink_to(real_target, target_is_directory=True)
++
++        result = manager.remove("test-pack")
++
++        assert result is False
++        assert real_target.exists()
++        assert (real_target / "important.txt").exists()
++        assert pack_dir.is_symlink()
++        assert manager.registry.is_installed("test-pack")
++
++    def test_force_reinstall_aborts_when_removal_refused(self, project_dir, pack_dir):
++        """install_from_directory(force=True) must abort if remove() refuses."""
++        manager = PresetManager(project_dir)
++        manager.install_from_directory(pack_dir, "0.1.5")
++        installed = project_dir / ".specify" / "presets" / "test-pack"
++        real_target = project_dir.parent / "real-target"
++        shutil.move(str(installed), str(real_target))
++        installed.symlink_to(real_target, target_is_directory=True)
++
++        with pytest.raises(PresetError, match="could not be safely removed"):
++            manager.install_from_directory(pack_dir, "0.1.5", force=True)
++        assert (real_target / "preset.yml").exists()
++
++    def test_remove_allows_linked_preset_storage(self, project_dir):
++        storage = project_dir.parent / "managed-presets"
++        installed = storage / "test-pack"
++        installed.mkdir(parents=True)
++        link = project_dir / ".specify" / "presets"
++        link.symlink_to(storage, target_is_directory=True)
++        manager = PresetManager(project_dir)
++        manager.registry.add("test-pack", {"version": "1.0.0"})
++
++        assert manager.remove("test-pack") is True
++        assert link.is_symlink()
++        assert not installed.exists()
++        assert not manager.registry.is_installed("test-pack")
++
++    def test_remove_registered_preset_with_missing_dir(self, project_dir):
++        """A valid registered preset whose directory is already gone is removed."""
++        manager = PresetManager(project_dir)
++        manager.registry.add("test-pack", {"version": "1.0.0"})
++
++        assert manager.remove("test-pack") is True
++        assert not manager.registry.is_installed("test-pack")
++
++    def test_remove_refuses_dangling_symlinked_preset_dir(self, project_dir):
++        """A dangling symlink must fail explicitly rather than be silently skipped.
++
++        ``Path.exists()`` follows the link and returns False for a broken
++        symlink, so a guard gated on ``exists()`` would let this through.
++        """
++        manager = PresetManager(project_dir)
++        manager.registry.add("test-pack", {"version": "1.0.0"})
++
++        pack_dir = project_dir / ".specify" / "presets" / "test-pack"
++        pack_dir.parent.mkdir(parents=True, exist_ok=True)
++        missing_target = project_dir.parent / "does-not-exist"
++        pack_dir.symlink_to(missing_target, target_is_directory=True)
++
++        result = manager.remove("test-pack")
++
++        assert result is False
++        assert pack_dir.is_symlink()
++        assert manager.registry.is_installed("test-pack")
++
++    def test_remove_refuses_regular_file_preset_dir(self, project_dir):
++        """A regular file at the preset path must fail explicitly, not crash
++        ``shutil.rmtree`` or leave the registry mutated."""
++        manager = PresetManager(project_dir)
++        manager.registry.add("test-pack", {"version": "1.0.0"})
++
++        pack_dir = project_dir / ".specify" / "presets" / "test-pack"
++        pack_dir.parent.mkdir(parents=True, exist_ok=True)
++        pack_dir.write_text("not a directory")
++
++        result = manager.remove("test-pack")
++
++        assert result is False
++        assert pack_dir.is_file()
++        assert manager.registry.is_installed("test-pack")
++
+     def test_list_installed(self, project_dir, pack_dir):
+         """Test listing installed packs."""
+         manager = PresetManager(project_dir)
+diff --git a/tests/specify_cli/presets/test_manifest.py b/tests/specify_cli/presets/test_manifest.py
+index 06b196a..421e825 100644
+--- a/tests/specify_cli/presets/test_manifest.py
++++ b/tests/specify_cli/presets/test_manifest.py
+@@ -337,13 +337,20 @@ class TestPresetManifest:
+         with pytest.raises(PresetValidationError, match="missing 'type', 'name', or 'file'"):
+             PresetManifest(manifest_path)
+ 
+-    def test_invalid_template_name_format(self, temp_dir, valid_pack_data):
+-        """Test template with invalid name format."""
+-        valid_pack_data["provides"]["templates"][0]["name"] = "Invalid Name"
++    @pytest.mark.parametrize("template_type, name", [
++        ("template", "Invalid Name"),
++        ("template", "spec-template\n"),
++        ("command", "speckit.plan\n"),
++        ("script", "setup\n"),
++    ])
++    def test_invalid_template_name_format(self, temp_dir, valid_pack_data, template_type, name):
++        """Reject invalid names, including a newline after an otherwise valid name."""
++        valid_pack_data["provides"]["templates"][0]["type"] = template_type
++        valid_pack_data["provides"]["templates"][0]["name"] = name
+         manifest_path = temp_dir / "preset.yml"
+         with open(manifest_path, 'w') as f:
+             yaml.dump(valid_pack_data, f)
+-        with pytest.raises(PresetValidationError, match="Invalid template name"):
++        with pytest.raises(PresetValidationError, match="Invalid (template|command) name"):
+             PresetManifest(manifest_path)
+ 
+     def test_get_hash(self, pack_dir):
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index 77a2a05..65ad38a 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -3401,6 +3401,280 @@ class TestExtensionManager:
+         assert backup_file.exists()
+         assert backup_file.read_text() == "test: config"
+ 
++    def test_remove_rejects_unsafe_registry_id(self, project_dir):
++        """A tampered registry entry must not reach path construction.
++
++        The registry file is user-editable JSON; an id like ``../outside``
++        would otherwise let ``remove()`` build a deletion target outside
++        ``.specify/extensions``.
++        """
++        manager = ExtensionManager(project_dir)
++        unsafe_id = "../outside-target"
++        manager.registry.add(unsafe_id, {"version": "1.0.0"})
++        assert manager.registry.is_installed(unsafe_id)
++
++        outside_target = project_dir / ".specify" / "outside-target"
++        outside_target.mkdir()
++        (outside_target / "keep.txt").write_text("do not delete")
++
++        result = manager.remove(unsafe_id)
++
++        assert result is False
++        assert outside_target.exists()
++        assert (outside_target / "keep.txt").exists()
++        # Refused before the registry entry was mutated.
++        assert manager.registry.is_installed(unsafe_id)
++
++    def test_remove_allows_linked_extension_storage(self, project_dir):
++        """The storage root can be linked without allowing links below it."""
++        storage = project_dir.parent / "managed-extensions"
++        installed = storage / "test-ext"
++        installed.mkdir(parents=True)
++        (installed / "test-ext-config.local.yml").write_text("keep: true")
++        link = project_dir / ".specify" / "extensions"
++        link.symlink_to(storage, target_is_directory=True)
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++
++        assert manager.remove("test-ext") is True
++        assert link.is_symlink()
++        assert not installed.exists()
++        assert not manager.registry.is_installed("test-ext")
++        backup = storage / ".backup" / "test-ext" / "test-ext-config.local.yml"
++        assert backup.read_text() == "keep: true"
++
++    def test_remove_registered_extension_with_missing_dir(self, project_dir):
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++
++        assert manager.remove("test-ext") is True
++        assert not manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_linked_config_source(self, project_dir):
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++        installed = project_dir / ".specify" / "extensions" / "test-ext"
++        installed.mkdir()
++        source = project_dir / "external.yml"
++        source.write_text("unrelated: true")
++        (installed / "test-ext-config.yml").symlink_to(source)
++
++        assert manager.remove("test-ext") is False
++        assert manager.registry.is_installed("test-ext")
++        assert (installed / "test-ext-config.yml").is_symlink()
++        assert not (installed.parent / ".backup").exists()
++
++    def test_remove_refuses_symlinked_extension_dir(self, project_dir):
++        """A symlinked extension directory must fail explicitly, not be deleted."""
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++
++        real_target = project_dir.parent / "real-target"
++        real_target.mkdir()
++        (real_target / "important.txt").write_text("do not delete")
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        ext_dir.symlink_to(real_target, target_is_directory=True)
++
++        result = manager.remove("test-ext")
++
++        assert result is False
++        assert real_target.exists()
++        assert (real_target / "important.txt").exists()
++        assert ext_dir.is_symlink()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_force_reinstall_aborts_when_removal_refused(self, extension_dir, project_dir):
++        """install(force=True) must abort if remove() refuses a symlinked target."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        real_target = project_dir.parent / "real-target"
++        shutil.move(str(ext_dir), str(real_target))
++        ext_dir.symlink_to(real_target, target_is_directory=True)
++
++        with pytest.raises(ExtensionError, match="could not be safely removed"):
++            manager.install_from_directory(
++                extension_dir, "0.1.0", register_commands=False, force=True
++            )
++        assert (real_target / "extension.yml").exists()
++
++    def test_force_reinstall_refuses_symlinked_backup_root(self, extension_dir, project_dir):
++        """Stale-backup cleanup must not delete through a symlinked .backup root."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++        outside = project_dir.parent / "outside-backup"
++        (outside / "test-ext").mkdir(parents=True)
++        (outside / "test-ext" / "keep.txt").write_text("keep")
++        (project_dir / ".specify" / "extensions" / ".backup").symlink_to(
++            outside, target_is_directory=True
++        )
++
++        with pytest.raises(ExtensionError, match="symlink"):
++            manager.install_from_directory(
++                extension_dir, "0.1.0", register_commands=False, force=True
++            )
++        assert (outside / "test-ext" / "keep.txt").exists()
++
++    def test_remove_refuses_symlinked_backup_dir(self, extension_dir, project_dir):
++        """Config backups must not be redirected through a symlinked destination."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        config_file = ext_dir / "test-ext-config.yml"
++        config_file.write_text("test: config")
++
++        backup_root = project_dir / ".specify" / "extensions" / ".backup"
++        backup_root.mkdir(parents=True, exist_ok=True)
++        outside_target = project_dir.parent / "outside-backup"
++        outside_target.mkdir()
++        (backup_root / "test-ext").symlink_to(outside_target, target_is_directory=True)
++
++        result = manager.remove("test-ext", keep_config=False)
++
++        assert result is False
++        assert ext_dir.exists()
++        assert config_file.exists()
++        assert not (outside_target / "test-ext-config.yml").exists()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_regular_file_backup_path(self, extension_dir, project_dir):
++        """A non-directory at the backup path must not cause partial removal."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        backup_root = project_dir / ".specify" / "extensions" / ".backup"
++        backup_root.mkdir(parents=True, exist_ok=True)
++        (backup_root / "test-ext").write_text("not a directory")
++
++        assert manager.remove("test-ext", keep_config=False) is False
++        assert ext_dir.exists()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_symlinked_backup_config_file(
++        self, extension_dir, project_dir
++    ):
++        """A symlink at ``.backup/<id>/<config>`` must not be written through."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        (ext_dir / "test-ext-config.yml").write_text("a: 1\n")
++        backup_dir = ext_dir.parent / ".backup" / "test-ext"
++        backup_dir.mkdir(parents=True)
++        outside = project_dir.parent / "outside-target.yml"
++        outside.write_text("original")
++        (backup_dir / "test-ext-config.yml").symlink_to(outside)
++
++        assert manager.remove("test-ext", keep_config=False) is False
++        assert outside.read_text() == "original"
++        assert ext_dir.exists()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_directory_backup_config_path(
++        self, extension_dir, project_dir
++    ):
++        """A directory at ``.backup/<id>/<config>`` must not be copied into."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        (ext_dir / "test-ext-config.yml").write_text("a: 1\n")
++        backup_cfg = ext_dir.parent / ".backup" / "test-ext" / "test-ext-config.yml"
++        backup_cfg.mkdir(parents=True)
++
++        assert manager.remove("test-ext", keep_config=False) is False
++        assert list(backup_cfg.iterdir()) == []
++        assert ext_dir.exists()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_regular_file_extension_dir(self, project_dir):
++        """A regular file at the extension path is preserved and not unregistered."""
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++        ext_path = project_dir / ".specify" / "extensions" / "test-ext"
++        ext_path.parent.mkdir(parents=True, exist_ok=True)
++        ext_path.write_text("not a directory")
++
++        assert manager.remove("test-ext") is False
++        assert ext_path.read_text() == "not a directory"
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_dangling_symlinked_extension_dir(self, project_dir):
++        """A dangling symlink must fail explicitly rather than be silently skipped.
++
++        ``Path.exists()`` follows the link and returns False for a broken
++        symlink, so a guard gated on ``exists()`` would let this through.
++        """
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("test-ext", {"version": "1.0.0"})
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        ext_dir.parent.mkdir(parents=True, exist_ok=True)
++        missing_target = project_dir.parent / "does-not-exist"
++        ext_dir.symlink_to(missing_target, target_is_directory=True)
++
++        result = manager.remove("test-ext")
++
++        assert result is False
++        assert ext_dir.is_symlink()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_refuses_symlinked_backup_root(self, extension_dir, project_dir):
++        """A symlinked ``.backup`` parent must not redirect config backups."""
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        ext_dir = project_dir / ".specify" / "extensions" / "test-ext"
++        config_file = ext_dir / "test-ext-config.yml"
++        config_file.write_text("test: config")
++
++        outside_target = project_dir.parent / "outside-backup-root"
++        outside_target.mkdir()
++        backup_root = project_dir / ".specify" / "extensions" / ".backup"
++        backup_root.symlink_to(outside_target, target_is_directory=True)
++
++        result = manager.remove("test-ext", keep_config=False)
++
++        assert result is False
++        assert ext_dir.exists()
++        assert config_file.exists()
++        assert not (outside_target / "test-ext" / "test-ext-config.yml").exists()
++        assert manager.registry.is_installed("test-ext")
++
++    def test_remove_keep_config_ignores_symlinked_backup_root(
++        self, extension_dir, project_dir
++    ):
++        """``keep_config=True`` never writes a backup, so an unrelated symlink
++        at ``.backup`` must not block removal.
++        """
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_dir, "0.1.0", register_commands=False)
++
++        outside_target = project_dir.parent / "outside-backup-root-keep-config"
++        outside_target.mkdir()
++        backup_root = project_dir / ".specify" / "extensions" / ".backup"
++        backup_root.symlink_to(outside_target, target_is_directory=True)
++
++        result = manager.remove("test-ext", keep_config=True)
++
++        assert result is True
++        assert not manager.registry.is_installed("test-ext")
++
++    def test_remove_rejects_id_with_trailing_newline(self, project_dir):
++        """``fullmatch`` must be used so a trailing newline cannot slip past ``$``."""
++        manager = ExtensionManager(project_dir)
++        unsafe_id = "test-ext\n"
++        manager.registry.add(unsafe_id, {"version": "1.0.0"})
++        assert manager.registry.is_installed(unsafe_id)
++
++        result = manager.remove(unsafe_id)
++
++        assert result is False
++        assert manager.registry.is_installed(unsafe_id)
++
+ 
+ # ===== CommandRegistrar Tests =====
+ 
