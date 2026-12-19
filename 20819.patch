@@ -1,0 +1,84 @@
+diff --git a/web/src/features/public-api/components/CreateLLMApiKeyForm.clienttest.tsx b/web/src/features/public-api/components/CreateLLMApiKeyForm.clienttest.tsx
+index da17c2d35..d0dcba6b4 100644
+--- a/web/src/features/public-api/components/CreateLLMApiKeyForm.clienttest.tsx
++++ b/web/src/features/public-api/components/CreateLLMApiKeyForm.clienttest.tsx
+@@ -1,6 +1,7 @@
+ import * as DialogPrimitive from "@radix-ui/react-dialog";
+ import { type ReactNode } from "react";
+ import { fireEvent, render, screen } from "@testing-library/react";
++import { LLMAdapter } from "@langfuse/shared";
+ 
+ import { LayerProvider } from "@/src/context/LayerContext/LayerContext";
+ import { type RouterOutputs } from "@/src/utils/api";
+@@ -70,6 +71,27 @@ describe("CreateLLMApiKeyForm", () => {
+     mocks.testProject.mockResolvedValue({ success: true });
+   });
+ 
++  it("shows extra headers for a Vertex AI connection", () => {
++    render(
++      <CreateLLMApiKeyForm
++        owner={{ scope: "project", projectId: "project" }}
++        onSuccess={vi.fn()}
++        customization={null}
++        prefill={{ adapter: LLMAdapter.VertexAI }}
++      />,
++      { wrapper: OpenDialog },
++    );
++
++    fireEvent.click(
++      screen.getByRole("button", { name: "Show advanced settings" }),
++    );
++
++    fireEvent.click(screen.getByRole("button", { name: "Add Header" }));
++    expect(screen.getByPlaceholderText("Header name")).toBeInTheDocument();
++    expect(screen.getByPlaceholderText("Header value")).toBeInTheDocument();
++    expect(screen.queryByText("API Base URL")).not.toBeInTheDocument();
++  });
++
+   it("restores a TypeSafe connection's custom base URL after switching upstreams", () => {
+     const existingKey = {
+       id: "key",
+diff --git a/web/src/features/public-api/components/CreateLLMApiKeyForm.tsx b/web/src/features/public-api/components/CreateLLMApiKeyForm.tsx
+index eba1f783a..be9aabd79 100644
+--- a/web/src/features/public-api/components/CreateLLMApiKeyForm.tsx
++++ b/web/src/features/public-api/components/CreateLLMApiKeyForm.tsx
+@@ -1701,8 +1701,10 @@ export function CreateLLMApiKeyForm({
+                 {hasAdvancedSettings(currentAdapter) &&
+                   showAdvancedSettings && (
+                     <div className="space-y-4 border-t pt-4">
+-                      {/* baseURL: TypeSafe sets it through the upstream cards */}
+-                      {currentAdapter !== LLMAdapter.TypeSafe && (
++                      {getBaseURLFieldPlacement(
++                        currentAdapter,
++                        currentTypeSafeUpstream.id,
++                      ) === "advanced" && (
+                         <FormField
+                           control={form.control}
+                           name="baseURL"
+@@ -1813,6 +1815,7 @@ export function CreateLLMApiKeyForm({
+                         LLMAdapter.OpenAI,
+                         LLMAdapter.Anthropic,
+                         LLMAdapter.TypeSafe,
++                        LLMAdapter.VertexAI,
+                       ].includes(currentAdapter) && renderExtraHeadersField()}
+ 
+                       {/* With default models */}
+diff --git a/web/src/features/public-api/fns/getLlmConnectionSaveErrorTarget.ts b/web/src/features/public-api/fns/getLlmConnectionSaveErrorTarget.ts
+index 5efa74618..185caac66 100644
+--- a/web/src/features/public-api/fns/getLlmConnectionSaveErrorTarget.ts
++++ b/web/src/features/public-api/fns/getLlmConnectionSaveErrorTarget.ts
+@@ -38,13 +38,13 @@ export function getBaseURLFieldPlacement(
+   switch (adapter) {
+     case LLMAdapter.OpenAI:
+     case LLMAdapter.Anthropic:
+-    case LLMAdapter.VertexAI:
+     case LLMAdapter.GoogleAIStudio:
+       return "advanced";
+     case LLMAdapter.Azure:
+       return "main";
+     case LLMAdapter.TypeSafe:
+       return typeSafeUpstreamId === "custom" ? "main" : null;
++    case LLMAdapter.VertexAI:
+     case LLMAdapter.Bedrock:
+       return null;
+   }
