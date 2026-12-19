@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797708435.335433,
+  "saved_at": 1797708445.379529,
   "tables": {
     "tasks": [
       {
@@ -33043,7 +33043,7 @@
         "repo": "openclaw/openclaw",
         "number": 226351,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB0i14qA@2026-12-19T06:32:31Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB0i14qA@2026-12-19T06:32:31Z\"], \"is_issue\": false, \"head\": \"b1a0cc03b70342017e45a0589b490906c471ab0f\"}",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797662297.5665712,
         "updated": 1797707540.1145196,
         "result": "screening budget reached; retain pending work",
@@ -33134,11 +33134,11 @@
         "repo": "adk",
         "number": 8782,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797673742.064358,
-        "updated": 1797707529.3557813,
+        "updated": 1797708445.3586345,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2550,
@@ -59227,10 +59227,6 @@
         "value": "{\"task\": 2549, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-9f4e3ba64984da959791\", \"at\": 1797707529.3478591, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2549",
-        "value": "{\"started\": 1797707521.7683997, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797708429.3502297, \"folder\": \"jobs/2549/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797707529.3539257}"
-      },
-      {
         "key": "usage:2542:1:screening-1e7230ed12eb346d01da",
         "value": "{\"task\": 2542, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-1e7230ed12eb346d01da\", \"at\": 1797707540.1079292, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59563,10 +59559,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8771(OPEN)\", \"xref PR#8771(OPEN)\"]}"
       },
       {
-        "key": "coordination:google/adk-python#8764",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797708414.061876, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
         "key": "coordination:google/adk-python#8785",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8786(OPEN)\", \"xref PR#8786(OPEN)\"]}"
       },
@@ -59577,22 +59569,6 @@
       {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797702593.8218496, \"group\": \"screening\", \"task\": 2553, \"phase\": \"screening-7e1b413c21535d09458e\"}, {\"at\": 1797704742.9868467, \"group\": \"screening\", \"task\": 2518, \"phase\": \"screening-ef42caf551a88046484e\"}, {\"at\": 1797708415.7932403, \"group\": \"screening\", \"task\": 2552, \"phase\": \"screening-f876b0b8489aedfe7ff8\"}]"
-      },
-      {
-        "key": "coordination:google/adk-python#8782",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8782\", \"title\": \"SqliteSessionService turns -0.0 in session, user and app state into 0.0\", \"first_seen\": 1797673742.050272, \"last_checked\": 1797708418.822288, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797707584.036575, \"comfyui\": 1797708419.8094866, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797707712.7903383, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797708409.025332, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797708421.94995"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797708423.8314264"
       },
       {
         "key": "candidate_capacity:omnigent",
@@ -59655,12 +59631,24 @@
         "value": "{\"started\": 1797708409.0254707, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2552/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"screening-f876b0b8489aedfe7ff8\", \"finished\": 1797708432.7346222, \"phase_started\": 1797708420.6133413, \"screening_requests\": {\"f876b0b8489aedfe7ff8\": 1797708432.7164001}}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797708432.9523597"
-      },
-      {
         "key": "coordination:google/adk-python#8783",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8783\", \"title\": \"FileArtifactService rejects file_data artifacts that the other artifact services store\", \"first_seen\": 1797674050.447969, \"last_checked\": 1797708433.7679262, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "coordination:google/adk-python#8782",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8782\", \"title\": \"SqliteSessionService turns -0.0 in session, user and app state into 0.0\", \"first_seen\": 1797673742.050272, \"last_checked\": 1797708436.1670487, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797708436.9515424"
+      },
+      {
+        "key": "coordination:google/adk-python#8764",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797708438.9799347, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797708442.9525788"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59668,7 +59656,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797708434.3378255"
+        "value": "1797708444.2739282"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797708444.3244193"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797707584.036575, \"comfyui\": 1797708419.8094866, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797707712.7903383, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797708445.358552, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
+      },
+      {
+        "key": "task:2549",
+        "value": "{\"started\": 1797708445.3586738, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797707529.3539257}"
       }
     ],
     "calls": [
