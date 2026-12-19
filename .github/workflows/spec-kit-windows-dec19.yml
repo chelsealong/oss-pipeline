@@ -1,0 +1,102 @@
+{
+  "name": "Spec Kit Windows regression validation",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/spec-kit-windows-dec19.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "sk5911": {
+      "runs-on": "windows-latest",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "5911.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "path": "spec",
+            "repository": "chelsealong/spec-kit",
+            "ref": "9e8bd62d743bb298d658bd43ee64e086d5563b6b",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Verify patched source tree",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5911.patch\ngit apply --cached ../patches/5911.patch\ntest \"$(git write-tree)\" = \"d7fc51da892504da49f0fc4702fcf17d4ef9b746\"\ngit checkout-index --force --all"
+        },
+        {
+          "name": "Run regression suite",
+          "working-directory": "spec",
+          "shell": "pwsh",
+          "run": "$PSVersionTable.PSVersion\npython -m pip install -q '.[test]'\nif ($LASTEXITCODE) { exit $LASTEXITCODE }\npython -m pytest -o addopts='' -q --tb=short tests/test_create_new_feature_python_parity.py"
+        }
+      ]
+    },
+    "sk5134": {
+      "runs-on": "windows-latest",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "5134.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "path": "spec",
+            "repository": "github/spec-kit",
+            "ref": "ef49c03881f773da55019f50bc41156a6334ec43",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Verify patched source tree",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5134.patch\ngit apply --cached ../patches/5134.patch\ntest \"$(git write-tree)\" = \"974f399ddc5cf2bfdbc787f11f9771e6b57ca234\"\ngit checkout-index --force --all"
+        },
+        {
+          "name": "Run regression suite",
+          "working-directory": "spec",
+          "shell": "pwsh",
+          "run": "$PSVersionTable.PSVersion\npython -m pip install -q '.[test]'\nif ($LASTEXITCODE) { exit $LASTEXITCODE }\npython -m pytest -o addopts='' -q --tb=short tests/test_extensions.py tests/specify_cli/integrations/test_registration.py tests/test_extension_skills.py"
+        }
+      ]
+    }
+  }
+}

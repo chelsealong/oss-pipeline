@@ -1,0 +1,676 @@
+diff --git a/scripts/bash/create-new-feature.sh b/scripts/bash/create-new-feature.sh
+index 242e422..22463db 100644
+--- a/scripts/bash/create-new-feature.sh
++++ b/scripts/bash/create-new-feature.sh
+@@ -440,18 +440,30 @@ if [ "$DRY_RUN" != true ]; then
+         SPEC_FILE="$FEATURE_DIR/spec.md"
+     }
+     RESERVED_NEW=false
++    reservation_retries=0
+     while true; do
++        if [ "$ALLOW_EXISTING" = true ] && [ -d "$FEATURE_DIR" ]; then
++            break
++        fi
+         RESERVATION=""
+         if [ "$USE_TIMESTAMP" != true ]; then
+             RESERVATION="$SPECS_DIR/.$FEATURE_NUM-reservation"
+             if ! mkdir "$RESERVATION" 2>/dev/null; then
+                 if [ ! -d "$RESERVATION" ]; then
++                    # mkdir does not expose errno. Retry a released reservation,
++                    # but never loop forever on permission or other I/O errors.
++                    if [ ! -e "$RESERVATION" ] && [ ! -L "$RESERVATION" ] && [ "$reservation_retries" -lt 3 ]; then
++                        reservation_retries=$((reservation_retries + 1))
++                        continue
++                    fi
+                     echo "Error: Could not reserve feature number $FEATURE_NUM" >&2
+                     exit 1
+                 fi
++                reservation_retries=0
+                 advance_feature_number
+                 continue
+             fi
++            reservation_retries=0
+             if spec_prefix_exists "$SPECS_DIR" "$FEATURE_NUM" &&
+                 { [ "$ALLOW_EXISTING" != true ] || [ ! -d "$FEATURE_DIR" ]; }; then
+                 rmdir "$RESERVATION"
+@@ -504,13 +516,21 @@ if [ "$DRY_RUN" != true ]; then
+             # brackets match only the exact token.
+             SPEC_TODAY=$(date +%Y-%m-%d)
+             SPEC_TEMPLATE_CONTENT=${SPEC_TEMPLATE_CONTENT//\[DATE\]/$SPEC_TODAY}
+-            if ! ( set -C; printf '%s' "$SPEC_TEMPLATE_CONTENT" > "$SPEC_FILE" ) 2>/dev/null && [ ! -f "$SPEC_FILE" ]; then
+-                echo "Error: Could not create spec file '$SPEC_FILE'" >&2
+-                exit 1
+-            fi
+         else
++            SPEC_TEMPLATE_CONTENT=""
+             echo "Warning: Spec template not found; created empty spec file" >&2
+-            touch "$SPEC_FILE"
++        fi
++        # Ignore an exclusive-open collision only. A failed write must propagate.
++        if ! (
++            set -C
++            if { exec 3> "$SPEC_FILE"; } 2>/dev/null; then
++                printf '%s' "$SPEC_TEMPLATE_CONTENT" >&3
++            else
++                [ -f "$SPEC_FILE" ]
++            fi
++        ); then
++            echo "Error: Could not write spec file '$SPEC_FILE'" >&2
++            exit 1
+         fi
+     fi
+ 
+diff --git a/scripts/powershell/create-new-feature.ps1 b/scripts/powershell/create-new-feature.ps1
+index e660a4d..7b33dd2 100644
+--- a/scripts/powershell/create-new-feature.ps1
++++ b/scripts/powershell/create-new-feature.ps1
+@@ -290,7 +290,8 @@ $specFile = Join-Path $featureDir 'spec.md'
+ if (-not $DryRun) {
+     # Directory.CreateDirectory and New-Item -Force both succeed when a directory
+     # already exists. Use the platform's exclusive mkdir operation instead.
+-    Add-Type -TypeDefinition @'
++    if (-not ('ExclusiveFeatureDirectory' -as [type])) {
++        Add-Type -TypeDefinition @'
+ using System;
+ using System.Runtime.InteropServices;
+ public static class ExclusiveFeatureDirectory {
+@@ -298,91 +299,87 @@ public static class ExclusiveFeatureDirectory {
+     private static extern int UnixMkdir(string path, uint mode);
+     [DllImport("kernel32.dll", EntryPoint = "CreateDirectoryW", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+     private static extern bool WindowsMkdir(string path, IntPtr securityAttributes);
++    public static string NativePath(string path) {
++        if (System.IO.Path.DirectorySeparatorChar != '\\' || path.StartsWith(@"\\?\")) {
++            return path;
++        }
++        string full = System.IO.Path.GetFullPath(path);
++        return full.StartsWith(@"\\") ? @"\\?\UNC\" + full.Substring(2) : @"\\?\" + full;
++    }
+     public static int Create(string path) {
+-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+-            return WindowsMkdir(path, IntPtr.Zero) ? 0 : Marshal.GetLastWin32Error();
++        if (System.IO.Path.DirectorySeparatorChar == '\\') {
++            return WindowsMkdir(NativePath(path), IntPtr.Zero) ? 0 : Marshal.GetLastWin32Error();
+         }
+         return UnixMkdir(path, 511) == 0 ? 0 : Marshal.GetLastWin32Error();
+     }
+ }
+ '@
++    }
++    $existsError = if ([IO.Path]::DirectorySeparatorChar -eq '\') { 183 } else { 17 }
+     $reservedNew = $false
+     while ($true) {
+-        $reservation = $null
++        if ($AllowExistingBranch -and [IO.Directory]::Exists([ExclusiveFeatureDirectory]::NativePath($featureDir))) {
++            break
++        }
++        $acquired = $false
++        $conflict = $false
+         if (-not $Timestamp) {
+             $reservation = Join-Path $specsDir ".$featureNum-reservation"
+             $reservationError = [ExclusiveFeatureDirectory]::Create($reservation)
+-            if ($reservationError -ne 0) {
+-                $existsError = if ($IsWindows) { 183 } else { 17 }
+-                if ($reservationError -ne $existsError -or -not (Test-Path -LiteralPath $reservation -PathType Container)) {
++            if ($reservationError -eq $existsError) {
++                if (-not (Test-Path -LiteralPath $reservation -PathType Container)) {
++                    if (-not (Test-Path -LiteralPath $reservation)) {
++                        continue # The other creator has already released it.
++                    }
+                     Write-Error "Error: Could not reserve feature number $featureNum (OS error $reservationError)"
+-                    exit 1
+-                }
+-                $highestNumber = Get-HighestNumberFromSpecs -SpecsDir $specsDir
+-                if ($highestNumber -gt $resolvedNumber) { $resolvedNumber = $highestNumber }
+-                if ($resolvedNumber -eq [long]::MaxValue) {
+-                    Write-Error "Error: feature number must be between 0 and $([long]::MaxValue), got '9223372036854775808'"
+-                    exit 1
+                 }
+-                $resolvedNumber++
+-                $featureNum = ('{0:000}' -f $resolvedNumber)
+-                $branchName = Get-FittedBranchName -FeatureNum $featureNum -BranchSuffix $branchSuffix
+-                $featureDir = Join-Path $specsDir $branchName
+-                $specFile = Join-Path $featureDir 'spec.md'
+-                continue
+-            }
+-            if ((Test-SpecPrefixInUse -SpecsDir $specsDir -FeatureNum $featureNum) -and
+-                (-not $AllowExistingBranch -or -not (Test-Path -LiteralPath $featureDir -PathType Container))) {
+-                [System.IO.Directory]::Delete($reservation)
+-                $highestNumber = Get-HighestNumberFromSpecs -SpecsDir $specsDir
+-                if ($highestNumber -gt $resolvedNumber) { $resolvedNumber = $highestNumber }
+-                if ($resolvedNumber -eq [long]::MaxValue) {
+-                    Write-Error "Error: feature number must be between 0 and $([long]::MaxValue), got '9223372036854775808'"
+-                    exit 1
+-                }
+-                $resolvedNumber++
+-                $featureNum = ('{0:000}' -f $resolvedNumber)
+-                $branchName = Get-FittedBranchName -FeatureNum $featureNum -BranchSuffix $branchSuffix
+-                $featureDir = Join-Path $specsDir $branchName
+-                $specFile = Join-Path $featureDir 'spec.md'
+-                continue
++                $conflict = $true
++            } elseif ($reservationError -ne 0) {
++                Write-Error "Error: Could not reserve feature number $featureNum (OS error $reservationError)"
++            } else {
++                $acquired = $true
+             }
+         }
+         try {
+-            $mkdirError = [ExclusiveFeatureDirectory]::Create($featureDir)
++            if ($acquired) {
++                $conflict = (Test-SpecPrefixInUse -SpecsDir $specsDir -FeatureNum $featureNum) -and
++                    (-not $AllowExistingBranch -or -not (Test-Path -LiteralPath $featureDir -PathType Container))
++            }
++            if (-not $conflict) {
++                $mkdirError = [ExclusiveFeatureDirectory]::Create($featureDir)
++                if ($mkdirError -eq 0) { $reservedNew = $true; break }
++                if ($mkdirError -ne $existsError -or -not [IO.Directory]::Exists([ExclusiveFeatureDirectory]::NativePath($featureDir))) {
++                    Write-Error "Error: Could not create feature directory '$featureDir' (OS error $mkdirError)"
++                }
++                if ($AllowExistingBranch) { break }
++                if ($Timestamp) {
++                    Write-Error "Error: Feature directory '$featureDir' already exists. Rerun to get a new timestamp or use a different -ShortName."
++                }
++            }
+         } finally {
+-            if ($reservation) { [System.IO.Directory]::Delete($reservation) }
+-        }
+-        if ($mkdirError -eq 0) { $reservedNew = $true; break }
+-        $existsError = if ($IsWindows) { 183 } else { 17 }
+-        if ($mkdirError -ne $existsError -or -not (Test-Path -LiteralPath $featureDir -PathType Container)) {
+-            Write-Error "Error: Could not create feature directory '$featureDir' (OS error $mkdirError)"
+-            exit 1
+-        }
+-        if ($AllowExistingBranch) { break }
+-        if ($Timestamp) {
+-            Write-Error "Error: Feature directory '$featureDir' already exists. Rerun to get a new timestamp or use a different -ShortName."
+-            exit 1
++            if ($acquired) { [IO.Directory]::Delete([ExclusiveFeatureDirectory]::NativePath($reservation)) }
+         }
+         $highestNumber = Get-HighestNumberFromSpecs -SpecsDir $specsDir
+-        if ($highestNumber -eq [long]::MaxValue) {
++        if ($highestNumber -gt $resolvedNumber) { $resolvedNumber = $highestNumber }
++        if ($resolvedNumber -eq [long]::MaxValue) {
+             Write-Error "Error: feature number must be between 0 and $([long]::MaxValue), got '9223372036854775808'"
+-            exit 1
+         }
+-        $featureNum = ('{0:000}' -f ($highestNumber + 1))
++        $resolvedNumber++
++        $featureNum = ('{0:000}' -f $resolvedNumber)
+         $branchName = Get-FittedBranchName -FeatureNum $featureNum -BranchSuffix $branchSuffix
+         $featureDir = Join-Path $specsDir $branchName
+         $specFile = Join-Path $featureDir 'spec.md'
+     }
+ 
+-    $needsSpec = -not (Test-Path -LiteralPath $specFile -PathType Leaf)
++    $nativeSpecFile = [ExclusiveFeatureDirectory]::NativePath($specFile)
++    $needsSpec = -not [IO.File]::Exists($nativeSpecFile)
+     $content = $null
+     if ($needsSpec) {
+         try {
+             $content = Resolve-TemplateContent -TemplateName 'spec-template' -RepoRoot $repoRoot
+         } catch {
+             if ($reservedNew) {
+-                try { [System.IO.Directory]::Delete($featureDir) } catch [System.IO.IOException] { }
++                try { [IO.Directory]::Delete([ExclusiveFeatureDirectory]::NativePath($featureDir)) } catch [System.IO.IOException] { }
+             }
+             throw
+         }
+@@ -394,29 +391,20 @@ public static class ExclusiveFeatureDirectory {
+             # String.Replace is ordinal and literal (no regex, no expansion).
+             $today = (Get-Date).ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+             $content = $content.Replace('[DATE]', $today)
+-            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+-            $stream = $null
+-            try { $stream = [System.IO.File]::Open($specFile, [System.IO.FileMode]::CreateNew) }
+-            catch [System.IO.IOException] {
+-                if (-not (Test-Path -LiteralPath $specFile -PathType Leaf)) { throw }
+-            }
+-            if ($stream) {
+-                try {
+-                    $writer = [System.IO.StreamWriter]::new($stream, $utf8NoBom)
+-                    try { $writer.Write($content) } finally { $writer.Dispose() }
+-                } finally { $stream.Dispose() }
+-            }
+         } else {
+-            # Match the bash twin (create-new-feature.sh): warn on stderr that no
+-            # spec template was found before creating an empty spec file, so the
+-            # missing-template signal is not silently swallowed on Windows.
+             [Console]::Error.WriteLine("Warning: Spec template not found; created empty spec file")
++            $content = ''
++        }
++        $stream = $null
++        try { $stream = [IO.File]::Open($nativeSpecFile, [IO.FileMode]::CreateNew) }
++        catch [IO.IOException] {
++            if (-not [IO.File]::Exists($nativeSpecFile)) { throw }
++        }
++        if ($stream) {
+             try {
+-                $stream = [System.IO.File]::Open($specFile, [System.IO.FileMode]::CreateNew)
+-                $stream.Dispose()
+-            } catch [System.IO.IOException] {
+-                if (-not (Test-Path -LiteralPath $specFile -PathType Leaf)) { throw }
+-            }
++                $writer = [IO.StreamWriter]::new($stream, [Text.UTF8Encoding]::new($false))
++                try { $writer.Write($content) } finally { $writer.Dispose() }
++            } finally { $stream.Dispose() }
+         }
+     }
+ 
+diff --git a/scripts/python/create_new_feature.py b/scripts/python/create_new_feature.py
+index 46cf080..a110551 100644
+--- a/scripts/python/create_new_feature.py
++++ b/scripts/python/create_new_feature.py
+@@ -390,77 +390,62 @@ def main(argv: list[str] | None = None) -> int:
+     if not args.dry_run:
+         reserved_new = False
+         while True:
++            if args.allow_existing and feature_dir.is_dir():
++                break
+             reservation = specs_dir / f".{feature_num}-reservation"
++            acquired = False
++            conflict = False
+             if not args.use_timestamp:
+                 try:
+                     reservation.mkdir()
++                    acquired = True
+                 except FileExistsError:
+                     if not reservation.is_dir():
++                        if not reservation.exists() and not reservation.is_symlink():
++                            continue  # The other creator has already released it.
+                         print(f"Error: Cannot reserve feature number {feature_num}", file=sys.stderr)
+                         return 1
+-                    number = max(number, _get_highest_from_specs(specs_dir)) + 1
+-                    if number > _MAX_FEATURE_NUMBER:
+-                        print(
+-                            f"Error: feature number must be between 0 and "
+-                            f"{_MAX_FEATURE_NUMBER}, got '{number}'",
+-                            file=sys.stderr,
+-                        )
+-                        return 1
+-                    feature_num = f"{number:03d}"
+-                    branch_name = _fit_branch_name(feature_num, branch_suffix)
+-                    feature_dir = specs_dir / branch_name
+-                    spec_file = feature_dir / "spec.md"
+-                    continue
+-                if _has_spec_prefix_conflict(
+-                    specs_dir, feature_num, feature_dir, allow_existing=args.allow_existing
+-                ):
+-                    reservation.rmdir()
+-                    number = max(number, _get_highest_from_specs(specs_dir)) + 1
+-                    if number > _MAX_FEATURE_NUMBER:
+-                        print(
+-                            f"Error: feature number must be between 0 and "
+-                            f"{_MAX_FEATURE_NUMBER}, got '{number}'",
+-                            file=sys.stderr,
+-                        )
+-                        return 1
+-                    feature_num = f"{number:03d}"
+-                    branch_name = _fit_branch_name(feature_num, branch_suffix)
+-                    feature_dir = specs_dir / branch_name
+-                    spec_file = feature_dir / "spec.md"
+-                    continue
++                    conflict = True
+             try:
+-                try:
+-                    feature_dir.mkdir()
+-                finally:
+-                    if not args.use_timestamp:
+-                        reservation.rmdir()
+-                reserved_new = True
+-                break
+-            except FileExistsError:
+-                if not feature_dir.is_dir():
+-                    print(f"Error: Feature path '{feature_dir}' is not a directory", file=sys.stderr)
+-                    return 1
+-                if args.allow_existing:
+-                    break
+-                if args.use_timestamp:
+-                    print(
+-                        f"Error: Feature directory '{feature_dir}' already exists. "
+-                        "Rerun to get a new timestamp or use a different --short-name.",
+-                        file=sys.stderr,
+-                    )
+-                    return 1
+-                number = _get_highest_from_specs(specs_dir) + 1
+-                if number > _MAX_FEATURE_NUMBER:
+-                    print(
+-                        f"Error: feature number must be between 0 and "
+-                        f"{_MAX_FEATURE_NUMBER}, got '{number}'",
+-                        file=sys.stderr,
++                if acquired:
++                    conflict = _has_spec_prefix_conflict(
++                        specs_dir, feature_num, feature_dir, allow_existing=args.allow_existing
+                     )
+-                    return 1
+-                feature_num = f"{number:03d}"
+-                branch_name = _fit_branch_name(feature_num, branch_suffix)
+-                feature_dir = specs_dir / branch_name
+-                spec_file = feature_dir / "spec.md"
++                if not conflict:
++                    try:
++                        feature_dir.mkdir()
++                    except FileExistsError:
++                        if not feature_dir.is_dir():
++                            print(f"Error: Feature path '{feature_dir}' is not a directory", file=sys.stderr)
++                            return 1
++                        if args.allow_existing:
++                            break
++                        if args.use_timestamp:
++                            print(
++                                f"Error: Feature directory '{feature_dir}' already exists. "
++                                "Rerun to get a new timestamp or use a different --short-name.",
++                                file=sys.stderr,
++                            )
++                            return 1
++                    else:
++                        reserved_new = True
++                        break
++            finally:
++                if acquired:
++                    reservation.rmdir()
++
++            number = max(number, _get_highest_from_specs(specs_dir)) + 1
++            if number > _MAX_FEATURE_NUMBER:
++                print(
++                    f"Error: feature number must be between 0 and "
++                    f"{_MAX_FEATURE_NUMBER}, got '{number}'",
++                    file=sys.stderr,
++                )
++                return 1
++            feature_num = f"{number:03d}"
++            branch_name = _fit_branch_name(feature_num, branch_suffix)
++            feature_dir = specs_dir / branch_name
++            spec_file = feature_dir / "spec.md"
+ 
+         template_content = None
+         needs_spec = not spec_file.is_file()
+@@ -484,17 +469,19 @@ def main(argv: list[str] | None = None) -> int:
+                 template_content = template_content.replace(
+                     "[DATE]", datetime.date.today().isoformat()
+                 )
+-                try:
+-                    with spec_file.open("xb") as stream:
+-                        stream.write(template_content.encode("utf-8"))
+-                except FileExistsError:
+-                    pass
+             else:
+                 print(
+                     "Warning: Spec template not found; created empty spec file",
+                     file=sys.stderr,
+                 )
+-                spec_file.touch()
++                template_content = ""
++            try:
++                with spec_file.open("xb") as stream:
++                    stream.write(template_content.encode("utf-8"))
++            except FileExistsError:
++                if not spec_file.is_file():
++                    print(f"Error: Invalid spec file '{spec_file}'", file=sys.stderr)
++                    return 1
+ 
+         # Persist to .specify/feature.json so downstream commands can find the
+         # feature, unless the orchestrator opted out via SPECIFY_FEATURE_NO_PERSIST (#4129).
+diff --git a/tests/test_create_new_feature_python_parity.py b/tests/test_create_new_feature_python_parity.py
+index 6472ce7..0513c23 100644
+--- a/tests/test_create_new_feature_python_parity.py
++++ b/tests/test_create_new_feature_python_parity.py
+@@ -9,6 +9,7 @@ import shlex
+ import shutil
+ import subprocess
+ import sys
++import time
+ from pathlib import Path
+ 
+ import pytest
+@@ -68,51 +69,208 @@ def repo_pair(tmp_path: Path) -> tuple[Path, Path]:
+     return _setup_repo(tmp_path, "proj-a"), _setup_repo(tmp_path, "proj-b")
+ 
+ 
+-@pytest.mark.parametrize(
+-    "variant",
+-    [
+-        pytest.param("bash", marks=requires_bash),
+-        "python",
+-        pytest.param(
+-            "powershell",
+-            marks=pytest.mark.skipif(not HAS_PWSH, reason="no PowerShell available"),
++_VARIANTS = [
++    pytest.param("bash", marks=requires_bash),
++    "python",
++    pytest.param(
++        "powershell",
++        marks=pytest.mark.skipif(not HAS_PWSH, reason="no PowerShell available"),
++    ),
++]
++
++
++def _creator(
++    repo: Path, variant: str, name: str = "feature", *, reuse: bool = False
++) -> list[str]:
++    if variant == "powershell":
++        flags = ["-Number", "1", "-AllowExistingBranch"] if reuse else []
++        return ps_cmd(repo, SCRIPT, "-Json", *flags, "-ShortName", name, "A feature")
++    flags = ["--number", "1", "--allow-existing-branch"] if reuse else []
++    command = bash_cmd if variant == "bash" else py_cmd
++    return command(repo, SCRIPT, "--json", *flags, "--short-name", name, "A feature")
++
++
++def _instrument_copy(repo: Path, variant: str, anchor: str, statement: str) -> None:
++    """Pause or release a competing creator only in the disposable installed script."""
++    filename = {
++        "bash": "create-new-feature.sh",
++        "python": "create_new_feature.py",
++        "powershell": "create-new-feature.ps1",
++    }[variant]
++    script = repo / ".specify" / "scripts" / variant / filename
++    source = script.read_text(encoding="utf-8")
++    line = next(line for line in source.splitlines() if line.strip().startswith(anchor))
++    indent = line[: len(line) - len(line.lstrip())]
++    script.write_text(
++        source.replace(line, indent + statement + "\n" + line, 1), encoding="utf-8"
++    )
++
++
++@pytest.mark.parametrize("variant", _VARIANTS)
++@pytest.mark.parametrize("scenario", ["same-name", "different-names", "same-spec"])
++def test_parallel_creators(repo: Path, variant: str, scenario: str) -> None:
++    # Hold one creator after both paths are chosen, or after it has loaded
++    # its template but before opening spec.md. Run the other to completion.
++    reuse = scenario == "same-spec"
++    if reuse:
++        (repo / "specs" / "001-feature").mkdir(parents=True)
++    anchor, pause = {
++        "bash": (
++            'SPEC_FILE="$FEATURE_DIR/spec.md"',
++            'if [ -n "$PAUSE_CREATOR" ]; then touch ready; read -r resume; fi',
+         ),
+-    ],
+-)
+-@pytest.mark.parametrize("short_names", [("same-feature", "same-feature"), ("first", "second")])
+-def test_parallel_creators_reserve_distinct_feature_directories(
+-    repo: Path, variant: str, short_names: tuple[str, str]
+-) -> None:
+-    command = {"bash": bash_cmd, "python": py_cmd, "powershell": ps_cmd}[variant]
+-    env = clean_env()
+-    env["SPECIFY_FEATURE_NO_PERSIST"] = "1"
+-    for _ in range(6):
+-        shutil.rmtree(repo / "specs", ignore_errors=True)
+-        processes = [
+-            subprocess.Popen(
+-                command(
+-                    repo, SCRIPT,
+-                    *("-Json", "-ShortName", name, "A feature")
+-                    if variant == "powershell"
+-                    else ("--json", "--short-name", name, "A feature"),
+-                ),
+-                cwd=repo,
+-                env=env,
+-                stdout=subprocess.PIPE,
+-                stderr=subprocess.PIPE,
+-                text=True,
++        "python": (
++            'spec_file = feature_dir / "spec.md"',
++            'if os.getenv("PAUSE_CREATOR"): Path("ready").touch(); input()',
++        ),
++        "powershell": (
++            "$specFile = Join-Path $featureDir",
++            "if ($env:PAUSE_CREATOR) { New-Item ready -ItemType File | Out-Null; $null = [Console]::ReadLine() }",
++        ),
++    }[variant]
++    if reuse:
++        anchor = {
++            "bash": "SPEC_TODAY=$(date",
++            "python": "template_content = template_content.replace(",
++            "powershell": "$today = (Get-Date)",
++        }[variant]
++    _instrument_copy(repo, variant, anchor, pause)
++    env = {**clean_env(), "SPECIFY_FEATURE_NO_PERSIST": "1"}
++    with subprocess.Popen(
++        _creator(repo, variant, reuse=reuse),
++        cwd=repo,
++        env={**env, "PAUSE_CREATOR": "1"},
++        stdin=subprocess.PIPE,
++        stdout=subprocess.PIPE,
++        stderr=subprocess.PIPE,
++        text=True,
++    ) as paused:
++        try:
++            deadline = time.monotonic() + 30
++            while not (repo / "ready").exists():
++                if paused.poll() is not None or time.monotonic() > deadline:
++                    pytest.fail(
++                        f"{variant} creator did not reach the synchronization point"
++                    )
++                time.sleep(0.02)
++            if reuse:
++                template = repo / ".specify" / "templates" / "spec-template.md"
++                template.write_text("winner\n", encoding="utf-8")
++            name = "other" if scenario == "different-names" else "feature"
++            winner = run(
++                _creator(repo, variant, name, reuse=reuse), repo, env, timeout=30
+             )
+-            for name in short_names
+-        ]
+-        results = [process.communicate(timeout=30) for process in processes]
+-        assert all(process.returncode == 0 for process in processes), results
+-        feature_names = [json.loads(stdout)["BRANCH_NAME"] for stdout, _ in results]
+-        assert len(set(feature_names)) == 2, feature_names
+-        assert len({name.split("-", 1)[0] for name in feature_names}) == 2
+-        for name in feature_names:
+-            assert (repo / "specs" / name / "spec.md").read_text(
+-                encoding="utf-8"
+-            ) == TEMPLATE_BODY
++            assert winner.returncode == 0, winner.stderr
++            assert json.loads(winner.stdout)["BRANCH_NAME"] == f"001-{name}"
++            stdout, stderr = paused.communicate("\n", timeout=30)
++            assert paused.returncode == 0, stderr
++        finally:
++            if paused.poll() is None:
++                paused.kill()
++    expected = "001-feature" if reuse else "002-feature"
++    assert json.loads(stdout)["BRANCH_NAME"] == expected
++    spec = repo / "specs" / expected / "spec.md"
++    assert spec.read_text(encoding="utf-8") == ("winner\n" if reuse else TEMPLATE_BODY)
++    assert not list((repo / "specs").glob(".*-reservation"))
++
++
++@pytest.mark.parametrize("variant", _VARIANTS)
++@pytest.mark.parametrize("case", ["held", "reuse", "invalid", "released", "normal"])
++def test_number_reservation_ownership(repo: Path, variant: str, case: str) -> None:
++    specs = repo / "specs"
++    specs.mkdir()
++    reservation = specs / ".001-reservation"
++    if case == "invalid":
++        reservation.write_text("keep", encoding="utf-8")
++    elif case != "normal":
++        reservation.mkdir()
++    if case == "reuse":
++        (specs / "001-feature").mkdir()
++    if case == "released":
++        # Release exactly after exclusive mkdir fails, before the type probe.
++        anchor, release = {
++            "bash": ('if [ ! -d "$RESERVATION" ]', 'rmdir "$RESERVATION"'),
++            "python": ("if not reservation.is_dir():", "reservation.rmdir()"),
++            "powershell": (
++                "if ($reservationError -eq $existsError)",
++                "if ($reservationError) { [IO.Directory]::Delete($reservation) }",
++            ),
++        }[variant]
++        _instrument_copy(repo, variant, anchor, release)
++    result = run(_creator(repo, variant, reuse=case == "reuse"), repo, timeout=30)
++    if case == "invalid":
++        assert result.returncode != 0
++        assert reservation.read_text(encoding="utf-8") == "keep"
++        assert not (specs / "001-feature").exists()
++        return
++    assert result.returncode == 0, result.stderr
++    expected = "002-feature" if case == "held" else "001-feature"
++    assert json.loads(result.stdout)["BRANCH_NAME"] == expected
++    assert (specs / expected / "spec.md").read_text(encoding="utf-8") == TEMPLATE_BODY
++    assert list(specs.glob(".*-reservation")) == (
++        [reservation] if case in ("held", "reuse") else []
++    )
++
++
++@pytest.mark.parametrize("variant", _VARIANTS)
++def test_spec_directory_is_not_a_winning_writer(repo: Path, variant: str) -> None:
++    spec = repo / "specs" / "001-feature" / "spec.md"
++    spec.mkdir(parents=True)
++    result = run(_creator(repo, variant, reuse=True), repo)
++    assert result.returncode != 0
++    assert spec.is_dir()
++
++
++@pytest.mark.skipif(
++    os.name == "nt", reason="requires unprivileged symlinks and Unix open semantics"
++)
++def test_python_dangling_spec_is_not_a_winning_writer(repo: Path) -> None:
++    spec = repo / "specs" / "001-feature" / "spec.md"
++    spec.parent.mkdir(parents=True)
++    spec.symlink_to("missing")
++    result = run(_creator(repo, "python", reuse=True), repo)
++    assert result.returncode != 0
++    assert spec.is_symlink() and not spec.exists()
++
++
++@requires_bash
++def test_bash_reservation_retry_is_bounded(repo: Path) -> None:
++    _instrument_copy(
++        repo,
++        "bash",
++        'if ! mkdir "$RESERVATION"',
++        "mkdir() { echo failed >> attempts; return 1; }",
++    )
++    result = run(_creator(repo, "bash"), repo, timeout=15)
++    assert result.returncode != 0
++    assert "Could not reserve feature number" in result.stderr
++    assert (repo / "attempts").read_text().splitlines() == ["failed"] * 4
++
++
++@requires_bash
++@pytest.mark.skipif(os.name == "nt", reason="requires Unix file size limits")
++def test_bash_propagates_spec_write_failure(repo: Path) -> None:
++    template = repo / ".specify" / "templates" / "spec-template.md"
++    template.write_text("A" * 4096, encoding="utf-8")
++    result = run(
++        ["bash", "-c", 'ulimit -f 1; exec "$@"', "limited", *_creator(repo, "bash")],
++        repo,
++    )
++    assert result.returncode != 0
++    assert "Could not write spec file" in result.stderr
++    assert (repo / "specs" / "001-feature" / "spec.md").is_file()
++    assert not (repo / ".specify" / "feature.json").exists()
++
++
++@pytest.mark.skipif(
++    os.name != "nt" or not HAS_PWSH, reason="requires PowerShell on Windows"
++)
++def test_windows_long_feature_path(repo: Path) -> None:
++    result = run(_creator(repo, "powershell", "a" * 240), repo)
++    assert result.returncode == 0, result.stderr
++    spec = json.loads(result.stdout)["SPEC_FILE"]
++    assert len(spec) > 260
++    assert Path(spec).read_text(encoding="utf-8") == TEMPLATE_BODY
+ 
+ 
+ @pytest.mark.parametrize(
