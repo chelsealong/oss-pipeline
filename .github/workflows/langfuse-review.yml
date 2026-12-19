@@ -1,0 +1,69 @@
+{
+  "name": "Langfuse formatted output regression",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/langfuse-review.yml",
+        "20706.patch"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "validate": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "name": "PR ${{ matrix.pr }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "20706",
+              "ref": "6edc1741e45b686f815719ebda2d801aa177d69f",
+              "tree": "043315c715bd2f218355dc36464e5b5595b5713b"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "*.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "chelsealong/langfuse",
+            "ref": "${{ matrix.ref }}",
+            "path": "langfuse",
+            "persist-credentials": false,
+            "fetch-depth": 2
+          }
+        },
+        {
+          "name": "Check exact Git tree",
+          "run": "cd langfuse\ngit apply --index ../patches/${{ matrix.pr }}.patch\ntest \"$(git write-tree)\" = \"${{ matrix.tree }}\"\ngit diff --cached --stat"
+        },
+        {
+          "name": "Build web test dependencies",
+          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work node:24.22.1-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.16.1\n pnpm install --frozen-lockfile\n cp .env.dev.example .env\n pnpm turbo run build --filter=web^...'\ndocker commit prep local-check >/dev/null"
+        },
+        {
+          "name": "Reproduce before the fix and run the corrected parser",
+          "run": "set -euo pipefail\ndocker run --rm -i --network none -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nfile=web/src/features/traces/hooks/useChatMLParser.clienttest.ts\nsrc=web/src/features/traces/hooks/useIOPreviewParser.ts\nrun_tests() { pnpm --filter web run test-client \"${file#web/}\"; }\ngit diff --check --cached\ncp \"$src\" /tmp/fixed.ts\ngit show \"HEAD:$src\" > \"$src\"\nif run_tests;then echo 'Unexpected green control';rc=1;else rc=0;fi\ncp /tmp/fixed.ts \"$src\"\ngit diff --exit-code -- \"$src\"\nrun_tests\npnpm exec oxfmt --check \"$file\" \"$src\"\npnpm --filter web run lint\npnpm --filter web run typecheck\npnpm exec knip\nexit \"$rc\"\nTEST"
+        }
+      ]
+    }
+  }
+}
