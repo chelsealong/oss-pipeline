@@ -1,0 +1,99 @@
+diff --git a/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts b/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
+index bb3c68ba666..845fc5785f2 100644
+--- a/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
++++ b/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
+@@ -67,7 +67,7 @@ suite.define(() => {
+         if (!proofStage || !proofDir) {
+           return;
+         }
+-        const frame = await takeControlUiScreenshotFrame(page, page.locator(".talk-page"), [], {
++        const frame = await takeControlUiScreenshotFrame(page, liveVoice, [], {
+           animations: "disabled",
+         });
+         const target = path.join(proofDir, "pr-evidence");
+@@ -99,6 +99,40 @@ suite.define(() => {
+     });
+   });
+ 
++  it.each([400, 820, 1280])(
++    "keeps Live voice stable when an automatic provider arrives at %i px",
++    async (width) => {
++      await suite.withPage({ viewport: { width, height: 900 } }, async ({ page }) => {
++        const gateway = await installMockGateway(page, {
++          methodDelays: { "talk.catalog": "forever" },
++          methodResponses: {
++            "config.get": {
++              exists: true,
++              ...configSnapshot({ talk: { realtime: {} } }, "automatic-provider"),
++            },
++            "config.schema": configSchema({
++              type: "object",
++              properties: { talk: { type: "object", additionalProperties: true } },
++            }),
++            "voicewake.get": { triggers: [] },
++            "talk.catalog": videoTalkCatalog("openai"),
++          },
++        });
++        await page.goto(`${suite.server.baseUrl}settings/talk`);
++        const section = page
++          .locator(".settings-section")
++          .filter({ has: page.getByRole("heading", { name: "Live voice", exact: true }) });
++        await section.locator(".talk-provider-setup:disabled").waitFor();
++        const before = await section.boundingBox();
++        await gateway.setMethodDelay("talk.catalog", null);
++        await section.getByRole("button", { name: /^Provider(?::|$)/u }).waitFor();
++        expect(before).not.toBeNull();
++        expect((await section.boundingBox())?.height).toBe(before?.height);
++        expect(await section.locator(".talk-provider-setup").count()).toBe(0);
++      });
++    },
++  );
++
+   it("keeps the composer free of voice settings while preserving agent-requested voice changes", async () => {
+     await suite.withPage({ permissions: ["microphone"] }, async ({ page }) => {
+       const clientSession = {
+diff --git a/ui/src/pages/config/talk.tsx b/ui/src/pages/config/talk.tsx
+index a313e4c0595..fe87dbda3b2 100644
+--- a/ui/src/pages/config/talk.tsx
++++ b/ui/src/pages/config/talk.tsx
+@@ -487,6 +487,15 @@ function ModelFamilyRow(props: TalkViewProps) {
+   );
+ }
+ 
++// Keep the same row heights while the Gateway resolves an automatic provider.
++function UnconfiguredValue() {
++  return (
++    <span class="muted" style={{ "line-height": "var(--settings-control-height)" }}>
++      —
++    </span>
++  );
++}
++
+ function TalkCatalogRows(props: TalkViewProps) {
+   const [settingUp, setSettingUp] = createSignal(false);
+   const noProvider = () =>
+@@ -501,6 +510,7 @@ function TalkCatalogRows(props: TalkViewProps) {
+           <SettingsRow
+             info
+             title={t("talkPage.provider.title")}
++            description={"\u00a0"}
+             control={
+               <button
+                 type="button"
+@@ -516,7 +526,15 @@ function TalkCatalogRows(props: TalkViewProps) {
+       >
+         <ProviderRow {...props} />
+       </Show>
+-      <Show when={!noProvider()}>
++      <Show
++        when={!noProvider()}
++        fallback={
++          <>
++            <TalkSettingRow field="model" info control={<UnconfiguredValue />} />
++            <TalkSettingRow field="voice" info control={<UnconfiguredValue />} />
++          </>
++        }
++      >
+         <ModelRow {...props} />
+         <VoiceRow {...props} />
+         <ModelFamilyRow {...props} />

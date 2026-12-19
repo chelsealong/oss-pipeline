@@ -1,5 +1,5 @@
 {
-  "name": "OpenClaw December 17 UI validation",
+  "name": "OpenClaw Dec 19 ui validation",
   "on": {
     "push": {
       "branches": [
@@ -26,12 +26,22 @@
               "pr": "209524",
               "ref": "12262a189b00e2a611985d7e36247998b2a7f4fc",
               "tests": "ui/src/pages/config/talk.test.ts",
-              "browser": "1"
+              "browser": "1",
+              "tree": "909271329670e3fc79244baa7dc7146148ab36a5"
             }
           ]
         }
       },
       "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "*.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
         {
           "uses": "actions/checkout@v4",
           "with": {
@@ -43,12 +53,16 @@
           }
         },
         {
+          "name": "Check exact Git tree",
+          "run": "cd openclaw\ngit apply --index ../patches/${{ matrix.pr }}.patch\ntest \"$(git write-tree)\" = \"${{ matrix.tree }}\"\ngit diff --cached --stat"
+        },
+        {
           "name": "Validate exact repair in a credential-free container",
           "env": {
             "TESTS": "${{ matrix.tests }}",
             "BROWSER": "${{ matrix.browser }}"
           },
-          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS -e BROWSER node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^2 HEAD)\ngit diff --check HEAD^2 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\nif [ \"$BROWSER\" = \"1\" ]; then\n  pnpm exec playwright install --with-deps chromium\n  export OSS_PROOF_STAGE=settled\n  export OSS_TASK_CACHE=/work/dec17-proof\n  pnpm test:ui:e2e ui/src/e2e/browser-talk-voice-selection.e2e.test.ts -t \"presents provider setup\"\nfi\n'"
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS -e BROWSER node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only --cached)\ngit diff --check --cached\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\nif [ \"$BROWSER\" = \"1\" ]; then\n  pnpm exec playwright install --with-deps chromium\n  export OSS_PROOF_STAGE=settled\n  export OSS_TASK_CACHE=/work/dec17-proof\n  pnpm test:ui:e2e ui/src/e2e/browser-talk-voice-selection.e2e.test.ts -t \"presents provider setup|keeps Live voice stable\"\nfi\n'"
         },
         {
           "name": "Save Talk UI screenshot",
