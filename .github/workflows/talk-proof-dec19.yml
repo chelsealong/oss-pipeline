@@ -37,7 +37,7 @@
         },
         {
           "name": "Run both catalog configurations with networking disabled",
-          "run": "set -euo pipefail\ncp proof/talk-check.mjs openclaw/\ncd openclaw\ncat > Smoke.Dockerfile <<'DOCKER'\nFROM node:24.22.3-bookworm\nWORKDIR /work\nCOPY . .\nRUN npm install -g pnpm@12.15.0 && pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium\nRUN pnpm build && pnpm ui:build\nDOCKER\nprintf \".git\\n\" > Smoke.Dockerfile.dockerignore\ndocker build -t talk-ui . -f Smoke.Dockerfile\ndocker run --rm --network none --shm-size=1g talk-ui node talk-check.mjs"
+          "run": "set -euo pipefail\ncp proof/talk-check.mjs openclaw/\ndocker run --name build -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work node:24.22.3-bookworm bash -ec '\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\npnpm exec playwright install --with-deps chromium\npnpm build\npnpm ui:build\ntest -f dist/control-ui/index.html'\ndocker commit build talk-ui >/dev/null\ndocker run --rm --network none --shm-size=1g -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work talk-ui node talk-check.mjs"
         }
       ]
     }
