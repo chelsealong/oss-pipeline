@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797717513.3891222,
+  "saved_at": 1797717573.653927,
   "tables": {
     "tasks": [
       {
@@ -33134,11 +33134,11 @@
         "repo": "adk",
         "number": 8782,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797673742.064358,
-        "updated": 1797716672.9355898,
+        "updated": 1797717573.6331577,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2550,
@@ -59260,24 +59260,12 @@
         "value": "{\"at\": 1797713918.6114814, \"access\": \"read_only\", \"issues\": [13376, 13258, 13122, 13117, 12965, 12924, 12827, 12807, 12779, 12770, 12756, 12737, 12715, 12713, 12711, 12683, 12664, 12651, 12648, 12644, 12640, 12631, 12621, 12616, 12588, 12586, 12573, 12572, 12568, 12547], \"unassigned\": [13376, 13258, 13122, 13117, 12827, 12807, 12770, 12756, 12713, 12664, 12640, 12631, 12621, 12588, 12586, 12573, 12572, 12547]}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797715733.341259, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "admission_warning_at",
         "value": "1797716174.0844307"
       },
       {
         "key": "usage:2549:1:screening-9f4e3ba64984da959791",
         "value": "{\"task\": 2549, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-9f4e3ba64984da959791\", \"at\": 1797716672.9275699, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
-        "key": "task:2549",
-        "value": "{\"started\": 1797716665.5316432, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797717572.9295137, \"folder\": \"jobs/2549/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797716672.933478}"
       },
       {
         "key": "usage:2545:1:screening-7436d272f3421810acfb",
@@ -59386,10 +59374,6 @@
       {
         "key": "task:2533",
         "value": "{\"started\": 1797716858.536679, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797717765.602553, \"folder\": \"jobs/2533/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797716865.6069124}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797716756.3381734, \"comfyui\": 1797716681.718422, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797716868.2571304, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797716665.5315337, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797710591.9694984}}"
       },
       {
         "key": "usage:2543:1:screening-823facaf69f05d7aa721",
@@ -59624,42 +59608,6 @@
         "value": "1797717448.783645"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797717452.5500612, \"state\": \"stalled\", \"pending_candidates\": 1034, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 154, \"adk\": 0, \"langfuse\": 80, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1034}, \"screening_wait_tasks\": 15, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 9036.745716571808, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797717086.2336466, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797717089.2648025, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8782\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8782\", \"title\": \"SqliteSessionService turns -0.0 in session, user and app state into 0.0\", \"first_seen\": 1797673742.050272, \"last_checked\": 1797717108.9585643, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797717111.7893412, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797717452.555386, \"tasks\": {\"fix\": {\"done\": 2, \"quota_wait\": 75, \"skipped\": 9, \"triage_wait\": 1}, \"respond\": {\"blocked\": 1, \"done\": 4, \"quota_wait\": 2, \"skipped\": 10, \"triage_wait\": 14, \"validation_wait\": 3}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797717478.2242992, \"windows\": [{\"name\": \"primary\", \"used_percent\": 8, \"resets_at\": 1798261831}]}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797717503.7123942"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1797717504.689644, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797717505.566068, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797717506.4678686, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797717506.9443498"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797717507.4061747, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "candidate_capacity:langchain",
         "value": "{\"at\": 1797717508.2663841, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -59668,12 +59616,48 @@
         "value": "{\"at\": 1797717509.1632335, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797717509.3139713"
-      },
-      {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1797717510.1937666, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797717513.368824, \"disk_free_bytes\": 84671184896, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15384084480, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797717518.7686138, \"state\": \"stalled\", \"pending_candidates\": 1034, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 154, \"adk\": 0, \"langfuse\": 80, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1034}, \"screening_wait_tasks\": 15, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 3, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 9102.964212179184, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797717086.2336466, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797717089.2648025, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8782\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8782\", \"title\": \"SqliteSessionService turns -0.0 in session, user and app state into 0.0\", \"first_seen\": 1797673742.050272, \"last_checked\": 1797717108.9585643, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797717111.7893412, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797717518.7710462, \"tasks\": {\"fix\": {\"done\": 2, \"quota_wait\": 75, \"skipped\": 9, \"triage_wait\": 1}, \"respond\": {\"blocked\": 1, \"done\": 4, \"quota_wait\": 2, \"skipped\": 10, \"triage_wait\": 14, \"validation_wait\": 3}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797717543.6049714, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1798322342}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797717543.6095166, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797717566.9534264"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797717568.950615"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797717569.315161"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1797717569.8365822, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59681,11 +59665,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797717510.722161"
+        "value": "1797717570.6290064"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797717513.368824, \"disk_free_bytes\": 84671184896, \"memory_bytes\": {\"MemTotal\": 16759279616, \"MemAvailable\": 15384084480, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797717570.9174101, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797717571.8026645, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797717572.7344055, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797716756.3381734, \"comfyui\": 1797716681.718422, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797716868.2571304, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797717573.6330836, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797710591.9694984}}"
+      },
+      {
+        "key": "task:2549",
+        "value": "{\"started\": 1797717573.6331863, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797716672.933478}"
       }
     ],
     "calls": [
