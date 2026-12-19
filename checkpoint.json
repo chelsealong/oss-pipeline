@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797671956.291295,
+  "saved_at": 1797671962.1384873,
   "tables": {
     "tasks": [
       {
@@ -33095,11 +33095,11 @@
         "repo": "openclaw/openclaw",
         "number": 198173,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAABmCo51Q@2026-12-19T07:39:44Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAABmCo51Q@2026-12-19T07:39:44Z\"], \"is_issue\": false, \"head\": \"e1fc549ae119aa279a424d132f0049066a2c9abb\"}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797666192.4798532,
-        "updated": 1797671956.2702959,
+        "updated": 1797671962.1181662,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2547,
@@ -59118,10 +59118,6 @@
         "value": "{\"at\": 1797671013.2519104, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "usage:2546:1:screening-1521f6b8ed3f2d99be5e",
-        "value": "{\"task\": 2546, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-1521f6b8ed3f2d99be5e\", \"at\": 1797671053.2503707, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2524:1:screening-0ca37b940a9ab9ac41c1",
         "value": "{\"task\": 2524, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-0ca37b940a9ab9ac41c1\", \"at\": 1797671073.287839, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59462,10 +59458,6 @@
         "value": "{\"task\": 2523, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-526e960fb18e01abceed\", \"at\": 1797671941.4477355, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2523",
         "value": "{\"started\": 1797671935.3930407, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797672841.4494205, \"folder\": \"jobs/2523/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797671941.4525192}"
       },
@@ -59502,10 +59494,6 @@
         "value": "1797671952.0948062"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797671952.4491482"
-      },
-      {
         "key": "admission_health",
         "value": "{\"at\": 1797671952.7750967, \"state\": \"waiting\", \"pending_candidates\": 975, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"spec-kit\": 0, \"openclaw\": 343, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 975}, \"screening_wait_tasks\": 18, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 22, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1330.301480293274, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797671862.5304224, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
@@ -59514,8 +59502,16 @@
         "value": "{\"at\": 1797671952.7768807, \"tasks\": {\"fix\": {\"done\": 2, \"quota_wait\": 75, \"skipped\": 9}, \"respond\": {\"blocked\": 1, \"done\": 4, \"quota_wait\": 2, \"skipped\": 7, \"triage_wait\": 18, \"validation_wait\": 3}}}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797671956.270196, \"comfyui\": 1797671860.7516322, \"hermes\": 1795158844.7137928, \"langfuse\": 1797671760.3953943, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797671935.3928816, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797671957.44926"
+      },
+      {
         "key": "watch_heartbeat",
-        "value": "1797671952.9337924"
+        "value": "1797671957.9631577"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59523,15 +59519,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797671954.0547261"
+        "value": "1797671958.4088807"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797671956.270196, \"comfyui\": 1797671860.7516322, \"hermes\": 1795158844.7137928, \"langfuse\": 1797671760.3953943, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797671935.3928816, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
+        "key": "usage:2546:1:screening-1521f6b8ed3f2d99be5e",
+        "value": "{\"task\": 2546, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-1521f6b8ed3f2d99be5e\", \"at\": 1797671962.1117387, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2546",
-        "value": "{\"started\": 1797671956.270336, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797671053.255018}"
+        "value": "{\"started\": 1797671956.270336, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797672862.1134124, \"folder\": \"jobs/2546/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797671962.1164503}"
       }
     ],
     "calls": [
