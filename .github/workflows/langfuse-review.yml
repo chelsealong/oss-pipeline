@@ -25,8 +25,8 @@
           "include": [
             {
               "pr": "20706",
-              "ref": "c739346e262feb83c956e42774ecbc4b2af9a9ba",
-              "tree": "081f95d8c3b9a32cc273261b8aea7e60d9edbd21"
+              "ref": "8c2cdc7bff426524d636f3081d38ab3bcb3bf10a",
+              "tree": "f52b94533998386048d7e58df6eb85ac98e92d4e"
             }
           ]
         }
@@ -44,7 +44,7 @@
         {
           "uses": "actions/checkout@v4",
           "with": {
-            "repository": "chelsealong/langfuse",
+            "repository": "langfuse/langfuse",
             "ref": "${{ matrix.ref }}",
             "path": "langfuse",
             "persist-credentials": false,
@@ -57,7 +57,7 @@
         },
         {
           "name": "Build web test dependencies",
-          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work node:24.22.1-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.16.1\n pnpm install --frozen-lockfile\n cp .env.dev.example .env\n pnpm turbo run build --filter=web^...'\ndocker commit prep local-check >/dev/null"
+          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work node:24.22.1-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.23.0\n pnpm install --frozen-lockfile\n cp .env.dev.example .env\n pnpm turbo run build --filter=web^...'\ndocker commit prep local-check >/dev/null"
         },
         {
           "name": "Reproduce before the fix and run the corrected parser",
