@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797673616.4610832,
+  "saved_at": 1797673621.9978576,
   "tables": {
     "tasks": [
       {
@@ -32913,11 +32913,11 @@
         "repo": "openclaw/openclaw",
         "number": 209524,
         "note": "{\"authors\": \"vinny4820\", \"events\": [\"IC_kwDOQb6kR88AAAAB1HsILQ@2026-12-19T03:08:05Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB1HsILQ@2026-12-19T03:08:05Z\"], \"is_issue\": false, \"head\": \"1ecb164ad792bc0018379ac5a19588da0a6c8f8b\"}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797649920.6786485,
-        "updated": 1797673613.9660897,
+        "updated": 1797673621.9689467,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2533,
@@ -59114,10 +59114,6 @@
         "value": "{}"
       },
       {
-        "key": "usage:2532:1:screening-b198ea470321f2add51a",
-        "value": "{\"task\": 2532, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-b198ea470321f2add51a\", \"at\": 1797672706.5407052, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2534:1:screening-0e8000ed1b60ccc7d290",
         "value": "{\"task\": 2534, \"repo\": \"Comfy-Org/ComfyUI\", \"attempt\": 1, \"phase\": \"screening-0e8000ed1b60ccc7d290\", \"at\": 1797672721.8420734, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59414,22 +59410,6 @@
         "value": "1797673385.1314907"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797673550.6444647, \"state\": \"stalled\", \"pending_candidates\": 975, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"spec-kit\": 0, \"openclaw\": 343, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 975}, \"screening_wait_tasks\": 18, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 22, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2928.171526670456, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797673031.6003797, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797673550.6461413, \"tasks\": {\"fix\": {\"done\": 2, \"quota_wait\": 75, \"skipped\": 9}, \"respond\": {\"blocked\": 1, \"done\": 4, \"quota_wait\": 2, \"skipped\": 7, \"triage_wait\": 18, \"validation_wait\": 3}}}"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1797673559.2494838, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797673560.1207602, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "candidate_capacity:langfuse",
         "value": "{\"at\": 1797673560.7697966, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
@@ -59462,16 +59442,8 @@
         "value": "{\"task\": 2518, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-ef42caf551a88046484e\", \"at\": 1797673600.137842, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2518",
         "value": "{\"started\": 1797673592.9556313, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797674500.1394348, \"folder\": \"jobs/2518/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797673600.1424332}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797673602.3259585"
       },
       {
         "key": "coordination:google/adk-python#8779",
@@ -59506,8 +59478,28 @@
         "value": "{\"at\": 1797673611.7067094, \"disk_free_bytes\": 84607193088, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15351836672, \"SwapTotal\": 3221221376, \"SwapFree\": 3221196800}, \"memory_events\": null}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797673613.9660034, \"comfyui\": 1797672767.3847299, \"hermes\": 1795158844.7137928, \"langfuse\": 1797673582.920699, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797673592.9554756, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
+      },
+      {
+        "key": "coordination:google/adk-python#8764",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797673614.990429, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797673616.5071979, \"state\": \"active\", \"pending_candidates\": 975, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"spec-kit\": 0, \"openclaw\": 343, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 975}, \"screening_wait_tasks\": 17, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 22, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2994.03404211998, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797673614.990429, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797673616.5085096, \"tasks\": {\"fix\": {\"done\": 2, \"quota_wait\": 75, \"skipped\": 9}, \"respond\": {\"blocked\": 1, \"done\": 4, \"quota_wait\": 2, \"running\": 1, \"skipped\": 7, \"triage_wait\": 17, \"validation_wait\": 3}}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797673617.3282824"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797673612.4867737"
+        "value": "1797673617.4868898"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59515,23 +59507,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797673613.6203856"
+        "value": "1797673618.636047"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797673613.8665798"
+        "value": "1797673620.3453403"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797673613.9660034, \"comfyui\": 1797672767.3847299, \"hermes\": 1795158844.7137928, \"langfuse\": 1797673582.920699, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797673592.9554756, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797670600.4903736}}"
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1797673621.033319, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797673621.660438, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "usage:2532:1:screening-b198ea470321f2add51a",
+        "value": "{\"task\": 2532, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-b198ea470321f2add51a\", \"at\": 1797673621.9611797, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2532",
-        "value": "{\"started\": 1797673613.96613, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797672706.5452774}"
-      },
-      {
-        "key": "coordination:google/adk-python#8764",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797673614.990429, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"started\": 1797673613.96613, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797674521.9637284, \"folder\": \"jobs/2532/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797673621.9670136}"
       }
     ],
     "calls": [
