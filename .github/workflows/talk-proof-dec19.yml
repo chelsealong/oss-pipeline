@@ -1,0 +1,45 @@
+{
+  "name": "Talk layout isolated loopback verification",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/talk-proof-dec19.yml",
+        "talk-check.mjs"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "proof": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "proof"
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "chelsealong/openclaw",
+            "ref": "1ecb164ad792bc0018379ac5a19588da0a6c8f8b",
+            "persist-credentials": false,
+            "path": "openclaw"
+          }
+        },
+        {
+          "name": "Run both catalog configurations with networking disabled",
+          "run": "set -euo pipefail\ncp proof/talk-check.mjs openclaw/\ncd openclaw\ncat > Smoke.Dockerfile <<'DOCKER'\nFROM node:24.22.3-bookworm\nWORKDIR /work\nCOPY . .\nRUN npm install -g pnpm@12.15.0 && pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium\nRUN pnpm build && pnpm ui:build\nDOCKER\nprintf \".git\\n\" > Smoke.Dockerfile.dockerignore\ndocker build -t talk-ui . -f Smoke.Dockerfile\ndocker run --rm --network none --shm-size=1g talk-ui node talk-check.mjs"
+        }
+      ]
+    }
+  }
+}
