@@ -25,8 +25,8 @@
           "include": [
             {
               "pr": "20706",
-              "ref": "6edc1741e45b686f815719ebda2d801aa177d69f",
-              "tree": "043315c715bd2f218355dc36464e5b5595b5713b"
+              "ref": "c739346e262feb83c956e42774ecbc4b2af9a9ba",
+              "tree": "20403453797aed57686e55d1194c502bf0f15cdb"
             }
           ]
         }
@@ -61,7 +61,7 @@
         },
         {
           "name": "Reproduce before the fix and run the corrected parser",
-          "run": "set -euo pipefail\ndocker run --rm -i --network none -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nfile=web/src/features/traces/hooks/useChatMLParser.clienttest.ts\nsrc=web/src/features/traces/hooks/useIOPreviewParser.ts\nrun_tests() { pnpm --filter web run test-client \"${file#web/}\"; }\ngit diff --check --cached\ncp \"$src\" /tmp/fixed.ts\ngit show \"HEAD:$src\" > \"$src\"\nif run_tests;then echo 'Unexpected green control';rc=1;else rc=0;fi\ncp /tmp/fixed.ts \"$src\"\ngit diff --exit-code -- \"$src\"\nrun_tests\npnpm exec oxfmt --check \"$file\" \"$src\"\npnpm --filter web run lint\npnpm --filter web run typecheck\npnpm exec knip\nexit \"$rc\"\nTEST"
+          "run": "set -euo pipefail\ndocker run --rm -i --network none -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nsrc=web/src/workers/generated/json-parser.worker.source.ts\nbundle_tests() { pnpm --filter web exec vitest run --config vitest.server.config.mts --project server-unit src/__tests__/server/unit/json-parser-worker-bundle.servertest.ts \"$@\"; }\ngit diff --check --cached\ncp \"$src\" /tmp/fixed.ts\ngit show \"HEAD:$src\" > \"$src\"\nif bundle_tests -t 'preserves large OTel text' >/tmp/control.log 2>&1;then echo 'Unexpected green control';rc=1;else rc=0;fi\ngrep -E 'failed|FAIL|AssertionError|preserves large OTel text' /tmp/control.log | cut -c1-180 | tail -12 || true\ncp /tmp/fixed.ts \"$src\"\ngit diff --exit-code -- \"$src\"\nbundle_tests\npnpm --filter web run test-client src/features/traces/hooks/useChatMLParser.clienttest.ts src/workers/jsonParserWorkerClient.clienttest.ts\ngit diff --cached --name-only -z -- web/src ':(exclude)web/src/workers/generated/' | xargs -0 pnpm exec oxfmt --check\npnpm --filter web run lint\npnpm --filter web run typecheck\npnpm exec knip\nexit \"$rc\"\nTEST"
         }
       ]
     }
