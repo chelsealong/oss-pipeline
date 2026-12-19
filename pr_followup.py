@@ -128,7 +128,10 @@ def recover_backlog(limit=3):
         latest.setdefault((row['repo'], row['number']), row)
     admitted = []
     checked = 0
+    import repo_limits
     for (repo, number), task in latest.items():
+        if repo_limits.disabled(repo):
+            continue
         if task['created'] >= LEGACY_BACKLOG_BEFORE:
             continue
         if checked >= limit or not rt.room('respond')[0]:

@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import runtime as rt
 import repo_limits
+import harness_access
 import json
 import pathlib
 import re
@@ -31,6 +32,20 @@ STATE = ROOT / "state"
 
 # Per-repo rules. `search` fragments are GitHub issue-search qualifiers.
 REPOS: dict[str, dict] = {
+    "omnigent": {
+        "upstream": harness_access.OMNIGENT,
+        "searches": ['label:Bug sort:created-desc', 'label:"help wanted" sort:created-desc'],
+        "exclude_labels": {"duplicate", "wontfix", "invalid", "security", "needs-info",
+                           "validated:already_fixed", "validated:needs_more_info"},
+        "max_vet": 15,
+    },
+    "pi": {
+        "upstream": harness_access.PI,
+        "searches": ["label:bug sort:created-desc"],
+        "exclude_labels": {"duplicate", "wontfix", "invalid", "needs-info", "inprogress",
+                           "fix-available", "no-action", "to-discuss", "untriaged"},
+        "max_vet": 15,
+    },
     "adk": {
         "upstream": "google/adk-python",
         "searches": ['label:"good first issue"', 'label:"help wanted"', "sort:created-desc"],
@@ -430,7 +445,8 @@ REPOS: dict[str, dict] = {
 # no automated issue triage, coding, PR replies or maintenance for these repos.
 for _key,_cfg in REPOS.items():
     if repo_limits.disabled(_key):
-        _cfg.update(paused=repo_limits.DISABLED_REASON,respond_when_paused=False)
+        _cfg.update(paused=('Pi PR approval not verified' if _key=='pi' else repo_limits.DISABLED_REASON),
+                    respond_when_paused=False)
 
 # Missed "Hi, I'd like to work on this issue" on dify#39736 and dispatched a
 # fixer at an issue someone had claimed three days earlier. The old pattern
@@ -1202,6 +1218,11 @@ def vet_candidate(cfg, upstream, issue):
 def scan_repo(key: str, limit: int, max_vet: int) -> dict:
     cfg = REPOS[key]
     upstream = cfg["upstream"]
+    if repo_limits.disabled(key):
+        return {"repo": key, "upstream": upstream, "implements_in": cfg.get("implements_in", upstream),
+                "needs_assignment": False, "scanned_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "partial": True, "errors": [cfg.get("paused", repo_limits.DISABLED_REASON)],
+                "candidates": [], "rejected": []}
     seen: dict[int, dict] = {}
     errors: list[str] = []
     for qual in cfg["searches"]:

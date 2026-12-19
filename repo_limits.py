@@ -1,5 +1,10 @@
 """User-selected repository budgets. No network or model calls."""
+import harness_access
+
 DISABLED_REPOS = {
+    'llama-index': 'run-llama/llama_index',
+    'dify': 'langgenius/dify',
+    'autogpt': 'Significant-Gravitas/AutoGPT',
     'mem0': 'mem0ai/mem0',
     'litellm': 'BerriAI/litellm',
     'firecrawl': 'firecrawl/firecrawl',
@@ -16,7 +21,7 @@ PR_CAPS = {'hermes': 8, 'openclaw': 5, 'adk': 5,
 DEFAULT_TASK_BUDGET = 6
 TASK_BUDGETS = {'hermes': 16, 'openclaw': 10, 'adk': 10,
                 **dict.fromkeys(DISABLED_REPOS, 0)}
-OPEN_PR_CAPS = {'openclaw': 20, 'hermes': 5}
+OPEN_PR_CAPS = {'omnigent': 8, 'pi': 8, 'openclaw': 20, 'hermes': 5}
 # Every other repository. Without one, ComfyUI reached 80 open PRs against 7
 # merged (2026-11-28), 70 of them untouched for over two weeks.
 DEFAULT_OPEN_PR_CAP = 20
@@ -26,6 +31,9 @@ DISABLED_REASON = 'repository quota disabled by user'
 
 
 def disabled(repo):
+    if repo and repo.lower() in ('pi', harness_access.PI):
+        import runtime as rt
+        return rt.config().get('pi_pr_access') is not True
     return bool(repo and repo.lower() in DISABLED_NAMES)
 
 

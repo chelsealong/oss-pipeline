@@ -1,3 +1,14 @@
+# December 19 harness coverage
+
+Disable all issue scanning, work, replies and PR maintenance for LlamaIndex,
+Dify, LiteLLM, Firecrawl, Crawl4AI, vLLM and AutoGPT. Preserve existing PRs
+and queue evidence. Only omnigent-ai/omnigent has the user's DCO authorization.
+Both new harnesses have limits of three new PRs per UTC day and eight open.
+At each live start, discover recent Pi issues and verify the authenticated
+account's explicit pr capability. Never create Pi issues. Until approval,
+limit Pi to read-only discovery without model calls. Check access again before
+publishing and retain Pi patches for author review under its contribution rules.
+
 # November 30 permanent cloud call budget
 
 The user authorized increasing the cloud's shared rolling five-hour Codex call

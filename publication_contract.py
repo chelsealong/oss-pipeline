@@ -19,12 +19,16 @@ def headings(text):
 def required_sections(work, key):
     # OpenClaw's current default template requires each H2 section. Read the
     # checkout's template rather than freezing a historical list in the prompt.
-    if key != 'openclaw':
+    if key not in ('openclaw', 'omnigent'):
         return []
     for name in ('.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE.md'):
         path = Path(work) / name
         if path.is_file():
-            return headings(path.read_text())
+            sections = headings(path.read_text())
+            if key == 'omnigent':
+                # Conditional on the coverage and release notes checkboxes.
+                return [s for s in sections if s.casefold() not in ('coverage notes', 'changelog')]
+            return sections
     return []
 
 def missing_sections(body, sections):
@@ -38,9 +42,37 @@ def missing_sections(body, sections):
             populated.add(match.group(1).strip().casefold())
     return [s for s in sections if s.casefold() not in populated]
 
+def missing_description(work, key, task, body):
+    missing = missing_sections(body, required_sections(work, key))
+    if key == 'omnigent' and task['kind'] == 'fix':
+        visible = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+        visible = re.sub(r'^\s*(`{3,}|~{3,}).*?^\s*\1\s*$', '', visible, flags=re.M | re.S)
+        refs = re.findall(r'\b(?:clos(?:e[sd]?)|fix(?:es|ed)?|resolv(?:e[sd]?))\s+#(\d+)\b', visible, re.I)
+        if refs != [str(task['number'])]:
+            missing.append(f"One closing reference: Closes #{task['number']}")
+        if len(re.findall(r'^- \[[xX]\] (?:Yes|No)\b', visible, re.M)) != 1:
+            missing.append('Exactly one Release notes checkbox (Yes or No)')
+    return missing
+
+
 def prompt(work, key, kind):
     sections = required_sections(work, key)
     text = '\n' + RESPONSE_COMMIT_CONTRACT if kind == 'respond' else ''
+    if key == 'omnigent':
+        text += '''
+Read CONTRIBUTING.md and the current template. Check for duplicate work by issue,
+files and symbols. For new fixes link the one resolved issue with Closes #<number>.
+Keep all template checkboxes and sections except conditional Changelog, choose
+one release notes option, fill conditional coverage notes, and attach real Demo
+evidence for UI changes. The controller signs off accepted commits for this
+project only. Do not commit, sign, or claim a check or approval yourself.
+'''
+    if key == 'pi':
+        text += '''
+Work from the pi root. Follow AGENTS.md and CONTRIBUTING.md. No issue creation,
+automated claims or CHANGELOG.md changes. Run npm run check and ./test.sh from
+the root and verify both pass. Explain the patch, interactions and limitations.
+'''
     if sections:
         target = 'body' if kind == 'fix' else 'pr_body, if updating the PR description'
         text += ('\nPublication description contract: ' + target + ' must contain these visible '

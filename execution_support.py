@@ -211,21 +211,21 @@ def checkout_response(work, upstream_url, fork_url, default, pr, pr_number):
         raise RuntimeError('Response checkout must have complete commit history')
 
 
-def prepare_response_base(work, default, pr, pr_number):
+def prepare_response_base(work, default, pr, pr_number, *, key=None, impl=None):
     """Ordinary follow-ups operate on the PR head, not an unsolicited main merge."""
     import codex_worker as worker
     original=pr['head']['sha']
     if worker.git(work,'rev-parse','HEAD')!=original:
         raise rt.Paused('PR head moved before response preparation')
     if pr.get('mergeable') is False:
-        return update_response_base(work,default,original,pr_number)
+        return update_response_base(work,default,original,pr_number,key=key,impl=impl)
     # Unknown mergeability is not a claim of being mergeable. CI/review still
     # decides landing; a reply or scoped code update needs no main integration.
     return {'original_head':original,'base':original,'merged':False,
             'mergeable':pr.get('mergeable'),'reason':'No confirmed merge conflict'}
 
 
-def update_response_base(work, default, original_head, pr_number=None):
+def update_response_base(work, default, original_head, pr_number=None, *, key=None, impl=None):
     """Merge current main locally, without rewriting or publishing PR history."""
     import codex_worker as worker
     upstream='refs/remotes/upstream/'+default
@@ -245,8 +245,8 @@ def update_response_base(work, default, original_head, pr_number=None):
         raise RuntimeError('Cannot prove complete PR merge history; retained for follow-up')
     before=worker.git(work,'rev-parse','HEAD')
     try:
-        worker.git(work,'-c','user.name='+worker.ME,'-c','user.email='+worker.EMAIL,
-            'merge','--no-edit','--no-ff',upstream,'-m','Merge current upstream '+default+' for PR validation')
+        worker.commit_reviewed(work,key,impl,'Merge current upstream '+default+' for PR validation',
+                               merge_ref=upstream)
     except Exception as error:
         conflicts=subprocess.run(['git','diff','--name-only','--diff-filter=U'],cwd=work,capture_output=True,text=True)
         subprocess.run(['git','merge','--abort'],cwd=work,capture_output=True)

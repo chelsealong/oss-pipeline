@@ -107,6 +107,24 @@ def api(path):
 def git(work, *args):
     return run(['git', *args], cwd=work, timeout=300)
 
+def commit_reviewed(work, key, impl, title, *, merge_ref=None):
+    # DCO authorization is scoped to this upstream only, including update merges.
+    import harness_access
+    sign = key == 'omnigent' and impl == harness_access.OMNIGENT
+    if (key == 'omnigent' or impl == harness_access.OMNIGENT) and not sign:
+        raise RuntimeError('Omnigent signing scope mismatch')
+    name = 'Jialong Li' if sign else ME
+    args = ['merge','--no-edit','--no-ff',merge_ref] if merge_ref else ['commit']
+    if sign:
+        args.insert(1, '--signoff')
+    git(work,'-c','user.name='+name,'-c','user.email='+EMAIL,*args,'-m',title)
+    if sign:
+        identity = git(work,'show','-s','--format=%an%n%ae%n%cn%n%ce','HEAD')
+        trailers = git(work,'show','-s','--format=%(trailers:key=Signed-off-by,valueonly)','HEAD')
+        if identity.splitlines() != [name, EMAIL, name, EMAIL] or trailers != f'{name} <{EMAIL}>':
+            raise RuntimeError('Omnigent DCO identity or sign-off missing')
+
+
 def prs_for_branch(impl, branch):
     """PRs from our fork branch. `gh pr list --head owner:branch` matches nothing."""
     label=f'{ME}:{branch}'
@@ -451,8 +469,7 @@ def review_patch(task, work, folder, key, base, result, prompt):
         # content-addressed image URLs. No screenshot is public before approval.
         (folder/('generation.json' if round_no==0 else 'remediation.json')).write_text(json.dumps(result,indent=2))
         field='body' if task['kind']=='fix' else 'pr_body'
-        missing=publication_contract.missing_sections(result.get(field,''),
-            publication_contract.required_sections(work,key)) if task['kind']=='fix' or result.get(field) else []
+        missing=publication_contract.missing_description(work,key,task,result.get(field,'')) if task['kind']=='fix' or result.get(field) else []
         if missing:
             if description_repaired:
                 return result,{'verdict':'BLOCK','reason':'PR description still missing populated sections: '+', '.join(missing),
@@ -474,7 +491,7 @@ description-only correction; a separate reviewer will still verify the exact pat
             result={**result,field:corrected['body']}
             result,images=screenshot_evidence.prepare(result,task,folder)
             (folder/('generation.json' if round_no==0 else 'remediation.json')).write_text(json.dumps(result,indent=2))
-            remaining=publication_contract.missing_sections(result[field],publication_contract.required_sections(work,key))
+            remaining=publication_contract.missing_description(work,key,task,result[field])
             if remaining:
                 return result,{'verdict':'BLOCK','reason':'PR description still missing populated sections: '+', '.join(remaining),
                     'tests_verified':False,'repairable':False}
@@ -634,7 +651,7 @@ def process_one(task):
         default=api('repos/'+impl)['default_branch']
         rt.task_state(task['id'],remote_base=pr['head']['sha'])
         execution.checkout_response(work,'https://github.com/'+impl+'.git',fork['clone_url'],default,pr,num)
-        merged=execution.prepare_response_base(work,default,pr,num)
+        merged=execution.prepare_response_base(work,default,pr,num,key=key,impl=impl)
         rt.task_state(task['id'],remote_base=pr['head']['sha'],base_update=merged)
     base=git(work,'rev-parse','HEAD')
     rt.task_state(task['id'],base=base)
@@ -812,6 +829,12 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     if added>repo_limits.MAX_ADDED_LINES.get(key,100000):
         finish(task,'blocked',f'patch too large: +{added}');return
     if not rt.ready(check_budget=False)[0]: raise rt.Paused(rt.ready(check_budget=False)[1])
+    if key=='pi':
+        import harness_access
+        if harness_access.pi_snapshot()['access']!='pr':
+            hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi PR access could not be reverified',work);return
+        if not human_review:
+            hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi requires the author to understand the exact patch',work);return
     if kind=='fix':
         ok,why=cap_ok(key,impl)
         if not ok:finish(task,'capacity_wait','final eligibility: '+why);return
@@ -824,7 +847,7 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     screenshot_evidence.publish(rt.task_state(task['id']).get('reviewed_screenshots',[]))
     title=result['title'].strip().splitlines()[0]
     if not title or re.search(r'Co-Authored-By:',title,re.I):raise RuntimeError('invalid commit title')
-    git(work,'-c','user.name='+ME,'-c','user.email='+EMAIL,'commit','-m',title)
+    commit_reviewed(work,key,impl,title)
     if git(work,'show','-s','--format=%ae','HEAD')!=EMAIL or re.search(r'^Co-Authored-By:',git(work,'show','-s','--format=%B','HEAD'),re.I|re.M):
         raise RuntimeError('Commit identity/trailer gate failed')
     if git(work,'remote','get-url','origin')!=fork['clone_url']:

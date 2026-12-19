@@ -266,6 +266,9 @@ def run(mode,seconds):
             work_evidence.key()  # Never run production without encrypted recovery.
             cloud_store.restore()
             restored=True
+            if mode=='live':
+                import harness_access
+                harness_access.initialize_pi()
             import repo_limits
             creation_holds=rt.publication_holds()
             with rt.db() as db:

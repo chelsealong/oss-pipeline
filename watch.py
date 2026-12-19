@@ -782,6 +782,9 @@ def sweep(keys: list[str], seen: dict[str, list[int]], per_repo: int,
     # Large discovery-only snapshots exhausted GitHub's per-query resources.
     # Keep aliases bounded, reduce individual queries on resource errors, and
     # retain successful repositories even if a different repository is failing.
+    keys = [key for key in keys if not repo_limits.disabled(key)]
+    if not keys:
+        return 0, 0
     if per_repo>5 and len(keys)>1:
         totals=[0,0]
         for key in keys:

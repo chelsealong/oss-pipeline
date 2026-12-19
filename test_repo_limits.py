@@ -170,9 +170,93 @@ class RepoLimitTests(unittest.TestCase):
         self.assertEqual(rt.getmeta('dispatch_budget'),budget)
         with rt.db() as db:
             self.assertEqual(db.execute('SELECT count(*) FROM calls').fetchone()[0],0)
+    def test_retired_repositories_do_not_scan(self):
+        retired = ['llama-index', 'dify', 'litellm', 'firecrawl', 'crawl4ai', 'vllm', 'autogpt']
+        with patch.object(scan, 'gh', side_effect=AssertionError('disabled scan')) as gh:
+            for key in retired:
+                self.assertTrue(limits.disabled(key))
+                if key in scan.REPOS:
+                    self.assertEqual(scan.scan_repo(key, 10, 3)['candidates'], [])
+            self.assertEqual(watch.sweep(retired, {}, 5, False), (0, 0))
+            gh.assert_not_called()
+
+    def test_pi_requires_exact_viewer_and_pr_grant_on_every_runner(self):
+        import harness_access as access
+        import subprocess
+        blob = {'text':'# chelsealong pr\nchelsealong issue\nother pr', 'isTruncated':False}
+        viewer = {'login':'chelsealong'}
+        repo = {'object':blob, 'issues':{'nodes':[{'number':42,'assignees':{'totalCount':0}}]}}
+        with patch.object(access.subprocess, 'run') as query:
+            for login, text, truncated, allowed in [
+                    ('chelsealong', blob['text'],False,False),
+                    ('chelsealong','ChelseaLong pr',False,True),
+                    ('other','chelsealong pr',False,False),
+                    ('chelsealong','chelsealong pr',True,False)]:
+                viewer['login']=login
+                blob.update(text=text, isTruncated=truncated)
+                query.return_value.stdout=json.dumps({'data':{'viewer':viewer,'repository':repo}})
+                access.initialize_pi()
+                self.assertEqual(limits.disabled('pi'), not allowed)
+                self.assertEqual(limits.disabled(access.PI), not allowed)
+            query.side_effect=subprocess.TimeoutExpired('gh',25)
+            access.initialize_pi()
+            self.assertEqual(rt.getmeta('pi_discovery')['access'], 'unknown')
+            self.assertFalse(rt.enqueue('fix','pi',42))
+            self.assertFalse(rt.enqueue('respond',access.PI,42))
+            self.assertFalse(rt.reserve_call('codex',task={'repo':'pi'},phase='generation')[0])
+            self.assertFalse(limits.disabled('omnigent'))
+            self.assertTrue(rt.enqueue('fix','omnigent',7))
+            for key in ('omnigent','pi'):
+                self.assertEqual(limits.open_pr_cap(key),8)
+        self.assertEqual(watch.required_labels(scan.REPOS['omnigent']), {'Bug','help wanted'})
+        self.assertFalse(scan.vet(scan.REPOS['omnigent'],access.OMNIGENT,
+                         {'number':7,'assignees':[{'login':'other'}]})[0])
+
+    def test_only_omnigent_signs_off_commits_and_merges(self):
+        from harness_access import OMNIGENT
+        work=self.root/'repo'
+        work.mkdir()
+        def git(*args):return worker.git(work,*args)
+        def commit(key, upstream, filename):
+            (work/filename).write_text('test')
+            git('add',filename)
+            worker.commit_reviewed(work,key,upstream,'Test change')
+        git('init','-b','main')
+        commit('adk','google/adk-python','plain')
+        self.assertNotIn('Signed-off-by:',git('log','-1','--format=%B'))
+        self.assertEqual(git('log','-1','--format=%an'),worker.ME)
+        git('checkout','-b','topic')
+        commit('omnigent',OMNIGENT,'topic')
+        trailer=f'Signed-off-by: Jialong Li <{worker.EMAIL}>'
+        self.assertIn(trailer,git('log','-1','--format=%B'))
+        git('checkout','main')
+        commit('omnigent',OMNIGENT,'base')
+        worker.commit_reviewed(work,'omnigent',OMNIGENT,'Update base',merge_ref='topic')
+        self.assertEqual(git('log','-1','--format=%B').count(trailer),1)
+        with self.assertRaises(RuntimeError):
+            worker.commit_reviewed(work,'omnigent','other/omnigent','Wrong fork')
+
+    def test_omnigent_template_and_issue_reference(self):
+        from publication_contract import missing_description
+        directory=self.root/'.github'
+        directory.mkdir()
+        (directory/'pull_request_template.md').write_text(
+            '## Related issue\n## Summary\n## Coverage notes\n## Release notes\n## Changelog\n')
+        task={'number':7,'kind':'fix'}
+        def missing(body):return missing_description(self.root,'omnigent',task,body)
+        body='## Related issue\nCloses #7\n## Summary\nFix\n## Release notes\n- [x] No'
+        self.assertEqual(missing(body),[])
+        self.assertTrue(missing(body.replace('#7','#70')))
+        self.assertTrue(missing(body+'\nCloses #8'))
+        self.assertTrue(missing(body+'\n- [x] Yes'))
+        self.assertTrue(missing(body.replace('Closes #7','<!-- Closes #7 -->')))
+
     def test_disabled_pr_feedback_never_reaches_judge(self):
         spec=importlib.util.spec_from_file_location('quota_prwatch',Path(__file__).with_name('watch-prs.py'))
         watcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(watcher)
+        self.assertFalse(set(limits.DISABLED_REPOS.values()) & set(watcher.upstreams()))
+        self.assertIn('omnigent-ai/omnigent',watcher.upstreams())
+        self.assertNotIn('earendil-works/pi',watcher.upstreams())
         self.assertIn('NousResearch/hermes-agent',watcher.upstreams())
         self.assertIn('openclaw/openclaw',watcher.upstreams())
         self.assertIn('langfuse/langfuse',watcher.upstreams())
