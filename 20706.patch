@@ -1,8 +1,22 @@
 diff --git a/web/src/__tests__/server/unit/json-parser-worker-bundle.servertest.ts b/web/src/__tests__/server/unit/json-parser-worker-bundle.servertest.ts
-index ca485fa..eb23aeb 100644
+index ca485fa..fa89e31 100644
 --- a/web/src/__tests__/server/unit/json-parser-worker-bundle.servertest.ts
 +++ b/web/src/__tests__/server/unit/json-parser-worker-bundle.servertest.ts
-@@ -86,6 +86,27 @@ describe("JSON parser worker bundle", () => {
+@@ -5,9 +5,10 @@ import {
+   GENERATED_FILE,
+ } from "../../../../scripts/build-json-parser-worker.mjs";
+ import { JSON_PARSER_WORKER_SOURCE } from "@/src/workers/generated/json-parser.worker.source";
+-import type {
+-  ParseRequest,
+-  ParseResponse,
++import {
++  WORKER_PARSE_LIMITS,
++  type ParseRequest,
++  type ParseResponse,
+ } from "@/src/workers/json-parser.protocol";
+ import { readFileSync } from "node:fs";
+ 
+@@ -86,6 +87,46 @@ describe("JSON parser worker bundle", () => {
      expect(worker.posted[0]!.error).toBeUndefined();
    });
  
@@ -27,22 +41,72 @@ index ca485fa..eb23aeb 100644
 +    ]);
 +  });
 +
++  it("returns oversized wire text unchanged for both preview modes", () => {
++    const worker = startWorker();
++    const output = '[{"parts":[{"type":"text","content":"{}"}]}]'.padEnd(
++      WORKER_PARSE_LIMITS.maxSize + 1,
++    );
++    for (const previewMode of ["envelope", "full"] as const) {
++      worker.send({
++        id: previewMode,
++        input: null,
++        output,
++        metadata: null,
++        previewMode,
++      });
++      const result = worker.posted.pop();
++      expect(result?.error).toBeUndefined();
++      expect(result?.parsedOutput === output).toBe(true);
++    }
++  });
++
    it("answers with the raw payload when a parse throws, never silently", () => {
      const worker = startWorker();
      const exploding = {
+diff --git a/web/src/features/traces/hooks/useChatMLParser.clienttest.ts b/web/src/features/traces/hooks/useChatMLParser.clienttest.ts
+index 40ba290..0ff72e4 100644
+--- a/web/src/features/traces/hooks/useChatMLParser.clienttest.ts
++++ b/web/src/features/traces/hooks/useChatMLParser.clienttest.ts
+@@ -1,6 +1,7 @@
+ import { renderHook } from "@testing-library/react";
+ import { normalizeSpanIO } from "@langfuse/shared/src/utils/normalized-io";
+ import { deepParseJsonIterative } from "@langfuse/shared/src/utils/json";
++import { WORKER_PARSE_LIMITS } from "@/src/workers/json-parser.protocol";
+ import { toIOPreview } from "../parsers/toIOPreview";
+ import { hasThinkingContent } from "../fns/chatMessageUtils";
+ import { getSkillLoadRequests } from "../fns/getSkillLoadRequests";
+@@ -46,6 +47,17 @@ describe("useChatMLParser", () => {
+     expect(result.current.allMessages[0]?.content).toBe(reply);
+   });
+ 
++  it("falls back to the raw view above the worker preview limit", () => {
++    const prepared = [{ role: "assistant", content: "already parsed" }];
++    const output = JSON.stringify(prepared).padEnd(
++      WORKER_PARSE_LIMITS.maxSize + 1,
++    );
++    const { result } = renderHook(() =>
++      useIOPreviewParser(undefined, output, undefined, undefined, prepared),
++    );
++    expect(result.current.canDisplayAsChat).toBe(false);
++  });
++
+   it("shows OTel text parts when the output is already a JSON array", () => {
+     const reply = '{"response":"Hello"}';
+     const output = [
 diff --git a/web/src/features/traces/hooks/useIOPreviewParser.ts b/web/src/features/traces/hooks/useIOPreviewParser.ts
-index 2c56121..ceb9b04 100644
+index 2c56121..10251fe 100644
 --- a/web/src/features/traces/hooks/useIOPreviewParser.ts
 +++ b/web/src/features/traces/hooks/useIOPreviewParser.ts
-@@ -1,4 +1,6 @@
+@@ -1,4 +1,7 @@
 -import { useMemo } from "react";
 +import { useEffect, useMemo, useState } from "react";
++import { WORKER_PARSE_LIMITS } from "@/src/workers/json-parser.protocol";
 +import { parsePreviewEnvelope } from "@/src/workers/jsonParserWorkerClient";
 +import { getTextEnvelope } from "@/src/workers/textEnvelope";
  import { type Prisma, deepParseJson } from "@langfuse/shared";
  import { normalizeSpanIO } from "@langfuse/shared/src/utils/normalized-io";
  import { reportError } from "@/src/utils/reportError";
-@@ -13,42 +15,38 @@ export function hasRenderableChatMessages(result: ChatMLParserResult): boolean {
+@@ -13,42 +16,38 @@ export function hasRenderableChatMessages(result: ChatMLParserResult): boolean {
    );
  }
  
@@ -64,16 +128,7 @@ index 2c56121..ceb9b04 100644
 -  );
 -}
 +const MAX_INLINE_OUTPUT = 300_000;
- 
--/** Decode only the wrappers around OTel messages, never their text parts. */
--function getTextEnvelope(output: unknown): unknown {
--  let value = output;
--  for (let depth = 0; depth < 25 && typeof value === "string"; depth++) {
--    if (value.length > 300_000) return undefined;
--    const decoded = deepParseJson(value, { maxSize: 300_000, maxDepth: 1 });
--    if (decoded === value) return undefined;
--    value = decoded;
--  }
++
 +function useLargeTextEnvelope(
 +  output: string | undefined,
 +  hasPreparedOutput: boolean,
@@ -84,14 +139,15 @@ index 2c56121..ceb9b04 100644
 +    value: unknown;
 +  }>();
  
--  const messages =
--    typeof value === "object" && value !== null && "messages" in value
--      ? value.messages
--      : value;
--  const hasText = Array.isArray(messages)
--    ? messages.some(hasTextParts)
--    : hasTextParts(messages);
--  return hasText ? value : undefined;
+-/** Decode only the wrappers around OTel messages, never their text parts. */
+-function getTextEnvelope(output: unknown): unknown {
+-  let value = output;
+-  for (let depth = 0; depth < 25 && typeof value === "string"; depth++) {
+-    if (value.length > 300_000) return undefined;
+-    const decoded = deepParseJson(value, { maxSize: 300_000, maxDepth: 1 });
+-    if (decoded === value) return undefined;
+-    value = decoded;
+-  }
 +  useEffect(() => {
 +    if (!output) return;
 +    let active = true;
@@ -106,7 +162,15 @@ index 2c56121..ceb9b04 100644
 +      active = false;
 +    };
 +  }, [output, hasPreparedOutput]);
-+
+ 
+-  const messages =
+-    typeof value === "object" && value !== null && "messages" in value
+-      ? value.messages
+-      : value;
+-  const hasText = Array.isArray(messages)
+-    ? messages.some(hasTextParts)
+-    : hasTextParts(messages);
+-  return hasText ? value : undefined;
 +  return preview &&
 +    preview.wire === output &&
 +    preview.hasPreparedOutput === hasPreparedOutput
@@ -115,7 +179,7 @@ index 2c56121..ceb9b04 100644
  }
  
  /**
-@@ -88,15 +86,26 @@ export function useIOPreviewParser(
+@@ -88,15 +87,38 @@ export function useIOPreviewParser(
      return deepParseJson(metadata, { maxSize: 100_000, maxDepth: 25 });
    })();
  
@@ -123,13 +187,25 @@ index 2c56121..ceb9b04 100644
 +    typeof output === "string" && output.length > MAX_INLINE_OUTPUT
 +      ? output
 +      : undefined;
++  const exceedsPreviewLimit =
++    largeOutput !== undefined &&
++    largeOutput.length > WORKER_PARSE_LIMITS.maxSize;
 +  const largeEnvelope = useLargeTextEnvelope(
-+    preParsedResult ? undefined : largeOutput,
++    preParsedResult || exceedsPreviewLimit ? undefined : largeOutput,
 +    preParsedOutput !== undefined,
 +  );
 +
    return useMemo<ChatMLParserResult>(() => {
      if (preParsedResult) return preParsedResult;
++    // normalizeSpanIO parses raw strings too. Fall back to the raw view before
++    // that can put an over-budget parse back on the rendering thread.
++    if (exceedsPreviewLimit) {
++      return toIOPreview({
++        messages: [],
++        toolDefinitions: [],
++        span: { input: parsedInput, output, metadata: parsedMetadata },
++      });
++    }
  
      // Recursive parsing mutates arrays and objects, so inspect the wire
      // envelope first. A worker result may already have parsed the text.
@@ -144,7 +220,7 @@ index 2c56121..ceb9b04 100644
          ? preParsedOutput
          : deepParseJson(output, { maxSize: 300_000, maxDepth: 25 }));
  
-@@ -111,5 +120,13 @@ export function useIOPreviewParser(
+@@ -111,5 +133,14 @@ export function useIOPreviewParser(
        reportError(error, { area: "io-preview-parser" });
        return toIOPreview({ messages: [], toolDefinitions: [], span });
      }
@@ -156,11 +232,12 @@ index 2c56121..ceb9b04 100644
 +    preParsedOutput,
 +    parsedMetadata,
 +    largeOutput,
++    exceedsPreviewLimit,
 +    largeEnvelope,
 +  ]);
  }
 diff --git a/web/src/workers/generated/json-parser.worker.source.ts b/web/src/workers/generated/json-parser.worker.source.ts
-index 4575a76..3bce9ac 100644
+index 4575a76..14325e0 100644
 --- a/web/src/workers/generated/json-parser.worker.source.ts
 +++ b/web/src/workers/generated/json-parser.worker.source.ts
 @@ -6,4 +6,4 @@
@@ -168,7 +245,7 @@ index 4575a76..3bce9ac 100644
  
  export const JSON_PARSER_WORKER_SOURCE =
 -  '"use strict";(()=>{function w(e){return I.test(e)}var I=/^-?[0-9]+$/;function k(e,o){let t=Number.parseFloat(e),u=String(t);if(e===u)return!0;let r=S(e),c=S(u);return!!(r===c||o?.approx===!0&&!w(e)&&c.length>=14&&r.startsWith(c.substring(0,14)))}function S(e){let{start:o,end:t}=R(e),u=e.substring(o,t),r=u.indexOf(".");return r===-1?u:u.substring(0,r)+u.substring(r+1)}function R(e){let o=0;for(e[0]==="-"&&o++;e[o]==="0"||e[o]===".";)o++;let t=e.lastIndexOf("e");for(t===-1&&(t=e.lastIndexOf("E")),t===-1&&(t=e.length);(e[t-1]==="0"||e[t-1]===".")&&t>o;)t--;return{start:o,end:t}}var A=new Set(["__proto__","constructor","prototype"]);function F(e){if(!e.includes("\'")||!(e.includes("{")||e.includes("["))||e.length>1e6)return e;let o=e.trim();if(o[0]!=="{"&&o[0]!=="[")return e;try{let t=o.replace(/\\bTrue\\b/g,"true").replace(/\\bFalse\\b/g,"false").replace(/\\bNone\\b/g,"null").replace(/\'/g,\'"\');return O(t)}catch{return e}}function M(e,o){let t=[],u=new Set,r=e,c=0;for(;;){if(typeof r=="string")c+=r.length>o?4:r.length+2;else if(typeof r=="object"&&r!==null){if(u.has(r))return!0;let n=Array.isArray(r)?null:Object.keys(r),s=Array.isArray(r)?r.length:n.length;if(c+=2+Math.max(0,s-1),c+s>o)return!0;u.add(r),t.push({value:r,keys:n,length:s,index:0})}else c+=String(r).length;if(c>o)return!0;for(;t.length>0;){let n=t[t.length-1];if(n.index<n.length)break;u.delete(n.value),t.pop()}if(t.length===0)return!1;let i=t[t.length-1],a=i.index++;if(i.keys){let n=i.keys[a];if(c+=n.length+3,c>o)return!0;r=i.value[n]}else r=i.value[a]}}function b(e,o={}){let{maxSize:t=5e5,maxDepth:u=3}=o,r=1/0;if(typeof e=="object"&&e!==null){if(M(e,t))return e;r=t}let c={input:e,parent:null,key:null,depth:0,childrenToProcess:0},i=[c],a=new Set;for(;i.length>0;){let n=i[i.length-1];if(a.has(n)){i.pop();continue}let{input:s,depth:m}=n;if(m>=u){n.output=s,a.add(n);continue}if(typeof s=="string"){if(s.length>r){n.output=s,a.add(n);continue}if(K(s)){n.output=s,a.add(n);continue}let d,y=!1;try{d=O(s),y=!0}catch{let l=F(s);l!==s&&(d=l,y=!0)}if(y&&d!==void 0){if(m+1>u){n.output=s,a.add(n);continue}if(n.parsedEntry){let l=n.parsedEntry;if(a.has(l)){n.output=l.output,a.add(n);continue}else continue}else{let l={input:d,parent:n,key:null,depth:m+1,childrenToProcess:0};n.parsedEntry=l,i.push(l);continue}}else{n.output=s,a.add(n);continue}}if(typeof s=="object"&&s!==null){let d=Array.isArray(s),y=d?null:Object.keys(s);if((d?s.length:y.length)===0){n.output=s,a.add(n);continue}n.childrenResults||(n.childrenResults=[]);let g=n.childrenResults;if(g.length===0){if(d){let f=s;for(let p=f.length-1;p>=0;p--){let h={input:f[p],parent:n,key:p,depth:m+1,childrenToProcess:0};g.push(h),i.push(h)}}else{let f=s;for(let p=y.length-1;p>=0;p--){let h=y[p];if(Object.prototype.hasOwnProperty.call(f,h)){let E={input:f[h],parent:n,key:h,depth:m+1,childrenToProcess:0};g.push(E),i.push(E)}}}g.reverse();continue}if(!g.every(f=>a.has(f)))continue;let C=g.some(f=>f.output!==f.input),P=!d&&Object.keys(s).some(f=>A.has(f));if(!C&&!P)n.output=s;else if(d)n.output=g.map(f=>f.output);else{let f={};for(let p of g){let h=p.key;A.has(h)||(f[h]=p.output)}n.output=f}a.add(n);continue}n.output=s,a.add(n)}return c.output}var B=/[\\d.]{13,}|\\d[eE]/,U=/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$/,K=e=>U.test(e.trim()),V=(e,o,t)=>typeof o=="number"&&t?.source!==void 0&&!k(t.source)?t.source:o,O=e=>B.test(e)?JSON.parse(e,V):JSON.parse(e);var x={maxDepth:1/0,maxSize:1e7};self.onmessage=function(e){let{id:o,input:t,output:u,metadata:r}=e.data,c=performance.now();try{let i={id:o,parsedInput:b(t,x),parsedOutput:b(u,x),parsedMetadata:b(r,x),parseTime:performance.now()-c};self.postMessage(i)}catch(i){let a={id:o,parsedInput:t,parsedOutput:u,parsedMetadata:r,parseTime:performance.now()-c,error:i instanceof Error?i.message:String(i)};self.postMessage(a)}};})();\n';
-+  '"use strict";(()=>{function k(e){return L.test(e)}var L=/^-?[0-9]+$/;function E(e,r){let n=Number.parseFloat(e),s=String(n);if(e===s)return!0;let t=O(e),c=O(s);return!!(t===c||r?.approx===!0&&!k(e)&&c.length>=14&&t.startsWith(c.substring(0,14)))}function O(e){let{start:r,end:n}=M(e),s=e.substring(r,n),t=s.indexOf(".");return t===-1?s:s.substring(0,t)+s.substring(t+1)}function M(e){let r=0;for(e[0]==="-"&&r++;e[r]==="0"||e[r]===".";)r++;let n=e.lastIndexOf("e");for(n===-1&&(n=e.lastIndexOf("E")),n===-1&&(n=e.length);(e[n-1]==="0"||e[n-1]===".")&&n>r;)n--;return{start:r,end:n}}var S=new Set(["__proto__","constructor","prototype"]);function P(e){if(!e.includes("\'")||!(e.includes("{")||e.includes("["))||e.length>1e6)return e;let r=e.trim();if(r[0]!=="{"&&r[0]!=="[")return e;try{let n=r.replace(/\\bTrue\\b/g,"true").replace(/\\bFalse\\b/g,"false").replace(/\\bNone\\b/g,"null").replace(/\'/g,\'"\');return N(n)}catch{return e}}function I(e,r){let n=[],s=new Set,t=e,c=0;for(;;){if(typeof t=="string")c+=t.length>r?4:t.length+2;else if(typeof t=="object"&&t!==null){if(s.has(t))return!0;let o=Array.isArray(t)?null:Object.keys(t),i=Array.isArray(t)?t.length:o.length;if(c+=2+Math.max(0,i-1),c+i>r)return!0;s.add(t),n.push({value:t,keys:o,length:i,index:0})}else c+=String(t).length;if(c>r)return!0;for(;n.length>0;){let o=n[n.length-1];if(o.index<o.length)break;s.delete(o.value),n.pop()}if(n.length===0)return!1;let u=n[n.length-1],a=u.index++;if(u.keys){let o=u.keys[a];if(c+=o.length+3,c>r)return!0;t=u.value[o]}else t=u.value[a]}}function R(e,r={}){let{maxSize:n=5e5,maxDepth:s=3}=r,t=1/0;if(typeof e=="object"&&e!==null){if(I(e,n))return e;t=n}return b(e,0,s,t)}function b(e,r,n,s){if(r>=n)return e;if(typeof e=="string"){if(e.length>s||$(e))return e;try{let t=N(e);return b(t,r+1,n,s)}catch{let t=P(e);return t!==e?b(t,r+1,n,s):e}}else if(typeof e=="object"&&e!==null){if(Array.isArray(e))for(let t=0;t<e.length;t++)e[t]=b(e[t],r+1,n,s);else for(let t in e)Object.prototype.hasOwnProperty.call(e,t)&&(S.has(t)?delete e[t]:e[t]=b(e[t],r+1,n,s));return e}return e}function x(e,r={}){let{maxSize:n=5e5,maxDepth:s=3}=r,t=1/0;if(typeof e=="object"&&e!==null){if(I(e,n))return e;t=n}let c={input:e,parent:null,key:null,depth:0,childrenToProcess:0},u=[c],a=new Set;for(;u.length>0;){let o=u[u.length-1];if(a.has(o)){u.pop();continue}let{input:i,depth:w}=o;if(w>=s){o.output=i,a.add(o);continue}if(typeof i=="string"){if(i.length>t){o.output=i,a.add(o);continue}if($(i)){o.output=i,a.add(o);continue}let d,g=!1;try{d=N(i),g=!0}catch{let l=P(i);l!==i&&(d=l,g=!0)}if(g&&d!==void 0){if(w+1>s){o.output=i,a.add(o);continue}if(o.parsedEntry){let l=o.parsedEntry;if(a.has(l)){o.output=l.output,a.add(o);continue}else continue}else{let l={input:d,parent:o,key:null,depth:w+1,childrenToProcess:0};o.parsedEntry=l,u.push(l);continue}}else{o.output=i,a.add(o);continue}}if(typeof i=="object"&&i!==null){let d=Array.isArray(i),g=d?null:Object.keys(i);if((d?i.length:g.length)===0){o.output=i,a.add(o);continue}o.childrenResults||(o.childrenResults=[]);let y=o.childrenResults;if(y.length===0){if(d){let f=i;for(let p=f.length-1;p>=0;p--){let h={input:f[p],parent:o,key:p,depth:w+1,childrenToProcess:0};y.push(h),u.push(h)}}else{let f=i;for(let p=g.length-1;p>=0;p--){let h=g[p];if(Object.prototype.hasOwnProperty.call(f,h)){let A={input:f[h],parent:o,key:h,depth:w+1,childrenToProcess:0};y.push(A),u.push(A)}}}y.reverse();continue}if(!y.every(f=>a.has(f)))continue;let D=y.some(f=>f.output!==f.input),J=!d&&Object.keys(i).some(f=>S.has(f));if(!D&&!J)o.output=i;else if(d)o.output=y.map(f=>f.output);else{let f={};for(let p of y){let h=p.key;S.has(h)||(f[h]=p.output)}o.output=f}a.add(o);continue}o.output=i,a.add(o)}return c.output}var q=/[\\d.]{13,}|\\d[eE]/,W=/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$/,$=e=>W.test(e.trim()),G=(e,r,n)=>typeof r=="number"&&n?.source!==void 0&&!E(n.source)?n.source:r,N=e=>q.test(e)?JSON.parse(e,G):JSON.parse(e);function _(e){return typeof e=="object"&&e!==null&&"parts"in e&&Array.isArray(e.parts)&&e.parts.some(r=>typeof r=="object"&&r!==null&&"type"in r&&r.type==="text"&&"content"in r&&typeof r.content=="string")}function T(e,r){let n=e;for(let c=0;c<25&&typeof n=="string";c++){if(n.length>r)return;let u=R(n,{maxSize:r,maxDepth:1});if(u===n)return;n=u}let s=typeof n=="object"&&n!==null&&"messages"in n?n.messages:n;return(Array.isArray(s)?s.some(_):_(s))?n:void 0}var m={maxDepth:1/0,maxSize:1e7};self.onmessage=function(e){let{id:r,input:n,output:s,metadata:t}=e.data,c=performance.now();try{let u={id:r,parsedInput:x(n,m),parsedOutput:e.data.previewMode?T(s,m.maxSize)??(e.data.previewMode==="full"?x(s,m):void 0):x(s,m),parsedMetadata:x(t,m),parseTime:performance.now()-c};self.postMessage(u)}catch(u){let a={id:r,parsedInput:n,parsedOutput:s,parsedMetadata:t,parseTime:performance.now()-c,error:u instanceof Error?u.message:String(u)};self.postMessage(a)}};})();\n';
++  '"use strict";(()=>{function k(e){return L.test(e)}var L=/^-?[0-9]+$/;function E(e,t){let n=Number.parseFloat(e),s=String(n);if(e===s)return!0;let r=O(e),c=O(s);return!!(r===c||t?.approx===!0&&!k(e)&&c.length>=14&&r.startsWith(c.substring(0,14)))}function O(e){let{start:t,end:n}=F(e),s=e.substring(t,n),r=s.indexOf(".");return r===-1?s:s.substring(0,r)+s.substring(r+1)}function F(e){let t=0;for(e[0]==="-"&&t++;e[t]==="0"||e[t]===".";)t++;let n=e.lastIndexOf("e");for(n===-1&&(n=e.lastIndexOf("E")),n===-1&&(n=e.length);(e[n-1]==="0"||e[n-1]===".")&&n>t;)n--;return{start:t,end:n}}var S=new Set(["__proto__","constructor","prototype"]);function C(e){if(!e.includes("\'")||!(e.includes("{")||e.includes("["))||e.length>1e6)return e;let t=e.trim();if(t[0]!=="{"&&t[0]!=="[")return e;try{let n=t.replace(/\\bTrue\\b/g,"true").replace(/\\bFalse\\b/g,"false").replace(/\\bNone\\b/g,"null").replace(/\'/g,\'"\');return N(n)}catch{return e}}function I(e,t){let n=[],s=new Set,r=e,c=0;for(;;){if(typeof r=="string")c+=r.length>t?4:r.length+2;else if(typeof r=="object"&&r!==null){if(s.has(r))return!0;let o=Array.isArray(r)?null:Object.keys(r),i=Array.isArray(r)?r.length:o.length;if(c+=2+Math.max(0,i-1),c+i>t)return!0;s.add(r),n.push({value:r,keys:o,length:i,index:0})}else c+=String(r).length;if(c>t)return!0;for(;n.length>0;){let o=n[n.length-1];if(o.index<o.length)break;s.delete(o.value),n.pop()}if(n.length===0)return!1;let u=n[n.length-1],a=u.index++;if(u.keys){let o=u.keys[a];if(c+=o.length+3,c>t)return!0;r=u.value[o]}else r=u.value[a]}}function R(e,t={}){let{maxSize:n=5e5,maxDepth:s=3}=t,r=1/0;if(typeof e=="object"&&e!==null){if(I(e,n))return e;r=n}return b(e,0,s,r)}function b(e,t,n,s){if(t>=n)return e;if(typeof e=="string"){if(e.length>s||$(e))return e;try{let r=N(e);return b(r,t+1,n,s)}catch{let r=C(e);return r!==e?b(r,t+1,n,s):e}}else if(typeof e=="object"&&e!==null){if(Array.isArray(e))for(let r=0;r<e.length;r++)e[r]=b(e[r],t+1,n,s);else for(let r in e)Object.prototype.hasOwnProperty.call(e,r)&&(S.has(r)?delete e[r]:e[r]=b(e[r],t+1,n,s));return e}return e}function x(e,t={}){let{maxSize:n=5e5,maxDepth:s=3}=t,r=1/0;if(typeof e=="object"&&e!==null){if(I(e,n))return e;r=n}let c={input:e,parent:null,key:null,depth:0,childrenToProcess:0},u=[c],a=new Set;for(;u.length>0;){let o=u[u.length-1];if(a.has(o)){u.pop();continue}let{input:i,depth:w}=o;if(w>=s){o.output=i,a.add(o);continue}if(typeof i=="string"){if(i.length>r){o.output=i,a.add(o);continue}if($(i)){o.output=i,a.add(o);continue}let d,g=!1;try{d=N(i),g=!0}catch{let l=C(i);l!==i&&(d=l,g=!0)}if(g&&d!==void 0){if(w+1>s){o.output=i,a.add(o);continue}if(o.parsedEntry){let l=o.parsedEntry;if(a.has(l)){o.output=l.output,a.add(o);continue}else continue}else{let l={input:d,parent:o,key:null,depth:w+1,childrenToProcess:0};o.parsedEntry=l,u.push(l);continue}}else{o.output=i,a.add(o);continue}}if(typeof i=="object"&&i!==null){let d=Array.isArray(i),g=d?null:Object.keys(i);if((d?i.length:g.length)===0){o.output=i,a.add(o);continue}o.childrenResults||(o.childrenResults=[]);let y=o.childrenResults;if(y.length===0){if(d){let f=i;for(let p=f.length-1;p>=0;p--){let h={input:f[p],parent:o,key:p,depth:w+1,childrenToProcess:0};y.push(h),u.push(h)}}else{let f=i;for(let p=g.length-1;p>=0;p--){let h=g[p];if(Object.prototype.hasOwnProperty.call(f,h)){let A={input:f[h],parent:o,key:h,depth:w+1,childrenToProcess:0};y.push(A),u.push(A)}}}y.reverse();continue}if(!y.every(f=>a.has(f)))continue;let D=y.some(f=>f.output!==f.input),J=!d&&Object.keys(i).some(f=>S.has(f));if(!D&&!J)o.output=i;else if(d)o.output=y.map(f=>f.output);else{let f={};for(let p of y){let h=p.key;S.has(h)||(f[h]=p.output)}o.output=f}a.add(o);continue}o.output=i,a.add(o)}return c.output}var V=/[\\d.]{13,}|\\d[eE]/,W=/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$/,$=e=>W.test(e.trim()),G=(e,t,n)=>typeof t=="number"&&n?.source!==void 0&&!E(n.source)?n.source:t,N=e=>V.test(e)?JSON.parse(e,G):JSON.parse(e);function _(e){return typeof e=="object"&&e!==null&&"parts"in e&&Array.isArray(e.parts)&&e.parts.some(t=>typeof t=="object"&&t!==null&&"type"in t&&t.type==="text"&&"content"in t&&typeof t.content=="string")}function T(e,t){let n=e;for(let c=0;c<25&&typeof n=="string";c++){if(n.length>t)return;let u=R(n,{maxSize:t,maxDepth:1});if(u===n)return;n=u}let s=typeof n=="object"&&n!==null&&"messages"in n?n.messages:n;return(Array.isArray(s)?s.some(_):_(s))?n:void 0}var m={maxDepth:1/0,maxSize:1e7};function z({output:e,previewMode:t}){if(!t)return x(e,m);if(typeof e=="string"&&e.length>m.maxSize)return e;let n=T(e,m.maxSize);return n!==void 0||t==="envelope"?n:x(e,m)}self.onmessage=function(e){let{id:t,input:n,output:s,metadata:r}=e.data,c=performance.now();try{let u={id:t,parsedInput:x(n,m),parsedOutput:z(e.data),parsedMetadata:x(r,m),parseTime:performance.now()-c};self.postMessage(u)}catch(u){let a={id:t,parsedInput:n,parsedOutput:s,parsedMetadata:r,parseTime:performance.now()-c,error:u instanceof Error?u.message:String(u)};self.postMessage(a)}};})();\n';
 diff --git a/web/src/workers/json-parser.protocol.ts b/web/src/workers/json-parser.protocol.ts
 index 5fa3294..f4ebcb3 100644
 --- a/web/src/workers/json-parser.protocol.ts
@@ -183,7 +260,7 @@ index 5fa3294..f4ebcb3 100644
    output: unknown;
    metadata: unknown;
 diff --git a/web/src/workers/json-parser.worker.ts b/web/src/workers/json-parser.worker.ts
-index fea853d..e837171 100644
+index fea853d..1bfe380 100644
 --- a/web/src/workers/json-parser.worker.ts
 +++ b/web/src/workers/json-parser.worker.ts
 @@ -12,6 +12,7 @@
@@ -194,17 +271,34 @@ index fea853d..e837171 100644
  
  import {
    WORKER_PARSE_LIMITS,
-@@ -28,7 +29,12 @@ self.onmessage = function (e: MessageEvent<ParseRequest>) {
+@@ -19,6 +20,21 @@ import {
+   type ParseResponse,
+ } from "./json-parser.protocol";
+ 
++function parseOutput({ output, previewMode }: ParseRequest): unknown {
++  if (!previewMode) return deepParseJsonIterative(output, WORKER_PARSE_LIMITS);
++  // The deep parser exempts root strings from its traversal budget. A preview
++  // must not retry a skipped envelope through that unbounded path.
++  if (
++    typeof output === "string" &&
++    output.length > WORKER_PARSE_LIMITS.maxSize
++  ) {
++    return output;
++  }
++  const envelope = getTextEnvelope(output, WORKER_PARSE_LIMITS.maxSize);
++  if (envelope !== undefined || previewMode === "envelope") return envelope;
++  return deepParseJsonIterative(output, WORKER_PARSE_LIMITS);
++}
++
+ self.onmessage = function (e: MessageEvent<ParseRequest>) {
+   const { id, input, output, metadata } = e.data;
+ 
+@@ -28,7 +44,7 @@ self.onmessage = function (e: MessageEvent<ParseRequest>) {
      const response: ParseResponse = {
        id,
        parsedInput: deepParseJsonIterative(input, WORKER_PARSE_LIMITS),
 -      parsedOutput: deepParseJsonIterative(output, WORKER_PARSE_LIMITS),
-+      parsedOutput: e.data.previewMode
-+        ? (getTextEnvelope(output, WORKER_PARSE_LIMITS.maxSize) ??
-+          (e.data.previewMode === "full"
-+            ? deepParseJsonIterative(output, WORKER_PARSE_LIMITS)
-+            : undefined))
-+        : deepParseJsonIterative(output, WORKER_PARSE_LIMITS),
++      parsedOutput: parseOutput(e.data),
        parsedMetadata: deepParseJsonIterative(metadata, WORKER_PARSE_LIMITS),
        parseTime: performance.now() - startTime,
      };
