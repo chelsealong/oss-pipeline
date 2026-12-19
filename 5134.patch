@@ -1,0 +1,410 @@
+diff --git a/design/extension.md b/design/extension.md
+index 29dc09f..896a8d2 100644
+--- a/design/extension.md
++++ b/design/extension.md
+@@ -104,9 +104,12 @@ for authoring guidance and the working-directory caveat. Symlinks are out of sco
+ Primary command names must use the extension's namespace. Installation rejects
+ names and aliases that exactly match a name from another installed extension,
+ and rejects names whose normalized agent output form conflicts with a core
+-command. Installed-extension comparisons are not normalized, so differently
+-spelled names can still converge on the same output path for a particular
+-renderer. A small set of legacy two-segment command names is normalized to the
++command. Different spellings can still map to the same file. During the
++[compatibility transition](https://github.com/github/spec-kit/issues/5432),
++installation continues with a deprecation warning and skips the conflicting
++registration. The renderer compares actual output paths, including shared
++skill roots. Removing an extension preserves files still registered by
++another extension. A small set of legacy two-segment command names is normalized to the
+ canonical form with a warning; hook and event command references are rewritten
+ consistently.
+ 
+diff --git a/src/specify_cli/agents.py b/src/specify_cli/agents.py
+index c0401f3..f38733f 100644
+--- a/src/specify_cli/agents.py
++++ b/src/specify_cli/agents.py
+@@ -625,6 +625,55 @@ class CommandRegistrar:
+             return False
+         return os.path.normpath(name) == name
+ 
++    def _other_extension_outputs(
++        self, project_root: Path, extension_id: Optional[str]
++    ) -> dict[Path, str]:
++        """Map actual registered outputs, including roots shared by integrations."""
++        if not extension_id:
++            return {}
++        from .extensions import ExtensionManager
++
++        manager = ExtensionManager(project_root)
++        owners = {}
++        for owner, metadata in manager.registry.list().items():
++            if owner == extension_id or not isinstance(metadata, dict):
++                continue
++            # Supplemental registrations are flat across agents. Only claim
++            # actual copies carrying the extension's ownership marker.
++            skills = manager._valid_name_list(metadata.get("registered_skills"))
++            for _, path in manager._extension_owned_skill_paths(skills, owner):
++                owners[path] = owner
++            registrations = metadata.get("registered_commands")
++            if not isinstance(registrations, dict):
++                continue
++            for agent, names in registrations.items():
++                config = self.AGENT_CONFIGS.get(agent)
++                if not config or not isinstance(names, list):
++                    continue
++                roots = {self._resolve_agent_dir(agent, config, project_root)}
++                if config.get("legacy_dir"):
++                    roots.add(project_root / config["legacy_dir"])
++                for name in names:
++                    if isinstance(name, str):
++                        output = self._compute_output_name(agent, name, config)
++                        for root in roots:
++                            owners[Path(os.path.abspath(root / f"{output}{config['extension']}"))] = owner
++        return owners
++
++    @staticmethod
++    def _skip_claimed_output(path: Path, name: str, owners: dict[Path, str]) -> bool:
++        owner = owners.get(Path(os.path.abspath(path)))
++        if not owner:
++            return False
++        import warnings
++
++        warnings.warn(
++            f"Skipping registration of '{name}': output '{path}' belongs to extension "
++            f"'{owner}'. Conflicting output names are deprecated.",
++            stacklevel=2,
++        )
++        return True
++
+     @staticmethod
+     def _generic_owned_output(path: Path, source_id: str, project_root: Path) -> bool:
+         """Only reuse a generated file if its installed extension still owns its bytes."""
+@@ -745,6 +794,7 @@ class CommandRegistrar:
+                 )
+         commands_dir.mkdir(parents=True, exist_ok=True)
+ 
++        other_outputs = self._other_extension_outputs(project_root, extension_id)
+         registered = []
+         source_root = source_dir.resolve()
+ 
+@@ -944,45 +994,17 @@ class CommandRegistrar:
+                 if _integration is not None:
+                     output = _integration.post_process_command_content(output)
+ 
+-            dest_file = commands_dir / f"{output_name}{agent_config['extension']}"
+-            self._ensure_inside(dest_file, commands_dir)
+-            if agent_name == "generic" and (dest_file.exists() or dest_file.is_symlink()):
+-                if not self._generic_owned_output(dest_file, source_id, project_root):
+-                    continue
+-            dest_file.parent.mkdir(parents=True, exist_ok=True)
+-            self._write_registered_output(
+-                dest_file,
+-                output,
+-                source_dir,
+-                agent_name,
+-                output_name,
+-                agent_config["extension"],
+-                link_outputs,
+-                agent_config,
+-            )
+-
+-            if agent_name == "copilot":
+-                self.write_copilot_prompt(project_root, cmd_name)
+-
+-            registered.append(cmd_name)
+             if copy_mode:
+                 from .extensions._skill_resources import deliver_skill_resources
+ 
+-                assert resource_hashes is not None
+-                deliver_skill_resources(
+-                    project_root, extension_id, commands_dir, output_name, source_dir,
+-                    resolved_resources[cmd_name], previous_resource_hashes or {},
+-                    resource_hashes,
+-                    overwrite_modified=overwrite_modified,
+-                )
+-
+-            for alias in aliases:
++            # A collision on one rendered path must not suppress siblings.
++            for alias in (cmd_name, *aliases):
+                 alias_output_name = self._compute_output_name(
+                     agent_name, alias, agent_config
+                 )
+-
+-                # For agents with inject_name, render with alias-specific frontmatter
+-                if agent_config.get("inject_name"):
++                if alias == cmd_name:
++                    alias_output = output
++                elif agent_config.get("inject_name"):
+                     alias_frontmatter = deepcopy(frontmatter)
+                     # Use custom name formatter if provided (e.g., Forge's hyphenated format)
+                     format_name = agent_config.get("format_name")
+@@ -1045,8 +1067,12 @@ class CommandRegistrar:
+                     commands_dir / f"{alias_output_name}{agent_config['extension']}"
+                 )
+                 self._ensure_inside(alias_file, commands_dir)
++                if self._skip_claimed_output(alias_file, alias, other_outputs):
++                    continue
+                 if agent_name == "generic" and (alias_file.exists() or alias_file.is_symlink()):
+                     if not self._generic_owned_output(alias_file, source_id, project_root):
++                        if alias == cmd_name:
++                            break  # Preserve generic user-owned command handling.
+                         continue
+                 alias_file.parent.mkdir(parents=True, exist_ok=True)
+                 self._write_registered_output(
+@@ -1469,6 +1495,7 @@ class CommandRegistrar:
+             project_root: Path to project root
+         """
+         self._ensure_configs()
++        other_outputs = self._other_extension_outputs(project_root, extension_id)
+         if extension_id and resource_hashes is not None:
+             from .extensions._skill_resources import retire_skill_resources
+ 
+@@ -1517,6 +1544,9 @@ class CommandRegistrar:
+                             self._ensure_inside(cmd_file, target_dir)
+                         except ValueError:
+                             continue
++                        # Older registrations can claim the same file twice.
++                        if Path(os.path.abspath(cmd_file)) in other_outputs:
++                            continue
+                         if cmd_file.exists() or cmd_file.is_symlink():
+                             from .integrations._file_changes import after_file_change, before_file_change
+ 
+diff --git a/src/specify_cli/extensions/__init__.py b/src/specify_cli/extensions/__init__.py
+index dc0ab5a..72655c8 100644
+--- a/src/specify_cli/extensions/__init__.py
++++ b/src/specify_cli/extensions/__init__.py
+@@ -1618,6 +1618,7 @@ class ExtensionManager:
+         if not isinstance(selected_ai, str) or not selected_ai:
+             return []
+         registrar = CommandRegistrar(self.project_root)
++        other_outputs = registrar._other_extension_outputs(self.project_root, manifest.id)
+         agent_config = registrar.AGENT_CONFIGS.get(selected_ai, {})
+         integration = get_integration(selected_ai)
+         ai_skills_enabled = is_ai_skills_enabled(opts)
+@@ -1671,6 +1672,8 @@ class ExtensionManager:
+             # Check if skill already exists before creating the directory
+             skill_subdir = skills_dir / skill_name
+             skill_file = skill_subdir / "SKILL.md"
++            if registrar._skip_claimed_output(skill_file, cmd_name, other_outputs):
++                continue
+             cache_root = extension_dir / ".specify-dev" / "extension-skills"
+             cache_file = cache_root / skill_name / "SKILL.md"
+             use_dev_symlink = link_outputs and not agent_config.get("dev_no_symlink")
+@@ -2362,20 +2365,24 @@ class ExtensionManager:
+         skill subdirectory is required to stay within it before any file
+         is read.
+         """
++        owned = {name for name, _ in self._extension_owned_skill_paths(skill_names, extension_id)}
++        return [name for name in skill_names if name in owned]
++
++    def _extension_owned_skill_paths(
++        self, skill_names: List[str], extension_id: str
++    ) -> Iterable[tuple[str, Path]]:
++        """Yield each marker-verified copy, including shared skills roots."""
+         if not skill_names:
+-            return []
++            return
+ 
+         from ..shared_infra import _validate_safe_shared_directory
+         from ._skill_resources import skill_name_parts
+ 
+         marker = f"extension:{extension_id}"
+-        owned: set = set()
+         for (
+             skills_candidate,
+             trusted_root,
+         ) in self._extension_skill_candidate_dirs().items():
+-            if len(owned) == len(skill_names):
+-                break  # every name already confirmed owned somewhere
+             if not skills_candidate.is_dir():
+                 continue
+             # Reject the candidate directory itself (any path component)
+@@ -2390,8 +2397,6 @@ class ExtensionManager:
+             except (ValueError, OSError):
+                 continue
+             for skill_name in skill_names:
+-                if skill_name in owned:
+-                    continue
+                 name_parts = skill_name_parts(skill_name)
+                 if name_parts is None:
+                     continue
+@@ -2425,9 +2430,7 @@ class ExtensionManager:
+                 except (OSError, UnicodeDecodeError, Exception):
+                     continue
+                 if source == marker:
+-                    owned.add(skill_name)
+-
+-        return [name for name in skill_names if name in owned]
++                    yield skill_name, skill_md
+ 
+     def check_compatibility(
+         self, manifest: ExtensionManifest, speckit_version: str
+@@ -3963,7 +3966,7 @@ class ExtensionManager:
+                     )
+                 if command_names:
+                     registrar.unregister_commands(
+-                        {agent_name: command_names}, self.project_root
++                        {agent_name: command_names}, self.project_root, extension_id=ext_id
+                     )
+ 
+                 new_registered = copy.deepcopy(registered_commands)
+@@ -4436,7 +4439,7 @@ class ExtensionManager:
+                                         extension_id=ext_id,
+                                     )
+                                 registrar.unregister_commands(
+-                                    {agent_name: fully_replaced}, self.project_root
++                                    {agent_name: fully_replaced}, self.project_root, extension_id=ext_id
+                                 )
+                                 registered_commands = metadata.get(
+                                     "registered_commands", {}
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index 77a2a05..1a28415 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -3249,6 +3249,147 @@ class TestExtensionManager:
+         with pytest.raises(ValidationError, match="already provided by extension 'ext-one'"):
+             manager.install_from_directory(second_dir, "0.1.0", register_commands=False)
+ 
++    @pytest.fixture
++    def extension_source(self, temp_dir):
++        def extension_source(ext_id, alias):
++            source = temp_dir / ext_id
++            (source / "commands").mkdir(parents=True)
++            (source / "commands" / "hello.md").write_text(
++                f"---\ndescription: {ext_id}\n---\n\nHello from {ext_id}\n"
++            )
++            (source / "extension.yml").write_text(yaml.safe_dump({
++                "schema_version": "1.0",
++                "extension": {"id": ext_id, "name": ext_id, "version": "1.0.0", "description": "Test"},
++                "requires": {"speckit_version": ">=0.1.0"},
++                "provides": {"commands": [{
++                    "name": f"speckit.{ext_id}.hello", "file": "commands/hello.md",
++                    "aliases": [alias],
++                }]},
++            }))
++            return source
++
++        return extension_source
++
++    @pytest.mark.parametrize(("first", "second", "output"), [
++        ("shared.sync", "shared-sync", "speckit-shared-sync"),
++        ("speckit-shared-sync", "speckit.speckit-shared-sync", "speckit-speckit-shared-sync"),
++    ])
++    def test_install_warns_and_skips_alias_with_same_skill_output_name(
++        self, extension_source, project_dir, first, second, output
++    ):
++        """A second extension must not overwrite an installed alias skill (#5081)."""
++        (project_dir / ".specify" / "init-options.json").write_text(
++            json.dumps({"ai": "claude", "ai_skills": True, "script": "py"})
++        )
++        (project_dir / ".claude" / "skills").mkdir(parents=True)
++
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_source("alpha", first), "0.1.0")
++        skill = project_dir / ".claude" / "skills" / output / "SKILL.md"
++        original = skill.read_bytes()
++        assert b"alpha" in original
++
++        source = extension_source("beta", second)
++        for force in (False, True):
++            with pytest.warns(UserWarning, match="Skipping.*alpha") as warnings:
++                manager.install_from_directory(source, "0.1.0", force=force)
++            assert second in str(warnings[0].message)
++            assert manager.registry.is_installed("beta")
++            assert skill.read_bytes() == original
++        # Simulate a project installed before collision checks were introduced.
++        metadata = manager.registry.get("beta")
++        registered = metadata["registered_commands"]
++        registered["claude"].append(second)
++        manager.registry.update("beta", {"registered_commands": registered})
++        unshared = project_dir / ".claude" / "skills" / "speckit-beta-hello" / "SKILL.md"
++        assert unshared.is_file()
++        assert manager.remove("beta")
++        assert not unshared.exists()
++        assert manager.registry.is_installed("alpha")
++        assert skill.read_bytes() == original
++
++    def test_install_keeps_alias_when_primary_skill_is_claimed(self, project_dir, extension_source):
++        (project_dir / ".specify" / "init-options.json").write_text(
++            json.dumps({"ai": "codex", "ai_skills": True, "script": "py"})
++        )
++        skills = project_dir / ".agents" / "skills"
++        skills.mkdir(parents=True)
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_source("alpha", "beta.hello"), "0.1.0")
++        primary = skills / "speckit-beta-hello" / "SKILL.md"
++        original = primary.read_bytes()
++        with pytest.warns(UserWarning, match="Skipping.*beta.hello.*alpha"):
++            manager.install_from_directory(extension_source("beta", "beta-alt"), "0.1.0")
++        assert primary.read_bytes() == original
++        assert b"beta" in (skills / "speckit-beta-alt" / "SKILL.md").read_bytes()
++        assert manager.registry.get("beta")["registered_commands"]["codex"] == ["beta-alt"]
++
++    def test_disabled_amp_skill_blocks_codex_alias(self, project_dir, extension_source):
++        options = project_dir / ".specify" / "init-options.json"
++        options.write_text(json.dumps({"ai": "amp", "ai_skills": True, "script": "py"}))
++        skills = project_dir / ".agents" / "skills"
++        skills.mkdir(parents=True)
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_source("alpha", "alpha-alt"), "0.1.0")
++        assert "speckit-alpha-hello" in manager.registry.get("alpha")["registered_skills"]
++        skill = skills / "speckit-alpha-hello" / "SKILL.md"
++        original = skill.read_bytes()
++        manager.registry.update("alpha", {"enabled": False})
++        options.write_text(json.dumps({"ai": "codex", "ai_skills": True, "script": "py"}))
++        with pytest.warns(UserWarning, match="Skipping.*alpha-hello.*alpha"):
++            manager.install_from_directory(extension_source("beta", "alpha-hello"), "0.1.0")
++        assert skill.read_bytes() == original
++        assert (skills / "speckit-beta-hello" / "SKILL.md").is_file()
++        assert manager.remove("beta")
++        assert skill.read_bytes() == original
++
++    def test_forced_skill_refresh_preserves_native_alias(self, project_dir, extension_source):
++        options = project_dir / ".specify" / "init-options.json"
++        options.write_text(json.dumps({"ai": "codex", "ai_skills": True, "script": "py"}))
++        skills = project_dir / ".agents" / "skills"
++        skills.mkdir(parents=True)
++        manager = ExtensionManager(project_dir)
++        manager.install_from_directory(extension_source("alpha", "beta.hello"), "0.1.0")
++        skill = skills / "speckit-beta-hello" / "SKILL.md"
++        original = skill.read_bytes()
++        options.write_text(json.dumps({"ai": "amp", "ai_skills": True, "script": "py"}))
++        source = extension_source("beta", "beta-alt")
++        manifest = ExtensionManifest(source / "extension.yml")
++        with pytest.warns(UserWarning, match="Skipping.*beta.hello.*alpha"):
++            assert manager._register_extension_skills(manifest, source, force=True) == []
++        assert skill.read_bytes() == original
++
++    def test_agent_cleanup_preserves_other_agent_shared_registration(self, project_dir):
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("alpha", {"registered_commands": {"zed": ["shared.sync"]}})
++        manager.registry.add(
++            "beta", {"registered_commands": {"codex": ["shared-sync", "beta-only"]}}
++        )
++        skills = project_dir / ".agents" / "skills"
++        shared = skills / "speckit-shared-sync" / "SKILL.md"
++        unshared = skills / "speckit-beta-only" / "SKILL.md"
++        for file in (shared, unshared):
++            file.parent.mkdir(parents=True)
++            file.write_text("keep")
++        manager.unregister_agent_artifacts("codex", commands_only=True)
++        assert shared.read_text() == "keep"
++        assert not unshared.exists()
++
++    def test_cleanup_preserves_shared_commands_in_both_opencode_roots(self, project_dir):
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("alpha", {"registered_commands": {"opencode": ["shared"]}})
++        roots = [project_dir / ".opencode" / name for name in ("commands", "command")]
++        for root in roots:
++            root.mkdir(parents=True)
++            (root / "shared.md").write_text("keep")
++            (root / "beta-only.md").write_text("remove")
++        CommandRegistrar(project_dir).unregister_commands(
++            {"opencode": ["shared", "beta-only"]}, project_dir, extension_id="beta"
++        )
++        for root in roots:
++            assert (root / "shared.md").read_text() == "keep"
++            assert not (root / "beta-only.md").exists()
++
+     def test_install_rejects_alias_shadowing_core_command(self, temp_dir, project_dir):
+         """An alias equal to a core command's qualified name must not install.
+ 

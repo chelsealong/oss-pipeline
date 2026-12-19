@@ -1,0 +1,70 @@
+{
+  "name": "Spec Kit review 5134",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/spec-kit-review-5134.yml",
+        "5134.patch"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "check": {
+      "runs-on": "${{ matrix.os }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "os": [
+            "ubuntu-24.04",
+            "windows-latest"
+          ]
+        }
+      },
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "5134.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "path": "spec",
+            "repository": "github/spec-kit",
+            "ref": "ef49c03881f773da55019f50bc41156a6334ec43",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Verify patched source tree",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5134.patch\ngit apply --cached ../patches/5134.patch\ntest \"$(git write-tree)\" = \"cd3cf1f65c3dfb52e320af41176e0944573adf2b\"\ngit checkout-index --force --all\npython .github/scripts/check_file_helper_migration.py --base HEAD --head cd3cf1f65c3dfb52e320af41176e0944573adf2b"
+        },
+        {
+          "name": "Run regression suite",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\npython -m pip install -q '.[test]'\npython -m pytest -o addopts='' -q --tb=short tests/test_extensions.py tests/specify_cli/integrations/test_registration.py tests/test_extension_skills.py"
+        }
+      ]
+    }
+  }
+}
