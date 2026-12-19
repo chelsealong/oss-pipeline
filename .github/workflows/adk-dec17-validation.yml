@@ -1,4 +1,4 @@
-name: ADK December 17 exact-commit validation
+name: ADK December 19 exact-tree validation
 on:
   push:
     branches: [validation/adk-dec17]
@@ -12,23 +12,52 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        revision:
-          - ee6013e2ca1826b936642ec7108a2823b34d9a9e
+        pr: ['7285', '7252']
         python: ['3.11', '3.12', '3.13', '3.14']
-    name: ${{ matrix.revision }} / Python ${{ matrix.python }}
+        include:
+          - pr: '7252'
+            python: '3.12-legacy'
+    name: ADK PR ${{ matrix.pr }} / Python ${{ matrix.python }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          repository: chelsealong/adk-python
-          ref: ${{ matrix.revision }}
+          path: source
+          repository: google/adk-python
+          ref: 0a39bd4e642f0cb7ba9eca7706fb624653e002a5
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          python-version: ${{ matrix.python }}
-      - name: Run upstream tox environment
+          path: changes
+          sparse-checkout: .github/validation
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python == '3.12-legacy' && '3.12' || matrix.python }}
+      - name: Confirm candidate tree
+        working-directory: source
+        env:
+          PR: ${{ matrix.pr }}
+        run: |
+          git apply --index "../changes/.github/validation/adk-$PR.patch"
+          git diff --cached --check
+          git diff --cached --stat
+          case "$PR" in
+            7285) expected=f40a93ffcfd7705c6ad7ee510d9e5c8dee89a182 ;;
+            7252) expected=268c3b6041b4b1b904107fe0adb6878425420099 ;;
+          esac
+          echo "Tree $(git write-tree)"
+          test "$(git write-tree)" = "$expected"
+      - name: Run upstream tox environment or A2A legacy SDK
+        working-directory: source
         env:
           PY_VERSION: ${{ matrix.python }}
         run: |
           python -m pip install uv==0.13.13 tox==4.67.17 tox-uv
           uv lock
-          tox -e "py${PY_VERSION/./}"
+          if [ "$PY_VERSION" = "3.12-legacy" ]; then
+            uv sync --extra test
+            uv pip install --reinstall-package a2a-sdk 'a2a-sdk>=0.3.4,<0.4'
+            uv run --no-sync pytest tests/unittests/a2a tests/unittests/integrations/agent_registry/test_agent_registry.py
+          else
+            tox -e "py${PY_VERSION/./}"
+          fi

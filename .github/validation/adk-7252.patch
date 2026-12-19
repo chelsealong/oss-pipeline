@@ -1,0 +1,166 @@
+diff --git a/src/google/adk/a2a/executor/a2a_agent_executor.py b/src/google/adk/a2a/executor/a2a_agent_executor.py
+index 1004cf66d..d7a535da3 100644
+--- a/src/google/adk/a2a/executor/a2a_agent_executor.py
++++ b/src/google/adk/a2a/executor/a2a_agent_executor.py
+@@ -272,6 +272,7 @@ class A2aAgentExecutor(AgentExecutor):
+     # reports. A failure reported for a non-error event (source None) cannot be
+     # recovered from.
+     failures: list[tuple[Event | None, Message | None]] = []
++    pending_metadata: dict[tuple[object, str | None], dict] = {}
+     last_adk_event: Event | None = None
+     abort_signal = (
+         active_run.abort_signal if active_run is not None else asyncio.Event()
+@@ -311,8 +312,23 @@ class A2aAgentExecutor(AgentExecutor):
+             failures.append(
+                 (adk_event if is_error_event else None, e.status.message)
+             )
++          # Pause requests carry their call exactly once, in the terminal
++          # message retained by the aggregator. Streaming the same call under
++          # WORKING first makes callers request confirmation twice (#7247).
++          pending_request = isinstance(
++              e, TaskStatusUpdateEvent
++          ) and e.status.state in (
++              _compat.TS_INPUT_REQUIRED,
++              _compat.TS_AUTH_REQUIRED,
++          )
++          if pending_request:
++            message = _compat.normalize_message(e.status.message)
++            pending_metadata[
++                (e.status.state, message.message_id if message else None)
++            ] = _compat.meta_to_dict(e.metadata)
+           task_result_aggregator.process_event(e)
+-          await event_queue.enqueue_event(e)
++          if not pending_request:
++            await event_queue.enqueue_event(e)
+ 
+     await _consume_runner_with_abort(
+         runner.run_async, run_request, abort_signal, _on_event
+@@ -385,6 +401,18 @@ class A2aAgentExecutor(AgentExecutor):
+       status_message = task_result_aggregator.task_status_message
+       if aborted and task_result_aggregator.task_state != _compat.TS_CANCELED:
+         status_message = None
++      if final_state in (_compat.TS_INPUT_REQUIRED, _compat.TS_AUTH_REQUIRED):
++        # The suppressed pause event also owns actions and custom metadata.
++        # Preserve only the message selected by the aggregator's state priority.
++        final_metadata.update(
++            pending_metadata.get(
++                (
++                    final_state,
++                    status_message.message_id if status_message else None,
++                ),
++                {},
++            )
++        )
+       final_event = _compat.make_task_status_update_event(
+           task_id=task_id,
+           context_id=context_id,
+diff --git a/tests/unittests/a2a/executor/test_a2a_agent_executor.py b/tests/unittests/a2a/executor/test_a2a_agent_executor.py
+index 8b4de900a..25c0c92b0 100644
+--- a/tests/unittests/a2a/executor/test_a2a_agent_executor.py
++++ b/tests/unittests/a2a/executor/test_a2a_agent_executor.py
+@@ -48,6 +48,7 @@ from google.adk.models.llm_response import LlmResponse
+ from google.adk.runners import RunConfig
+ from google.adk.runners import Runner
+ from google.adk.sessions.in_memory_session_service import InMemorySessionService
++from google.adk.tools.function_tool import FunctionTool
+ from google.adk.tools.long_running_tool import LongRunningFunctionTool
+ from google.adk.utils._error_reporting import ENV_DEBUG_ERRORS
+ from google.adk.workflow import BaseNode
+@@ -1642,6 +1643,97 @@ class TestA2aAgentExecutor:
+       assert part_dict.name == "finish_task"
+       assert part_dict.response == {"result": "Task completed."}
+ 
++  @pytest.mark.asyncio
++  async def test_handle_request_sends_long_running_call_once(self) -> None:
++    """A require_confirmation call must reach the queue exactly once.
++
++    Regression test for https://github.com/google/adk-python/issues/7247:
++    the legacy executor streamed the adk_request_confirmation call as a
++    masked WORKING update and then repeated it in the terminal
++    INPUT_REQUIRED event, so callers observed it twice.
++    """
++
++    def gated_tool() -> dict:
++      return {"status": "ok"}
++
++    context = Mock(spec=RequestContext)
++    context.task_id = "task-004"
++    context.context_id = "ctx-004"
++    context.current_task = None
++    context.call_context = None
++    context.metadata = None
++    context.requested_extensions = []
++    context.message = Message(
++        message_id="msg-004",
++        role=_compat.ROLE_USER,
++        parts=[_compat.make_text_part("do the gated thing")],
++    )
++
++    session_service = InMemorySessionService()
++    agent = LlmAgent(
++        name="gated_agent",
++        model=testing_utils.MockModel.create(
++            responses=[Part.from_function_call(name="gated_tool", args={})]
++        ),
++        tools=[FunctionTool(func=gated_tool, require_confirmation=True)],
++    )
++    runner = Runner(
++        app_name="test-app", agent=agent, session_service=session_service
++    )
++
++    config = A2aAgentExecutorConfig()
++    original_converter = config.event_converter
++
++    def converter_with_pause_metadata(*args):
++      for event in original_converter(*args):
++        if (
++            isinstance(event, TaskStatusUpdateEvent)
++            and event.status.state == _compat.TS_INPUT_REQUIRED
++        ):
++          metadata = _compat.meta_to_dict(event.metadata)
++          metadata["pause-proof"] = {"preserved": True}
++          _compat.set_event_metadata(event, metadata)
++        yield event
++
++    config.event_converter = converter_with_pause_metadata
++    executor = A2aAgentExecutor(runner=runner, config=config)
++
++    event_queue = Mock(spec=EventQueue)
++    enqueued_events = []
++
++    async def mock_enqueue_event(event):
++      enqueued_events.append(event)
++
++    event_queue.enqueue_event = AsyncMock(side_effect=mock_enqueue_event)
++
++    await executor.execute(context, event_queue)
++
++    def _confirmation_call_occurrences(events):
++      occurrences = 0
++      for e in events:
++        message = getattr(getattr(e, "status", None), "message", None)
++        if message is None:
++          continue
++        for part in message.parts:
++          if not _compat.is_data_part(part):
++            continue
++          if (
++              _compat.data_part_dict(part).get("name")
++              == "adk_request_confirmation"
++          ):
++            occurrences += 1
++      return occurrences
++
++    assert _confirmation_call_occurrences(enqueued_events) == 1
++
++    final_events = _final_events(event_queue.enqueue_event.call_args_list)
++    assert len(final_events) >= 1
++    assert final_events[-1].status.state == _compat.TS_INPUT_REQUIRED
++
++    assert _compat.metadata_get(final_events[-1].metadata, "pause-proof") == {
++        "preserved": True
++    }
++
+   @pytest.mark.asyncio
+   @pytest.mark.parametrize("force_new_version", [False, True])
+   @pytest.mark.parametrize(

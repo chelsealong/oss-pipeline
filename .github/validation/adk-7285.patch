@@ -1,0 +1,183 @@
+diff --git a/src/google/adk/utils/_schema_utils.py b/src/google/adk/utils/_schema_utils.py
+index fa9c3cf8d..f8b42baf7 100644
+--- a/src/google/adk/utils/_schema_utils.py
++++ b/src/google/adk/utils/_schema_utils.py
+@@ -738,6 +738,12 @@ def validate_schema(schema: SchemaType, json_text: str) -> Any:
+       - dict for BaseModel
+       - list of dicts for list[BaseModel]
+       - raw value for other schema types (list[str], dict, etc.)
++
++  Raises:
++    ValidationError: If schema is a BaseModel/list[BaseModel] or a generic
++      alias (e.g. list[str], dict[str, int]) and json_text does not conform.
++    jsonschema.ValidationError: If schema is a raw JSON Schema dict or a
++      ``types.Schema`` and json_text does not conform.
+   """
+   json_text = _strip_json_code_fence(json_text)
+ 
+@@ -753,9 +759,26 @@ def validate_schema(schema: SchemaType, json_text: str) -> Any:
+     type_adapter: TypeAdapter[list[BaseModel]] = TypeAdapter(schema)
+     validated = type_adapter.validate_json(json_text)
+     return [dump_model(item) for item in validated]
++  elif isinstance(schema, (dict, types.Schema)):
++    import jsonschema  # pylint: disable=g-import-not-at-top
++    from referencing import Registry  # pylint: disable=g-import-not-at-top
++
++    parsed = _json_utils.safe_json_loads(json_text, context="schema value")
++    json_schema = schema_to_json_schema(schema)
++    if isinstance(schema, types.Schema):
++      # Normalize only the private copy. Workflow resume still needs Gemini's
++      # native nullable attribute, while JSON Schema validation needs unions.
++      _normalize_genai_schema_refs(json_schema)
++      lowercase_schema_types(json_schema)
++    # Local references can resolve without fetching external documents.
++    jsonschema.validate(
++        instance=parsed, schema=json_schema, registry=Registry()
++    )
++    return parsed
+   else:
+-    # For other schema types (list[str], dict, Schema, etc.),
+-    return _json_utils.safe_json_loads(json_text, context="schema value")
++    # For other generic alias schema types (list[str], dict[str, int], etc.),
++    # use TypeAdapter to validate.
++    return TypeAdapter(schema).validate_json(json_text)
+ 
+ 
+ def _strip_annotated(tp: Any) -> Any:
+diff --git a/tests/unittests/utils/test_schema_utils.py b/tests/unittests/utils/test_schema_utils.py
+index fc6e68ee0..b0b992f09 100644
+--- a/tests/unittests/utils/test_schema_utils.py
++++ b/tests/unittests/utils/test_schema_utils.py
+@@ -46,6 +46,7 @@ from google.adk.utils._schema_utils import validate_schema_field
+ from google.adk.workflow._base_node import BaseNode
+ from google.adk.workflow.utils import _workflow_hitl_utils
+ from google.genai import types
++import jsonschema
+ from jsonschema import Draft202012Validator
+ from pydantic import AfterValidator
+ from pydantic import BaseModel
+@@ -1038,6 +1039,124 @@ class TestValidateSchema:
+     result = validate_schema(dict[str, int], json_text)
+     assert result == {"key1": 1, "key2": 2}
+ 
++  def test_list_of_str_schema_rejects_wrong_element_type(self):
++    """Test that list[str] rejects a value with non-str elements."""
++    with pytest.raises(ValidationError):
++      validate_schema(list[str], "[1, 2, 3]")
++
++  def test_dict_schema_rejects_wrong_value_type(self):
++    """Test that dict[str, int] rejects a value with non-int values."""
++    with pytest.raises(ValidationError):
++      validate_schema(dict[str, int], '{"a": "x"}')
++
++  def test_raw_json_schema_dict_validates(self):
++    """Test that a raw JSON Schema dict validates the parsed value."""
++    schema = {
++        "type": "object",
++        "properties": {"a": {"type": "string"}},
++        "required": ["a"],
++    }
++    assert validate_schema(schema, '{"a": "ok"}') == {"a": "ok"}
++
++  def test_raw_json_schema_dict_rejects_invalid_value(self):
++    """Test that a raw JSON Schema dict rejects a non-conforming value."""
++    schema = {
++        "type": "object",
++        "properties": {"a": {"type": "string"}},
++        "required": ["a"],
++    }
++    with pytest.raises(jsonschema.ValidationError):
++      validate_schema(schema, '{"a": 1}')
++
++  def test_types_schema_validates(self):
++    """Test that a types.Schema validates the parsed value."""
++    schema = types.Schema(
++        type="OBJECT",
++        properties={"a": types.Schema(type="STRING")},
++        required=["a"],
++    )
++    assert validate_schema(schema, '{"a": "ok"}') == {"a": "ok"}
++
++  def test_types_schema_rejects_invalid_value(self):
++    """Test that a types.Schema rejects a non-conforming value."""
++    schema = types.Schema(
++        type="OBJECT",
++        properties={"a": types.Schema(type="STRING")},
++        required=["a"],
++    )
++    with pytest.raises(jsonschema.ValidationError):
++      validate_schema(schema, '{"a": 1}')
++
++  @pytest.mark.parametrize(
++      ("schema", "payload", "expected"),
++      [
++          (types.Schema(type="STRING", nullable=True), "null", None),
++          (types.Schema(type="STRING", nullable=True), '"value"', "value"),
++          (
++              types.Schema(
++                  type="OBJECT",
++                  properties={"a": types.Schema(type="STRING", nullable=True)},
++                  required=["a"],
++              ),
++              '{"a": null}',
++              {"a": None},
++          ),
++          (
++              types.Schema(
++                  type="ARRAY",
++                  items=types.Schema(type="INTEGER", nullable=True),
++              ),
++              "[null, 1]",
++              [None, 1],
++          ),
++          (
++              types.Schema(any_of=[types.Schema(type="STRING")], nullable=True),
++              "null",
++              None,
++          ),
++      ],
++  )
++  def test_types_schema_preserves_nullable(self, schema, payload, expected):
++    assert validate_schema(schema, payload) == expected
++
++  def test_types_schema_validates_nullable_references(self):
++    schema = types.Schema(
++        type="OBJECT",
++        properties={"item": types.Schema(ref="#/defs/Item")},
++        defs={"Item": types.Schema(type="STRING", nullable=True)},
++    )
++    assert validate_schema(schema, '{"item": null}') == {"item": None}
++    with pytest.raises(jsonschema.ValidationError):
++      validate_schema(schema, '{"item": 7}')
++
++  def test_types_schema_any_of_rejects_invalid_value(self):
++    """Test that types.Schema's any_of (aliased to anyOf) is enforced."""
++    schema = types.Schema(
++        type="OBJECT",
++        properties={
++            "a": types.Schema(
++                any_of=[
++                    types.Schema(type="STRING"),
++                    types.Schema(type="NUMBER"),
++                ]
++            )
++        },
++        required=["a"],
++    )
++    with pytest.raises(jsonschema.ValidationError):
++      validate_schema(schema, '{"a": true}')
++
++  def test_types_schema_additional_properties_rejects_extra_field(self):
++    """Test that types.Schema's additional_properties (aliased) is enforced."""
++    schema = types.Schema(
++        type="OBJECT",
++        properties={"a": types.Schema(type="STRING")},
++        required=["a"],
++        additional_properties=False,
++    )
++    with pytest.raises(jsonschema.ValidationError):
++      validate_schema(schema, '{"a": "ok", "unexpected_extra_field": 123}')
++
+   def test_json_code_fence_is_stripped(self):
+     """Test that a ```json fenced payload is unwrapped before validation."""
+     json_text = '```json\n{"name": "test", "value": 42}\n```'
