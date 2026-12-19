@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797648674.2068398,
+  "saved_at": 1797648686.3196666,
   "tables": {
     "tasks": [
       {
@@ -32744,11 +32744,11 @@
         "repo": "openclaw/openclaw",
         "number": 226472,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB1HL6cQ@2026-12-19T02:35:34Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB1HL6cQ@2026-12-19T02:35:34Z\"], \"is_issue\": false, \"head\": \"6987e0625e7f7d8ac9aa01da5cb918b310299db6\"}",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797647771.9776347,
-        "updated": 1797647783.0487022,
+        "updated": 1797648686.2974374,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2520,
@@ -58616,10 +58616,6 @@
         "value": "{\"task\": 2519, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-3f906237552934c063d3\", \"at\": 1797647783.0427794, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2519",
-        "value": "{\"started\": 1797647777.4850435, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797648683.044214, \"folder\": \"jobs/2519/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797647783.0469565}"
-      },
-      {
         "key": "usage:2521:1:screening-0b1fb35798c547af1fd5",
         "value": "{\"task\": 2521, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-0b1fb35798c547af1fd5\", \"at\": 1797647787.9009407, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -58876,10 +58872,6 @@
         "value": "{\"started\": 1797648505.922737, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797649411.8274498, \"folder\": \"jobs/2524/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797648511.8395567}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797647800.5351932, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1797648495.69975, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797648515.9309602, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
-      },
-      {
         "key": "usage:2526:1:screening-74f7e6617fc2663a579b",
         "value": "{\"task\": 2526, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-74f7e6617fc2663a579b\", \"at\": 1797648522.2024398, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -58920,30 +58912,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797648548.3714204, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797648604.5640612, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797648605.4314861, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797648606.0250363, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797648606.6589742, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797648607.2751293, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797648607.9607422, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
         "key": "candidate_capacity:dify",
         "value": "{\"at\": 1797648608.584768, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -58956,28 +58924,52 @@
         "value": "{\"at\": 1797648610.0409205, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797648613.232282, \"state\": \"waiting\", \"pending_candidates\": 922, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 290, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 922}, \"screening_wait_tasks\": 8, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 617.1368155479431, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797648548.3714204, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797648613.2341113, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 10}, \"respond\": {\"done\": 3, \"execution_wait\": 1, \"skipped\": 4, \"triage_wait\": 8, \"validation_wait\": 4}}}"
-      },
-      {
         "key": "codex_quota",
         "value": "{\"at\": 1797648636.2333102, \"windows\": [{\"name\": \"primary\", \"used_percent\": 78, \"resets_at\": 1797656651}]}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797648660.2727964"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797648674.1893396, \"disk_free_bytes\": 84624764928, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15316623360, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1797648678.5207343, \"state\": \"waiting\", \"pending_candidates\": 922, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 290, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 922}, \"screening_wait_tasks\": 8, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 682.4250900745392, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797648548.3714204, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797648678.5223496, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 10}, \"respond\": {\"done\": 3, \"execution_wait\": 1, \"skipped\": 4, \"triage_wait\": 8, \"validation_wait\": 4}}}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797648664.3755462"
+        "value": "1797648679.3770568"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797648681.7275507"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797648682.3467453, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797648683.0708923, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:llama-index",
+        "value": "{\"at\": 1797648684.1127095, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797648669.286791"
+        "value": "1797648684.2871144"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797648684.8618596, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797648685.4224463, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -58985,11 +58977,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797648670.485102"
+        "value": "1797648685.6446285"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797648674.1893396, \"disk_free_bytes\": 84624764928, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15316623360, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797648686.0728655, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797648686.2973077, \"comfyui\": 1797293347.374245, \"hermes\": 1795158844.7137928, \"langfuse\": 1797648495.69975, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797648515.9309602, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
+      },
+      {
+        "key": "task:2519",
+        "value": "{\"started\": 1797648686.2974782, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797647783.0469565}"
       }
     ],
     "calls": [
