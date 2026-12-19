@@ -1,0 +1,683 @@
+diff --git a/design/extension.md b/design/extension.md
+index 29dc09f..42f0f80 100644
+--- a/design/extension.md
++++ b/design/extension.md
+@@ -258,6 +258,15 @@ attempts to restore the prior package and all tracked outputs. Backup
+ directories are unique per attempt; cleanup failures leave an isolated backup
+ and produce a warning rather than contradicting a committed or restored state.
+ 
++An update refreshes previously registered secondary integrations only while
++their output directories and required project markers exist. Missing init options
++retain legacy detection. Invalid active settings suppress secondary registration.
++Generic commands use their persisted directory. A shared skills root is rendered
++once by the active integration. Secondary associations cover only the names
++actually rendered there. The update refuses to overwrite unregistered secondary
++outputs, including aliases and companion prompts, only for planned writes.
++Rollback restores the prior outputs and recorded skill resource hashes.
++
+ Update orchestration currently lives in CLI-private
+ `_command_update_*` modules. It is not a shared typed operation.
+ 
+diff --git a/design/integration.md b/design/integration.md
+index f31a746..2370c0d 100644
+--- a/design/integration.md
++++ b/design/integration.md
+@@ -512,6 +512,11 @@ context-file handling to the CLI. `specify init` does not enable the extension
+ implicitly. Extensions and presets register command or skill overrides for the
+ current default integration, not every installed integration.
+ 
++New installs register with the default integration. An extension update also
++refreshes previously registered commands for other integrations if their
++output directories and any required project markers still exist. Integrations
++sharing a skills directory keep the active integration's rendering.
++
+ ## Integration delivery boundary
+ 
+ Integration-specific behavior belongs in the integration package. Its delivery
+diff --git a/docs/extensions/cli.md b/docs/extensions/cli.md
+index bfa1933..d5c00fb 100644
+--- a/docs/extensions/cli.md
++++ b/docs/extensions/cli.md
+@@ -135,6 +135,11 @@ their exit code (normally 2), as with `list --json`.
+ 
+ ## Update Extensions
+ 
++New installs register with the default integration. An extension update also
++refreshes previously registered commands for other integrations if their
++output directories and any required project markers still exist. Integrations
++sharing a skills directory keep the active integration's rendering.
++
+ ```bash
+ specify extension update [<name>]
+ ```
+diff --git a/docs/integrations/cli.md b/docs/integrations/cli.md
+index c8bdf3f..7399a22 100644
+--- a/docs/integrations/cli.md
++++ b/docs/integrations/cli.md
+@@ -109,6 +109,11 @@ Installing an additional integration does not change the default integration. Us
+ Extensions and presets follow the default integration only. Use `use <key>` or
+ `switch <key>` to activate another integration and register their commands for it.
+ 
++New installs register with the default integration. An extension update also
++refreshes previously registered commands for other integrations if their
++output directories and any required project markers still exist. Integrations
++sharing a skills directory keep the active integration's rendering.
++
+ ### Catalog-installed external adapters
+ 
+ Register a reviewed catalog in the initialized project, then install its adapter:
+diff --git a/src/specify_cli/agents.py b/src/specify_cli/agents.py
+index c0401f3..81dab4d 100644
+--- a/src/specify_cli/agents.py
++++ b/src/specify_cli/agents.py
+@@ -64,19 +64,23 @@ class CommandRegistrar:
+ 
+         snapshot_configs()
+         if project_root is not None and include_generic:
+-            from .integrations.generic import registration_directory
+-
+             from ._init_options import load_init_options
+ 
+             opts = load_init_options(project_root)
+             if isinstance(opts, dict) and opts.get("ai") == "generic":
+-                self.AGENT_CONFIGS["generic"] = {
+-                    "dir": str(registration_directory(project_root)),
+-                    "format": "markdown",
+-                    "args": "$ARGUMENTS",
+-                    "extension": ".md",
+-                    "invoke_separator": ".",
+-                }
++                self.AGENT_CONFIGS["generic"] = self._generic_command_config(project_root)
++
++    @staticmethod
++    def _generic_command_config(project_root: Path) -> dict[str, Any]:
++        from .integrations.generic import registration_directory
++
++        return {
++            "dir": str(registration_directory(project_root)),
++            "format": "markdown",
++            "args": "$ARGUMENTS",
++            "extension": ".md",
++            "invoke_separator": ".",
++        }
+ 
+     def __init_subclass__(cls, **kwargs: Any) -> None:
+         super().__init_subclass__(**kwargs)
+diff --git a/src/specify_cli/extensions/_command_update_transaction.py b/src/specify_cli/extensions/_command_update_transaction.py
+index 04bd610..1c24a33 100644
+--- a/src/specify_cli/extensions/_command_update_transaction.py
++++ b/src/specify_cli/extensions/_command_update_transaction.py
+@@ -15,13 +15,113 @@ import typer
+ from rich.markup import escape as _escape_markup
+ 
+ from .._console import console
+-from .._init_options import is_ai_skills_enabled
++from .._init_options import is_ai_skills_enabled, resolve_active_agent_for_registration
+ from . import _commands
+ from ._command_update_artifacts import preflight_update_archive
+ from ._command_update_discovery import discover_updates
+ from ._skill_resources import recorded_resource_hashes, skill_name_parts
+ 
+ 
++def _secondary_targets(registrar, root, previous, active):
++    """Only refresh existing registrations whose integration is still present."""
++    from ..agents import CommandRegistrar
++
++    if resolve_active_agent_for_registration(root) is None:
++        return {}
++    targets = {}
++    for agent, commands in previous.items():
++        config = registrar.AGENT_CONFIGS.get(agent)
++        if not commands or not config or agent in active:
++            continue
++        directory = CommandRegistrar._resolve_agent_dir(agent, config, root)
++        marker = config.get("detect_dir")
++        if directory.is_dir() and (not marker or (root / marker).is_dir()):
++            targets[agent] = directory
++    return targets
++
++
++def _restore_secondary_commands(
++    manager, registrar, extension_id, targets, names, previous, fallback_conflicts,
++):
++    """Refresh inactive integrations without overriding the active renderer."""
++    import copy
++
++    from ..agents import CommandRegistrar
++
++    root = manager.project_root
++    entry = manager.registry.get(extension_id)
++    manifest = manager.get_extension(extension_id)
++    if not entry or manifest is None:
++        raise RuntimeError(f"Extension '{extension_id}' missing after install")
++    refreshed = dict(entry.get("registered_commands", {}))
++    resources = recorded_resource_hashes(entry)
++    previous_resources = recorded_resource_hashes(previous)
++    skills = set(entry.get("registered_skills", []))
++    active = CommandRegistrar._active_skills_agent(root)
++    skills_dir = manager._get_skills_dir(create=False) if active else None
++    shared = {}
++    for agent, commands in refreshed.items():
++        config = registrar.AGENT_CONFIGS.get(agent)
++        if config and config["extension"] == "/SKILL.md":
++            shared[CommandRegistrar._resolve_agent_dir(agent, config, root)] = commands
++
++    for agent, directory in targets.items():
++        if agent in refreshed:
++            continue
++        skill_layout = registrar.AGENT_CONFIGS[agent]["extension"] == "/SKILL.md"
++        if skill_layout and directory in shared:
++            refreshed[agent] = list(shared[directory])
++            continue
++        if skill_layout and skills_dir and CommandRegistrar._same_lexical_path(directory, skills_dir):
++            # Skills-only renderers write primaries but no aliases.
++            primaries = [
++                cmd["name"] for cmd in manifest.commands
++                if manager._skill_name_for_command(cmd["name"]) in skills
++            ]
++            if primaries:
++                refreshed[agent] = primaries
++            continue
++
++        candidate = manifest
++        expected = set(names)
++        if agent == active and not skill_layout:
++            # A replacement skill covers the primary and all of its aliases.
++            candidate = copy.deepcopy(manifest)
++            candidate.data["provides"]["commands"] = [
++                command for command in manifest.commands
++                if manager._skill_name_for_command(command["name"]) not in skills
++            ]
++            expected = set(manager._collect_manifest_command_names(candidate))
++            for name in expected:
++                if name in fallback_conflicts:
++                    raise RuntimeError(
++                        f"Cannot overwrite unregistered output '{fallback_conflicts[name]}'"
++                    )
++        if not expected:
++            continue
++        registered = registrar.register_commands_for_all_agents(
++            candidate, manager.extensions_dir / extension_id, root, only_agent=agent,
++            previous_resource_hashes=previous_resources, resource_hashes=resources,
++        ).get(agent, [])
++        if set(registered) != expected:
++            raise RuntimeError(f"Incomplete extension registration for '{agent}'")
++        refreshed[agent] = registered
++        if skill_layout:
++            shared[directory] = registered
++
++    updates = {}
++    if refreshed != entry.get("registered_commands", {}):
++        updates["registered_commands"] = refreshed
++    if resources != recorded_resource_hashes(entry):
++        updates["skill_resource_hashes"] = resources
++    if "generic" in targets and refreshed.get("generic"):
++        updates["generic_artifact_hashes"] = manager._generic_artifact_hashes(
++            refreshed, [], previous=entry.get("generic_artifact_hashes")
++        )
++    if updates:
++        manager.registry.update(extension_id, updates)
++
++
+ def run_update_command(extension: str | None) -> None:
+     """Run discovery, confirmation, and transactional extension updates."""
+     from . import (
+@@ -77,7 +177,7 @@ def run_update_command(extension: str | None) -> None:
+         updated_extensions = []
+         failed_updates = []
+         try:
+-            registrar = CommandRegistrar(project_root)
++            default_registrar = CommandRegistrar(project_root)
+         except (OSError, ValueError) as exc:
+             raise ExtensionError(
+                 f"Cannot resolve extension update registration settings: {exc}"
+@@ -89,6 +189,7 @@ def run_update_command(extension: str | None) -> None:
+         UNSET = object()
+ 
+         for update in updates_available:
++            registrar = default_registrar
+             extension_id = update.extension_id
+             ext_name = update.name
+             safe_ext_name = _escape_markup(str(ext_name))
+@@ -291,6 +392,14 @@ def run_update_command(extension: str | None) -> None:
+ 
+                 # 3. Backup command files for all agents
+                 registered_commands = backup_registry_entry.get("registered_commands", {}) if isinstance(backup_registry_entry, dict) else {}
++                if (
++                    registered_commands.get("generic")
++                    and "generic" not in registrar.AGENT_CONFIGS
++                    and resolve_active_agent_for_registration(project_root) is not None
++                ):
++                    # Only this update may target the persisted secondary root.
++                    registrar = CommandRegistrar(project_root)
++                    registrar.AGENT_CONFIGS["generic"] = _AgentReg._generic_command_config(project_root)
+                 for agent_name, cmd_names in registered_commands.items():
+                     if agent_name not in registrar.AGENT_CONFIGS:
+                         continue
+@@ -432,11 +541,27 @@ def run_update_command(extension: str | None) -> None:
+                     # already exists, and remember paths that are absent now so
+                     # rollback can remove files created before registry state is
+                     # available. Include aliases and Copilot companion prompts.
+-                    for (
+-                        agent_name,
+-                        commands_dir,
+-                    ) in manager._command_registration_targets().items():
++                    command_targets = manager._command_registration_targets()
++                    secondary_targets = _secondary_targets(
++                        registrar, project_root, registered_commands, command_targets
++                    )
++                    command_targets.update(secondary_targets)
++                    active_skills = _AgentReg._active_skills_agent(project_root)
++                    active_root = manager._get_skills_dir(create=False) if active_skills else None
++                    # A command-backed integration in skills mode may need
++                    # fallback commands only if a primary skill was not written.
++                    fallback_conflicts = {}
++                    owned_paths = set(backed_up_command_files)
++                    for agent_name, commands_dir in command_targets.items():
+                         agent_config = registrar.AGENT_CONFIGS[agent_name]
++                        secondary = agent_name in secondary_targets
++                        native = agent_config["extension"] == "/SKILL.md"
++                        if secondary and native and active_root is not None and (
++                            _AgentReg._same_lexical_path(commands_dir, active_root)
++                        ):
++                            # The active renderer owns the shared output plan.
++                            continue
++                        fallback = secondary and not native and agent_name == active_skills
+                         for command_name in new_command_names:
+                             output_name = _AgentReg._compute_output_name(
+                                 agent_name, command_name, agent_config
+@@ -450,12 +575,21 @@ def run_update_command(extension: str | None) -> None:
+                                 skill_dir = command_file.parent
+                                 if not (skill_dir.exists() or skill_dir.is_symlink()):
+                                     new_skill_paths_absent_before_update.append(skill_dir)
++                                elif agent_name in secondary_targets:
++                                    backup_extension_skills(
++                                        [output_name], skills_dir=commands_dir, native=True,
++                                    )
+                             backup_command_path = (
+                                 backup_commands_dir
+                                 / agent_name
+                                 / command_file.relative_to(commands_dir)
+                             )
+                             if command_file.exists() or command_file.is_symlink():
++                                if secondary and str(command_file) not in owned_paths:
++                                    if fallback:
++                                        fallback_conflicts[command_name] = command_file
++                                        continue
++                                    raise RuntimeError(f"Cannot overwrite unregistered command '{command_file}'")
+                                 backup_command_artifact(
+                                     command_file, backup_command_path
+                                 )
+@@ -478,6 +612,9 @@ def run_update_command(extension: str | None) -> None:
+                                     prompt_file, prompts_dir
+                                 )
+                                 if prompt_file.is_symlink():
++                                    if fallback and str(prompt_file) not in owned_paths:
++                                        fallback_conflicts[command_name] = prompt_file
++                                        continue
+                                     raise RuntimeError(
+                                         "Cannot safely update symlinked Copilot "
+                                         f"prompt artifact '{prompt_file}'"
+@@ -491,6 +628,11 @@ def run_update_command(extension: str | None) -> None:
+                                     prompt_file.exists()
+                                     or prompt_file.is_symlink()
+                                 ):
++                                    if secondary and str(prompt_file) not in owned_paths:
++                                        if fallback:
++                                            fallback_conflicts[command_name] = prompt_file
++                                            continue
++                                        raise RuntimeError(f"Cannot overwrite unregistered prompt '{prompt_file}'")
+                                     backup_command_artifact(
+                                         prompt_file, backup_prompt_path
+                                     )
+@@ -586,6 +728,12 @@ def run_update_command(extension: str | None) -> None:
+                         catalog_name=update.catalog_name,
+                     )
+ 
++                    if secondary_targets:
++                        _restore_secondary_commands(
++                            manager, registrar, extension_id, secondary_targets,
++                            new_command_names, backup_registry_entry, fallback_conflicts,
++                        )
++
+                     # Restore user config files from backup after successful install.
+                     new_extension_dir = manager.extensions_dir / extension_id
+                     if backup_config_dir.exists() and new_extension_dir.exists():
+diff --git a/tests/specify_cli/extensions/test_command_update.py b/tests/specify_cli/extensions/test_command_update.py
+index c2c4214..fc475d3 100644
+--- a/tests/specify_cli/extensions/test_command_update.py
++++ b/tests/specify_cli/extensions/test_command_update.py
+@@ -16,6 +16,7 @@ from typer.testing import CliRunner
+ 
+ from specify_cli import app
+ from specify_cli.extensions import (
++    CommandRegistrar,
+     ExtensionCatalog,
+     ExtensionManager,
+     HookExecutor,
+@@ -381,6 +382,67 @@ class TestExtensionUpdateCLI:
+         ).read_text()
+         assert restored_config_content == original_config_content
+ 
++    @pytest.mark.parametrize("previously_registered", [True, False])
++    def test_update_preserves_other_registered_integration(
++        self, tmp_path, previously_registered
++    ):
++        project_dir = tmp_path / "project"
++        (project_dir / ".specify").mkdir(parents=True)
++        (project_dir / ".claude" / "skills").mkdir(parents=True)
++        (project_dir / ".agents" / "skills").mkdir(parents=True)
++        (project_dir / ".specify" / "init-options.json").write_text(
++            json.dumps({"ai": "claude", "script": "sh"}), encoding="utf-8"
++        )
++
++        manager = ExtensionManager(project_dir)
++        v1_dir = self._create_extension_source(tmp_path, "1.0.0")
++        manager.install_from_directory(v1_dir, "0.1.0")
++        codex_skill = project_dir / ".agents" / "skills" / "speckit-test-ext-hello" / "SKILL.md"
++        if previously_registered:
++            commands = CommandRegistrar(project_dir).register_commands_for_agent(
++                "codex", manager.get_extension("test-ext"),
++                manager.extensions_dir / "test-ext", project_dir,
++            )
++            manager.registry.update("test-ext", {
++                "registered_commands": {
++                    **manager.registry.get("test-ext")["registered_commands"],
++                    "codex": commands,
++                }
++            })
++            assert codex_skill.is_file()
++
++        v2_dir = self._create_extension_source(tmp_path, "2.0.0")
++        (v2_dir / "commands" / "hello.md").write_text(
++            "---\ndescription: Updated\n---\n\nUpdated content\n", encoding="utf-8"
++        )
++        zip_path = tmp_path / "test-ext-update.zip"
++        self._create_catalog_zip(zip_path, "2.0.0")
++
++        def fake_install_from_zip(self_obj, _zip_path, speckit_version, *, catalog_name=None):
++            return self_obj.install_from_directory(
++                v2_dir, speckit_version, catalog_name=catalog_name
++            )
++
++        with patch.object(Path, "cwd", return_value=project_dir), \
++             patch.object(ExtensionCatalog, "get_extension_info", return_value={
++                 "id": "test-ext", "name": "Test Extension", "version": "2.0.0",
++                 "_install_allowed": True,
++             }), \
++             patch.object(ExtensionCatalog, "download_extension", return_value=zip_path), \
++             patch.object(ExtensionManager, "install_from_zip", fake_install_from_zip):
++            result = CliRunner().invoke(
++                app, ["extension", "update", "test-ext"], input="y\n"
++            )
++
++        assert result.exit_code == 0, result.output
++        registered = ExtensionManager(project_dir).registry.get("test-ext")["registered_commands"]
++        if previously_registered:
++            assert "Updated content" in codex_skill.read_text(encoding="utf-8")
++            assert registered["codex"] == ["speckit.test-ext.hello"]
++        else:
++            assert not codex_skill.exists()
++            assert "codex" not in registered
++
+     def test_update_installs_bundled_extension_from_local_copy(self, tmp_path):
+         """A bundled extension (no download URL) updates from the copy shipped
+         with the running spec-kit release instead of failing at download (#4345)."""
+diff --git a/tests/specify_cli/extensions/test_command_update_transaction.py b/tests/specify_cli/extensions/test_command_update_transaction.py
+index 15194ba..0c1d7c0 100644
+--- a/tests/specify_cli/extensions/test_command_update_transaction.py
++++ b/tests/specify_cli/extensions/test_command_update_transaction.py
+@@ -2522,3 +2522,253 @@ def test_update_rollback_restores_recorded_resources_outside_current_skills_dirs
+     assert moved.read_text() == "EDITED project"
+     assert moved_home.read_text() == "EDITED home"
+     assert ExtensionRegistry(project_dir / ".specify/extensions").data["extensions"]["test-ext"]["skill_resource_hashes"] == hashes
++
++
++@pytest.fixture
++def secondary_update(project_dir, tmp_path, monkeypatch):
++    import json
++    import zipfile
++
++    from specify_cli.extensions import CommandRegistrar
++
++    monkeypatch.chdir(project_dir)
++    home = tmp_path / "home"
++    home.mkdir()
++    monkeypatch.setenv("HOME", str(home))
++    monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
++
++    def prepare(active="claude", secondary="codex", skills=False, resources=False):
++        options = project_dir / ".specify/init-options.json"
++        options.write_text(json.dumps({"ai": active, "script": "sh"}))
++        (project_dir / ".claude/skills").mkdir(parents=True)
++        (project_dir / ".agents/skills").mkdir(parents=True)
++        if secondary == "hermes":
++            (project_dir / ".hermes/skills").mkdir(parents=True)
++            (home / ".hermes/skills").mkdir(parents=True)
++        if secondary == "copilot":
++            (project_dir / ".github/agents").mkdir(parents=True)
++        manager = ExtensionManager(project_dir)
++        source = tmp_path / "v1"
++        (source / "commands").mkdir(parents=True)
++        (source / "commands/run.md").write_text("---\ndescription: Old\n---\nOriginal")
++        (source / "extension.yml").write_text(yaml.safe_dump(_valid_update_manifest("1.0.0")))
++        manager.install_from_directory(source, "0.1.0")
++        registrar = CommandRegistrar(project_dir)
++        commands = registrar.register_commands_for_agent(
++            secondary, manager.get_extension("test-ext"), manager.extensions_dir / "test-ext", project_dir,
++        )
++        assert commands
++        manager.registry.update("test-ext", {"registered_commands": {
++            **manager.registry.get("test-ext")["registered_commands"], secondary: commands,
++        }})
++        if skills:
++            options.write_text(json.dumps({"ai": active, "script": "sh", "ai_skills": True}))
++        archive = tmp_path / "v2.zip"
++        manifest = _valid_update_manifest("2.0.0")
++        manifest["provides"]["commands"][0]["aliases"] = ["speckit.test-ext.new"]
++        with zipfile.ZipFile(archive, "w") as out:
++            if resources:
++                manifest["provides"]["commands"][0]["resources"] = ["references/a.md"]
++                out.writestr("references/a.md", "new resource")
++            out.writestr("extension.yml", yaml.safe_dump(manifest))
++            out.writestr("commands/run.md", "---\ndescription: New\n---\nUpdated __SPECKIT_COMMAND_PLAN__")
++        monkeypatch.setattr(ExtensionCatalog, "get_extension_info", lambda *args: {
++            "id": "test-ext", "name": "Test Ext", "version": "2.0.0", "_install_allowed": True,
++        })
++        monkeypatch.setattr(ExtensionCatalog, "download_extension", lambda *args: archive)
++        return manager.registry.get("test-ext")
++    return prepare
++
++
++def _run_secondary_update():
++    return runner.invoke(app, ["extension", "update", "test-ext"], input="y\n")
++
++
++@pytest.mark.parametrize("failure", [ValueError, RuntimeError])
++def test_partial_secondary_render_rolls_back_new_alias(
++    project_dir, secondary_update, monkeypatch, failure
++):
++    from specify_cli.agents import CommandRegistrar
++
++    previous = secondary_update(resources=True)
++    root = project_dir / ".agents/skills"
++    before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
++    original = CommandRegistrar.register_commands
++    observed = []
++
++    def fail_after_write(self, agent, *args, **kwargs):
++        result = original(self, agent, *args, **kwargs)
++        if agent == "codex":
++            observed.append(
++                (root / "speckit-test-ext-new/SKILL.md").is_file()
++                and (root / "speckit-test-ext-run/references/a.md").is_file()
++            )
++            raise failure("secondary failed")
++        return result
++
++    monkeypatch.setattr(CommandRegistrar, "register_commands", fail_after_write)
++    result = _run_secondary_update()
++    assert observed == [True], result.output
++    assert result.exit_code == 1, result.output
++    assert "Rollback successful" in result.output
++    assert ExtensionManager(project_dir).registry.get("test-ext") == previous
++    assert not (root / "speckit-test-ext-new").exists()
++    assert {p: p.read_bytes() for p in root.rglob("*") if p.is_file()} == before
++
++
++@pytest.mark.parametrize(("secondary", "relative"), [
++    ("codex", ".agents/skills/speckit-test-ext-new/SKILL.md"),
++    ("copilot", ".github/prompts/speckit.test-ext.new.prompt.md"),
++])
++def test_secondary_alias_cannot_replace_unregistered_file(
++    project_dir, secondary_update, secondary, relative
++):
++    previous = secondary_update(secondary=secondary)
++    target = project_dir / relative
++    target.parent.mkdir(parents=True, exist_ok=True)
++    target.write_bytes(b"user content\r\n")
++    result = _run_secondary_update()
++    assert result.exit_code == 1, result.output
++    assert "unregistered" in result.output
++    assert target.read_bytes() == b"user content\r\n"
++    assert ExtensionManager(project_dir).registry.get("test-ext") == previous
++
++
++def test_secondary_directory_is_not_recreated(project_dir, secondary_update):
++    secondary_update()
++    root = project_dir / ".agents/skills"
++    shutil.rmtree(root)
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    assert not root.exists()
++
++
++def test_secondary_global_output_requires_local_marker(project_dir, secondary_update):
++    secondary_update(secondary="hermes")
++    shutil.rmtree(project_dir / ".hermes")
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    assert "hermes" not in ExtensionManager(project_dir).registry.get("test-ext")["registered_commands"]
++
++
++def test_secondary_shared_root_keeps_active_commands(project_dir, secondary_update):
++    secondary_update(active="codex", secondary="zed")
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    registered = ExtensionManager(project_dir).registry.get("test-ext")["registered_commands"]
++    assert registered["zed"] == registered["codex"]
++    assert "Updated" in (project_dir / ".agents/skills/speckit-test-ext-run/SKILL.md").read_text()
++
++
++def test_secondary_copilot_does_not_recreate_replaced_commands(project_dir, secondary_update):
++    secondary_update(active="copilot", secondary="copilot", skills=True)
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    entry = ExtensionManager(project_dir).registry.get("test-ext")
++    assert "speckit-test-ext-run" in entry["registered_skills"]
++    assert "copilot" not in entry["registered_commands"]
++    assert not (project_dir / ".github/agents/speckit.test-ext.run.agent.md").exists()
++    assert not (project_dir / ".github/prompts/speckit.test-ext.new.prompt.md").exists()
++
++
++def test_secondary_codex_preserves_active_generic_skill_hash(project_dir, secondary_update):
++    from hashlib import sha256
++
++    from specify_cli import save_init_options
++    from specify_cli.integration_state import write_integration_json
++
++    secondary_update()
++    write_integration_json(
++        project_dir, version="1.0.0", integration_key="generic",
++        settings={"generic": {"parsed_options": {"commands_dir": ".agents/skills", "skills": True}}},
++    )
++    save_init_options(project_dir, {"ai": "generic", "ai_skills": True, "script": "sh"})
++    alias = project_dir / ".agents/skills/speckit-test-ext-new/SKILL.md"
++    alias.parent.mkdir()
++    alias.write_text("user")
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    entry = ExtensionManager(project_dir).registry.get("test-ext")
++    relative = ".agents/skills/speckit-test-ext-run/SKILL.md"
++    content = (project_dir / relative).read_bytes()
++    assert b"Updated" in content
++    assert entry["generic_artifact_hashes"][relative] == sha256(content).hexdigest()
++    assert alias.read_text() == "user"
++    assert entry["registered_commands"]["codex"] == ["speckit.test-ext.run"]
++
++
++@pytest.mark.parametrize("opts", ["{}", '{"ai":null}'])
++def test_invalid_options_suppress_secondary_registration(project_dir, secondary_update, opts):
++    secondary_update()
++    (project_dir / ".specify/init-options.json").write_text(opts)
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    assert not ExtensionManager(project_dir).registry.get("test-ext")["registered_commands"]
++    assert not (project_dir / ".agents/skills/speckit-test-ext-run/SKILL.md").exists()
++
++
++def test_secondary_resources_are_recorded(project_dir, secondary_update):
++    from hashlib import sha256
++
++    secondary_update(resources=True)
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    entry = ExtensionManager(project_dir).registry.get("test-ext")
++    for root in (".claude/skills", ".agents/skills"):
++        rel = f"{root}/speckit-test-ext-run/references/a.md"
++        assert (project_dir / rel).read_text() == "new resource"
++        assert entry["skill_resource_hashes"]["project"][rel] == sha256(b"new resource").hexdigest()
++
++
++def test_suppressed_copilot_prompt_is_left_alone(project_dir, secondary_update):
++    secondary_update(active="copilot", secondary="copilot", skills=True)
++    prompt = project_dir / ".github/prompts/speckit.test-ext.new.prompt.md"
++    prompt.parent.mkdir(parents=True, exist_ok=True)
++    prompt.write_text("user")
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    assert prompt.read_text() == "user"
++
++
++def test_secondary_generic_uses_persisted_root(project_dir, secondary_update):
++    from hashlib import sha256
++
++    from specify_cli import save_init_options
++    from specify_cli.integration_state import write_integration_json
++
++    write_integration_json(
++        project_dir, version="1.0.0", integration_key="generic",
++        settings={"generic": {"parsed_options": {"commands_dir": "custom"}}},
++    )
++    (project_dir / "custom").mkdir()
++    secondary_update(active="generic", secondary="codex")
++    write_integration_json(
++        project_dir, version="1.0.0", integration_key="codex",
++        installed_integrations=["codex", "generic"],
++        settings={"generic": {"parsed_options": {"commands_dir": "custom"}}},
++    )
++    save_init_options(project_dir, {"ai": "codex", "script": "sh"})
++    result = _run_secondary_update()
++    assert result.exit_code == 0, result.output
++    entry = ExtensionManager(project_dir).registry.get("test-ext")
++    rel = "custom/speckit.test-ext.run.md"
++    content = (project_dir / rel).read_bytes()
++    assert b"Updated" in content
++    assert entry["generic_artifact_hashes"][rel] == sha256(content).hexdigest()
++
++
++def test_copilot_fallback_still_protects_unregistered_prompt(project_dir, secondary_update):
++    previous = secondary_update(active="copilot", secondary="copilot", skills=True)
++    skill = project_dir / ".github/skills/speckit-test-ext-run/SKILL.md"
++    skill.parent.mkdir(parents=True, exist_ok=True)
++    skill.write_text("user skill")
++    prompt = project_dir / ".github/prompts/speckit.test-ext.new.prompt.md"
++    prompt.parent.mkdir(parents=True, exist_ok=True)
++    prompt.write_text("user prompt")
++
++    result = _run_secondary_update()
++    assert result.exit_code == 1, result.output
++    assert "unregistered" in result.output
++    assert skill.read_text() == "user skill"
++    assert prompt.read_text() == "user prompt"
++    assert ExtensionManager(project_dir).registry.get("test-ext") == previous
