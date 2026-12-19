@@ -1,5 +1,5 @@
 diff --git a/src/plugins/plugin-state-migration-readiness.postgres.test.ts b/src/plugins/plugin-state-migration-readiness.postgres.test.ts
-index fc447317daf..de192d7af77 100644
+index fc447317daf..bcad924deda 100644
 --- a/src/plugins/plugin-state-migration-readiness.postgres.test.ts
 +++ b/src/plugins/plugin-state-migration-readiness.postgres.test.ts
 @@ -1,4 +1,6 @@
@@ -24,7 +24,7 @@ index fc447317daf..de192d7af77 100644
  import {
    readPluginStateMigrationReadiness,
    readPluginStateMigrationReadinessAsync,
-@@ -21,37 +27,111 @@ import {
+@@ -21,37 +27,112 @@ import {
  const configured: unknown = getEnvironmentData("openclaw.test.state.conformance.connection");
  const connection = typeof configured === "string" ? configured : undefined;
  
@@ -82,7 +82,8 @@ index fc447317daf..de192d7af77 100644
 +  );
 +  const closed = once(owner, "exit");
 +  try {
-+    expect(await Promise.race([once(owner, "message"), closed])).toEqual(["ready"]);
++    const [message] = await Promise.race([once(owner, "message"), closed]);
++    expect(message).toBe("ready");
 +    expect(hasVerifiedLiveSqliteOwner(databasePath)).toBe(true);
 +    await read();
 +  } finally {
