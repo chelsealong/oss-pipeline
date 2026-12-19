@@ -1,0 +1,87 @@
+diff --git a/docs/concepts/model-failover.md b/docs/concepts/model-failover.md
+index ca7d548ccc0..0bbe4e0e19d 100644
+--- a/docs/concepts/model-failover.md
++++ b/docs/concepts/model-failover.md
+@@ -19,6 +19,9 @@ fallback, it shows the error. Account-access and plan restrictions, authenticati
+ failures, quota errors, and ambiguous not-found responses still allow profile
+ rotation.
+ 
++If GitHub Copilot returns HTTP 400 `model_not_supported`, OpenClaw may try
++another profile before switching to the configured fallback when replay is safe.
++
+ Turn usage includes completed model candidates even when their answer is
+ discarded during fallback. If any completed candidate's price is unknown, the
+ total cost is unknown. The final model and its last call determine the reported
+diff --git a/extensions/github-copilot/index.ts b/extensions/github-copilot/index.ts
+index 1a31f32a2fe..8951259d917 100644
+--- a/extensions/github-copilot/index.ts
++++ b/extensions/github-copilot/index.ts
+@@ -502,6 +502,8 @@ export default definePluginEntry({
+       loginOAuth: loginGithubCopilotOAuth,
+       refreshOAuth: async (credential) => refreshGithubCopilotOAuth(credential),
+       buildAuthDoctorHint: buildGithubCopilotAuthDoctorHint,
++      classifyFailoverReason: ({ status, code }) =>
++        status === 400 && code === "model_not_supported" ? "model_not_found" : undefined,
+       wrapStreamFn: wrapCopilotProviderStream,
+       wrapSimpleCompletionStreamFn: wrapCopilotSimpleCompletionStream,
+       buildReplayPolicy: buildGithubCopilotReplayPolicy,
+diff --git a/src/agents/embedded-agent-runner/run/assistant-failure.test.ts b/src/agents/embedded-agent-runner/run/assistant-failure.test.ts
+index 77ceec8aa8f..3232c720182 100644
+--- a/src/agents/embedded-agent-runner/run/assistant-failure.test.ts
++++ b/src/agents/embedded-agent-runner/run/assistant-failure.test.ts
+@@ -232,6 +232,55 @@ async function streamIncompleteMistralResponseOverLoopback() {
+ }
+ 
+ describe("handleEmbeddedAssistantFailure", () => {
++  it.each([
++    { code: "model_not_supported", attempts: ["github-copilot/mock-1", "groq/mock-2"] },
++    { code: "unknown_parameter", attempts: ["github-copilot/mock-1"] },
++  ])("routes Copilot HTTP 400 code $code to the right model", async ({ code, attempts }) => {
++    const { default: plugin } = await loadBundledPluginFacade<{
++      default: OpenClawPluginDefinition;
++    }>({ pluginId: "github-copilot", artifactBasename: "index.js" });
++    const { api, providers } = createCapturedPluginRegistration({ id: "github-copilot" });
++    plugin.register?.(api);
++    const owner = providers.find((candidate) => candidate.id === "github-copilot");
++    assert(owner);
++    const input = makeAssistantFailureInput(
++      buildEmbeddedRunnerAssistant({ provider: "github-copilot", model: "mock-1" }),
++    );
++    input.providerOwner = owner;
++    setAttempt(
++      input,
++      buildEmbeddedRunnerAssistant({
++        provider: "github-copilot",
++        model: "mock-1",
++        stopReason: "error",
++        errorMessage: "400 The requested model is not supported.",
++        errorCode: code,
++        errorType: "invalid_request_error",
++      }),
++    );
++    const seen: string[] = [];
++    const run = runWithModelFallback({
++      cfg: createModelFallbackConfig("github-copilot/mock-1", ["groq/mock-2"]),
++      provider: "github-copilot",
++      model: "mock-1",
++      skipAuthProfileRuntime: true,
++      run: async (provider, model) => {
++        seen.push(`${provider}/${model}`);
++        if (provider === "github-copilot") {
++          await handleEmbeddedAssistantFailure(input);
++        }
++        return "fallback complete";
++      },
++    });
++    if (code === "model_not_supported") {
++      expect((await run).result).toBe("fallback complete");
++      expect(input.failover.advanceAuthProfile).toHaveBeenCalledOnce();
++    } else {
++      await expect(run).rejects.toThrow();
++    }
++    expect(seen).toEqual(attempts);
++  });
++
+   it.each([
+     "404 model not found",
+     "404 model_not_found",

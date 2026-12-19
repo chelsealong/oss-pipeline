@@ -1,0 +1,391 @@
+diff --git a/docs/web/control-ui/chat.md b/docs/web/control-ui/chat.md
+index 5c76801a47a..981409cf2ed 100644
+--- a/docs/web/control-ui/chat.md
++++ b/docs/web/control-ui/chat.md
+@@ -115,7 +115,7 @@ The Labs model selector offers **Utility model** (default), **Session model**, o
+ The **+** menu lists attachment choices first, then session capability controls:
+ 
+ - **Skills** enables or disables individual skills for this session.
+-- **Plugins** enables or disables configured MCP servers for this session. Select a server marked **Needs attention**, then **Show details**, to read the error. Expand a server to toggle individual tools once a run has discovered them. Sessions on the Codex harness keep MCP connections inside Codex, so their tools do not appear here.
++- **Plugins** toggles configured MCP servers for this session. **Not available for this agent** means policy locks the switch but preserves your saved choice. Select a server marked **Needs attention**, then **Show details**, to read the error. Expand a server to toggle tools after discovery. The Codex harness manages MCP connections internally, so its tools do not appear here.
+ - **Web search** toggles managed web search plus native OpenAI and Codex search. When `tools.web.search.enabled` is `false`, it stays off.
+ - **Plugins → Manage plugins** opens the Plugins page. Administrators can select **Add MCP server**: **This session** saves the definition globally but disabled, enabled only here; **Everywhere** saves it enabled globally. See [Connect MCP servers](/tools/mcp).
+ 
+diff --git a/packages/gateway-protocol/src/schema/tools-catalog.ts b/packages/gateway-protocol/src/schema/tools-catalog.ts
+index 2f0f841d1ca..6845856f010 100644
+--- a/packages/gateway-protocol/src/schema/tools-catalog.ts
++++ b/packages/gateway-protocol/src/schema/tools-catalog.ts
+@@ -117,6 +117,7 @@ export const ToolsEffectiveResultSchema = closedObject({
+   agentId: NonEmptyString,
+   profile: NonEmptyString,
+   groups: Type.Array(ToolsEffectiveGroupSchema),
++  policyBlockedMcpServers: Type.Optional(Type.Array(NonEmptyString)),
+   notices: Type.Optional(Type.Array(ToolsEffectiveNoticeSchema)),
+   toolAccess: Type.Optional(ToolAccessDiagnosticsSchema),
+ });
+diff --git a/src/agents/agent-bundle-mcp-runtime-config.test.ts b/src/agents/agent-bundle-mcp-runtime-config.test.ts
+index f400486449e..c9443d44b97 100644
+--- a/src/agents/agent-bundle-mcp-runtime-config.test.ts
++++ b/src/agents/agent-bundle-mcp-runtime-config.test.ts
+@@ -1,6 +1,9 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { clearPluginMetadataLifecycleCaches } from "../plugins/plugin-metadata-lifecycle.js";
+-import { loadSessionMcpConfig } from "./agent-bundle-mcp-runtime-config.js";
++import {
++  loadSessionMcpConfig,
++  resolveSessionMcpConfigSummary,
++} from "./agent-bundle-mcp-runtime-config.js";
+ 
+ const mocks = vi.hoisted(() => ({
+   diagnostics: [] as Array<{ pluginId: string; message: string }>,
+@@ -32,6 +35,32 @@ afterEach(() => {
+ });
+ 
+ describe("session MCP config projection", () => {
++  it("reports a policy-blocked server even when the session turned it off", () => {
++    const cfg = { mcp: { servers: { docs: { command: "docs" }, notes: { command: "notes" } } } };
++    const params = { workspaceDir: "/policy-workspace", cfg, toolDenylist: ["notes__*"] };
++    const toolOverrides = { mcpServers: { notes: false } };
++    const restricted = resolveSessionMcpConfigSummary({ ...params, toolOverrides });
++    expect(restricted.policyBlockedServerNames).toEqual(["notes"]);
++    expect(restricted.serverNames).toEqual(["docs"]);
++    const allowed = resolveSessionMcpConfigSummary({ ...params, toolDenylist: [], toolOverrides });
++    expect(allowed.policyBlockedServerNames).toEqual([]);
++    expect(allowed.serverNames).toEqual(["docs"]);
++  });
++
++  it("preserves the active server's namespace when a colliding server is off", () => {
++    const cfg = {
++      mcp: { servers: { "alpha?": { command: "first" }, "alpha!": { command: "second" } } },
++    };
++    const result = resolveSessionMcpConfigSummary({
++      workspaceDir: "/collision-workspace",
++      cfg,
++      toolOverrides: { mcpServers: { "alpha?": false } },
++      toolDenylist: ["alpha--2__*"],
++    });
++    expect(result.serverNames).toEqual(["alpha!"]);
++    expect(result.policyBlockedServerNames).toEqual([]);
++  });
++
+   it("filters denied servers without renaming colliding survivors across config reloads", () => {
+     const cfg = {
+       mcp: { servers: { "alpha?": { command: "first" }, "alpha!": { command: "second" } } },
+@@ -39,6 +68,9 @@ describe("session MCP config projection", () => {
+     const params = { workspaceDir: "/policy-workspace", toolDenylist: ["alpha-__*"] };
+     const filtered = loadSessionMcpConfig({ ...params, cfg });
+     expect(Object.keys(filtered.loaded.mcpServers)).toEqual(["alpha!"]);
++    expect(filtered.policyBlockedServerNames).toEqual(["alpha?"]);
++    const unrestricted = loadSessionMcpConfig({ workspaceDir: params.workspaceDir, cfg });
++    expect(unrestricted.policyBlockedServerNames).toEqual([]);
+     expect([...filtered.safeServerNamesByServer]).toEqual([
+       ["alpha?", "alpha-"],
+       ["alpha!", "alpha--2"],
+diff --git a/src/agents/agent-bundle-mcp-runtime-config.ts b/src/agents/agent-bundle-mcp-runtime-config.ts
+index 867b951942c..f3ddf3c241f 100644
+--- a/src/agents/agent-bundle-mcp-runtime-config.ts
++++ b/src/agents/agent-bundle-mcp-runtime-config.ts
+@@ -30,6 +30,7 @@ export function loadSessionMcpConfig(params: {
+   loaded: LoadedMcpConfig;
+   fingerprint: string;
+   safeServerNamesByServer: ReadonlyMap<string, string>;
++  policyBlockedServerNames: string[];
+ } {
+   const loaded =
+     params.loaded ??
+@@ -55,6 +56,7 @@ export function loadSessionMcpConfig(params: {
+   const mcpAppsEnabled = params.cfg?.mcp?.apps?.enabled === true;
+   const mcpToolsDeny = normalizeMcpToolDenials(params.toolOverrides?.mcpToolsDeny);
+   let mcpServers = loaded.mcpServers;
++  const policyBlockedServerNames: string[] = [];
+   const { includeServerNames, excludeServerNames, toolDenylist } = params;
+   if (includeServerNames || excludeServerNames || toolDenylist?.length) {
+     const filtered: typeof mcpServers = {};
+@@ -67,6 +69,7 @@ export function loadSessionMcpConfig(params: {
+         continue;
+       }
+       if (isDenied(safeServerNamesByServer.get(serverName) ?? serverName)) {
++        policyBlockedServerNames.push(serverName);
+         continue;
+       }
+       filtered[serverName] = rawServer;
+@@ -83,6 +86,7 @@ export function loadSessionMcpConfig(params: {
+     : mcpServers;
+   return {
+     safeServerNamesByServer,
++    policyBlockedServerNames,
+     loaded: {
+       ...loaded,
+       mcpServers,
+@@ -117,8 +121,13 @@ export function resolveSessionMcpConfigSummary(params: {
+   manifestRegistry?: Pick<PluginManifestRegistry, "plugins">;
+   toolOverrides?: Pick<SessionToolOverrides, "mcpServers" | "mcpToolsDeny">;
+   toolDenylist?: string[];
+-}): { fingerprint: string; serverNames: string[]; pluginIdsByServer: ReadonlyMap<string, string> } {
+-  const { loaded, safeServerNamesByServer } = loadSessionMcpConfig({
++}): {
++  fingerprint: string;
++  serverNames: string[];
++  policyBlockedServerNames: string[];
++  pluginIdsByServer: ReadonlyMap<string, string>;
++} {
++  const { loaded, safeServerNamesByServer, policyBlockedServerNames } = loadSessionMcpConfig({
+     ...params,
+     logDiagnostics: false,
+   });
+@@ -134,9 +143,37 @@ export function resolveSessionMcpConfigSummary(params: {
+       : {}),
+     safeServerNamesByServer,
+   });
++  const sessionServers = params.toolOverrides?.mcpServers;
++  const { toolDenylist } = params;
++  if (toolDenylist?.length && sessionServers && Object.values(sessionServers).includes(false)) {
++    const allServerNames = Object.keys(
++      loadEmbeddedAgentMcpConfig({
++        ...params,
++        toolOverrides: {
++          ...params.toolOverrides,
++          mcpServers: Object.fromEntries(
++            Object.entries(sessionServers).filter(([, selected]) => selected !== false),
++          ),
++        },
++      }).mcpServers,
++    );
++    const isDenied = createMcpServerToolDenyMatcher(toolDenylist);
++    for (const name of allServerNames) {
++      if (!Object.hasOwn(sessionServers, name) || sessionServers[name] !== false) {
++        continue;
++      }
++      const safeName = assignSafeServerNames(
++        allServerNames.filter((other) => other === name || safeServerNamesByServer.has(other)),
++      ).get(name);
++      if (safeName && isDenied(safeName)) {
++        policyBlockedServerNames.push(name);
++      }
++    }
++  }
+   return {
+     fingerprint,
+     serverNames,
++    policyBlockedServerNames,
+     pluginIdsByServer: new Map(Object.entries(loaded.pluginIdsByServer ?? {})),
+   };
+ }
+diff --git a/src/agents/tools-effective-inventory.cold-provider.test.ts b/src/agents/tools-effective-inventory.cold-provider.test.ts
+index 2344b2bd71a..784e2a4b3bc 100644
+--- a/src/agents/tools-effective-inventory.cold-provider.test.ts
++++ b/src/agents/tools-effective-inventory.cold-provider.test.ts
+@@ -85,7 +85,7 @@ vi.mock("./agent-bundle-mcp-tools.js", async (importOriginal) => {
+       ...args: Parameters<typeof actual.resolveSessionMcpConfigSummary>
+     ) =>
+       warmMcp.runtime
+-        ? { fingerprint: "inventory", serverNames: ["inventory"] }
++        ? { fingerprint: "inventory", serverNames: ["inventory"], policyBlockedServerNames: [] }
+         : actual.resolveSessionMcpConfigSummary(...args),
+   };
+ });
+diff --git a/src/gateway/server-methods/tools-effective.test-support.ts b/src/gateway/server-methods/tools-effective.test-support.ts
+index 8a17c555ac5..10a472cb62a 100644
+--- a/src/gateway/server-methods/tools-effective.test-support.ts
++++ b/src/gateway/server-methods/tools-effective.test-support.ts
+@@ -56,6 +56,7 @@ vi.mock("../../agents/agent-bundle-mcp-tools.js", async (importOriginal) => ({
+     fingerprint: "mcp:0",
+     pluginIdsByServer: new Map<string, string>(),
+     serverNames: new Array<string>(),
++    policyBlockedServerNames: new Array<string>(),
+   })),
+ }));
+ vi.mock("../../plugins/runtime.js", async (importOriginal) => ({
+diff --git a/src/gateway/server-methods/tools-effective.test.ts b/src/gateway/server-methods/tools-effective.test.ts
+index 5b962820d97..38c45dc5e67 100644
+--- a/src/gateway/server-methods/tools-effective.test.ts
++++ b/src/gateway/server-methods/tools-effective.test.ts
+@@ -85,6 +85,7 @@ const runtimeMocks = vi.hoisted(() => ({
+     fingerprint: "mcp:1:test",
+     pluginIdsByServer: new Map<string, string>(),
+     serverNames: [] as string[],
++    policyBlockedServerNames: [] as string[],
+   })),
+   resolveAgentWorkspaceDir: vi.fn(() => "/tmp/workspace-main"),
+   resolveEffectiveToolInventory: vi.fn<InventoryModule["resolveEffectiveToolInventory"]>(),
+@@ -253,16 +254,13 @@ function payloadOf(respond: ReturnType<typeof vi.fn>) {
+ const makeMcpCatalog = () => ({ version: 1, generatedAt: 1, servers: {}, tools: [] });
+ 
+ function mockMcpConfigSummary(
+-  params: {
+-    fingerprint?: string;
+-    serverNames?: string[];
+-    pluginIdsByServer?: Map<string, string>;
+-  } = {},
++  params: Partial<ReturnType<typeof runtimeMocks.resolveSessionMcpConfigSummary>> = {},
+ ): void {
+   runtimeMocks.resolveSessionMcpConfigSummary.mockReturnValueOnce({
+     fingerprint: params.fingerprint ?? "mcp:1:test",
+     pluginIdsByServer: params.pluginIdsByServer ?? new Map(),
+     serverNames: params.serverNames ?? ["reproProbe"],
++    policyBlockedServerNames: params.policyBlockedServerNames ?? [],
+   });
+ }
+ 
+@@ -611,13 +609,14 @@ describe("tools.effective handler", () => {
+   });
+ 
+   it("reports configured MCP servers as not connected without starting them", async () => {
+-    mockMcpConfigSummary({ serverNames: ["zeta", "alpha"] });
++    mockMcpConfigSummary({ serverNames: ["zeta", "alpha"], policyBlockedServerNames: ["blocked"] });
+     const respond = await invokeTools();
+ 
+     expectPayloadGroupIds(respond, ["core"], "mcp-not-yet-connected");
+     const notice = payloadOf(respond).notices?.[0];
+     expect(notice?.message).toContain('"alpha", "zeta"');
+     expect(notice?.servers).toEqual(["alpha", "zeta"]);
++    expect(payloadOf(respond).policyBlockedMcpServers).toEqual(["blocked"]);
+   });
+ 
+   it.each<{
+diff --git a/src/gateway/server-methods/tools-effective.ts b/src/gateway/server-methods/tools-effective.ts
+index e7bb01933b7..c254896689e 100644
+--- a/src/gateway/server-methods/tools-effective.ts
++++ b/src/gateway/server-methods/tools-effective.ts
+@@ -306,9 +306,13 @@ async function resolveBaseToolsEffectiveInventory(
+ 
+ async function resolveReadOnlyToolsEffectiveInventory(
+   context: TrustedToolsEffectiveContext,
+-  includeMcpPluginOwnership: boolean,
++  includeMcpConfigDetails: boolean,
+ ): Promise<EffectiveToolInventoryResult> {
+-  const base = await resolveCachedBaseToolsEffective(context);
++  const baseInventory = await resolveCachedBaseToolsEffective(context);
++  const withMcpPolicy = ({ policyBlockedServerNames }: SessionMcpConfigSummary) =>
++    includeMcpConfigDetails && policyBlockedServerNames.length > 0
++      ? { ...baseInventory, policyBlockedMcpServers: policyBlockedServerNames }
++      : baseInventory;
+   const harness = context.agentHarnessId
+     ? getRegisteredAgentHarness(context.agentHarnessId)?.harness
+     : undefined;
+@@ -318,6 +322,7 @@ async function resolveReadOnlyToolsEffectiveInventory(
+       workspaceDir: context.workspaceDir,
+       toolDenylist: context.capabilityProfile.policy.explicitToolDenylist,
+     });
++    const base = withMcpPolicy(mcpConfig);
+     if (mcpConfig.serverNames.length === 0) {
+       return base;
+     }
+@@ -337,7 +342,7 @@ async function resolveReadOnlyToolsEffectiveInventory(
+           catalog,
+           context,
+           workspaceDir: context.workspaceDir,
+-          pluginIdsByServer: includeMcpPluginOwnership ? mcpConfig.pluginIdsByServer : undefined,
++          pluginIdsByServer: includeMcpConfigDetails ? mcpConfig.pluginIdsByServer : undefined,
+         });
+       }
+     } catch (error) {
+@@ -358,6 +363,7 @@ async function resolveReadOnlyToolsEffectiveInventory(
+       ? context.capabilityProfile.policy.sessionToolDenylist
+       : context.capabilityProfile.policy.explicitToolDenylist,
+   });
++  const base = withMcpPolicy(mcpConfig);
+   if (mcpConfig.serverNames.length === 0) {
+     return base;
+   }
+@@ -376,7 +382,7 @@ async function resolveReadOnlyToolsEffectiveInventory(
+     catalog,
+     context,
+     workspaceDir: runtime.workspaceDir,
+-    pluginIdsByServer: includeMcpPluginOwnership ? mcpConfig.pluginIdsByServer : undefined,
++    pluginIdsByServer: includeMcpConfigDetails ? mcpConfig.pluginIdsByServer : undefined,
+   });
+ }
+ 
+diff --git a/ui/src/pages/chat/components/chat-composer-menu.test.tsx b/ui/src/pages/chat/components/chat-composer-menu.test.tsx
+index f9b87d09464..b9229abd023 100644
+--- a/ui/src/pages/chat/components/chat-composer-menu.test.tsx
++++ b/ui/src/pages/chat/components/chat-composer-menu.test.tsx
+@@ -908,6 +908,37 @@ it("expands one server at a time and keeps switch and bulk tool actions separate
+   });
+ });
+ 
++it("shows a selected MCP server as unavailable only for the agent denied its namespace", async () => {
++  const patch = vi.fn();
++  const [blocked, setBlocked] = createSignal(true);
++  const view = mountSolid(() => (
++    <ChatComposerPlusMenu
++      menu={{
++        ...makeMenu({ open: true, view: "connectors" }),
++        capabilityMenu: makeCapabilities({
++          mcpServers: [docsServer(true)],
++          toolsEffectiveResult: {
++            ...docsTools(true),
++            policyBlockedMcpServers: blocked() ? ["docs"] : [],
++          },
++          onPatchToolOverrides: patch,
++        }),
++      }}
++    />
++  ));
++  const serverSwitch = () => view.getByRole("switch", { name: "docs", hidden: true });
++  await waitForSolid(() => expect(serverSwitch().hasAttribute("disabled")).toBe(true));
++  expect(serverSwitch().getAttribute("aria-checked")).toBe("true");
++  expect(view.getByText("docs · Not available for this agent")).not.toBeNull();
++  serverSwitch().click();
++  expect(patch).not.toHaveBeenCalled();
++
++  setBlocked(false);
++  await waitForSolid(() => expect(serverSwitch().hasAttribute("disabled")).toBe(false));
++  serverSwitch().click();
++  expect(patch).toHaveBeenCalledWith({ mcpServers: { docs: false } });
++});
++
+ async function openDocsTools(overrides: Parameters<typeof makeCapabilities>[0]) {
+   const menu = makeMenu({
+     open: true,
+diff --git a/ui/src/pages/chat/components/chat-composer-plugins-menu.tsx b/ui/src/pages/chat/components/chat-composer-plugins-menu.tsx
+index 8c8314e987a..c56e3159854 100644
+--- a/ui/src/pages/chat/components/chat-composer-plugins-menu.tsx
++++ b/ui/src/pages/chat/components/chat-composer-plugins-menu.tsx
+@@ -128,8 +128,12 @@ function ServerRow(props: {
+       server()?.enabled ?? false,
+       readOwnEntry(props.menu.toolOverrides?.mcpServers, props.name),
+     );
++  const policyBlocked = () =>
++    props.menu.toolsEffectiveResult?.policyBlockedMcpServers?.includes(props.name) ?? false;
+   const failing = createMemo(() =>
+-    enabled() && mcpServerDiagnostic(props.menu.toolsEffectiveResult, props.name)
++    !policyBlocked() &&
++    enabled() &&
++    mcpServerDiagnostic(props.menu.toolsEffectiveResult, props.name)
+       ? t("pluginsPage.needsAttention")
+       : undefined,
+   );
+@@ -143,7 +147,10 @@ function ServerRow(props: {
+       <span class="oc-menu-item__icon">
+         <Icon name={failing() ? "alertTriangle" : "plug"} />
+       </span>
+-      <span class="oc-menu-item__label">{props.name}</span>
++      <span class="oc-menu-item__label">
++        {props.name}
++        {policyBlocked() ? ` · ${t("chat.composer.menu.skillBlocked")}` : ""}
++      </span>
+       <div class="oc-menu-item__details">
+         <Show when={failing()}>
+           <InlineAlert compact tone="warning" role="none">
+@@ -157,12 +164,16 @@ function ServerRow(props: {
+           role="switch"
+           aria-label={props.name}
+           aria-checked={enabled() ? "true" : "false"}
+-          disabled={props.menu.mutationBlockedReason !== null}
+-          title={props.menu.mutationBlockedReason ?? undefined}
++          disabled={policyBlocked() || props.menu.mutationBlockedReason !== null}
++          title={
++            policyBlocked()
++              ? t("chat.composer.menu.skillBlocked")
++              : (props.menu.mutationBlockedReason ?? undefined)
++          }
+           onClick={(event) => {
+             event.stopPropagation();
+             const entry = server();
+-            if (!entry || props.menu.mutationBlockedReason) {
++            if (!entry || policyBlocked() || props.menu.mutationBlockedReason) {
+               return;
+             }
+             props.menu.onPatchToolOverrides(

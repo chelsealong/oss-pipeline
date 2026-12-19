@@ -1,5 +1,5 @@
 {
-  "name": "OpenClaw December 17 MCP validation",
+  "name": "OpenClaw Dec 19 mcp validation",
   "on": {
     "push": {
       "branches": [
@@ -24,9 +24,17 @@
           "include": [
             {
               "pr": "198173",
-              "ref": "5bf246b74fdb08f4b430110dbd3ba6a50138db25",
+              "ref": "ecde5ac0a19ec53635d22d26699fc940864cff76",
               "tests": "src/agents/agent-bundle-mcp-runtime-config.test.ts src/agents/tools-effective-inventory.cold-provider.test.ts src/gateway/server-methods/tools-effective.test.ts ui/src/pages/chat/components/chat-composer-menu.test.tsx",
-              "browser": "0"
+              "browser": "0",
+              "tree": "31554f7c9003d1a4e61fbfeb227244477596785f"
+            },
+            {
+              "pr": "226351",
+              "browser": "0",
+              "tests": "src/agents/embedded-agent-runner/run/assistant-failure.test.ts extensions/github-copilot/index.test.ts",
+              "ref": "ecde5ac0a19ec53635d22d26699fc940864cff76",
+              "tree": "dd3fe67cddeba7971e08c7000946a3ccacacef0d"
             }
           ]
         }
@@ -35,7 +43,16 @@
         {
           "uses": "actions/checkout@v4",
           "with": {
-            "repository": "chelsealong/openclaw",
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "*.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "openclaw/openclaw",
             "ref": "${{ matrix.ref }}",
             "path": "openclaw",
             "persist-credentials": false,
@@ -43,12 +60,16 @@
           }
         },
         {
+          "name": "Check exact Git tree",
+          "run": "cd openclaw\ngit apply --index ../patches/${{ matrix.pr }}.patch\ntest \"$(git write-tree)\" = \"${{ matrix.tree }}\"\ngit diff --cached --stat"
+        },
+        {
           "name": "Validate exact repair in a credential-free container",
           "env": {
             "TESTS": "${{ matrix.tests }}",
             "BROWSER": "${{ matrix.browser }}"
           },
-          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS -e BROWSER node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only HEAD^1 HEAD)\ngit diff --check HEAD^1 HEAD\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\nif [ \"$BROWSER\" = \"1\" ]; then\n  pnpm exec playwright install --with-deps chromium\n  export OSS_PROOF_STAGE=settled\n  export OSS_TASK_CACHE=/work/.dec17-proof\n  pnpm test:ui:e2e ui/src/e2e/browser-talk-voice-selection.e2e.test.ts -t \"presents provider setup\"\nfi\n'"
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/openclaw:/work\" -e TESTS -e BROWSER node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ncd /work\ngit config --global --add safe.directory /work\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t changed < <(git diff --name-only --cached)\ngit diff --check --cached\npnpm exec oxfmt --check \"${changed[@]}\"\nif [ -n \"$TESTS\" ]; then\n  read -r -a tests <<< \"$TESTS\"\n  pnpm test \"${tests[@]}\" --maxWorkers=1\n  tsfiles=()\n  for file in \"${changed[@]}\"; do\n    case \"$file\" in\n      *.ts|*.tsx) tsfiles+=(\"$file\") ;;\n    esac\n  done\n  test \"${#tsfiles[@]}\" -gt 0\n  pnpm exec oxlint \"${tsfiles[@]}\"\n  pnpm tsgo:core\nfi\nif [ \"$BROWSER\" = \"1\" ]; then\n  pnpm exec playwright install --with-deps chromium\n  export OSS_PROOF_STAGE=settled\n  export OSS_TASK_CACHE=/work/.dec17-proof\n  pnpm test:ui:e2e ui/src/e2e/browser-talk-voice-selection.e2e.test.ts -t \"presents provider setup\"\nfi\n'"
         },
         {
           "name": "Save Talk UI screenshot",
