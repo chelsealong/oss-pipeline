@@ -1,17 +1,27 @@
 diff --git a/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts b/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
-index bb3c68ba666..845fc5785f2 100644
+index bb3c68ba666..42738080096 100644
 --- a/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
 +++ b/ui/src/e2e/browser-talk-voice-selection.e2e.test.ts
-@@ -67,7 +67,7 @@ suite.define(() => {
-         if (!proofStage || !proofDir) {
+@@ -68,6 +68,7 @@ suite.define(() => {
            return;
          }
--        const frame = await takeControlUiScreenshotFrame(page, page.locator(".talk-page"), [], {
-+        const frame = await takeControlUiScreenshotFrame(page, liveVoice, [], {
+         const frame = await takeControlUiScreenshotFrame(page, page.locator(".talk-page"), [], {
++          scrollTo: setup,
            animations: "disabled",
          });
          const target = path.join(proofDir, "pr-evidence");
-@@ -99,6 +99,40 @@ suite.define(() => {
+@@ -75,9 +76,9 @@ suite.define(() => {
+         await writeFile(path.join(target, `${stage}.png`), frame.png);
+       };
+       await liveVoice.locator(".talk-provider-setup:disabled").waitFor();
++      await capture("loading");
+       const loadingBounds = await setupRow.boundingBox();
+       const loadingSection = await liveVoice.boundingBox();
+-      await capture("loading");
+       await gateway.setMethodDelay("talk.catalog", null);
+       await liveVoice.locator(".talk-provider-setup:enabled").waitFor();
+       const settledBounds = await setupRow.boundingBox();
+@@ -99,6 +100,40 @@ suite.define(() => {
      });
    });
  
