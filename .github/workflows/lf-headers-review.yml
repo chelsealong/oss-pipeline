@@ -57,7 +57,7 @@
         },
         {
           "name": "Build web test dependencies",
-          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work node:24.22.1-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.16.1\n pnpm install --frozen-lockfile\n cp .env.dev.example .env\n pnpm turbo run build --filter=web^...'\ndocker commit prep local-check >/dev/null"
+          "run": "set -euo pipefail\ndocker run --name prep -v \"$GITHUB_WORKSPACE/langfuse:/work\" -w /work node:24.22.1-bookworm bash -ec '\n git config --global --add safe.directory /work\n npm install -g pnpm@12.23.0\n pnpm install --frozen-lockfile\n cp .env.dev.example .env\n pnpm turbo run build --filter=web^...'\ndocker commit prep local-check >/dev/null"
         },
         {
           "name": "Exercise the form on upstream and the candidate",
