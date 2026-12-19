@@ -1,0 +1,70 @@
+{
+  "name": "Spec Kit review 5911",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/openclaw-dec17"
+      ],
+      "paths": [
+        ".github/workflows/spec-kit-review-5911.yml",
+        "5911.patch"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "check": {
+      "runs-on": "${{ matrix.os }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "os": [
+            "ubuntu-24.04",
+            "windows-latest"
+          ]
+        }
+      },
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "path": "patches",
+            "sparse-checkout": "5911.patch",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "path": "spec",
+            "repository": "github/spec-kit",
+            "ref": "ef49c03881f773da55019f50bc41156a6334ec43",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Verify patched source tree",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\ngit config core.autocrlf false\ngit restore --worktree .\nsed -i \"s/\\r$//\" ../patches/5911.patch\ngit apply --cached ../patches/5911.patch\ntest \"$(git write-tree)\" = \"b5ab3e586b21263b2ffa30e05b11b431da658786\"\ngit checkout-index --force --all\npython .github/scripts/check_file_helper_migration.py --base HEAD --head b5ab3e586b21263b2ffa30e05b11b431da658786"
+        },
+        {
+          "name": "Run regression suite",
+          "working-directory": "spec",
+          "shell": "bash",
+          "run": "set -euo pipefail\npython -m pip install -q '.[test]'\npython -m pytest -o addopts='' -q --tb=short tests/test_create_new_feature_python_parity.py"
+        }
+      ]
+    }
+  }
+}
