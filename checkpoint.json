@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797660164.0215213,
+  "saved_at": 1797660170.8899007,
   "tables": {
     "tasks": [
       {
@@ -32887,11 +32887,11 @@
         "repo": "github/spec-kit",
         "number": 5911,
         "note": "{\"authors\": \"copilot-pull-request-reviewer\", \"events\": [\"PRR_kwDOPiFCnc8AAAABfrqYWA\"], \"screening_events\": [\"PRR_kwDOPiFCnc8AAAABfrqYWA\"], \"is_issue\": false, \"head\": \"f38fca745e766c700607f6368dc40305da9de131\"}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797649202.3393488,
-        "updated": 1797660164.0028913,
+        "updated": 1797660170.8719697,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2531,
@@ -58841,10 +58841,6 @@
         "value": "{\"started\": 1797658877.6143045, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2539/attempt-1\", \"attempt\": 1, \"phase\": \"human_wait\", \"base\": \"7735c135639c38700e7382420c993ac47a341cd2\", \"generation_started\": 1797658907.300819, \"dispatch_paid_date\": \"2026-12-19\", \"phase_started\": 1797658913.3944602, \"patch_digest\": \"cd928a2c04be08bff3d6bd44547e86f944df0cb7d66eafd5d984cbce7a077a80\", \"last_execution_phase\": \"generation\", \"finished\": 1797659125.1004808}"
       },
       {
-        "key": "usage:2530:1:screening-34ecbf78ac68cbe370a5",
-        "value": "{\"task\": 2530, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-34ecbf78ac68cbe370a5\", \"at\": 1797659255.6235676, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2518:1:screening-ef42caf551a88046484e",
         "value": "{\"task\": 2518, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-ef42caf551a88046484e\", \"at\": 1797659276.9219925, \"seconds\": 0.003, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59229,10 +59225,6 @@
         "value": "{\"task\": 2531, \"repo\": \"Comfy-Org/ComfyUI\", \"attempt\": 1, \"phase\": \"screening-148b2c9fdab54188f387\", \"at\": 1797660150.7592669, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2531",
         "value": "{\"started\": 1797660142.4577823, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797661050.7609565, \"folder\": \"jobs/2531/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797660150.764776}"
       },
@@ -59249,10 +59241,6 @@
         "value": "{\"at\": 1797660152.8442154, \"disk_free_bytes\": 84442988544, \"memory_bytes\": {\"MemTotal\": 16759283712, \"MemAvailable\": 15301947392, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797660153.9850385"
-      },
-      {
         "key": "admission_health",
         "value": "{\"at\": 1797660160.8958943, \"state\": \"waiting\", \"pending_candidates\": 944, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 312, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 944}, \"screening_wait_tasks\": 20, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 12, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1253.5849342346191, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"execution_wait\": 1, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797659610.9611, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
@@ -59265,12 +59253,16 @@
         "value": "{\"at\": 1797660160.8995266, \"tasks\": {\"fix\": {\"done\": 1, \"human_wait\": 1, \"skipped\": 10}, \"respond\": {\"done\": 3, \"execution_wait\": 1, \"skipped\": 4, \"triage_wait\": 20, \"validation_wait\": 4}}}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797660068.7453399, \"comfyui\": 1797660142.457667, \"hermes\": 1795158844.7137928, \"langfuse\": 1797660057.8797357, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797658877.6141245, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797660164.0028217, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797660162.0002155"
+        "value": "1797660167.000313"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797660162.1267889"
+        "value": "1797660167.147101"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59278,15 +59270,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797660163.5429995"
+        "value": "1797660168.6465907"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797660068.7453399, \"comfyui\": 1797660142.457667, \"hermes\": 1795158844.7137928, \"langfuse\": 1797660057.8797357, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797658877.6141245, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797660164.0028217, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
+        "key": "worker_heartbeat",
+        "value": "1797660168.9876525"
+      },
+      {
+        "key": "usage:2530:1:screening-34ecbf78ac68cbe370a5",
+        "value": "{\"task\": 2530, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-34ecbf78ac68cbe370a5\", \"at\": 1797660170.8647118, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2530",
-        "value": "{\"started\": 1797660164.002919, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797659255.6283991}"
+        "value": "{\"started\": 1797660164.002919, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797661070.8663898, \"folder\": \"jobs/2530/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797660170.8703637}"
       }
     ],
     "calls": [
