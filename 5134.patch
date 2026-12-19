@@ -19,10 +19,10 @@ index 29dc09f..896a8d2 100644
  consistently.
  
 diff --git a/src/specify_cli/agents.py b/src/specify_cli/agents.py
-index c0401f3..f38733f 100644
+index c0401f3..d25e6c0 100644
 --- a/src/specify_cli/agents.py
 +++ b/src/specify_cli/agents.py
-@@ -625,6 +625,55 @@ class CommandRegistrar:
+@@ -625,15 +625,85 @@ class CommandRegistrar:
              return False
          return os.path.normpath(name) == name
  
@@ -33,8 +33,10 @@ index c0401f3..f38733f 100644
 +        if not extension_id:
 +            return {}
 +        from .extensions import ExtensionManager
++        from .shared_infra import _validate_safe_shared_directory
 +
 +        manager = ExtensionManager(project_root)
++        project = Path(os.path.abspath(project_root))
 +        owners = {}
 +        for owner, metadata in manager.registry.list().items():
 +            if owner == extension_id or not isinstance(metadata, dict):
@@ -44,6 +46,20 @@ index c0401f3..f38733f 100644
 +            skills = manager._valid_name_list(metadata.get("registered_skills"))
 +            for _, path in manager._extension_owned_skill_paths(skills, owner):
 +                owners[path] = owner
++            # A previous generic integration may have used a native agent's
++            # directory. Verify its recorded paths even when generic is inactive.
++            hashes = metadata.get("generic_artifact_hashes")
++            if isinstance(hashes, dict):
++                for relative in hashes:
++                    if relative_extension_path_violation(relative) or not relative.endswith(".md"):
++                        continue
++                    path = project / relative
++                    try:
++                        _validate_safe_shared_directory(project, path.parent)
++                        if self._generic_owned_output(path, owner, project, hashes=hashes):
++                            owners[path] = owner
++                    except (OSError, ValueError):
++                        continue
 +            registrations = metadata.get("registered_commands")
 +            if not isinstance(registrations, dict):
 +                continue
@@ -59,9 +75,12 @@ index c0401f3..f38733f 100644
 +                        output = self._compute_output_name(agent, name, config)
 +                        for root in roots:
 +                            owners[Path(os.path.abspath(root / f"{output}{config['extension']}"))] = owner
++                        if agent == "copilot":
++                            owners[project / ".github" / "prompts" / f"{name}.prompt.md"] = owner
 +        return owners
 +
-+    @staticmethod
+     @staticmethod
+-    def _generic_owned_output(path: Path, source_id: str, project_root: Path) -> bool:
 +    def _skip_claimed_output(path: Path, name: str, owners: dict[Path, str]) -> bool:
 +        owner = owners.get(Path(os.path.abspath(path)))
 +        if not owner:
@@ -75,10 +94,26 @@ index c0401f3..f38733f 100644
 +        )
 +        return True
 +
-     @staticmethod
-     def _generic_owned_output(path: Path, source_id: str, project_root: Path) -> bool:
++    @staticmethod
++    def _generic_owned_output(
++        path: Path, source_id: str, project_root: Path, *, hashes: Optional[dict] = None
++    ) -> bool:
          """Only reuse a generated file if its installed extension still owns its bytes."""
-@@ -745,6 +794,7 @@ class CommandRegistrar:
+         from .extensions import ExtensionRegistry
+ 
+-        metadata = ExtensionRegistry(
+-            project_root / ".specify" / "extensions"
+-        ).get(source_id)
+-        hashes = metadata.get("generic_artifact_hashes", {}) if metadata else {}
++        if hashes is None:
++            metadata = ExtensionRegistry(
++                project_root / ".specify" / "extensions"
++            ).get(source_id)
++            hashes = metadata.get("generic_artifact_hashes", {}) if metadata else {}
+         if not isinstance(hashes, dict) or not path.is_file():
+             return False
+         if path.stat().st_nlink > 1:
+@@ -745,6 +815,7 @@ class CommandRegistrar:
                  )
          commands_dir.mkdir(parents=True, exist_ok=True)
  
@@ -86,7 +121,7 @@ index c0401f3..f38733f 100644
          registered = []
          source_root = source_dir.resolve()
  
-@@ -944,45 +994,17 @@ class CommandRegistrar:
+@@ -944,45 +1015,17 @@ class CommandRegistrar:
                  if _integration is not None:
                      output = _integration.post_process_command_content(output)
  
@@ -137,11 +172,15 @@ index c0401f3..f38733f 100644
                      alias_frontmatter = deepcopy(frontmatter)
                      # Use custom name formatter if provided (e.g., Forge's hyphenated format)
                      format_name = agent_config.get("format_name")
-@@ -1045,8 +1067,12 @@ class CommandRegistrar:
+@@ -1045,8 +1088,16 @@ class CommandRegistrar:
                      commands_dir / f"{alias_output_name}{agent_config['extension']}"
                  )
                  self._ensure_inside(alias_file, commands_dir)
 +                if self._skip_claimed_output(alias_file, alias, other_outputs):
++                    continue
++                if agent_name == "copilot" and self._skip_claimed_output(
++                    project_root / ".github" / "prompts" / f"{alias}.prompt.md", alias, other_outputs
++                ):
 +                    continue
                  if agent_name == "generic" and (alias_file.exists() or alias_file.is_symlink()):
                      if not self._generic_owned_output(alias_file, source_id, project_root):
@@ -150,7 +189,7 @@ index c0401f3..f38733f 100644
                          continue
                  alias_file.parent.mkdir(parents=True, exist_ok=True)
                  self._write_registered_output(
-@@ -1469,6 +1495,7 @@ class CommandRegistrar:
+@@ -1469,6 +1520,7 @@ class CommandRegistrar:
              project_root: Path to project root
          """
          self._ensure_configs()
@@ -158,7 +197,7 @@ index c0401f3..f38733f 100644
          if extension_id and resource_hashes is not None:
              from .extensions._skill_resources import retire_skill_resources
  
-@@ -1517,6 +1544,9 @@ class CommandRegistrar:
+@@ -1517,6 +1569,9 @@ class CommandRegistrar:
                              self._ensure_inside(cmd_file, target_dir)
                          except ValueError:
                              continue
@@ -168,8 +207,17 @@ index c0401f3..f38733f 100644
                          if cmd_file.exists() or cmd_file.is_symlink():
                              from .integrations._file_changes import after_file_change, before_file_change
  
+@@ -1538,6 +1593,8 @@ class CommandRegistrar:
+                     prompt_file = (
+                         project_root / ".github" / "prompts" / f"{cmd_name}.prompt.md"
+                     )
++                    if Path(os.path.abspath(prompt_file)) in other_outputs:
++                        continue
+                     if prompt_file.exists():
+                         from .integrations._file_changes import after_file_change, before_file_change
+ 
 diff --git a/src/specify_cli/extensions/__init__.py b/src/specify_cli/extensions/__init__.py
-index dc0ab5a..72655c8 100644
+index dc0ab5a..b756557 100644
 --- a/src/specify_cli/extensions/__init__.py
 +++ b/src/specify_cli/extensions/__init__.py
 @@ -1618,6 +1618,7 @@ class ExtensionManager:
@@ -189,7 +237,47 @@ index dc0ab5a..72655c8 100644
              cache_root = extension_dir / ".specify-dev" / "extension-skills"
              cache_file = cache_root / skill_name / "SKILL.md"
              use_dev_symlink = link_outputs and not agent_config.get("dev_no_symlink")
-@@ -2362,20 +2365,24 @@ class ExtensionManager:
+@@ -2231,6 +2234,10 @@ class ExtensionManager:
+         hashes = metadata.get("generic_artifact_hashes", {})
+         if not isinstance(hashes, dict):
+             return
++        if not hashes:
++            return
++        registrar = CommandRegistrar(self.project_root, include_generic=False)
++        other_outputs = registrar._registrar._other_extension_outputs(self.project_root, extension_id)
+         root = self.project_root.resolve()
+         source = (self.extensions_dir / extension_id).resolve()
+         for relative, expected in hashes.items():
+@@ -2249,6 +2256,8 @@ class ExtensionManager:
+             }:
+                 continue
+             path = root / name
++            if path in other_outputs:
++                continue
+             try:
+                 _validate_safe_shared_directory(root, path.parent)
+             except (OSError, ValueError):
+@@ -2300,6 +2309,10 @@ class ExtensionManager:
+         """
+         from ..integrations._file_changes import changing_file, unlink
+ 
++        if not skill_names:
++            return
++        registrar = CommandRegistrar(self.project_root, include_generic=False)
++        other_outputs = registrar._registrar._other_extension_outputs(self.project_root, extension_id)
+         generic_roots = {
+             Path(path).parent.parent
+             for path in (generic_hashes or {})
+@@ -2309,6 +2322,8 @@ class ExtensionManager:
+             skill_names, extension_id, skills_dir=skills_dir
+         ):
+             skill_file = skill_subdir / "SKILL.md"
++            if skill_file in other_outputs:
++                continue
+             if (
+                 generic_hashes is not None
+                 and skill_file.is_symlink()
+@@ -2362,20 +2377,24 @@ class ExtensionManager:
          skill subdirectory is required to stay within it before any file
          is read.
          """
@@ -218,7 +306,7 @@ index dc0ab5a..72655c8 100644
              if not skills_candidate.is_dir():
                  continue
              # Reject the candidate directory itself (any path component)
-@@ -2390,8 +2397,6 @@ class ExtensionManager:
+@@ -2390,8 +2409,6 @@ class ExtensionManager:
              except (ValueError, OSError):
                  continue
              for skill_name in skill_names:
@@ -227,7 +315,7 @@ index dc0ab5a..72655c8 100644
                  name_parts = skill_name_parts(skill_name)
                  if name_parts is None:
                      continue
-@@ -2425,9 +2430,7 @@ class ExtensionManager:
+@@ -2425,9 +2442,7 @@ class ExtensionManager:
                  except (OSError, UnicodeDecodeError, Exception):
                      continue
                  if source == marker:
@@ -238,7 +326,7 @@ index dc0ab5a..72655c8 100644
  
      def check_compatibility(
          self, manifest: ExtensionManifest, speckit_version: str
-@@ -3963,7 +3966,7 @@ class ExtensionManager:
+@@ -3963,7 +3978,7 @@ class ExtensionManager:
                      )
                  if command_names:
                      registrar.unregister_commands(
@@ -247,7 +335,7 @@ index dc0ab5a..72655c8 100644
                      )
  
                  new_registered = copy.deepcopy(registered_commands)
-@@ -4436,7 +4439,7 @@ class ExtensionManager:
+@@ -4436,7 +4451,7 @@ class ExtensionManager:
                                          extension_id=ext_id,
                                      )
                                  registrar.unregister_commands(
@@ -256,11 +344,49 @@ index dc0ab5a..72655c8 100644
                                  )
                                  registered_commands = metadata.get(
                                      "registered_commands", {}
+diff --git a/src/specify_cli/extensions/_skill_resources.py b/src/specify_cli/extensions/_skill_resources.py
+index dce9c2f..b696b49 100644
+--- a/src/specify_cli/extensions/_skill_resources.py
++++ b/src/specify_cli/extensions/_skill_resources.py
+@@ -528,7 +528,11 @@ def retire_skill_resources(
+     ]
+     if not names:
+         return
++    from ..agents import CommandRegistrar
++
+     project, home = _boundaries(project_root)
++    registrar = CommandRegistrar(project_root, include_generic=False)
++    other_outputs = registrar._other_extension_outputs(project_root, ext_id)
+     roots = skill_roots(project, skills_dir=skills_dir, extra_roots=extra_roots)
+     if skills_dir is None:
+         home_dirs = set(_home_skills_dirs(project))
+@@ -537,7 +541,12 @@ def retire_skill_resources(
+         records = hashes.get(bucket)
+         if not isinstance(records, dict):
+             continue
+-        prefixes = _authorized_prefixes(roots, trusted, names)
++        # Filter by actual path, not just by name: a different root may still
++        # contain an unshared copy that needs to be retired.
++        prefixes = [
++            prefix for prefix in _authorized_prefixes(roots, trusted, names)
++            if trusted.joinpath(*prefix, "SKILL.md") not in other_outputs
++        ]
+         selected = {
+             key: value for key, value in records.items()
+             if isinstance(key, str) and any(
 diff --git a/tests/test_extensions.py b/tests/test_extensions.py
-index 77a2a05..1a28415 100644
+index 77a2a05..e51b30a 100644
 --- a/tests/test_extensions.py
 +++ b/tests/test_extensions.py
-@@ -3249,6 +3249,147 @@ class TestExtensionManager:
+@@ -9,6 +9,7 @@ Tests cover:
+ - Catalog stack (multi-catalog support)
+ """
+ 
++import hashlib
+ import io
+ import pytest
+ import json
+@@ -3249,6 +3250,219 @@ class TestExtensionManager:
          with pytest.raises(ValidationError, match="already provided by extension 'ext-one'"):
              manager.install_from_directory(second_dir, "0.1.0", register_commands=False)
  
@@ -389,6 +515,78 @@ index 77a2a05..1a28415 100644
 +        manager.unregister_agent_artifacts("codex", commands_only=True)
 +        assert shared.read_text() == "keep"
 +        assert not unshared.exists()
++
++    def test_inactive_generic_output_survives_forge_alias(self, project_dir, extension_source):
++        manager = ExtensionManager(project_dir)
++        command = project_dir / ".forge" / "commands" / "speckit-shared-sync.md"
++        command.parent.mkdir(parents=True)
++        command.write_bytes(b"generic")
++        manager.registry.add("alpha", {
++            "registered_commands": {"generic": ["speckit-shared-sync"]},
++            "generic_artifact_hashes": {
++                command.relative_to(project_dir).as_posix(): hashlib.sha256(b"generic").hexdigest(),
++            },
++        })
++        source = extension_source("beta", "shared.sync")
++        registrar = CommandRegistrar(project_dir)
++        with pytest.warns(UserWarning, match="Skipping.*shared.sync.*alpha"):
++            registered = registrar.register_commands_for_agent(
++                "forge", ExtensionManifest(source / "extension.yml"), source, project_dir
++            )
++        assert registered == ["speckit.beta.hello"]
++        assert command.read_bytes() == b"generic"
++        registrar.unregister_commands(
++            {"forge": [*registered, "shared.sync"]}, project_dir, extension_id="beta"
++        )
++        assert command.read_bytes() == b"generic"
++        assert not (command.parent / "speckit-beta-hello.md").exists()
++
++    def test_shared_copilot_companion_survives_cleanup(self, project_dir):
++        manager = ExtensionManager(project_dir)
++        name = "Shared.Sync" if os.name == "nt" else "shared.sync"
++        manager.registry.add("alpha", {"registered_commands": {"copilot": [name]}})
++        outputs = [
++            project_dir / ".github" / "agents" / "shared.sync.agent.md",
++            project_dir / ".github" / "prompts" / "shared.sync.prompt.md",
++        ]
++        for output in outputs:
++            output.parent.mkdir(parents=True)
++            output.write_bytes(b"keep")
++        separate = outputs[1].with_name("beta.prompt.md")
++        separate.write_bytes(b"remove")
++        CommandRegistrar(project_dir).unregister_commands(
++            {"copilot": ["shared.sync", "beta"]}, project_dir, extension_id="beta"
++        )
++        assert all(output.read_bytes() == b"keep" for output in outputs)
++        assert not separate.exists()
++
++    @pytest.mark.parametrize("cleanup", ["remove", "agent", "supplemental"])
++    def test_shared_skill_resources_survive_cleanup(self, project_dir, cleanup):
++        manager = ExtensionManager(project_dir)
++        manager.registry.add("alpha", {"registered_commands": {"zed": ["shared.sync"]}})
++        skills = project_dir / ".agents" / "skills"
++        names = ["speckit-shared-sync", "speckit-beta-only"]
++        hashes = {}
++        for name in names:
++            directory = skills / name
++            directory.mkdir(parents=True)
++            (directory / "SKILL.md").write_text("---\nmetadata:\n  source: extension:beta\n---\nskill")
++            resource = directory / "data.txt"
++            resource.write_bytes(b"data")
++            hashes[resource.relative_to(project_dir).as_posix()] = hashlib.sha256(b"data").hexdigest()
++        metadata = {"skill_resource_hashes": {"project": hashes}}
++        if cleanup == "supplemental":
++            metadata["registered_skills"] = names
++        else:
++            metadata["registered_commands"] = {"codex": ["shared-sync", "beta-only"]}
++        manager.registry.add("beta", metadata)
++        if cleanup == "agent":
++            manager.unregister_agent_artifacts("codex", commands_only=True)
++        else:
++            assert manager.remove("beta")
++        assert (skills / names[0] / "SKILL.md").is_file()
++        assert (skills / names[0] / "data.txt").read_bytes() == b"data"
++        assert not (skills / names[1]).exists()
 +
 +    def test_cleanup_preserves_shared_commands_in_both_opencode_roots(self, project_dir):
 +        manager = ExtensionManager(project_dir)
