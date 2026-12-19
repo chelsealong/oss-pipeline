@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797649781.5148642,
+  "saved_at": 1797649787.1471083,
   "tables": {
     "tasks": [
       {
@@ -32861,11 +32861,11 @@
         "repo": "github/spec-kit",
         "number": 5134,
         "note": "{\"authors\": \"copilot-pull-request-reviewer\", \"events\": [\"PRRC_kwDOPiFCnc8AAAABKS0s3w@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0smA@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0srw@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0syg@2026-12-19T02:50:11Z\", \"PRR_kwDOPiFCnc8AAAABfroxEw\"], \"screening_events\": [\"PRRC_kwDOPiFCnc8AAAABKS0s3w@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0smA@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0srw@2026-12-19T02:50:11Z\", \"PRRC_kwDOPiFCnc8AAAABKS0syg@2026-12-19T02:50:11Z\", \"PRR_kwDOPiFCnc8AAAABfroxEw\"], \"is_issue\": false, \"head\": \"60763151b6242e5cb02961b829bd64e05156ee1f\"}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797648854.8114705,
-        "updated": 1797649781.498065,
+        "updated": 1797649787.123755,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2529,
@@ -32874,7 +32874,7 @@
         "repo": "github/spec-kit",
         "number": 4745,
         "note": "{\"authors\": \"copilot-pull-request-reviewer\", \"events\": [\"PRR_kwDOPiFCnc8AAAABfroM6w\"], \"screening_events\": [\"PRR_kwDOPiFCnc8AAAABfroM6w\"], \"is_issue\": false, \"head\": \"bb872aec0de568eeaa1419260699015595ae2d6f\"}",
-        "status": "triage_wait",
+        "status": "queued",
         "created": 1797648861.828031,
         "updated": 1797648886.0136683,
         "result": "screening budget reached; retain pending work",
@@ -58713,10 +58713,6 @@
         "value": "{\"at\": 1797648149.1798906, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "usage:2528:1:screening-a512055511e6d662faca",
-        "value": "{\"task\": 2528, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-a512055511e6d662faca\", \"at\": 1797648872.2716622, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2529:1:screening-3732b2f3e05164234d28",
         "value": "{\"task\": 2529, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-3732b2f3e05164234d28\", \"at\": 1797648886.0076075, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59009,10 +59005,6 @@
         "value": "{\"started\": 1797649627.5852962, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797650532.98788, \"folder\": \"jobs/2522/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797649632.9906974}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797649723.3347416, \"windows\": [{\"name\": \"primary\", \"used_percent\": 83, \"resets_at\": 1797656651}]}"
-      },
-      {
         "key": "runner_resources",
         "value": "{\"at\": 1797649743.3615925, \"disk_free_bytes\": 84580257792, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15345721344, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
@@ -59065,10 +59057,6 @@
         "value": "{\"task\": 2527, \"repo\": \"langfuse/langfuse\", \"attempt\": 1, \"phase\": \"screening-320eed8fd5b9206af04d\", \"at\": 1797649772.7345774, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2527",
         "value": "{\"started\": 1797649767.3104613, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797650672.7360117, \"folder\": \"jobs/2527/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797649772.738952}"
       },
@@ -59077,12 +59065,20 @@
         "value": "1797649774.845218"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797649598.127283, \"comfyui\": 1797649210.142862, \"hermes\": 1795158844.7137928, \"langfuse\": 1797649767.3103724, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797649781.497997, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
+      },
+      {
         "key": "watch_heartbeat",
-        "value": "1797649778.402223"
+        "value": "1797649783.4240212"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797649783.6910152, \"windows\": [{\"name\": \"primary\", \"used_percent\": 83, \"resets_at\": 1797656651}]}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797649779.309344"
+        "value": "1797649784.3094237"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59090,15 +59086,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797649780.7688024"
+        "value": "1797649785.6846519"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797649598.127283, \"comfyui\": 1797649210.142862, \"hermes\": 1795158844.7137928, \"langfuse\": 1797649767.3103724, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797649781.497997, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
+        "key": "usage:2528:1:screening-a512055511e6d662faca",
+        "value": "{\"task\": 2528, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-a512055511e6d662faca\", \"at\": 1797649787.1175668, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2528",
-        "value": "{\"started\": 1797649781.4980917, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797648872.276174}"
+        "value": "{\"started\": 1797649781.4980917, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797650687.119039, \"folder\": \"jobs/2528/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797649787.1222131}"
       }
     ],
     "calls": [
