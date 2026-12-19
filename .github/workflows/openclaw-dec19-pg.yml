@@ -26,7 +26,7 @@
             {
               "pr": "202906",
               "ref": "4e3b049fcd3af390bba75959abcafffcabd86dd3",
-              "tree": "97c8d2df59e623a524f61abf97cb2ca4a49364d9"
+              "tree": "45f00c428e7831387840e5536b76865d494dc8b5"
             }
           ]
         }
@@ -61,7 +61,7 @@
         },
         {
           "name": "Check behavior and run type checks",
-          "run": "set -euo pipefail\ndocker run --rm -i --network container:pg -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nfile=src/plugins/plugin-state-migration-readiness.postgres.test.ts\nsrc=src/state/openclaw-state-read-operation.ts\npgtest() {\n node scripts/test-database-conformance.mjs --engine postgres --connection postgresql://postgres@127.0.0.1:5432/postgres -- \"$file\"\n}\ngit diff --check --cached\npnpm exec oxfmt --check \"$file\" || pnpm exec oxfmt --stdin-filepath=\"$file\" < \"$file\" | diff -u \"$file\" - || true\npnpm exec oxlint \"$file\" || true\ncp \"$src\" /tmp/base.ts\nsed -i '344{ /!isStatePostgres()/d; }' \"$src\"\n! cmp -s /tmp/base.ts \"$src\"\nif pgtest; then echo 'Control unexpectedly passed';rc=1; else rc=0;fi\ncp /tmp/base.ts \"$src\"\ngit diff --exit-code\npgtest\npnpm exec oxfmt --check \"$file\"\npnpm exec oxlint \"$file\"\npnpm tsgo:core\nexit \"$rc\"\nTEST"
+          "run": "set -euo pipefail\ndocker run --rm -i --network container:pg -v \"$GITHUB_WORKSPACE/openclaw:/work\" -w /work local-check bash -se <<'TEST'\nset -euo pipefail\nexport OPENCLAW_VITEST_RUNTIME=node\nfile=src/plugins/plugin-state-migration-readiness.postgres.test.ts\nsrc=src/state/openclaw-state-read-operation.ts\npgtest() {\n timeout 100s node scripts/test-database-conformance.mjs --engine postgres --connection postgresql://postgres@127.0.0.1:5432/postgres -- \"$file\"\n}\ngit diff --check --cached\npnpm exec oxfmt --check \"$file\" || pnpm exec oxfmt --stdin-filepath=\"$file\" < \"$file\" | diff -u \"$file\" - || true\npnpm exec oxlint \"$file\" || true\ncp \"$src\" /tmp/base.ts\nsed -i '344{ /!isStatePostgres()/d; }' \"$src\"\n! cmp -s /tmp/base.ts \"$src\"\nif pgtest; then echo 'Control unexpectedly passed';rc=1; else rc=0;fi\ncp /tmp/base.ts \"$src\"\ngit diff --exit-code\npgtest\npnpm exec oxfmt --check \"$file\"\npnpm exec oxlint \"$file\"\npnpm tsgo:core\nexit \"$rc\"\nTEST"
         }
       ]
     }

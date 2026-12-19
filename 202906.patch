@@ -1,5 +1,5 @@
 diff --git a/src/plugins/plugin-state-migration-readiness.postgres.test.ts b/src/plugins/plugin-state-migration-readiness.postgres.test.ts
-index fc447317daf..553c36fdf95 100644
+index fc447317daf..de192d7af77 100644
 --- a/src/plugins/plugin-state-migration-readiness.postgres.test.ts
 +++ b/src/plugins/plugin-state-migration-readiness.postgres.test.ts
 @@ -1,4 +1,6 @@
@@ -80,7 +80,7 @@ index fc447317daf..553c36fdf95 100644
 +    ],
 +    { stdio: ["ignore", "ignore", "inherit", "ipc"], timeout: 30_000 },
 +  );
-+  const closed = once(owner, "close");
++  const closed = once(owner, "exit");
 +  try {
 +    expect(await Promise.race([once(owner, "message"), closed])).toEqual(["ready"]);
 +    expect(hasVerifiedLiveSqliteOwner(databasePath)).toBe(true);
@@ -92,6 +92,37 @@ index fc447317daf..553c36fdf95 100644
 +    await closed;
 +  }
 +}
++
++it.skipIf(!connection)(
++  "reads npm-pack provenance from PostgreSQL while another process owns Gateway state",
++  async () => {
++    await withPluginPostgresState(async (state) => {
++      const record = {
++        source: "npm",
++        spec: "fixture@1.0.0",
++        artifactKind: "npm-pack",
++        sourcePath: state.path("fixture.tgz"),
++        integrity: "sha512-synthetic",
++      };
++      const databasePath = withEngineStoreAdmission(() => {
++        const database = openOpenClawStateDatabase({ env: state.env });
++        writeConfigMachineState(
++          "plugins.installedIndex",
++          { revision: 1, index: { installRecords: { fixture: record } } },
++          { database, env: state.env },
++        );
++        return database.path;
++      });
++      await closeStateDatabaseForTest();
++      await withGatewayOwner(databasePath, async () => {
++        const records = await readPersistedInstalledPluginIndexInstallRecordsAsync({
++          env: state.env,
++        });
++        expect(records?.fixture).toEqual(record);
++      });
++    });
++  },
++);
 +
  it.skipIf(!connection)(
    "serves synchronous Gateway plugin loads from readiness a worker already read",
@@ -119,45 +150,15 @@ index fc447317daf..553c36fdf95 100644
 -              expect(await readPluginStateMigrationReadinessAsync({ env: state.env })).toEqual([]);
 -              expect(readPluginStateMigrationReadiness({ env: state.env })).toEqual([]);
 -            }),
-+    await withPluginPostgresState(async (state) => {
-+      withEngineStoreAdmission(() => openOpenClawStateDatabase({ env: state.env }));
-+      expect(await readPluginStateMigrationReadinessAsync({ env: state.env })).toEqual([]);
-+      expect(readPluginStateMigrationReadiness({ env: state.env })).toEqual([]);
-+    });
-+  },
-+);
-+
-+it.skipIf(!connection)(
-+  "reads npm-pack provenance from PostgreSQL while another process owns Gateway state",
-+  async () => {
-+    await withPluginPostgresState(async (state) => {
-+      const record = {
-+        source: "npm",
-+        spec: "fixture@1.0.0",
-+        artifactKind: "npm-pack",
-+        sourcePath: state.path("fixture.tgz"),
-+        integrity: "sha512-synthetic",
-+      };
-+      const databasePath = withEngineStoreAdmission(() => {
-+        const database = openOpenClawStateDatabase({ env: state.env });
-+        writeConfigMachineState(
-+          "plugins.installedIndex",
-+          { revision: 1, index: { installRecords: { fixture: record } } },
-+          { database, env: state.env },
-         );
+-        );
 -      } finally {
 -        await closeStateDatabaseForTest();
 -        await dropPostgresTestSchemas(client, schemaPrefix);
 -      }
-+        return database.path;
-+      });
-+      await closeStateDatabaseForTest();
-+      await withGatewayOwner(databasePath, async () => {
-+        const records = await readPersistedInstalledPluginIndexInstallRecordsAsync({
-+          env: state.env,
-+        });
-+        expect(records?.fixture).toEqual(record);
-+      });
++    await withPluginPostgresState(async (state) => {
++      withEngineStoreAdmission(() => openOpenClawStateDatabase({ env: state.env }));
++      expect(await readPluginStateMigrationReadinessAsync({ env: state.env })).toEqual([]);
++      expect(readPluginStateMigrationReadiness({ env: state.env })).toEqual([]);
      });
    },
  );
