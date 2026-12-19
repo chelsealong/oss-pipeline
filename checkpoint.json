@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797650475.2854123,
+  "saved_at": 1797650513.3410084,
   "tables": {
     "tasks": [
       {
@@ -32744,11 +32744,11 @@
         "repo": "openclaw/openclaw",
         "number": 226472,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB1HL6cQ@2026-12-19T02:35:34Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB1HL6cQ@2026-12-19T02:35:34Z\"], \"is_issue\": false, \"head\": \"6987e0625e7f7d8ac9aa01da5cb918b310299db6\"}",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797647771.9776347,
-        "updated": 1797649603.27406,
+        "updated": 1797650513.1535556,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2520,
@@ -58804,10 +58804,6 @@
         "value": "{\"task\": 2519, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-c4e158d06daa890e1949\", \"at\": 1797649603.26745, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2519",
-        "value": "{\"started\": 1797649598.12738, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797650503.2688143, \"folder\": \"jobs/2519/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797649603.2726152}"
-      },
-      {
         "key": "usage:2521:1:screening-0b1fb35798c547af1fd5",
         "value": "{\"task\": 2521, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-0b1fb35798c547af1fd5\", \"at\": 1797649614.0526617, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59164,10 +59160,6 @@
         "value": "{\"started\": 1797650338.633507, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797651244.51323, \"folder\": \"jobs/2525/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797650344.5159209}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797649921.8315086, \"comfyui\": 1797650316.5994651, \"hermes\": 1795158844.7137928, \"langfuse\": 1797650338.6334105, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797650348.8036091, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
-      },
-      {
         "key": "usage:2526:1:screening-74f7e6617fc2663a579b",
         "value": "{\"task\": 2526, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-74f7e6617fc2663a579b\", \"at\": 1797650358.6060796, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59180,56 +59172,64 @@
         "value": "{\"started\": 1797650348.8038566, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797651258.8367157, \"folder\": \"jobs/2526/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797650358.8398256}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1797650475.0857608, \"disk_free_bytes\": 84531339264, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15349719040, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1797650414.1656272, \"state\": \"stalled\", \"pending_candidates\": 925, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 293, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 925}, \"screening_wait_tasks\": 20, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2418.069920063019, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797650290.6867833, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1797650479.618337, \"state\": \"stalled\", \"pending_candidates\": 925, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 152, \"adk\": 0, \"langfuse\": 80, \"llama-index\": 0, \"spec-kit\": 0, \"openclaw\": 293, \"autogpt\": 0, \"dify\": 0}, \"pending_reasons\": {\"awaiting_admission\": 925}, \"screening_wait_tasks\": 20, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 17, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2483.522728919983, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 6, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 4, \"execution_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797650290.6867833, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1797650414.1672778, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 10}, \"respond\": {\"done\": 3, \"execution_wait\": 1, \"skipped\": 4, \"triage_wait\": 20, \"validation_wait\": 4}}}"
+        "value": "{\"at\": 1797650479.6196394, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 10}, \"respond\": {\"done\": 3, \"execution_wait\": 1, \"skipped\": 4, \"triage_wait\": 20, \"validation_wait\": 4}}}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797650421.9287186, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650484.35855, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797650422.5806277, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1797650485.1048636, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:llama-index",
-        "value": "{\"at\": 1797650423.249014, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650485.788623, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797650423.929609, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650486.4105892, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797650424.5736713, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650487.068905, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797650425.170823, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1797650487.6425505, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:dify",
-        "value": "{\"at\": 1797650425.730679, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650488.372901, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:autogpt",
-        "value": "{\"at\": 1797650426.3075635, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1797650489.0536566, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797650427.06783, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1797650489.760783, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797650447.886699, \"windows\": [{\"name\": \"primary\", \"used_percent\": 84, \"resets_at\": 1797656651}]}"
+        "value": "{\"at\": 1797650508.1876395, \"windows\": [{\"name\": \"primary\", \"used_percent\": 84, \"resets_at\": 1797656651}]}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797650466.8434746"
+        "key": "detector_heartbeat",
+        "value": "1797650509.3247867"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797650510.0555394"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59237,19 +59237,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797650470.8533132"
+        "value": "1797650510.4521186"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797650473.7007413"
+        "key": "worker_heartbeat",
+        "value": "1797650511.8951728"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797650474.324082"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797650513.15349, \"comfyui\": 1797650316.5994651, \"hermes\": 1795158844.7137928, \"langfuse\": 1797650338.6334105, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797632759.635004, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797650348.8036091, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797636991.3076117, \"autogpt\": 1797617973.9606466}}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797650475.0857608, \"disk_free_bytes\": 84531339264, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15349719040, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "task:2519",
+        "value": "{\"started\": 1797650513.1535819, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797649603.2726152}"
       }
     ],
     "calls": [
