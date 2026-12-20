@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797778495.1980665,
+  "saved_at": 1797778561.2241008,
   "tables": {
     "tasks": [
       {
@@ -59922,14 +59922,6 @@
         "value": "{\"started\": 1797778407.8805118, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797779314.0097067, \"folder\": \"jobs/2564/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797778414.013345}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797778434.0179873, \"state\": \"stalled\", \"pending_candidates\": 1042, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 157, \"adk\": 0, \"langfuse\": 85, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1042}, \"screening_wait_tasks\": 9, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 11967.445087909698, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797777853.1742413, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797777855.7672749, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797777874.6910062, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797778434.0199573, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 6}, \"respond\": {\"blocked\": 1, \"done\": 4, \"skipped\": 8, \"triage_wait\": 9, \"validation_wait\": 1}}}"
-      },
-      {
         "key": "coordination:google/adk-python#8795",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8799(OPEN)\", \"xref PR#8799(OPEN)\"]}"
       },
@@ -59986,52 +59978,60 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8786(OPEN)\", \"xref PR#8786(OPEN)\"]}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797778463.5371637, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1798322343}]}"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1797778463.797236, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797778464.5201485, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797778465.2648716, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797778465.9232762, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797778466.6007893, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797778467.26678, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797778468.0860465, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "coordination:google/adk-python#8764",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797778469.3722148, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797778491.6661253"
+        "key": "admission_health",
+        "value": "{\"at\": 1797778500.0531075, \"state\": \"stalled\", \"pending_candidates\": 1042, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 157, \"adk\": 0, \"langfuse\": 85, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1042}, \"screening_wait_tasks\": 9, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 12033.480291843414, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797778448.3114514, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797778450.9224153, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797778469.3722148, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797778500.055053, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 6}, \"respond\": {\"blocked\": 1, \"done\": 4, \"skipped\": 8, \"triage_wait\": 9, \"validation_wait\": 1}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797778523.8325155, \"windows\": [{\"name\": \"primary\", \"used_percent\": 4, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1797778527.7178884, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797778528.4362001, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797778529.1335812, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797778529.9188344, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797778530.641622, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797778531.3919704, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797778532.2758763, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1797778493.2252734"
+        "value": "1797778553.2325501"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797778557.4031436"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797778493.2284405"
+        "value": "1797778558.2297347"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -60039,11 +60039,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797778494.6358454"
+        "value": "1797778559.3719914"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1797778495.17664, \"disk_free_bytes\": 84459782144, \"memory_bytes\": {\"MemTotal\": 16760315904, \"MemAvailable\": 15383617536, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1797778561.2019818, \"disk_free_bytes\": 84474281984, \"memory_bytes\": {\"MemTotal\": 16760315904, \"MemAvailable\": 15391055872, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
