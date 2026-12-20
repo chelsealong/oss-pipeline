@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797743144.5462582,
+  "saved_at": 1797743150.6434953,
   "tables": {
     "tasks": [
       {
@@ -32770,11 +32770,11 @@
         "repo": "github/spec-kit",
         "number": 5322,
         "note": "{\"authors\": \"copilot-pull-request-reviewer\", \"events\": [\"PRR_kwDOPiFCnc8AAAABfri-mw\"], \"screening_events\": [\"PRR_kwDOPiFCnc8AAAABfri-mw\"], \"is_issue\": false, \"head\": \"77b1816a028312adbe5c6b773fbb7484508b5b76\"}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797647779.2593718,
-        "updated": 1797743144.5312624,
+        "updated": 1797743150.6292417,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2522,
@@ -59353,10 +59353,6 @@
         "value": "1797742016.76391"
       },
       {
-        "key": "usage:2521:1:screening-0b1fb35798c547af1fd5",
-        "value": "{\"task\": 2521, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-0b1fb35798c547af1fd5\", \"at\": 1797742243.367697, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "usage:2522:1:screening-ed5d9eb4fb435a7ae5a1",
         "value": "{\"task\": 2522, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-ed5d9eb4fb435a7ae5a1\", \"at\": 1797742263.8335838, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
@@ -59521,10 +59517,6 @@
         "value": "{\"task\": 2546, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-1521f6b8ed3f2d99be5e\", \"at\": 1797742789.8753562, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2546",
         "value": "{\"started\": 1797742783.7484374, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797743689.876423, \"folder\": \"jobs/2546/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797742789.8782265}"
       },
@@ -59617,26 +59609,6 @@
         "value": "{\"at\": 1797743070.5712097, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1797743080.834614, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797743081.6993577, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797743082.3621402, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797743088.2251036, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797743088.937487, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1797743088.9868624, \"source\": \"authenticated probe\"}"
       },
@@ -59655,14 +59627,6 @@
       {
         "key": "codex_quota",
         "value": "{\"at\": 1797743096.1826189, \"windows\": [{\"name\": \"primary\", \"used_percent\": 1, \"resets_at\": 1798322343}]}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797743130.6611483"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1797743132.816973"
       },
       {
         "key": "coordination:google/adk-python#8790",
@@ -59729,8 +59693,32 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8782\", \"title\": \"SqliteSessionService turns -0.0 in session, user and app state into 0.0\", \"first_seen\": 1797673742.050272, \"last_checked\": 1797743141.4127893, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797742783.7483575, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797743144.5312061, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797719390.4940016, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797710591.9694984}}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797743146.4176524"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1797743147.1235406, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797743147.8179414"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797743147.8728468, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797743143.2106524"
+        "value": "1797743148.2107441"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797743148.7297153, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -59738,15 +59726,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797743144.4976354"
+        "value": "1797743149.4104688"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797742783.7483575, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797743144.5312061, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797719390.4940016, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797710591.9694984}}"
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797743149.5758128, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797743150.5656617, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "usage:2521:1:screening-0b1fb35798c547af1fd5",
+        "value": "{\"task\": 2521, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-0b1fb35798c547af1fd5\", \"at\": 1797743150.6249132, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2521",
-        "value": "{\"started\": 1797743144.5312853, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797742243.370326}"
+        "value": "{\"started\": 1797743144.5312853, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797744050.6260402, \"folder\": \"jobs/2521/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797743150.6281164}"
       }
     ],
     "calls": [
