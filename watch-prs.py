@@ -501,31 +501,30 @@ def open_prs() -> list[dict]:
 
 
 def claimed_issues() -> list[dict]:
-    """Open issues we have commented on, shaped like a PR so one_pass can triage them.
+    """Assignments can arrive before a claim comment or outside its search window."""
+    repos = upstreams()
+    if not repos:
+        return []
+    repo_filter = " ".join(f"repo:{r}" for r in repos)
+    issues = _issue_search(f"commenter:{ME} -author:{ME} {repo_filter}")
+    by_key = {(i['_repo'], i['number']): i for i in issues}
+    if rt.local() and 'google/adk-python' in repos:
+        for issue in _issue_search(f"assignee:{ME} repo:google/adk-python"):
+            by_key[issue['_repo'], issue['number']] = issue
+    return list(by_key.values())
 
-    Feedback does not only arrive on our pull requests. On 2026-09-23 a Google
-    maintainer left three concrete asks for us on adk-python issue #7168 — the
-    issue, not our PR #7170 — and nothing here saw it, because this file only
-    ever iterated open_prs(). The same day #7100 went stale with our landed fix
-    unrecorded. A search for issues we have commented on found 18 open, recently
-    updated ones in the blind spot.
 
-    Only issues we actually engaged with: `commenter:ME` and not authored by us
-    (our own bug reports are not feedback to answer). No reviews, no checks, no
-    head commit — an issue has none — so the keys one_pass reads are present and
-    empty rather than missing.
-    """
-    repo_filter = " ".join(f"repo:{r}" for r in upstreams())
-    if not repo_filter:return []
+def _issue_search(search):
     q = ('{search(type:ISSUE, first:50, after:%%s, query:"is:issue is:open '
-         'commenter:%s -author:%s %s")'
+         '%s")'
          '{pageInfo{hasNextPage endCursor} nodes{'
          '... on Issue{'
+         ' assignees(first:20){nodes{login}}'
          ' number title url body createdAt updatedAt author{login}'
          ' repository{nameWithOwner}'
          ' labels(first:20){nodes{name}}'
          ' comments(last:20){nodes{id createdAt updatedAt author{login} authorAssociation body}}'
-         '}}}}' % (ME, ME, repo_filter))
+         '}}}}' % (search,))
     nodes: list[dict] = []
     cursor, pages = "null", 0
     while pages < MAX_PR_PAGES:
@@ -533,7 +532,7 @@ def claimed_issues() -> list[dict]:
             data = json.loads(scan.gh(["api", "graphql", "-f", f"query={q % cursor}"]))
         except Exception as e:  # noqa: BLE001
             log(f"  issue search failed: {str(e)[:160]}")
-            return nodes
+            break
         search = (data.get("data") or {}).get("search") or {}
         nodes += search.get("nodes") or []
         pages += 1
@@ -919,7 +918,21 @@ def one_pass(seen: dict) -> int:
     today = datetime.now(timezone.utc).date().isoformat()
     dispatched = 0
 
-    for pr in open_prs() + claimed_issues():
+    prs, issues = open_prs(), claimed_issues()
+    if rt.local():
+        import adk_followup
+        pending = []
+        for issue in issues:
+            if issue.get('_repo') != adk_followup.REPO or not issue.get('_is_issue'):
+                pending.append(issue)
+            elif not (DRY_RUN or RESEED or pr_followup.response_paused(scan.REPOS['adk'])):
+                try:
+                    adk_followup.observe(issue, seen)
+                except Exception as exc:
+                    # One unavailable issue must not take PR maintenance offline.
+                    print(f"::warning::ADK follow-up #{issue['number']} deferred ({type(exc).__name__})", flush=True)
+        issues = pending
+    for pr in prs + issues:
         if rt.local() and not rt.room('respond')[0]:
             break
         repo, num = pr["_repo"], pr["number"]

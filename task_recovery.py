@@ -479,7 +479,7 @@ def restore_approved(task,work,base):
         raise ValueError('Restored patch differs from human-reviewed patch')
     return approval
 
-def audited_unpublished(task):
+def audited_unpublished(task, *, assigned_retry=False):
     """A failed read/known pre-publication phase and absent remote branch are required."""
     import codex_worker as worker
     state=rt.task_state(task['id'])
@@ -490,7 +490,11 @@ def audited_unpublished(task):
     read_failure=failed_read(task.get('result',''))
     phase=state.get('last_execution_phase',state.get('phase'))
     known_phase=phase in ('checkout','generation','review','remediation','description-remediation','rereview','validation')
-    if not read_failure and not repaired_infrastructure(task,state) and not submission_regression(task,state) and not (task['status']=='interrupted' and known_phase):
+    if assigned_retry:
+        import adk_followup
+        if not adk_followup.retry_candidate(task,state):
+            return False,'Missing retained ADK validation failure'
+    elif not read_failure and not repaired_infrastructure(task,state) and not submission_regression(task,state) and not (task['status']=='interrupted' and known_phase):
         return False,'No positive evidence of a pre-publication interruption'
     key,cfg=worker.configs(task);impl=cfg.get('implements_in') or cfg['upstream']
     if task['kind']=='respond':
@@ -514,6 +518,9 @@ def requeue(task,repair=None):
         if not rt._room(db,current['kind'],current['repo'])[0]:return False
         state=rt._meta(db,f"task:{task['id']}",{})
         if state.get('publication_started'):return False
+        if repair=='adk_assignment' and (not progress or state.get('assignment_rechecked')
+                or progress['base']!=state.get('base') or progress['phase']!='generation'):
+            return False
         if current['status']=='human_wait' and repair!='adk_coordination_policy' and not attestation_only_gate(current['result']):
             state['approval_resume']=True
         else:
@@ -523,6 +530,7 @@ def requeue(task,repair=None):
         if repair:
             marker={'ui_screenshot_delivery':'ui_evidence_repaired','checkpoint_resource_failure':'checkpoint_repaired',
                     'adk_coordination_policy':'coordination_policy_rechecked',
+                    'adk_assignment':'assignment_rechecked',
                     'adk_tox_environment':'adk_tox_repaired',
                     'adk_crewai_storage':'adk_crewai_repaired',
                     'adk_matrix_deadline':'adk_deadline_repaired',

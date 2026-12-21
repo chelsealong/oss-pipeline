@@ -315,6 +315,163 @@ class ScreeningTests(unittest.TestCase):
         with rt.db() as db:db.execute("UPDATE tasks SET repo='firecrawl'")
         self.assertEqual(admission_health.status()['state'],'idle')
 
+    def test_adk_approval_with_technical_limit_retains_vetoes(self):
+        issue = dict(self.issue, comments=1, assignees=[{'login':'chelsealong'}])
+        approval = {'id':42, 'author_association':'COLLABORATOR',
+                    'body':"@chelsealong, go ahead. Please don't add a `models/…` pattern."}
+        with patch.object(scan,'gh',return_value=json.dumps([[approval]])):
+            self.assertTrue(scan.coordination_allowed('google/adk-python',issue))
+            self.assertFalse(scan.coordination_allowed('google/adk-python',dict(issue,assignees=[])))
+        for refusal in ["do not submit", "don't open a PR", "please wait", "already in review internally"]:
+            veto = dict(approval,body='@chelsealong '+refusal)
+            with patch.object(scan,'gh',return_value=json.dumps([[approval,veto]])):
+                self.assertFalse(scan.coordination_allowed('google/adk-python',issue))
+
+    def test_adk_assignee_search_without_comment_and_assignment_required_through_publish(self):
+        import adk_followup as adk
+        spec=importlib.util.spec_from_file_location('assignment_search',Path(__file__).with_name('watch-prs.py'))
+        watcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(watcher)
+        item={'repository':{'nameWithOwner':adk.REPO}, 'number':8618,
+              'assignees':{'nodes':[{'login':'chelsealong'}]}, 'comments':{'nodes':[]},'labels':{'nodes':[]}}
+        def search(args):
+            nodes = [item] if 'assignee:chelsealong' in args[-1] else []
+            return json.dumps({'data':{'search':{'nodes':nodes}}})
+        self.issue.update(number=8618,assignees=item['assignees']['nodes'])
+        with patch.object(watcher,'upstreams',return_value=[adk.REPO]),patch.object(scan,'gh',side_effect=search):
+            issues=watcher.claimed_issues()
+            self.assertEqual(len(issues),1)
+        with patch.object(codex_worker,'api',side_effect=lambda p:[] if 'matching-refs' in p else self.issue):
+            adk.observe(issues[0],{})
+            adk.observe(issues[0],{})
+        with rt.db() as db:
+            tasks=db.execute("SELECT * FROM tasks WHERE repo='adk'").fetchall()
+        self.assertEqual(len(tasks),1)
+        self.assertEqual(tasks[0]['status'],'queued')
+        for users in ([],[{'login':'somebody'}],[{'login':'chelsealong'},{'login':'someone'}]):
+            self.issue['assignees']=users
+            self.assertEqual(codex_worker.fix_eligible('adk',scan.REPOS['adk'],8618,dict(tasks[0])),
+                             (False,'ADK assignment changed'))
+        self.agent.assert_not_called()
+
+    def test_assigned_tox_continuation_is_once_only_and_fails_closed(self):
+        import adk_followup as adk
+        import task_recovery
+        self.issue.update(number=8618,assignees=[{'login':'chelsealong'}])
+        with rt.db() as db:
+            db.execute("UPDATE tasks SET repo='adk',number=8618,status='blocked',result=? WHERE id=?",
+                       ('tox failed on original source', self.ident))
+            task=dict(db.execute("SELECT * FROM tasks WHERE id=?",(self.ident,)).fetchone())
+        state=rt.task_state(self.ident,terminal=True,base='a'*40,attempt=1,patch_digest='b'*64,
+                            phase='blocked',last_execution_phase='generation')
+        for change in (dict(status='human_wait'),dict(result='tox failed on baseline, human review required'),
+                       dict(result='tox failed'),dict(repo='hermes')):
+            self.assertFalse(adk.retry_candidate({**task,**change},state))
+        evidence=rt.DATA/'evidence'
+        evidence.mkdir()
+        bundle=evidence/f'{self.ident}-1.json'
+        self.assertEqual(adk.route(8618,task),'missing_evidence')
+        bundle.write_text(json.dumps({'execution':state,'diff':'retained'}))
+        with patch.object(task_recovery,'optional_api',return_value=None) as remote, \
+             patch.object(codex_worker,'prs_for_branch',return_value=[]) as prs, \
+             patch.object(scan,'linked_prs',return_value=[]) as links, \
+             patch.object(codex_worker,'api') as api:
+            api.return_value={'sha':'a'*40}
+            self.assertEqual(adk.route(8618,task),'waiting_for_main')
+            api.side_effect=lambda path: ({'sha':'c'*40} if 'commits/main' in path else
+                    [] if 'matching-refs' in path else self.issue)
+            remote.return_value={'ref':'exists'}
+            self.assertEqual(adk.route(8618,task),'publication_hold')
+            remote.return_value=None
+            prs.return_value=[{'number':7}]
+            self.assertEqual(adk.route(8618,task),'publication_hold')
+            prs.return_value=[]
+            for duplicate in (['?unknown:timeout'],['PR#42']):
+                links.return_value=duplicate
+                self.assertEqual(adk.route(8618,task),'linked_pr_or_unknown')
+            links.return_value=[]
+            self.assertEqual(adk.route(8618,task),'queued')
+            self.assertEqual(adk.route(8618,task),'held')
+            self.assertEqual(rt.task_state(self.ident)['resume_progress']['base'],'a'*40)
+            self.assertTrue(adk.requires_assignment(task))
+            with rt.db() as db:
+                row=db.execute("SELECT status,attempts FROM tasks WHERE id=?",(self.ident,)).fetchone()
+                self.assertEqual(tuple(row),('queued',1))
+        self.agent.assert_not_called()
+        self.http.assert_not_called()
+
+    def test_mentioned_issue_uses_read_only_codex_once_and_never_pr_publisher(self):
+        import adk_followup as adk
+        now='2026-12-12T01:10:23Z'
+        self.issue.update(number=8618)
+        body='@chelsealong are you still working on this?'
+        c={'id':'evt','author':{'login':'person'},'body':body,'updatedAt':now}
+        item={'number':8618,'assignees':{'nodes':[]},'comments':{'nodes':[c]}}
+        adk.observe(item,{})
+        adk.observe(item,{})
+        with rt.db() as db:
+            rows=db.execute("SELECT * FROM tasks WHERE kind='respond'").fetchall()
+        self.assertEqual(len(rows),1)
+        task=dict(rows[0])
+        remote={'node_id':'evt','user':{'login':'person'},'updated_at':now,'body':body}
+        with patch('pr_followup.comments',return_value=[remote]),patch('pr_followup.publish') as publish, \
+             patch.object(codex_worker,'finish') as finish:
+            remote['updated_at']='later'
+            codex_worker.process_one(task)
+            self.agent.assert_not_called()
+            remote['updated_at']=now
+            self.agent.side_effect=None
+            self.agent.return_value={'needs':'REPLY','draft':'Thanks for checking.'}
+            codex_worker.process_one(task)
+            self.assertTrue(self.agent.call_args.kwargs['read_only'])
+            self.assertEqual(finish.call_args.args[1],'blocked')
+            self.assertEqual(rt.getmeta(f"followup:discussion:{task['id']}")['draft'],'Thanks for checking.')
+            publish.assert_not_called()
+        self.http.assert_not_called()
+
+    def test_capture_only_retains_assignment_without_work_and_reports_in_parent(self):
+        import adk_followup as adk
+        item={'number':8618,'assignees':{'nodes':[{'login':'chelsealong'}]},'labels':{'nodes':[]},
+              'comments':{'nodes':[{'id':'evt','updatedAt':'b','body':'@chelsealong ?','author':{'login':'person'}}]}}
+        with patch.object(rt,'room',side_effect=AssertionError('no work while paused')),patch('builtins.print') as emit:
+            adk.observe(item,{},capture_only=True)
+            emit.reset_mock()
+            adk.report()
+            adk.report()
+            emit.assert_called_once()
+            self.assertIn('https://github.com/google/adk-python/issues/8618',emit.call_args.args[0])
+        self.agent.assert_not_called()
+        self.http.assert_not_called()
+
+    def test_assignment_bypasses_judge_and_slots_without_publication(self):
+        spec=importlib.util.spec_from_file_location('assignment_watcher',Path(__file__).with_name('watch-prs.py'))
+        watcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(watcher)
+        issue={'_repo':'google/adk-python','_is_issue':True,'number':8618,
+               'assignees':{'nodes':[{'login':'chelsealong'}]},
+               'labels':{'nodes':[{'name':'stale'}]},
+               'comments':{'nodes':[{'id':'event','author':{'login':'maintainer'},'updatedAt':'a'}]}}
+        key='google/adk-python#8618'
+        seen={key:{'ids':[],'responses':{},'judge_wait':{'event@a':{'retry_after':time.time()+3600}}}}
+        with rt.db() as db:
+            db.execute("UPDATE tasks SET repo='adk',number=8618,status='blocked' WHERE id=?",(self.ident,))
+        with patch.object(watcher,'open_prs',return_value=[]),patch.object(watcher,'claimed_issues',return_value=[issue]), \
+             patch.object(rt,'room',return_value=(False,'queue full')),patch.object(watcher,'dispatch') as dispatch, \
+             patch.object(watcher,'actionable',side_effect=AssertionError('no model call')), \
+             patch('builtins.print') as emit:
+            self.assertEqual(watcher.one_pass(seen),0)
+            watcher.one_pass(seen)
+            emit.assert_called_once()
+            self.assertEqual(rt.getmeta('followup:'+key)['task_status'],'blocked')
+            self.assertEqual(seen[key]['judge_wait'],{})
+            issue['comments']['nodes'][0]['updatedAt']='b'
+            watcher.one_pass(seen)
+            self.assertEqual(emit.call_count,2)
+            issue['assignees']['nodes']=[{'login':'another'}]
+            watcher.one_pass(seen)
+            self.assertEqual(rt.getmeta('followup:'+key)['status'],'reassigned')
+            dispatch.assert_not_called()
+        self.agent.assert_not_called()
+        self.http.assert_not_called()
+
     def test_adk_duplicate_does_not_generate_coordination_request(self):
         with patch.object(scan,'linked_prs',return_value=['PR#2']),patch.object(scan,'coordination_allowed') as coordinate:
             self.assertFalse(scan.vet({'announce_before_work':True},'google/adk-python',self.issue)[0])

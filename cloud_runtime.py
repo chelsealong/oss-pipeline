@@ -335,6 +335,8 @@ def run(mode,seconds):
             s=rt.status()
             import admission_health
             admission_health.report(s['admission'])
+            import adk_followup
+            adk_followup.report()
             rt.setmeta('throughput_24h',{'at':time.time(),'tasks':s['throughput_24h']})
             print(json.dumps({'at':time.time(),'ready':s['ready'],'tasks':s['tasks'],'calls':s['calls_last_hour'],
                 'active':s['active'],'dispatch_budget':s['dispatch_budget'],'admission':s['admission'],

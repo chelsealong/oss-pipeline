@@ -10,6 +10,11 @@ import json
 import time
 import runtime as rt
 
+ADK_DISCUSSION = ('Check for actionable requests addressed to @chelsealong. Return NOTHING for '
+                  'thanks, requests to stand down, competing work or an internal fix already in review. '
+                  'For CODE or REPLY provide a concise proposed draft for human review. Do not invent '
+                  'actions, test results, commitments or an ETA. Never send it.')
+
 _current = contextvars.ContextVar('screening_worker', default=None)
 RECOVERABLE = ('judge token budget reached', 'judge request budget reached',
                'judge daily request budget reached', 'judge call budget reached',
@@ -36,7 +41,19 @@ def ask(system, user, error):
     current = _current.get()
     if not current or not eligible(error):
         raise error
-    task, key = current
+    import intent
+    if system not in (intent.SYSTEM, intent.ISSUE_SYSTEM, intent.FEEDBACK_SYSTEM):
+        raise error
+    return _classify(*current, system, user)
+
+
+def discussion(task, context):
+    if not rt.config().get('codex_screening_fallback'):
+        raise rt.JudgeDeferred('Subscription screening disabled')
+    return _classify(task, 'adk', ADK_DISCUSSION, json.dumps(context))
+
+
+def _classify(task, key, system, user):
     import intent
     import codex_worker as worker_module
     if system == intent.ISSUE_SYSTEM:
@@ -45,11 +62,14 @@ def ask(system, user, error):
                       'evidence': {'type': 'string'}, 'why': {'type': 'string'}}
     elif system == intent.SYSTEM:
         properties = {'claim': {'type': 'boolean'}, 'why': {'type': 'string'}}
+    elif system == ADK_DISCUSSION:
+        properties = {'needs': {'type': 'string', 'enum': ['CODE', 'REPLY', 'NOTHING']},
+                      'draft': {'type': 'string'}}
     elif system == intent.FEEDBACK_SYSTEM:
         properties = {'needs': {'type': 'string', 'enum': ['CODE', 'REPLY', 'NOTHING']},
                       'why': {'type': 'string'}}
     else:
-        raise error
+        raise ValueError('Unknown screening schema')
     size = len(system.encode()) + len(user.encode())
     if size > rt.config().get('codex_screening_max_bytes', 128000):
         rt.setmeta(f"followup:screening:{task['id']}", {

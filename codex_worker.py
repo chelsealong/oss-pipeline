@@ -374,6 +374,10 @@ def fix_eligible(key,cfg,number,task=None):
     up=cfg['upstream']
     issue=api(f'repos/{up}/issues/{number}')
     if issue['state']!='open': return False,'issue closed'
+    if key == 'adk' and task:
+        import adk_followup
+        if adk_followup.requires_assignment(task) and not adk_followup.owned(issue):
+            return False,'ADK assignment changed'
     import candidate_budget
     if candidate_budget.requires_replacement(key) and not (rt.task_state(task['id']) if task else {}).get('generation_started'):
         if not candidate_budget.invited(cfg,issue):
@@ -607,6 +611,13 @@ def process_one(task):
     if task['kind']=='canary':
         canary(task);return
     if task['kind']=='respond' and json.loads(task['note'] or '{}').get('is_issue'):
+        import adk_followup
+        note=json.loads(task['note'])
+        if task['repo']==adk_followup.REPO and note.get('adk_discussion')==1:
+            configs(task)
+            status,reason=adk_followup.review(task,note)
+            finish(task,status,reason)
+            return
         finish(task,'blocked','Issue feedback needs human coordination; see event IDs in task note');return
     key,cfg=configs(task); num=task['number']; kind=task['kind']
     impl=cfg.get('implements_in') or cfg['upstream']

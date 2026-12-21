@@ -59,6 +59,14 @@ def main():
                         import task_recovery
                         task_recovery.refresh_publication_holds()
                         watch.save_seen(seen);bootstrap=False;last_capture=time.time()
+                elif args.role=='prwatch' and not is_ready and rt.config().get('enabled'):
+                    # Even if the subscription is exhausted, retain assigned issues.
+                    import adk_followup
+                    if adk_followup.REPO in wp.upstreams():
+                        for issue in wp._issue_search(f'assignee:{wp.ME} repo:{adk_followup.REPO}'):
+                            if issue['_repo'] == adk_followup.REPO:
+                                adk_followup.observe(issue, seen, capture_only=True)
+                        wp.save_seen(seen)
                 elif is_ready:
                     if args.role=='watch':
                         if time.time()-last_pending_vet>60:
