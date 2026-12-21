@@ -118,62 +118,15 @@ def pr_age_hours(pr: dict):
 
 
 def linked_issue(pr: dict):
-    """The issue our PR closes, from its body. None when it names none."""
-    m = _re.search(r"(?i)(?:closes|fixes|resolves)\s+#(\d+)", pr.get("body") or "")
-    return int(m.group(1)) if m else None
+    return pr_followup.linked_issue(pr.get('body'))
 
 
 def someone_claimed_the_issue(pr: dict):
-    """(login, issue) if a human claimed our PR's issue after we opened it.
-
-    The announcement on adk#6730 promised "if someone is already on it, say so
-    and I will drop mine". The issue's own author said so six minutes later and
-    we published anyway, because nothing was watching. Blocking the open is only
-    half the promise — a claim that lands after we publish has to close the PR.
-    """
-    num = linked_issue(pr)
-    if num is None:
+    number = linked_issue(pr)
+    if number is None:
         return None, None
-    repo = pr.get("_repo") or ""
-    opened = pr.get("createdAt") or ""
-    try:
-        raw = scan.gh(["api", f"repos/{repo}/issues/{num}/comments", "--paginate",
-                       "--jq", '[.[] | {u: .user.login, at: .created_at, b: .body}]'])
-        comments = json.loads(raw or "[]")
-    except Exception:  # noqa: BLE001
-        return None, None
-    for c in comments:
-        if c["u"] == ME or "[bot]" in c["u"] or c["at"] <= opened:
-            continue
-        # Quoted text is someone repeating a claim, not making one.
-        text = _re.sub(r"^\s*>.*$", "", c["b"] or "", flags=_re.M)
-        # default=False, unlike scan.claimants. A True here closes a PR of ours,
-        # so an unreachable judge must produce silence, not a mass close.
-        claimed, why = intent.is_claim(text, author=c["u"], default=False)
-        if claimed and _claim_is_about_another(text, num):
-            # arunpshankar wrote on adk#6672 that they would send a PR. They
-            # meant #6778, a separate issue they had just filed at a triager's
-            # request. We closed #6673 — a fix that a collaborator had said on
-            # the same thread was moving toward merge as-is — and were asked to
-            # reopen it. A claim that names a different number is a claim on
-            # that number, and this thread is not evidence about ours.
-            log(f"  [{repo}#{pr.get('number')}] {c['u']} claims work, but names "
-                f"another issue — not treating it as a claim on #{num}")
-            continue
-        if claimed:
-            return c["u"], num
-    return None, None
-
-
-def _claim_is_about_another(text: str, issue: int) -> bool:
-    """True when the claim points at a number that is not the issue in question.
-
-    Only fires when EVERY number mentioned is something else. A comment that
-    says "I'll take this, see also #123" still claims this one.
-    """
-    nums = {int(n) for n in _re.findall(r"#(\d{2,7})", text or "")}
-    nums.discard(issue)
-    return bool(nums) and issue not in {int(n) for n in _re.findall(r"#(\d{2,7})", text or "")}
+    who = pr_followup.competing_claim(pr['_repo'], number, pr.get('createdAt') or '')
+    return who, number if who else None
 
 
 def has_outside_engagement(pr: dict) -> str:
@@ -202,14 +155,11 @@ def has_outside_engagement(pr: dict) -> str:
     if not (issue and num):
         return ""
     try:
-        raw = scan.gh(["api", f"repos/{pr['_repo']}/issues/{issue}/comments",
-                       "--paginate", "--jq",
-                       '[.[] | {u: .user.login, b: .body}]'])
-        for c in json.loads(raw or "[]"):
-            who = c.get("u") or ""
+        for c in pr_followup.linked_comments(pr['_repo'], issue):
+            who = (c.get('user') or {}).get('login') or ''
             if who == ME or "[bot]" in who:
                 continue
-            if f"#{num}" in (c.get("b") or ""):
+            if f"#{num}" in (c.get("body") or ""):
                 return f"{who} (on issue #{issue})"
     except Exception:  # noqa: BLE001
         # An API failure must not read as "nobody is engaged" — that is the
@@ -955,13 +905,22 @@ def one_pass(seen: dict) -> int:
         # we opened, the PR comes down. This runs before the merge-window check —
         # standing down matters even on a PR too old to be worth answering.
         rec = seen.setdefault(key, {"ids": [], "responses": {}})
-        if rec.get('claim_retry_after',0)>time.time():continue
+        import screening
+        claim_screening = False
+        if rec.get('claim_retry_after',0)>time.time() and not screening.eligible(
+                rt.JudgeDeferred(rec.get('judge_reason',''))):
+            continue
         try:
             who, claimed_issue = someone_claimed_the_issue(pr)
         except rt.JudgeDeferred as error:
-            rec['claim_retry_after']=time.time()+900
-            rec['judge_reason']=str(error)[:300]
-            continue
+            if not rt.local() or pr.get('_is_issue') or not screening.eligible(error):
+                rec['claim_retry_after']=time.time()+900
+                rec['judge_reason']=str(error)[:300]
+                continue
+            # Preserve the guard, but let fresh CI/review events reach a worker
+            # with access to bounded read-only subscription screening.
+            claim_screening = True
+            who = None
         rec.pop('claim_retry_after',None)
         rec.pop('judge_reason',None)
         if who and not (engaged := has_outside_engagement(pr)):
@@ -994,7 +953,6 @@ def one_pass(seen: dict) -> int:
             try:
                 ok, why = actionable(item, pr)
             except rt.JudgeDeferred as error:
-                import screening
                 if screening.eligible(error) and not pr.get('_is_issue'):
                     item['screening_required']=True
                     fresh.append(item)
@@ -1051,6 +1009,7 @@ def one_pass(seen: dict) -> int:
             f"labels: {', '.join(labels) or '-'}")
         head=((pr.get('commits') or {}).get('nodes') or [{}])[0].get('commit',{}).get('oid')
         note = json.dumps({"authors": who, "events": sorted(i["id"] for i in fresh),
+            **({"claim_screening": True} if claim_screening else {}),
             "screening_events":sorted(i['id'] for i in fresh if i.get('screening_required')),
             "is_issue": bool(pr.get("_is_issue")), "head": head}) if rt.local() else who
         if dispatch(repo, num, note):

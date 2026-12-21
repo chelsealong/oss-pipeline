@@ -376,7 +376,9 @@ def fix_eligible(key,cfg,number,task=None):
     if issue['state']!='open': return False,'issue closed'
     if key == 'adk' and task:
         import adk_followup
-        if adk_followup.requires_assignment(task) and not adk_followup.owned(issue):
+        if adk_followup.owned(issue):
+            rt.task_state(task['id'], assignment_required=True)
+        elif adk_followup.requires_assignment(task):
             return False,'ADK assignment changed'
     import candidate_budget
     if candidate_budget.requires_replacement(key) and not (rt.task_state(task['id']) if task else {}).get('generation_started'):
@@ -636,6 +638,9 @@ def process_one(task):
         import screening
         if not screening.feedback(task,key,impl):
             finish(task,'skipped','Fresh read-only screening found no actionable feedback');return
+        if pr_followup.deferred_claim(task, key, impl, pr):
+            finish(task,'blocked','Competing claim on linked issue. No PR changes made.')
+            return
     attempt=task.get('attempts',1)
     folder=rt.DATA/'jobs'/str(task['id'])/f'attempt-{attempt}';folder.mkdir(parents=True,exist_ok=True)
     rt.task_state(task['id'],folder=str(folder.relative_to(rt.DATA)),attempt=attempt,phase='checkout',terminal=False,base=None)

@@ -20,6 +20,64 @@ def response_paused(cfg):
     return bool(cfg.get('paused') and not cfg.get('respond_when_paused'))
 
 
+def linked_issue(body):
+    match = re.search(r'(?i)(?:closes|fixes|resolves)\s+#(\d+)', body or '')
+    return int(match.group(1)) if match else None
+
+
+def linked_comments(repo, number):
+    import scan
+    raw = scan.gh(['api', f'repos/{repo}/issues/{number}/comments?per_page=100',
+                   '--paginate', '--slurp'])
+    pages = json.loads(raw)
+    if not isinstance(pages, list) or not all(isinstance(p, list) for p in pages):
+        raise ValueError('Invalid comment pages')
+    return [c for page in pages for c in page]
+
+
+def competing_claim(repo, number, opened):
+    """Check all pages. A judge or GitHub outage cannot clear a claim."""
+    import intent
+    try:
+        comments = linked_comments(repo, number)
+        if not all(isinstance(c, dict) and {'user', 'created_at', 'body'} <= c.keys() for c in comments):
+            raise ValueError('Incomplete comment')
+    except Exception as error:
+        if rt.local():
+            raise rt.JudgeDeferred('linked issue comments unavailable; retain PR feedback') from error
+        return None
+    for c in comments:
+        author = (c['user'] or {}).get('login') or ''
+        if not author or author.lower() == 'chelsealong' or '[bot]' in author or c['created_at'] <= opened:
+            continue
+        text = re.sub(r'^\s*>.*$', '', c['body'] or '', flags=re.M)
+        # #6672: a claim specifically about another issue must not stop our PR.
+        refs = {int(n) for n in re.findall(r'#(\d{2,7})', text)}
+        if refs and number not in refs:
+            continue
+        if intent.is_claim(text, author=author, default=False)[0]:
+            return author
+    return None
+
+
+def deferred_claim(task, key, repo, pr):
+    """Re-read the live issue in the budgeted worker before checkout."""
+    if not json.loads(task.get('note') or '{}').get('claim_screening'):
+        return False
+    number = linked_issue(pr.get('body'))
+    if not number:
+        return False
+    import screening
+    with screening.worker(task, key):
+        who = competing_claim(repo, number, pr['created_at'])
+    if not who:
+        return False
+    rt.setmeta(f"followup:task:{task['id']}", {
+        'status': 'needs_human', 'repo': repo, 'number': task['number'], 'issue': number,
+        'reason': 'Competing claim on linked issue. PR left unchanged.'})
+    return True
+
+
 def comments(repo, number):
     import codex_worker as worker
     pages = worker.run(['gh', 'api', '--paginate', '--slurp',

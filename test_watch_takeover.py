@@ -1,0 +1,168 @@
+"""Offline discovery, subscription fallback, and delivery of private ADK drafts."""
+import contextlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+import adk_followup as adk
+import codex_worker as worker
+import intent
+import pr_followup
+import runtime as rt
+import scan
+import screening
+
+
+def comment(ident, body, day=18, author='maintainer', role='MEMBER'):
+    timestamp = f'2026-12-{day}T03:04:05Z'
+    return {'id': ident, 'author': {'login': author}, 'authorAssociation': role,
+            'body': body, 'createdAt': timestamp, 'updatedAt': timestamp}
+
+
+def rest(c):
+    return {'node_id': c['id'], 'user': c['author'], 'author_association': c['authorAssociation'],
+            'body': c['body'], 'updated_at': c['updatedAt'], 'created_at': c['createdAt']}
+
+
+class WatchTakeoverTests(unittest.TestCase):
+    def setUp(self):
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        mock = stack.enter_context
+        cfg = {'backend': 'codex-cloud', 'enabled': True, 'codex_screening_fallback': True,
+               'codex_sessions_per_5h': 60, 'codex_screening_per_5h': 6,
+               'codex_screening_per_day': 18, 'codex_review_reservations': True,
+               'maintain_existing_prs': True, 'max_pending_per_repo': 3}
+        mock(patch.object(rt, 'config', return_value=cfg))
+        mock(patch.object(rt, 'ROOT', root))
+        mock(patch.object(rt, 'DATA', root / 'runtime'))
+        mock(patch.object(rt, 'checkpoint'))
+        mock(patch.object(intent, 'CACHE', root / 'intent.json'))
+        mock(patch.object(intent, 'LOG', root / 'intent.log'))
+        mock(patch.object(intent, '_ask_remote', side_effect=rt.JudgeDeferred(
+            'judge free quota exhausted; use subscription screening')))
+        for name in ('subprocess.run', 'urllib.request.urlopen', 'pr_followup.publish',
+                     'codex_worker.agent', 'codex_worker.run'):
+            guard = mock(patch(name, side_effect=AssertionError(f'Unexpected call to {name}')))
+            self.addCleanup(guard.assert_not_called)
+        spec = importlib.util.spec_from_file_location('watch_takeover', Path(__file__).with_name('watch-prs.py'))
+        self.watch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.watch)
+        mock(patch.object(self.watch, 'log'))
+        mock(patch.object(self.watch, 'DRY_RUN', False))
+        mock(patch.object(self.watch, 'RESEED', False))
+        self.prs = mock(patch.object(self.watch, 'open_prs', return_value=[]))
+        self.issues = mock(patch.object(self.watch, 'claimed_issues', return_value=[]))
+        self.gh = mock(patch.object(scan, 'gh', return_value='[]'))
+        self.users = [{'login': 'chelsealong'}]
+        self.messages = [comment('ask', 'May I work on this?', 17, 'chelsealong', 'CONTRIBUTOR')]
+        self.issue = {'_repo': adk.REPO, '_is_issue': True, 'number': 8618, 'title': 'Model resolution',
+                      'assignees': {'nodes': self.users}, 'labels': {'nodes': []},
+                      'comments': {'nodes': self.messages}}
+        mock(patch.object(worker, 'api', return_value={'state': 'open', 'number': 8618,
+                   'title': self.issue['title'], 'assignees': self.users}))
+        mock(patch.object(pr_followup, 'comments', side_effect=lambda *a: list(map(rest, self.messages))))
+        self.classify = mock(patch.object(screening, 'discussion', return_value={
+            'needs': 'REPLY', 'draft': 'Thank you for checking.'}))
+        rt.setmeta('health', {'ok': True, 'at': time.time()})
+        rt.setmeta('worker_heartbeat', time.time())
+        with rt.db() as db:
+            db.execute("INSERT INTO tasks(identity,kind,repo,number,status,created,updated,attempts)"
+                       " VALUES ('fix:adk:8618:','fix','adk',8618,'done',?,?,1)", (time.time(), time.time()))
+
+    def responses(self):
+        with rt.db() as db:
+            return [dict(r) for r in db.execute("SELECT * FROM tasks WHERE kind='respond' ORDER BY id")]
+
+    def test_linked_claim_wait_cannot_starve_pr_checks(self):
+        self.prs.return_value = [{'number': 8815, '_repo': adk.REPO,
+                                   'createdAt': '2026-12-10T00:00:00Z', 'body': 'Closes #8618'}]
+        self.gh.return_value = json.dumps([[rest(comment('a', 'I can reproduce this issue now.'))]])
+        check = {'kind': 'check', 'id': 'check:abc:pytest', 'author': 'ci', 'ours': True, 'body': 'failed'}
+        with patch.object(self.watch, 'feedback_items', return_value=[check]):
+            self.watch.one_pass({})
+        tasks = self.responses()
+        self.assertEqual(len(tasks), 1)
+        note = json.loads(tasks[0]['note'])
+        self.assertTrue(note['claim_screening'])
+        self.assertEqual(note['events'], [check['id']])
+
+    def test_worker_rechecks_claim_on_later_page_before_checkout(self):
+        self.gh.return_value = json.dumps([[rest(comment('a', 'No update.'))],
+                                           [rest(comment('b', 'I will take this issue.'))]])
+        task = {'repo':adk.REPO, 'id':100, 'number':8815, 'kind':'respond',
+                'note':json.dumps({'claim_screening':True})}
+        pr = {'created_at':'2026-12-10T00:00:00Z', 'body':'Closes #8618'}
+        with patch.object(worker, 'response_context', return_value=pr), \
+             patch.object(worker, 'finish') as finish, \
+             patch.object(screening, 'ask', return_value={'claim':True,'why':'taking issue'}) as model:
+            worker.process_one(task)
+        self.assertEqual(finish.call_args.args[1], 'blocked')
+        self.assertTrue(model.called)
+        self.assertIn('--slurp', self.gh.call_args.args[0])
+        self.assertNotIn('--jq', self.gh.call_args.args[0])
+        self.assertEqual(rt.getmeta('followup:task:100')['issue'],8618)
+
+    def test_worker_claim_refresh_never_treats_missing_pages_as_clear(self):
+        task = {'note':json.dumps({'claim_screening':True})}
+        pr = {'created_at':'2026-12-10T00:00:00Z', 'body':'Closes #8618'}
+        self.gh.return_value = '[]\n[]'
+        with self.assertRaises(rt.JudgeDeferred):
+            pr_followup.deferred_claim(task,'adk',adk.REPO,pr)
+        self.gh.return_value = json.dumps([[rest(comment('a', 'I will take #9999.'))]])
+        self.assertFalse(pr_followup.deferred_claim(task,'adk',adk.REPO,pr))
+
+    def test_edited_message_does_not_suppress_another_pending_request(self):
+        self.messages.extend([comment('a', '@chelsealong what about A?'),
+                              comment('b', '@chelsealong what about B?')])
+        adk.observe(self.issue, {})
+        task, = self.responses()
+        self.messages.pop()
+        with patch('builtins.print'):
+            adk.review(task, json.loads(task['note']))
+        self.assertEqual(self.classify.call_args.args[1]['messages'], ['@chelsealong what about A?'])
+
+    def test_untagged_maintainer_question_survives_discovery_and_worker_refresh(self):
+        self.messages.append(comment('q', 'Could you update the patch as requested?'))
+        self.issues.return_value = [self.issue]
+        self.watch.one_pass({})
+        tasks = self.responses()
+        self.assertEqual(len(tasks), 1)
+        with patch('builtins.print'):
+            adk.review(tasks[0], json.loads(tasks[0]['note']))
+        self.classify.assert_called_once()
+
+    def test_pending_draft_alert_survives_assignment_refresh(self):
+        self.messages.append(comment('q', '@chelsealong are you still working on this?'))
+        seen = {}
+        adk.observe(self.issue, seen)
+        task, = self.responses()
+        with patch('builtins.print'):
+            adk.review(task, json.loads(task['note']))
+            self.issue['labels']['nodes'].append({'name': 'stale'})
+            adk.observe(self.issue, seen)
+        with patch('builtins.print') as emit:
+            adk.report()
+            adk.report()
+        alerts = [c for c in emit.call_args_list if 'draft' in c.args[0] and '8618' in c.args[0]]
+        self.assertEqual(len(alerts), 1)
+
+    def test_new_mention_does_not_requeue_previously_admitted_event(self):
+        self.messages.append(comment('first', '@chelsealong what did the tests show?'))
+        seen = {}
+        adk.observe(self.issue, seen)
+        adk.observe(self.issue, seen)
+        self.assertEqual(len(self.responses()), 1)
+        self.messages.append(comment('second', '@chelsealong can you check Python 3.14?', 19))
+        adk.observe(self.issue, seen)
+        events = [event for task in self.responses() for event in json.loads(task['note'])['events']]
+        self.assertCountEqual(events, ['first@2026-12-18T03:04:05Z', 'second@2026-12-19T03:04:05Z'])
+
+
+if __name__ == '__main__':
+    unittest.main()

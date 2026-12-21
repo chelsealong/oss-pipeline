@@ -1004,6 +1004,9 @@ def reconcile_sessions() -> int:
     return dropped
 
 
+ADK_MENTION = re.compile(r'(?<![\w@])@chelsealong(?![\w-])', re.I)
+
+
 def coordination_allowed(upstream, issue):
     """Honor ask-before-contributing; never send a claim without authorization."""
     labels={x['name'] for x in issue.get('labels',[])}
@@ -1021,14 +1024,17 @@ def coordination_allowed(upstream, issue):
             if author=='chelsealong' and re.search(
                     r'(?:may|can|could) I (?:work|take|submit)|I(?:\x27d| would) like to (?:work|take)|I(?:\x27ll| will| am going to) (?:work|take|submit)',body,re.I):
                 asked=comment
-            if comment.get('author_association') not in ('MEMBER','OWNER','COLLABORATOR') or not re.search(r'@chelsealong\b',body,re.I):continue
+            if comment.get('author_association') not in ('MEMBER','OWNER','COLLABORATOR') or not ADK_MENTION.search(body):continue
             approval = re.search(r'go ahead|please proceed|feel free to (?:work|take)|you (?:can|may) (?:work|take)|assigned (?:this )?to you',body,re.I)
             directive = body.replace('’', "'")
             if approval and assigned == {'chelsealong'}:
                 # #8618: "go ahead" plus a restriction on the implementation.
                 # Preserve separate refusals, including later comments.
                 directive = re.sub(r"(?i)\b(?:do not|don't) add (?:a |an )?`[^`\n]+` pattern\b", '', directive)
-            if re.search(r"do not|don't|please wait|hold off|not approved|someone else|already working|no need to (?:work|spend|open|submit)|already in review internally",directive,re.I):
+            if re.search(r"do not|don't|please wait|hold off|not approved|someone else|already working|"
+                         r"no need to (?:work|spend|open|submit)|already in review internally|"
+                         r"\b(?:please )?(?:stop|pause) (?:work|working|this)|"
+                         r"(?:taking|taken|take) (?:it |this )?over internally", directive, re.I):
                 decision=False
             elif approval:
                 decision=comment

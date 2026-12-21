@@ -1,5 +1,4 @@
 """Route ADK assignments without a judge. Only a normal fix can publish code."""
-import datetime as dt
 import json
 import re
 import time
@@ -23,7 +22,22 @@ def owned(issue):
 
 
 def requires_assignment(task):
-    return task.get('note') == ASSIGNMENT or bool(rt.task_state(task['id']).get('assignment_rechecked'))
+    state = rt.task_state(task['id'])
+    return bool(task.get('note') == ASSIGNMENT or state.get('assignment_rechecked')
+                or state.get('assignment_required'))
+
+
+def baseline_failed(reason):
+    # Do not turn "baseline passed, patch failed" into an automatic retry.
+    base = r'(?:baseline|original source|unchanged (?:source|checkout)|unmodified (?:source|checkout))'
+    if re.search(rf'(?:{base} (?:is )?(?:pass|green|clean|succeed)|passed on (?:the )?{base}|'
+                 rf'(?:not|never|cannot|could not) reproduce|only (?:on|with) (?:the )?patch)', reason, re.I):
+        return False
+    return bool(re.search(
+        rf'\b{base} (?:also )?(?:fails?\b|failed\b|failure)|'
+        rf'\bfail(?:ed|s|ures?) (?:also )?(?:on|with) (?:the )?{base}\b|'
+        rf'\b(?:failures?|tests?) (?:also )?reproduc(?:e|es|ed) (?:on|with) (?:the )?{base}\b',
+        reason, re.I))
 
 
 def retry_candidate(task, state):
@@ -36,7 +50,7 @@ def retry_candidate(task, state):
                 and state.get('terminal') and not state.get('assignment_rechecked')
                 and not state.get('publication_started') and not state.get('approval_resume')
                 and re.search(r'\btox\b', reason, re.I) and re.search(r'fail', reason, re.I)
-                and re.search(r'baseline|original source|unchanged (?:source|checkout)|unmodified', reason, re.I)
+                and baseline_failed(reason)
                 and not re.search(r'human|attestation|permission|\bCLA\b|refused|do not submit', reason, re.I))
 
 
@@ -86,6 +100,33 @@ def after_reply(comments):
     return own, pending
 
 
+def addressed(comment, assigned):
+    body = comment.get('body') or ''
+    if scan.ADK_MENTION.search(body):
+        return True
+    # An assigned contributor can receive a request without an explicit tag.
+    # A message addressed to someone else is not ours to answer.
+    role = comment.get('authorAssociation') or comment.get('author_association')
+    return (assigned and role in ('MEMBER', 'COLLABORATOR', 'OWNER')
+            and not re.search(r'(?<![\w@])@[\w-]+', body)
+            and bool(re.search(r'\?|\b(?:please|could you|can you|would you|follow up|update the patch)\b', body, re.I)))
+
+
+def enqueue_discussion(number, directed):
+    # Deduplicate individual comment versions even when a later batch overlaps.
+    # The queue is durable across restarts, unlike an in-memory seen set.
+    outstanding = set(directed)
+    with rt.db() as db:
+        for row in db.execute("SELECT note FROM tasks WHERE kind='respond' AND repo=? AND number=?",
+                              (REPO, number)):
+            old = json.loads(row['note'] or '{}')
+            if old.get('adk_discussion') == 1:
+                outstanding.difference_update(old['events'])
+    if outstanding:
+        note = {'is_issue': True, 'adk_discussion': 1, 'events': sorted(outstanding)}
+        rt.enqueue('respond', REPO, number, json.dumps(note, sort_keys=True), only_new=True)
+
+
 def observe(issue, seen, *, capture_only=False):
     number = int(issue['number'])
     key = f'{REPO}#{number}'
@@ -95,7 +136,7 @@ def observe(issue, seen, *, capture_only=False):
     rec = seen.setdefault(key, {'ids': [], 'responses': {}})
     rec['judge_wait'] = {}
     own, pending = after_reply(issue['comments']['nodes'])
-    directed = [event(c) for c in pending if re.search(r'@chelsealong(?![\w-])', c.get('body') or '', re.I)]
+    directed = [event(c) for c in pending if addressed(c, assigned == [ME])]
     if assigned != [ME] and prior.get('assigned_to_us'):
         rt.setmeta(handoff, {**prior, 'status': 'reassigned', 'assigned_to_us': False})
     if assigned and assigned != [ME]:
@@ -105,8 +146,10 @@ def observe(issue, seen, *, capture_only=False):
             row = db.execute("SELECT * FROM tasks WHERE kind='fix' AND repo='adk' AND number=? "
                              "ORDER BY id DESC LIMIT 1", (number,)).fetchone()
         task = dict(row) if row else None
+        if task:
+            rt.task_state(task['id'], assignment_required=True)
         status = task['status'] if task else 'missing'
-        signature = [task['id'] if task else None, status, own, [event(c) for c in pending],
+        signature = ['v2', task['id'] if task else None, status, own, [event(c) for c in pending],
                      sorted(x['name'] for x in issue['labels']['nodes'])]
         changed = not prior.get('assigned_to_us') or prior.get('signature') != signature
         url = f'https://github.com/{REPO}/issues/{number}'
@@ -117,9 +160,6 @@ def observe(issue, seen, *, capture_only=False):
         if changed or prior.get('next_check', float('inf')) <= time.time() or prior['status'] == 'pending':
             if status in ('queued', 'retry_wait', 'running', 'done'):
                 result = status
-            elif (task and own and not pending and
-                  dt.datetime.fromisoformat(own.replace('Z', '+00:00')).timestamp() > task['updated']):
-                result = 'acknowledged'
             elif capture_only or scan.REPOS['adk'].get('paused') or not rt.room('fix', 'adk')[0]:
                 result = 'waiting_for_capacity'
             else:
@@ -129,18 +169,17 @@ def observe(issue, seen, *, capture_only=False):
             prior.pop('next_check', None)
             if result in retry:
                 prior['next_check'] = time.time() + retry[result]
-            rt.setmeta(handoff, {**prior, 'status': result})
-            if result not in ('queued', 'running', 'done', 'acknowledged') and (
+            rt.setmeta(handoff, {**prior, 'status': result, 'reply_at': own or None})
+            if result not in ('queued', 'running', 'done', 'manual_branch') and (
                     changed or prior['status'] != result):
                 rt.setmeta(f'adk_alert:{number}', {'number': number, 'status': result})
-            elif result in ('queued', 'running', 'done', 'acknowledged'):
+            elif result in ('queued', 'running', 'done', 'manual_branch'):
                 rt.setmeta(f'adk_alert:{number}', {})
-            if changed and result not in ('queued', 'running', 'done', 'acknowledged'):
+            if changed and result not in ('queued', 'running', 'done', 'manual_branch'):
                 print(f'::warning title=ADK assignment follow-up::Issue {number} ({status}, {result}) {url}', flush=True)
-    # Only explicit, unanswered mentions. No public response is recorded here.
+    # Admission never marks a public reply as sent.
     if not capture_only and directed and rt.config().get('codex_screening_fallback') and rt.room('respond', REPO)[0]:
-        note = {'is_issue': True, 'adk_discussion': 1, 'events': sorted(directed)}
-        rt.enqueue('respond', REPO, number, json.dumps(note, sort_keys=True), only_new=True)
+        enqueue_discussion(number, directed)
 
 
 def review(task, note):
@@ -154,18 +193,19 @@ def review(task, note):
     if issue.get('assignees') and not owned(issue):
         return 'skipped', 'Assigned elsewhere'
     _, pending = after_reply(pr_followup.comments(REPO, number))
-    messages = [c['body'] for c in pending if event(c) in note['events']]
-    if not messages or len(messages) != len(note['events']) or not all(
-            re.search(r'@chelsealong(?![\w-])', m, re.I) for m in messages):
+    # If A is edited or deleted while A+B waits, B still needs a decision.
+    active = [c for c in pending if event(c) in note['events'] and addressed(c, owned(issue))]
+    messages = [c['body'] for c in active]
+    if not messages:
         return 'skipped', 'Discussion changed or already answered'
     context = {'title': issue['title'], 'messages': messages,
                'task_status': rt.getmeta(f'followup:{REPO}#{number}', {}).get('task_status')}
     result = screening.discussion(task, context)
     if result['needs'] != 'NOTHING':
-        rt.setmeta(f"followup:discussion:{task['id']}", {'status': 'needs_human', 'events': note['events'],
+        rt.setmeta(f"followup:discussion:{task['id']}", {'status': 'needs_human', 'events': [event(c) for c in active],
                    'url': f'https://github.com/{REPO}/issues/{number}', 'draft': result['draft'][:1800],
                    'needs': result['needs']})
-        rt.setmeta(f'adk_alert:{number}', {'number': number, 'status': 'draft', 'task': task['id']})
+        rt.setmeta(f"adk_alert:draft:{task['id']}", {'number': number, 'status': 'draft', 'task': task['id']})
         print(f'::warning::ADK issue #{number} needs follow-up, review draft for task {task["id"]}', flush=True)
         return 'blocked', 'ADK discussion needs review. Draft retained, nothing sent.'
     return 'done', 'No unanswered request in current ADK discussion'
