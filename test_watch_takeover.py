@@ -125,7 +125,9 @@ class WatchTakeoverTests(unittest.TestCase):
             with self.assertRaises(rt.JudgeDeferred):
                 pr_followup.deferred_claim(task, 'adk', adk.REPO, dict(pr, body=body))
         unknown = dict(rest(comment('x','I will take this.')), user={})
-        for raw in ('[]', json.dumps([[unknown]])):
+        omitted = {k:v for k,v in unknown.items() if k != 'user'}
+        for raw in ('[]', json.dumps([[unknown]]), json.dumps([[omitted]]),
+                    json.dumps([[dict(unknown, user='unavailable')]])):
             self.gh.return_value = raw
             with self.assertRaises(rt.JudgeDeferred):
                 pr_followup.deferred_claim(task,'adk',adk.REPO,pr)

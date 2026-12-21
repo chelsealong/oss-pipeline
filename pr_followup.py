@@ -40,7 +40,7 @@ def competing_claim(repo, number, opened):
     import intent
     try:
         comments = linked_comments(repo, number)
-        if not all(isinstance(c, dict) and c.get('created_at')
+        if not all(isinstance(c, dict) and isinstance(c.get('created_at'), str) and c['created_at']
                    and isinstance(c.get('body'), str) for c in comments):
             raise ValueError('Incomplete comment')
     except Exception as error:
@@ -48,12 +48,15 @@ def competing_claim(repo, number, opened):
             raise rt.JudgeDeferred('linked issue comments unavailable; retain PR feedback') from error
         return None
     for c in comments:
-        author = (c['user'] or {}).get('login') or ''
         if c['created_at'] <= opened or not c['body'].strip():
             continue
-        if not author and rt.local():
-            raise rt.JudgeDeferred('linked issue author unavailable; retain PR feedback')
-        if not author or author.lower() == 'chelsealong' or '[bot]' in author:
+        user = c.get('user')
+        author = user.get('login') if isinstance(user, dict) else None
+        if not isinstance(author, str) or not author.strip():
+            if rt.local():
+                raise rt.JudgeDeferred('linked issue author unavailable; retain PR feedback')
+            continue
+        if author.lower() == 'chelsealong' or '[bot]' in author:
             continue
         text = re.sub(r'^\s*>.*$', '', c['body'] or '', flags=re.M)
         # #6672: a claim specifically about another issue must not stop our PR.
