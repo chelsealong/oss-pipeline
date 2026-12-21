@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797829059.7591171,
+  "saved_at": 1797829095.7779455,
   "tables": {
     "tasks": [
       {
@@ -33355,11 +33355,11 @@
         "repo": "github/spec-kit",
         "number": 5005,
         "note": "{\"authors\": \"copilot-pull-request-reviewer\", \"events\": [\"PRRC_kwDOPiFCnc8AAAABKa-6DQ@2026-12-20T18:18:30Z\", \"PRRC_kwDOPiFCnc8AAAABKa-6Gw@2026-12-20T18:18:30Z\", \"PRRC_kwDOPiFCnc8AAAABKa-6Ow@2026-12-20T18:18:30Z\", \"PRR_kwDOPiFCnc8AAAABf1y4Pg\"], \"screening_events\": [\"PRRC_kwDOPiFCnc8AAAABKa-6DQ@2026-12-20T18:18:30Z\", \"PRRC_kwDOPiFCnc8AAAABKa-6Gw@2026-12-20T18:18:30Z\", \"PRRC_kwDOPiFCnc8AAAABKa-6Ow@2026-12-20T18:18:30Z\", \"PRR_kwDOPiFCnc8AAAABf1y4Pg\"], \"is_issue\": false, \"head\": \"b8988e59715225134e75af60b40444bd05ec6f14\"}",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1797791093.7560782,
-        "updated": 1797828190.0954554,
+        "updated": 1797829095.748735,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2567,
@@ -60042,10 +60042,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8811(OPEN)\", \"xref PR#8811(OPEN)\"]}"
       },
       {
-        "key": "admission_warning_at",
-        "value": "1797827208.8544407"
-      },
-      {
         "key": "health",
         "value": "{\"ok\": true, \"at\": 1797827566.7274857, \"source\": \"authenticated probe\"}"
       },
@@ -60072,10 +60068,6 @@
       {
         "key": "usage:2566:1:screening-9b84e1cd9a716e89ce9c",
         "value": "{\"task\": 2566, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"screening-9b84e1cd9a716e89ce9c\", \"at\": 1797828190.0203388, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
-        "key": "task:2566",
-        "value": "{\"started\": 1797828184.1060538, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797829090.0221663, \"folder\": \"jobs/2566/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797828190.093541}"
       },
       {
         "key": "task:1772",
@@ -60156,10 +60148,6 @@
       {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
         "value": "{\"at\": 1797828659.7510355, \"reason\": \"PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797828684.9300594, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797820123.4862075, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797825689.8758807}}"
       },
       {
         "key": "usage:2571:1:screening-0fb65a295f2ea27c5b73",
@@ -60298,24 +60286,28 @@
         "value": "{\"at\": 1797828985.3195815, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1797828998.670711, \"state\": \"stalled\", \"pending_candidates\": 1045, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 158, \"adk\": 0, \"langfuse\": 87, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1045}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 32, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 3287.5046257972717, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797791511.2239652, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797791513.8506353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797791532.6835167, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1797828998.856066, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 5}, \"respond\": {\"blocked\": 3, \"done\": 7, \"human_wait\": 1, \"skipped\": 9, \"triage_wait\": 2}}}"
-      },
-      {
         "key": "watch_heartbeat",
         "value": "1797829020.689287"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797829023.8238454, \"windows\": [{\"name\": \"primary\", \"used_percent\": 25, \"resets_at\": 1798322343}]}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797829059.736402, \"disk_free_bytes\": 84653748224, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15373762560, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797829049.5717812"
+        "key": "admission_health",
+        "value": "{\"at\": 1797829064.8193097, \"state\": \"stalled\", \"pending_candidates\": 1045, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 158, \"adk\": 0, \"langfuse\": 87, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"pending_reasons\": {\"awaiting_admission\": 1045}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 32, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 3353.6497428417206, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 18, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8790\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8790\", \"title\": \"tool_trajectory_avg_score gives full credit when a boolean replaces 0 or 1 in tool arguments\", \"first_seen\": 1797695293.9773884, \"last_checked\": 1797791511.2239652, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8787\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8787\", \"title\": \"Compaction drops an event whose timestamp ties with a summary's end_timestamp (Windows, Python < 3.13: test_runner_resumes_compacted_call_with_reused_id fails intermittently)\", \"first_seen\": 1797680949.572011, \"last_checked\": 1797791513.8506353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8764\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8764\", \"title\": \"Interactions API debug logs no longer display response text after migration to ModelOutputStep\", \"first_seen\": 1797578697.0751827, \"last_checked\": 1797791532.6835167, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "admission_warning_at",
+        "value": "1797829064.8750074"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1797829064.8776228, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 5}, \"respond\": {\"blocked\": 3, \"done\": 7, \"human_wait\": 1, \"skipped\": 9, \"triage_wait\": 2}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797829084.0989447, \"windows\": [{\"name\": \"primary\", \"used_percent\": 25, \"resets_at\": 1798322343}]}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -60323,15 +60315,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797829055.9184744"
+        "value": "1797829090.9672563"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797829059.661531"
+        "value": "1797829094.662192"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797829059.736402, \"disk_free_bytes\": 84653748224, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15373762560, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "worker_heartbeat",
+        "value": "1797829094.7835395"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797829095.7486315, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797820123.4862075, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797825689.8758807}}"
+      },
+      {
+        "key": "task:2566",
+        "value": "{\"started\": 1797829095.7487621, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797828190.093541}"
       }
     ],
     "calls": [
