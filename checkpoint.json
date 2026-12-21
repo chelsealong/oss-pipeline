@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797880009.111483,
+  "saved_at": 1797880013.7439225,
   "tables": {
     "tasks": [
       {
@@ -33550,10 +33550,10 @@
         "repo": "langfuse/langfuse",
         "number": 21927,
         "note": "{\"authors\": \"ci\", \"events\": [\"check:8b4f2cc61245:tests-fips (web)\", \"check:8b4f2cc61245:tests-web (node26, pg15, mode, otel-worker-shadow=true)\", \"check:8b4f2cc61245:tests-web (node26, pg15, mode-azure, otel-worker-shadow=false)\", \"check:8b4f2cc61245:tests-web (node26, pg15, mode-redis-cluster, otel-worker-shadow=true)\"], \"screening_events\": [], \"is_issue\": false, \"head\": \"8b4f2cc6124567e38165b03129d14b150db55a68\"}",
-        "status": "running",
+        "status": "blocked",
         "created": 1797879812.0169225,
-        "updated": 1797879813.9915683,
-        "result": "",
+        "updated": 1797880013.7227242,
+        "result": "Four required web CI jobs fail on the same Topics test. It expects a September 16 window start, while the current rolling 90-day window starts September 19. PR #21927 changes only worker code, documentation, and environment examples; changing the unrelated web test would violate the repository’s instruction against bundling unrelated side fixes. Reply: https://github.com/langfuse/langfuse/pull/21927#issuecomment-7923379552",
         "attempts": 1
       }
     ],
@@ -60519,32 +60519,8 @@
         "value": "{\"task\": 2581, \"repo\": \"langfuse/langfuse\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797879945.3995478, \"seconds\": 116.777, \"tokens\": {\"totalTokens\": 1006489, \"inputTokens\": 1002410, \"cachedInputTokens\": 908418, \"cacheWriteInputTokens\": 0, \"outputTokens\": 4079, \"reasoningOutputTokens\": 1698}, \"first_event_ms\": 1797879838516, \"last_event_ms\": 1797879945388, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2581\": {\"remaining\": 0, \"until\": 1797887145.4845889}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797870733.91057, \"group\": \"screening\", \"task\": 2578, \"phase\": \"screening-95b6d7200ed5751016e0\"}, {\"at\": 1797870774.1266701, \"group\": \"new_fix\", \"task\": 2578, \"phase\": \"generation\"}, {\"at\": 1797879828.623618, \"group\": \"maintenance\", \"task\": 2581, \"phase\": \"generation\"}, {\"at\": 1797879945.4845889, \"group\": \"maintenance\", \"task\": 2581, \"phase\": \"reply-review\"}]"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797879946.9756553, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797879947.7595997, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797879948.560106, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797879949.2726188, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797879950.0534344, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
@@ -60579,10 +60555,6 @@
         "value": "{\"task\": 2581, \"repo\": \"langfuse/langfuse\", \"attempt\": 1, \"phase\": \"reply-review\", \"at\": 1797880001.7413993, \"seconds\": 56.258, \"tokens\": {\"totalTokens\": 222763, \"inputTokens\": 220721, \"cachedInputTokens\": 166993, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2042, \"reasoningOutputTokens\": 560}, \"first_event_ms\": 1797879954415, \"last_event_ms\": 1797880001736, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1797880002.3870475"
-      },
-      {
         "key": "candidate_capacity:omnigent",
         "value": "{\"at\": 1797880003.2155435, \"allowed\": true, \"reason\": \"\"}"
       },
@@ -60591,8 +60563,44 @@
         "value": "[{\"repo\": \"github/spec-kit\", \"number\": 5134, \"at\": 1797812661.433301, \"key\": \"pr_reply:4aebac86d5bc4db432a3168f\"}, {\"repo\": \"github/spec-kit\", \"number\": 5134, \"at\": 1797821640.6885703, \"key\": \"pr_reply:65409ca4cac5bc3bd21f80b6\"}, {\"repo\": \"github/spec-kit\", \"number\": 5005, \"at\": 1797834664.191177, \"key\": \"pr_reply:b13cfa86635853665fce5112\"}, {\"repo\": \"langfuse/langfuse\", \"number\": 21927, \"at\": 1797880003.5560837, \"key\": \"pr_reply:ca5fb685708e8e096b763661\"}]"
       },
       {
+        "key": "pr_reply:ca5fb685708e8e096b763661",
+        "value": "{\"status\": \"sent\", \"task\": 2581, \"at\": 1797880009.0960236, \"url\": \"https://github.com/langfuse/langfuse/pull/21927#issuecomment-7923379552\"}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1797880009.607186"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797880010.4621022, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797880011.2408547, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1797880006.9368422"
+        "value": "1797880011.9369388"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797880011.9437792, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797880012.661667, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797880013.542858, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2581",
+        "value": "{\"started\": 1797879813.9915953, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2581/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"remote_base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base_update\": {\"original_head\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797879950.0597, \"replied_at\": 1797880009.0974567, \"reply_url\": \"https://github.com/langfuse/langfuse/pull/21927#issuecomment-7923379552\", \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"last_execution_phase\": \"reply-review\", \"finished\": 1797880013.6258056}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -60600,15 +60608,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797880008.299357"
-      },
-      {
-        "key": "pr_reply:ca5fb685708e8e096b763661",
-        "value": "{\"status\": \"sent\", \"task\": 2581, \"at\": 1797880009.0960236, \"url\": \"https://github.com/langfuse/langfuse/pull/21927#issuecomment-7923379552\"}"
-      },
-      {
-        "key": "task:2581",
-        "value": "{\"started\": 1797879813.9915953, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2581/attempt-1\", \"attempt\": 1, \"phase\": \"reply-review\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"remote_base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base_update\": {\"original_head\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1797879950.0597, \"replied_at\": 1797880009.0974567, \"reply_url\": \"https://github.com/langfuse/langfuse/pull/21927#issuecomment-7923379552\"}"
+        "value": "1797880013.654026"
       }
     ],
     "calls": [
