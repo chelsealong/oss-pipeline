@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797879814.012692,
+  "saved_at": 1797879828.639467,
   "tables": {
     "tasks": [
       {
@@ -60271,10 +60271,6 @@
         "value": "{\"date\": \"2026-12-21\", \"used\": {\"omnigent\": 1, \"adk\": 1}}"
       },
       {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1797860095.0690122, \"group\": \"screening\", \"task\": 2577, \"phase\": \"screening-0f5beaccc1a8492759d5\"}, {\"at\": 1797870733.91057, \"group\": \"screening\", \"task\": 2578, \"phase\": \"screening-95b6d7200ed5751016e0\"}, {\"at\": 1797870774.1266701, \"group\": \"new_fix\", \"task\": 2578, \"phase\": \"generation\"}]"
-      },
-      {
         "key": "usage:2578:1:generation",
         "value": "{\"task\": 2578, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797870820.311271, \"seconds\": 46.186, \"tokens\": {\"totalTokens\": 171666, \"inputTokens\": 170099, \"cachedInputTokens\": 123228, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1567, \"reasoningOutputTokens\": 529}, \"first_event_ms\": 1797870784275, \"last_event_ms\": 1797870820305, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -60285,10 +60281,6 @@
       {
         "key": "task:2580",
         "value": "{\"started\": 1797871738.5539968, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797871744.850771}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{}"
       },
       {
         "key": "task:2579",
@@ -60519,30 +60511,6 @@
         "value": "{\"started\": 1797556561.2099662, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797556567.0440586, \"recovery_checked_at\": 1797879659.7343712}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1797879753.1124225, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1797879753.9090815, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1797879754.6804023, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1797879760.3705425, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1797879761.1288085, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1797879762.0174623, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1797879787.9025545"
       },
@@ -60563,24 +60531,52 @@
         "value": "{\"at\": 1797879794.805838, \"tasks\": {\"fix\": {\"skipped\": 10}, \"respond\": {\"blocked\": 3, \"done\": 3, \"human_wait\": 1, \"skipped\": 4}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797879803.8164206"
-      },
-      {
         "key": "task:2348",
         "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1797879811.9333231"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1797879812.167933"
-      },
-      {
         "key": "candidate_capacity:omnigent",
         "value": "{\"at\": 1797879812.9184668, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797835875.157093, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797871753.106154, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797825689.8758807}}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1797879818.7841268, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797879818.8178234"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1797879819.638649, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1797879820.379397, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1797879821.3616626, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1797879822.155907, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1797879823.039716, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1797879826.9336042"
+      },
+      {
+        "key": "task:2581",
+        "value": "{\"started\": 1797879813.9915953, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2581/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"remote_base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base_update\": {\"original_head\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"base\": \"8b4f2cc6124567e38165b03129d14b150db55a68\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}}"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -60588,42 +60584,22 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797879813.2439604"
+        "value": "1797879828.023352"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797835875.157093, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797871753.106154, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797825689.8758807}}"
+        "key": "watch_heartbeat",
+        "value": "1797879828.0484107"
       },
       {
-        "key": "task:2581",
-        "value": "{\"started\": 1797879813.9915953, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "key": "codex_review_leases",
+        "value": "{\"2581\": {\"remaining\": 1, \"until\": 1797887028.623618}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1797870733.91057, \"group\": \"screening\", \"task\": 2578, \"phase\": \"screening-95b6d7200ed5751016e0\"}, {\"at\": 1797870774.1266701, \"group\": \"new_fix\", \"task\": 2578, \"phase\": \"generation\"}, {\"at\": 1797879828.623618, \"group\": \"maintenance\", \"task\": 2581, \"phase\": \"generation\"}]"
       }
     ],
     "calls": [
-      {
-        "at": 1797272635.3285012,
-        "kind": "codex"
-      },
-      {
-        "at": 1797272711.1499708,
-        "kind": "codex"
-      },
-      {
-        "at": 1797272980.7429695,
-        "kind": "codex"
-      },
-      {
-        "at": 1797273267.0458179,
-        "kind": "codex"
-      },
-      {
-        "at": 1797273344.361183,
-        "kind": "codex"
-      },
-      {
-        "at": 1797273838.4979637,
-        "kind": "codex"
-      },
       {
         "at": 1797275567.3378384,
         "kind": "codex"
@@ -61830,6 +61806,10 @@
       },
       {
         "at": 1797870774.1275418,
+        "kind": "codex"
+      },
+      {
+        "at": 1797879828.624264,
         "kind": "codex"
       }
     ]
