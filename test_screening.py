@@ -341,6 +341,9 @@ class ScreeningTests(unittest.TestCase):
             issues=watcher.claimed_issues()
             self.assertEqual(len(issues),1)
         with patch.object(codex_worker,'api',side_effect=lambda p:[] if 'matching-refs' in p else self.issue):
+            # An older offer to help without any previous task is not a completed fix.
+            issues[0]['comments']['nodes'] = [{'id':'offer','author':{'login':'chelsealong'},
+                'createdAt':'2026-12-01T12:00:00Z','body':'May I work on this?'}]
             adk.observe(issues[0],{})
             adk.observe(issues[0],{})
         with rt.db() as db:
@@ -421,7 +424,9 @@ class ScreeningTests(unittest.TestCase):
             remote['updated_at']=now
             self.agent.side_effect=None
             self.agent.return_value={'needs':'REPLY','draft':'Thanks for checking.'}
-            codex_worker.process_one(task)
+            with patch('builtins.print') as warning:
+                codex_worker.process_one(task)
+                warning.assert_called_once()
             self.assertTrue(self.agent.call_args.kwargs['read_only'])
             self.assertEqual(finish.call_args.args[1],'blocked')
             self.assertEqual(rt.getmeta(f"followup:discussion:{task['id']}")['draft'],'Thanks for checking.')

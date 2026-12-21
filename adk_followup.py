@@ -117,8 +117,8 @@ def observe(issue, seen, *, capture_only=False):
         if changed or prior.get('next_check', float('inf')) <= time.time() or prior['status'] == 'pending':
             if status in ('queued', 'retry_wait', 'running', 'done'):
                 result = status
-            elif own and not pending and (not task or
-                    dt.datetime.fromisoformat(own.replace('Z', '+00:00')).timestamp() > task['updated']):
+            elif (task and own and not pending and
+                  dt.datetime.fromisoformat(own.replace('Z', '+00:00')).timestamp() > task['updated']):
                 result = 'acknowledged'
             elif capture_only or scan.REPOS['adk'].get('paused') or not rt.room('fix', 'adk')[0]:
                 result = 'waiting_for_capacity'
