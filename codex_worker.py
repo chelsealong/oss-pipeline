@@ -367,6 +367,8 @@ def configs(task):
         key,cfg=found[0]
     if cfg.get('paused') and (task['kind']!='respond' or pr_followup.response_paused(cfg)):
         raise rt.Paused('repo paused: '+cfg['paused'])
+    if key == 'pi' and task['kind'] == 'respond' and pr_followup.response_paused(cfg):
+        raise rt.Paused('Pi PR access could not be reverified before feedback screening')
     return key,cfg
 
 def fix_eligible(key,cfg,number,task=None):
@@ -445,7 +447,8 @@ def scope_check(work,key):
     banned=[]
     for name in files:
         parts=Path(name).parts
-        if (name.startswith(('.github/','optional-mcps/')) or Path(name).name in
+        if ((key == 'pi' and Path(name).name.lower() == 'changelog.md')
+            or name.startswith(('.github/','optional-mcps/')) or Path(name).name in
             {'package.json','pyproject.toml','uv.lock','poetry.lock','pnpm-lock.yaml','package-lock.json','Cargo.lock','go.sum','requirements.txt'}
             or re.search(r'(^|/)(auth|security|secrets|credentials)(/|\.)',name)
             or 'generated' in parts or name=='hermes_cli/mcp_catalog.py'):
@@ -667,6 +670,10 @@ def process_one(task):
         default=api('repos/'+impl)['default_branch']
         rt.task_state(task['id'],remote_base=pr['head']['sha'])
         execution.checkout_response(work,'https://github.com/'+impl+'.git',fork['clone_url'],default,pr,num)
+        if key == 'omnigent':
+            import omnigent_refresh
+            if json.loads(task['note']).get('events') == [omnigent_refresh.EVENT]:
+                return omnigent_refresh.renew(task, work, folder, pr, fork['clone_url'])
         merged=execution.prepare_response_base(work,default,pr,num,key=key,impl=impl)
         rt.task_state(task['id'],remote_base=pr['head']['sha'],base_update=merged)
     base=git(work,'rev-parse','HEAD')
@@ -847,7 +854,7 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     if not rt.ready(check_budget=False)[0]: raise rt.Paused(rt.ready(check_budget=False)[1])
     if key=='pi':
         import harness_access
-        if harness_access.pi_snapshot()['access']!='pr':
+        if not harness_access.pi_revalidated(key):
             hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi PR access could not be reverified',work);return
         if not human_review:
             hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi requires the author to understand the exact patch',work);return

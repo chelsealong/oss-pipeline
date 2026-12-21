@@ -42,6 +42,9 @@ REPOS: dict[str, dict] = {
     "pi": {
         "upstream": harness_access.PI,
         "searches": ["label:bug sort:created-desc"],
+        # Newly reported issues start untriaged. Revisit the same number
+        # when the maintainers classify it as a bug and clear that hold.
+        "triage_ready_labels": {"bug"},
         "exclude_labels": {"duplicate", "wontfix", "invalid", "needs-info", "inprogress",
                            "fix-available", "no-action", "to-discuss", "untriaged"},
         "max_vet": 15,
@@ -1161,6 +1164,12 @@ def vet(cfg: dict, upstream: str, issue: dict, *, allow_coordination=False) -> t
     substance = re.sub(r"^\s*#{1,6}\s.*$", "", substance, flags=re.M).strip()
     if len(substance) < 80:
         return False, f"body has no substance ({len(substance)} chars after template)", {}
+
+    if upstream == harness_access.PI:
+        if 'bug' not in labels:
+            return False, 'Pi issue no longer has the bug label', {}
+        if not harness_access.pi_revalidated(upstream):
+            return False, 'Pi PR access could not be reverified', {}
 
     prs = linked_prs(upstream, num)
     if prs and str(prs[0]).startswith("?unknown"):

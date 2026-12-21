@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sqlite3
 import time
+import harness_access
 import repo_limits
 
 ROOT = Path(__file__).resolve().parent
@@ -204,6 +205,10 @@ def reserve_call(kind, *, task=None, phase=None):
     ok, why = ready()
     if not ok:
         return False, why
+    # Verify outside the spending transaction. A missing or revoked grant
+    # must not consume either a model turn or a new-task slot.
+    if task and not harness_access.pi_revalidated(task['repo']):
+        return False, 'Pi PR access could not be reverified'
     cfg = config()
     seconds, limit = (3600, cfg.get('judge_requests_per_hour', 120)) if kind == 'judge' else (18000, cfg.get('codex_sessions_per_5h', 45))
     with db() as c:

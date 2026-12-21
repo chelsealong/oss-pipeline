@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import time
+import harness_access
 import runtime as rt
 
 POLICY_VERSION = '2026-10-08-replies-v1'
@@ -17,7 +18,8 @@ LEGACY_BACKLOG_BEFORE = 1791437219
 def response_paused(cfg):
     # This old switch described denied *creation*, not an upstream ban on
     # maintaining existing PRs. Other repository pauses remain in force.
-    return bool(cfg.get('paused') and not cfg.get('respond_when_paused'))
+    return (bool(cfg.get('paused') and not cfg.get('respond_when_paused'))
+            or not harness_access.pi_revalidated(cfg.get('upstream')))
 
 
 def linked_issue(body):
@@ -105,6 +107,8 @@ def update_body(task, current, proposed, original):
         return
     if len(proposed)>60000 or original is None or (current.get('body') or '') != original:
         raise rt.Paused('PR description changed; revalidate before updating')
+    if not harness_access.pi_revalidated(task['repo']):
+        raise rt.Paused('Pi PR access could not be reverified before description update')
     key='pr_body:'+hashlib.sha256(task['identity'].encode()).hexdigest()[:24]
     if rt.getmeta(key,{}).get('status') in ('posting','sent'):
         raise rt.Paused('Prior PR description update needs reconciliation; no repeated PATCH')
@@ -150,6 +154,8 @@ def publish(task, body, expected_head, *, pr_body='', original_body=None):
     if not rt.ready(check_budget=False)[0]:
         raise rt.Paused('Runtime is not ready for public replies')
     update_body(task,current,pr_body,original_body)
+    if not harness_access.pi_revalidated(repo):
+        raise rt.Paused('Pi PR access could not be reverified before reply')
     # Independent of model-call budgets and retained across runs. A changed
     # head or new reviewer message must not create an unlimited comment loop.
     now = time.time()

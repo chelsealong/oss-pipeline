@@ -20,11 +20,21 @@ QUERY = '''query {
 
 
 def pi_approved(text):
+    """Mirror pr-gate.yml: two fields, last valid capability wins."""
+    capability = None
     for line in text.splitlines():
-        fields = line.partition('#')[0].lower().split()
-        if fields == [LOGIN, 'pr']:
-            return True
-    return False
+        fields = line.lower().split()
+        if len(fields) == 2 and fields[0] == LOGIN and fields[1] in ('issue', 'pr'):
+            capability = fields[1]
+    return capability == 'pr'
+
+
+def pi_revalidated(repo):
+    """A startup grant is necessary but can expire before a model turn or write."""
+    if (repo or '').lower() not in ('pi', PI):
+        return True
+    import runtime as rt
+    return rt.config().get('pi_pr_access') is True and pi_snapshot()['access'] == 'pr'
 
 
 def pi_snapshot():

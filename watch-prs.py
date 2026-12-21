@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import runtime as rt
 import pr_followup
+import omnigent_refresh
 import json
 import traceback
 import os
@@ -412,10 +413,10 @@ def open_prs() -> list[dict]:
          # invisible here: 6 of 15 open PRs were failing checks while this
          # watcher reported nothing to do, because it only ever looked at things
          # humans wrote.
-         ' commits(last:1){nodes{commit{oid committedDate author{user{login}}'
+         ' commits(last:1){totalCount nodes{commit{oid committedDate author{user{login}}'
          '  statusCheckRollup{state contexts(last:100){nodes{'
          '  ... on CheckRun{name conclusion}'
-         '  ... on StatusContext{context state}}}}}}}'
+         '  ... on StatusContext{context state description}}}}}}}'
          '}}}}' % (ME, repo_filter))
 
     # Page. The previous version asked for 50 and logged a warning when it got
@@ -614,6 +615,8 @@ def _is_ours(repo: str, name: str) -> bool:
     one_pass, save_seen never ran either.
     """
     name = name or ""
+    if repo == omnigent_refresh.OMNIGENT and name in (omnigent_refresh.APPROVAL, omnigent_refresh.READY):
+        return False
     if NOT_OUR_CHECKS.search(name):
         return False
     repo = repo or ""
@@ -652,7 +655,8 @@ def failing_checks(pr: dict) -> list[dict]:
         bad = c.get("conclusion") in ("FAILURE", "TIMED_OUT") or c.get("state") == "FAILURE"
         if not name or not bad:
             continue
-        out.append({"name": name, "sha": sha, "ours": _is_ours(pr.get("_repo", ""), name)})
+        out.append({"name": name, "sha": sha, "description": c.get("description"),
+                    "ours": _is_ours(pr.get("_repo", ""), name)})
     return out
 
 
@@ -687,7 +691,7 @@ def _failing_checks_rest(repo: str, oid: str, sha: str) -> list[dict]:
     sts = []
     try:
         raw = scan.gh(["api", f"repos/{repo}/commits/{oid}/status?per_page=100",
-                       "--jq", ".statuses[] | {n:.context, c:.state}"])
+                       "--jq", ".statuses[] | {n:.context, c:.state, d:.description}"])
         for line in (raw or "").splitlines():
             line = line.strip()
             if line:
@@ -697,7 +701,8 @@ def _failing_checks_rest(repo: str, oid: str, sha: str) -> list[dict]:
     for r in sts:
         if r.get("c") == "failure" and r.get("n") not in seen:
             seen.add(r["n"])
-            out.append({"name": r["n"], "sha": sha, "ours": _is_ours(repo, r["n"])})
+            out.append({"name": r["n"], "sha": sha, "description": r.get("d"),
+                        "ours": _is_ours(repo, r["n"])})
     return out
 
 
@@ -714,7 +719,11 @@ def feedback_items(pr: dict) -> list[dict]:
     items: list[dict] = []
     if (st := standing_item(pr)):
         items.append(st)
-    for chk in failing_checks(pr):
+    for chk in omnigent_refresh.feedback(pr, failing_checks(pr)):
+        if chk.get("refresh"):
+            items.append({"id": omnigent_refresh.EVENT, "author": "ci", "kind": "check",
+                          "when": "", "body": omnigent_refresh.STALE, "ours": True})
+            continue
         # Not-ours checks are still recorded (so they are not re-examined every
         # five minutes) but are marked unactionable rather than dispatched.
         # The day is part of the key on purpose. Without it a failed repair
@@ -946,7 +955,8 @@ def one_pass(seen: dict) -> int:
 
         fresh = []
         judge_wait=rec.setdefault('judge_wait',{})
-        for item in feedback_items(pr):
+        current_items = feedback_items(pr)
+        for item in current_items:
             if item["id"] in known:
                 continue
             if judge_wait.get(item['id'],{}).get('retry_after',0)>time.time():continue
@@ -977,6 +987,9 @@ def one_pass(seen: dict) -> int:
                 log(f"  [{key}] skip {item['kind']} by {item['author']} — {why}")
         rec["ids"] = sorted(known)
 
+        # Never mix a maintenance-only merge with real review work.
+        if len(fresh) > 1 or any(i['id'] in judge_wait for i in current_items):
+            fresh = [item for item in fresh if item['id'] != omnigent_refresh.EVENT]
         if not fresh:
             continue
         if rt.local() and pr.get('_is_issue'):

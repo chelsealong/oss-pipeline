@@ -212,6 +212,105 @@ class RepoLimitTests(unittest.TestCase):
         self.assertFalse(scan.vet(scan.REPOS['omnigent'],access.OMNIGENT,
                          {'number':7,'assignees':[{'login':'other'}]})[0])
 
+    def test_pi_grants_match_upstream_last_valid_two_field_rule(self):
+        from harness_access import pi_approved
+        for text, expected in [
+            ('chelsealong pr # revoked', False),
+            ('# chelsealong pr\nchelsealong issue', False),
+            ('chelsealong pr\nChelseaLong issue', False),
+            ('chelsealong issue\n  ChelseaLong   PR  ', True),
+            ('ChelseaLong pr\nchelsealong invalid\nother issue', True),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(pi_approved(text), expected)
+
+    def approved_pi_runner(self):
+        # Simulate a process launched after a positive startup snapshot.
+        import harness_access
+        rt.CONFIG.write_text(json.dumps({**rt.config(), 'pi_pr_access': True,
+                                         'public_pr_replies': True}))
+        cfg = scan.REPOS['pi'].copy()
+        cfg.pop('paused', None)
+        self.enterContext(patch.dict(scan.REPOS, pi=cfg))
+        return self.enterContext(patch.object(harness_access, 'pi_snapshot',
+                                               return_value={'access': 'read_only'}))
+
+    def test_pi_downgrade_and_unavailable_read_prevent_model_spending(self):
+        import harness_access
+        import pr_followup
+        current = self.approved_pi_runner()
+        task = {'kind':'fix','repo':'pi','id':1,'number':23}
+        reply = {'kind':'respond','repo':harness_access.PI,'id':2,'number':24}
+        issue = {'number':23, 'title':'Recording fails', 'labels':[{'name':'bug'}],
+                 'body':'The recording fails reproducibly on the second attempt. '*3}
+        with patch.object(scan, 'linked_prs', side_effect=AssertionError('unexpected vetting')), \
+             patch('subprocess.run', side_effect=AssertionError('no external calls')):
+            for permission in ('unknown', 'read_only'):
+                current.return_value={'access':permission}
+                self.assertFalse(scan.vet(scan.REPOS['pi'], harness_access.PI, issue)[0])
+                self.assertTrue(pr_followup.response_paused(scan.REPOS['pi']))
+                with self.assertRaises(rt.Paused):
+                    worker.configs(reply)
+                for item,phase in [(task,'generation'),(reply,'screening-feedback'),(task,'review')]:
+                    self.assertFalse(rt.reserve_call('codex',task=item,phase=phase)[0])
+            self.assertFalse(rt.task_state(1).get('generation_started'))
+            with rt.db() as db:
+                self.assertEqual(db.execute('SELECT count(*) FROM calls').fetchone()[0],0)
+            current.return_value={'access':'pr'}
+            self.assertTrue(rt.reserve_call('codex',task=task,phase='generation')[0])
+            self.assertFalse(pr_followup.response_paused(scan.REPOS['pi']))
+
+    def test_pi_access_rechecked_for_description_and_reply_writes(self):
+        from types import SimpleNamespace
+        import harness_access
+        import pr_followup
+        current = self.approved_pi_runner()
+        task={'id':1,'repo':harness_access.PI,'kind':'respond','number':23,
+              'identity':'respond:earendil-works/pi:23:foo','note':'{}'}
+        head={'head':{'sha':'a'*40},'body':'old'}
+        with patch.object(pr_followup,'comments',return_value=[]), \
+             patch.object(worker,'response_context',return_value=head), \
+             patch('subprocess.run',return_value=SimpleNamespace(returncode=0,stdout='{}')) as writes:
+            for proposed in ('', 'new'):
+                with self.assertRaises(rt.Paused):
+                    pr_followup.publish(task,'Verified answer.','a'*40,pr_body=proposed,original_body='old')
+                writes.assert_not_called()
+            current.side_effect=[{'access':'pr'}, {'access':'read_only'}]
+            with self.assertRaises(rt.Paused):
+                pr_followup.publish(task,'Verified answer.','a'*40,pr_body='new',original_body='old')
+            writes.assert_called_once()
+            self.assertIn('PATCH',writes.call_args.args[0])
+            self.assertEqual(rt.getmeta('pr_reply_ledger',[]),[])
+
+    def test_pi_revisit_only_once_when_known_issue_clears_triage(self):
+        import harness_access
+        self.approved_pi_runner().return_value={'access':'pr'}
+        labels=[{'name':'untriaged'}]
+        node={'number':23,'title':'Fixture','createdAt':'2026-12-21T01:00:00Z','labels':{'nodes':labels}}
+        seen={}
+        def read(*args,**kwargs):
+            return json.dumps({'data':{'r0':{'issues':{'nodes':[node]}}}})
+        with patch.object(scan,'gh',side_effect=read),patch.object(watch,'log'), \
+             patch.object(watch,'retain_for_vetting') as retain:
+            watch.sweep(['pi'],seen,5,False,vetting=False)
+            labels.append({'name':'bug'})
+            watch.sweep(['pi'],seen,5,False,vetting=False)
+            retain.assert_not_called()
+            labels.pop(0)
+            watch.sweep(['pi'],seen,5,False,vetting=False)
+            watch.sweep(['pi'],seen,5,False,vetting=False)
+            retain.assert_called_once_with('pi',node)
+            labels.clear()
+            self.assertFalse(scan.vet(scan.REPOS['pi'],harness_access.PI,watch.to_rest_shape(node))[0])
+
+    def test_pi_scope_excludes_tracked_and_untracked_changelogs(self):
+        for changes in [('packages/ai/CHANGELOG.md',''), ('src/code.ts','CHANGELOG.md')]:
+            with patch.object(worker,'git',side_effect=changes):
+                with self.assertRaisesRegex(RuntimeError,'CHANGELOG'):
+                    worker.scope_check(self.root,'pi')
+        with patch.object(worker,'git',side_effect=['CHANGELOG.md','']):
+            worker.scope_check(self.root,'omnigent')
+
     def test_only_omnigent_signs_off_commits_and_merges(self):
         from harness_access import OMNIGENT
         work=self.root/'repo'

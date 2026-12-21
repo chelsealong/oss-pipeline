@@ -372,7 +372,10 @@ verify focused regression and applicable lint/type checks, disclose observed
 baseline failures, and enforce actual upstream submission requirements. Do not
 apply maintainer landing gates to PR creation or claim an optional failure passed.
 Existing PR maintenance keeps the original PR head unless GitHub reports a real
-merge conflict; advancing main alone does not trigger integration. Publication
+merge conflict. For a single-commit Omnigent fix awaiting its first review,
+the exact 24-hour CI expiry can trigger one signed main update after tests
+and independent review of an unchanged diff. Never refresh after approval.
+Advancing main alone does not trigger integration. Publication
 remains a reviewed fast-forward. Cleanup failures remain task-local.
 The response history check must also prove there are no shallow boundaries
 above its candidate merge bases: finding any common ancestor is insufficient.
