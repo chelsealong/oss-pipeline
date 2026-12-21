@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797820123.503307,
+  "saved_at": 1797820129.7909312,
   "tables": {
     "tasks": [
       {
@@ -33407,10 +33407,10 @@
         "repo": "adk",
         "number": 8813,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797819205.471909,
-        "updated": 1797820123.4862719,
-        "result": "screening budget reached; retain pending work",
+        "updated": 1797820129.457984,
+        "result": "already has PR(s): ['closing-ref PR#8814(OPEN)', 'xref PR#8814(OPEN)']",
         "attempts": 1
       }
     ],
@@ -60064,10 +60064,6 @@
         "value": "{\"task\": 2543, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"remediation\", \"at\": 1797819758.176573, \"seconds\": 1099.039, \"tokens\": {\"totalTokens\": 5156517, \"inputTokens\": 5143289, \"cachedInputTokens\": 5043179, \"cacheWriteInputTokens\": 0, \"outputTokens\": 13228, \"reasoningOutputTokens\": 4455}, \"first_event_ms\": 1797818668145, \"last_event_ms\": 1797819758114, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2543\": {\"remaining\": 0, \"until\": 1797826958.2046142}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797806319.0535812, \"group\": \"screening\", \"task\": 2563, \"phase\": \"screening-40485b19ac6d99b58a62\"}, {\"at\": 1797810892.514188, \"group\": \"screening\", \"task\": 2530, \"phase\": \"screening-34ecbf78ac68cbe370a5\"}, {\"at\": 1797811838.36833, \"group\": \"screening\", \"task\": 2533, \"phase\": \"screening-6afba0dd6be622428fc6\"}, {\"at\": 1797811854.4011698, \"group\": \"maintenance\", \"task\": 2533, \"phase\": \"generation\"}, {\"at\": 1797812371.4497864, \"group\": \"maintenance\", \"task\": 2533, \"phase\": \"review\"}, {\"at\": 1797814993.7219963, \"group\": \"new_fix\", \"task\": 2569, \"phase\": \"generation\"}, {\"at\": 1797815334.811665, \"group\": \"screening\", \"task\": 2568, \"phase\": \"screening-11897064c606df30590c\"}, {\"at\": 1797815355.0206041, \"group\": \"maintenance\", \"task\": 2568, \"phase\": \"generation\"}, {\"at\": 1797815729.0976994, \"group\": \"maintenance\", \"task\": 2568, \"phase\": \"review\"}, {\"at\": 1797815843.563428, \"group\": \"repair\", \"task\": 2568, \"phase\": \"remediation\"}, {\"at\": 1797816235.6923325, \"group\": \"repair\", \"task\": 2568, \"phase\": \"rereview\"}, {\"at\": 1797818243.1746151, \"group\": \"screening\", \"task\": 2543, \"phase\": \"screening-823facaf69f05d7aa721\"}, {\"at\": 1797818261.476789, \"group\": \"maintenance\", \"task\": 2543, \"phase\": \"generation\"}, {\"at\": 1797818563.2134857, \"group\": \"maintenance\", \"task\": 2543, \"phase\": \"review\"}, {\"at\": 1797818659.1392586, \"group\": \"repair\", \"task\": 2543, \"phase\": \"remediation\"}, {\"at\": 1797819758.2046142, \"group\": \"repair\", \"task\": 2543, \"phase\": \"rereview\"}]"
       },
@@ -60164,10 +60160,6 @@
         "value": "1797819828.7390623"
       },
       {
-        "key": "coordination:google/adk-python#8813",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8814(OPEN)\", \"xref PR#8814(OPEN)\"]}"
-      },
-      {
         "key": "coordination:google/adk-python#8810",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8811(OPEN)\", \"xref PR#8811(OPEN)\"]}"
       },
@@ -60212,12 +60204,20 @@
         "value": "{\"at\": 1797820094.3770509, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 4, \"triage_wait\": 1}, \"respond\": {\"blocked\": 2, \"done\": 6, \"queued\": 2, \"running\": 1, \"skipped\": 9, \"validation_wait\": 1}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797820111.5307012"
+        "key": "codex_quota",
+        "value": "{\"at\": 1797820122.3225994, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797818237.3536747, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797820123.4862075, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797814974.1995208}}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797820120.4625862"
+        "value": "1797820125.4626672"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797820126.5393913"
       },
       {
         "key": "discovery_triage_ready:openclaw",
@@ -60225,23 +60225,23 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797820122.0096602"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797820122.3225994, \"windows\": [{\"name\": \"primary\", \"used_percent\": 7, \"resets_at\": 1798322343}]}"
+        "value": "1797820126.7653556"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797820122.9164853"
+        "value": "1797820127.953312"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797731270.9771721, \"hermes\": 1795158844.7137928, \"langfuse\": 1797679048.3590786, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797818237.3536747, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797820123.4862075, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797814974.1995208}}"
+        "key": "coordination:google/adk-python#8813",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8814(OPEN)\", \"xref PR#8814(OPEN)\"]}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2543\": {\"remaining\": 0, \"until\": 1797826958.2046142}}"
       },
       {
         "key": "task:2570",
-        "value": "{\"started\": 1797820123.486298, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797819221.8785605}"
+        "value": "{\"started\": 1797820123.486298, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797820129.456374}"
       }
     ],
     "calls": [
