@@ -90,6 +90,7 @@ class WatchTakeoverTests(unittest.TestCase):
         self.assertEqual(len(tasks), 1)
         note = json.loads(tasks[0]['note'])
         self.assertTrue(note['claim_screening'])
+        self.assertEqual(note['claim_issue'], 8618)
         self.assertEqual(note['events'], [check['id']])
 
     def test_worker_rechecks_claim_on_later_page_before_checkout(self):
@@ -115,6 +116,20 @@ class WatchTakeoverTests(unittest.TestCase):
         with self.assertRaises(rt.JudgeDeferred):
             pr_followup.deferred_claim(task,'adk',adk.REPO,pr)
         self.gh.return_value = json.dumps([[rest(comment('a', 'I will take #9999.'))]])
+        self.assertFalse(pr_followup.deferred_claim(task,'adk',adk.REPO,pr))
+
+    def test_deferred_claim_requires_original_issue_and_known_comment_authors(self):
+        task = {'id':5, 'number':8815, 'note':json.dumps({'claim_screening':True, 'claim_issue':8618})}
+        pr = {'created_at':'2026-12-10T00:00:00Z', 'body':'Closes #8618'}
+        for body in (None, '', 'Closes #8699'):
+            with self.assertRaises(rt.JudgeDeferred):
+                pr_followup.deferred_claim(task, 'adk', adk.REPO, dict(pr, body=body))
+        unknown = dict(rest(comment('x','I will take this.')), user={})
+        for raw in ('[]', json.dumps([[unknown]])):
+            self.gh.return_value = raw
+            with self.assertRaises(rt.JudgeDeferred):
+                pr_followup.deferred_claim(task,'adk',adk.REPO,pr)
+        self.gh.return_value = '[[]]'
         self.assertFalse(pr_followup.deferred_claim(task,'adk',adk.REPO,pr))
 
     def test_edited_message_does_not_suppress_another_pending_request(self):

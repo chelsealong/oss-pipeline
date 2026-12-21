@@ -30,7 +30,7 @@ def linked_comments(repo, number):
     raw = scan.gh(['api', f'repos/{repo}/issues/{number}/comments?per_page=100',
                    '--paginate', '--slurp'])
     pages = json.loads(raw)
-    if not isinstance(pages, list) or not all(isinstance(p, list) for p in pages):
+    if not isinstance(pages, list) or not pages or not all(isinstance(p, list) for p in pages):
         raise ValueError('Invalid comment pages')
     return [c for page in pages for c in page]
 
@@ -40,7 +40,8 @@ def competing_claim(repo, number, opened):
     import intent
     try:
         comments = linked_comments(repo, number)
-        if not all(isinstance(c, dict) and {'user', 'created_at', 'body'} <= c.keys() for c in comments):
+        if not all(isinstance(c, dict) and c.get('created_at')
+                   and isinstance(c.get('body'), str) for c in comments):
             raise ValueError('Incomplete comment')
     except Exception as error:
         if rt.local():
@@ -48,7 +49,11 @@ def competing_claim(repo, number, opened):
         return None
     for c in comments:
         author = (c['user'] or {}).get('login') or ''
-        if not author or author.lower() == 'chelsealong' or '[bot]' in author or c['created_at'] <= opened:
+        if c['created_at'] <= opened or not c['body'].strip():
+            continue
+        if not author and rt.local():
+            raise rt.JudgeDeferred('linked issue author unavailable; retain PR feedback')
+        if not author or author.lower() == 'chelsealong' or '[bot]' in author:
             continue
         text = re.sub(r'^\s*>.*$', '', c['body'] or '', flags=re.M)
         # #6672: a claim specifically about another issue must not stop our PR.
@@ -62,11 +67,17 @@ def competing_claim(repo, number, opened):
 
 def deferred_claim(task, key, repo, pr):
     """Re-read the live issue in the budgeted worker before checkout."""
-    if not json.loads(task.get('note') or '{}').get('claim_screening'):
+    note = json.loads(task.get('note') or '{}')
+    if not note.get('claim_screening'):
         return False
     number = linked_issue(pr.get('body'))
-    if not number:
-        return False
+    if not number or not pr.get('created_at'):
+        raise rt.JudgeDeferred('linked issue reference unavailable; retain PR feedback')
+    if number != note.get('claim_issue', number):
+        rt.setmeta(f"followup:task:{task['id']}", {
+            'status': 'needs_human', 'repo': repo, 'number': task['number'],
+            'reason': 'Linked issue changed after feedback was queued.'})
+        raise rt.JudgeDeferred('linked issue changed; manual assessment required')
     import screening
     with screening.worker(task, key):
         who = competing_claim(repo, number, pr['created_at'])

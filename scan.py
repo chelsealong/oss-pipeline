@@ -1024,7 +1024,19 @@ def coordination_allowed(upstream, issue):
             if author=='chelsealong' and re.search(
                     r'(?:may|can|could) I (?:work|take|submit)|I(?:\x27d| would) like to (?:work|take)|I(?:\x27ll| will| am going to) (?:work|take|submit)',body,re.I):
                 asked=comment
-            if comment.get('author_association') not in ('MEMBER','OWNER','COLLABORATOR') or not ADK_MENTION.search(body):continue
+            if comment.get('author_association') not in ('MEMBER','OWNER','COLLABORATOR'):
+                continue
+            body = re.sub(r'^\s*>.*$', '', body, flags=re.M)
+            if not ADK_MENTION.search(body):
+                # An explicit stop on a solely assigned task applies even
+                # without a tag. Only a directed approval may lift a hold.
+                if (assigned == {'chelsealong'} and not re.search(r'(?<![\w@])@[\w-]+', body)
+                        and re.search(r"\b(?:stop|pause) (?:work|working|this)|hold off|"
+                                      r"(?:taking|taken|take) (?:it |this )?over internally|"
+                                      r"already in review internally|(?:do not|don['’]t) (?:submit|open a PR|work on)",
+                                      body, re.I)):
+                    decision = False
+                continue
             approval = re.search(r'go ahead|please proceed|feel free to (?:work|take)|you (?:can|may) (?:work|take)|assigned (?:this )?to you',body,re.I)
             directive = body.replace('’', "'")
             if approval and assigned == {'chelsealong'}:

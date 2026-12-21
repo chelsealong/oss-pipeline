@@ -30,11 +30,12 @@ def requires_assignment(task):
 def baseline_failed(reason):
     # Do not turn "baseline passed, patch failed" into an automatic retry.
     base = r'(?:baseline|original source|unchanged (?:source|checkout)|unmodified (?:source|checkout))'
-    if re.search(rf'(?:{base} (?:is )?(?:pass|green|clean|succeed)|passed on (?:the )?{base}|'
+    if re.search(rf'\b(?:no|without|zero) (?:{base} )?failures?\b|'
+                 rf'(?:{base} (?:is )?(?:pass|green|clean|succeed)|passed on (?:the )?{base}|'
                  rf'(?:not|never|cannot|could not) reproduce|only (?:on|with) (?:the )?patch)', reason, re.I):
         return False
     return bool(re.search(
-        rf'\b{base} (?:also )?(?:fails?\b|failed\b|failure)|'
+        rf'\b{base} (?:also )?(?:fails?\b|failed\b)|'
         rf'\bfail(?:ed|s|ures?) (?:also )?(?:on|with) (?:the )?{base}\b|'
         rf'\b(?:failures?|tests?) (?:also )?reproduc(?:e|es|ed) (?:on|with) (?:the )?{base}\b',
         reason, re.I))

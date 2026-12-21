@@ -144,3 +144,31 @@ class AssignmentSafetyTests(unittest.TestCase):
         self.observe()
         self.assertEqual(self.task()['status'], 'queued')
         self.assertEqual(self.task()['attempts'], 1)
+
+    def test_assigned_maintainer_stop_without_tag(self):
+        self.comment('Please stop work on this issue, we have taken it over internally.')
+        self.assertFalse(self.eligible())
+
+    def test_unrelated_maintainer_stop_for_a_different_contributor(self):
+        self.comment('@other-contributor please stop work on this issue.')
+        self.assertTrue(self.eligible())
+
+    def test_untagged_approval_for_another_contributor_cannot_lift_explicit_hold(self):
+        self.comment('@chelsealong please wait.')
+        self.comment('Go ahead.')
+        self.assertFalse(self.eligible())
+
+    def test_negative_baseline_failure_assertion(self):
+        self.blocked('tox failed on my patch. There is no baseline failure.')
+        self.observe()
+        self.assertEqual(self.task()['status'], 'blocked')
+
+    def test_quoted_approval_cannot_override_hold(self):
+        self.comment('@chelsealong please wait.')
+        self.comment('> @chelsealong go ahead.\n\nThis is no longer accurate.')
+        self.assertFalse(self.eligible())
+
+    def test_no_baseline_failure_when_only_patch_fails(self):
+        self.blocked('tox failed on my change. No failures reproduce on baseline.')
+        self.observe()
+        self.assertEqual(self.task()['status'], 'blocked')

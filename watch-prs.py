@@ -1009,7 +1009,7 @@ def one_pass(seen: dict) -> int:
             f"labels: {', '.join(labels) or '-'}")
         head=((pr.get('commits') or {}).get('nodes') or [{}])[0].get('commit',{}).get('oid')
         note = json.dumps({"authors": who, "events": sorted(i["id"] for i in fresh),
-            **({"claim_screening": True} if claim_screening else {}),
+            **({"claim_screening": True, "claim_issue": linked_issue(pr)} if claim_screening else {}),
             "screening_events":sorted(i['id'] for i in fresh if i.get('screening_required')),
             "is_issue": bool(pr.get("_is_issue")), "head": head}) if rt.local() else who
         if dispatch(repo, num, note):
