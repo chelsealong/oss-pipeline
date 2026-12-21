@@ -37,6 +37,12 @@ def pi_revalidated(repo):
     return rt.config().get('pi_pr_access') is True and pi_snapshot()['access'] == 'pr'
 
 
+def require_write(repo):
+    if not pi_revalidated(repo):
+        import runtime as rt
+        raise rt.Paused('Pi PR access could not be reverified at publication')
+
+
 def pi_snapshot():
     snapshot = dict(at=time.time(), access='unknown', issues=[], unassigned=[])
     try:

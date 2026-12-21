@@ -275,12 +275,50 @@ class RepoLimitTests(unittest.TestCase):
                 with self.assertRaises(rt.Paused):
                     pr_followup.publish(task,'Verified answer.','a'*40,pr_body=proposed,original_body='old')
                 writes.assert_not_called()
-            current.side_effect=[{'access':'pr'}, {'access':'read_only'}]
+            current.side_effect=[{'access':'pr'}, {'access':'pr'}, {'access':'read_only'}]
             with self.assertRaises(rt.Paused):
                 pr_followup.publish(task,'Verified answer.','a'*40,pr_body='new',original_body='old')
             writes.assert_called_once()
             self.assertIn('PATCH',writes.call_args.args[0])
             self.assertEqual(rt.getmeta('pr_reply_ledger',[]),[])
+
+    def test_pi_revoked_while_reading_issue_blocks_every_judge_attempt(self):
+        import harness_access
+        import intent
+        current = self.approved_pi_runner()
+        current.return_value = {'access':'pr'}
+        issue = {'title':'Recording fails','number':23,'user':{'login':'reporter'},
+                 'body':'The recording fails reproducibly on the second attempt. '*3,
+                 'labels':[{'name':'bug'}]}
+        def revoke(*args):
+            current.return_value = {'access':'read_only'}
+            return []
+        def judge(*args, **kwargs):
+            return intent._ask_one('fixture','system','user','fixture',author='reporter')
+        with patch.object(scan,'linked_prs',side_effect=revoke), patch.object(scan,'claimants',return_value=[]), \
+             patch.object(intent,'is_claim',side_effect=judge), patch.object(intent,'issue_intent',side_effect=judge), \
+             patch('urllib.request.urlopen',side_effect=AssertionError('unexpected model call')):
+            with self.assertRaisesRegex(rt.JudgeDeferred,'Pi PR access'):
+                scan.vet(scan.REPOS['pi'],harness_access.PI,issue)
+            self.assertIsNone(rt._judge_repo.get())
+            with rt.db() as db:
+                self.assertEqual(db.execute('SELECT count(*) FROM calls').fetchone()[0],0)
+
+    def test_pi_revoke_during_reply_checkpoint_prevents_post(self):
+        import harness_access
+        import pr_followup
+        current = self.approved_pi_runner()
+        current.return_value = {'access':'pr'}
+        task={'id':1,'repo':harness_access.PI,'kind':'respond','number':23,
+              'identity':'respond:earendil-works/pi:23:foo','note':'{}'}
+        head={'head':{'sha':'a'*40},'body':'old'}
+        def revoke():
+            current.return_value = {'access':'read_only'}
+        with patch.object(pr_followup,'comments',return_value=[]), patch.object(rt,'checkpoint',side_effect=revoke), \
+             patch.object(worker,'response_context',return_value=head), patch('subprocess.run') as writes:
+            with self.assertRaisesRegex(rt.Paused,'Pi PR access'):
+                pr_followup.publish(task,'Verified answer.','a'*40)
+            writes.assert_not_called()
 
     def test_pi_revisit_only_once_when_known_issue_clears_triage(self):
         import harness_access

@@ -880,6 +880,8 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     bodypath=folder/'pr-body.md';bodypath.write_text(body)
     rt.task_state(task['id'],phase='publishing',publication_started=True,branch=branch,head=git(work,'rev-parse','HEAD'))
     rt.checkpoint()
+    if key == 'pi':
+        harness_access.require_write(impl)
     git(work,'push','origin',f'HEAD:refs/heads/{branch}')
     if kind=='respond':
         rt.task_state(task['id'],published_at=time.time(),publication_outcome='updated')
@@ -894,6 +896,8 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     if existing:
         rt.task_state(task['id'],published_at=time.time(),publication_outcome='reconciled')
         finish(task,'done',existing[0]['html_url']);return
+    if key == 'pi':
+        harness_access.require_write(impl)
     url=run(['gh','pr','create','--repo',impl,'--base',default,'--head',ME+':'+branch,'--title',title,'--body-file',str(bodypath)])
     rt.task_state(task['id'],published_at=time.time(),publication_outcome='created')
     finish(task,'done',url)

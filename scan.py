@@ -707,7 +707,8 @@ def claimants(upstream: str, number: int) -> list[str]:
         if judged >= 15:
             # A thread this long is a swarm by any reading; stop paying for it.
             break
-        claimed, why = intent.is_claim(body, author=u, default=True)
+        with rt.judging(upstream):
+            claimed, why = intent.is_claim(body, author=u, default=True)
         judged += 1
         if claimed:
             if _claim_went_cold(upstream, number, u, c.get("at") or ""):
@@ -1200,14 +1201,16 @@ def vet(cfg: dict, upstream: str, issue: dict, *, allow_coordination=False) -> t
                         for page in pages for c in page)
                 except Exception as error:
                     raise rt.JudgeDeferred('judge discussion lookup unavailable; retain pending work') from error
-            finding=intent.issue_intent(title+'\n\n'+body,author=author,discussion=discussion)
+            with rt.judging(upstream):
+                finding=intent.issue_intent(title+'\n\n'+body,author=author,discussion=discussion)
             authored_claim=finding['claim']
             if not authored_claim and finding['kind'] in ('QUESTION','DECISION'):
                 # Keep the candidate in pending vetting; a text classification
                 # cannot permanently discard a real bug or maintainer feedback.
                 raise rt.JudgeDeferred('judge triage pending: '+finding['kind']+'; '+finding['evidence'][:240])
         else:
-            authored_claim, _ = intent.is_claim(body, author=author, default=True)
+            with rt.judging(upstream):
+                authored_claim, _ = intent.is_claim(body, author=author, default=True)
         if authored_claim:
             return False, f'issue author {author} offers to implement', {}
 

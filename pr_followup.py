@@ -65,8 +65,9 @@ def competing_claim(repo, number, opened):
         refs = {int(n) for n in re.findall(r'#(\d{2,7})', text)}
         if refs and number not in refs:
             continue
-        if intent.is_claim(text, author=author, default=False)[0]:
-            return author
+        with rt.judging(repo):
+            if intent.is_claim(text, author=author, default=False)[0]:
+                return author
     return None
 
 
@@ -116,6 +117,7 @@ def update_body(task, current, proposed, original):
         'body_sha256':hashlib.sha256(proposed.encode()).hexdigest()})
     rt.checkpoint()
     import subprocess
+    harness_access.require_write(task['repo'])
     result=subprocess.run(['gh','api','-X','PATCH',f"repos/{task['repo']}/pulls/{task['number']}",'--input','-'],
         input=json.dumps({'body':proposed}),capture_output=True,text=True,timeout=90)
     if result.returncode:raise RuntimeError('PR description update failed or ambiguous; inspect before retry')
@@ -177,6 +179,7 @@ def publish(task, body, expected_head, *, pr_body='', original_body=None):
     payload = json.dumps({'body': body + '\n\n' + marker})
     # Do not use worker.run's read retry path for a mutation.
     import subprocess
+    harness_access.require_write(repo)
     result = subprocess.run(['gh', 'api', '-X', 'POST',
         f'repos/{repo}/issues/{number}/comments', '--input', '-'],
         input=payload, capture_output=True, text=True, timeout=90)

@@ -817,7 +817,8 @@ def actionable(item: dict, pr: dict) -> tuple[bool, str]:
     # skipped, zero actionable ones lost. default=CODE, so an unreachable judge
     # dispatches — an item ruled unactionable here is marked seen and never
     # reconsidered, and that door must not close on an API timeout.
-    needs, why = intent.feedback_needs(item["body"], author=author, default="CODE")
+    with rt.judging(pr.get('_repo')):
+        needs, why = intent.feedback_needs(item["body"], author=author, default="CODE")
     if needs == "NOTHING":
         return False, f"no response needed: {why}"
     return True, f"actionable ({needs.lower()}: {why})"

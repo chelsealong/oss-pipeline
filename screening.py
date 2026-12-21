@@ -148,7 +148,7 @@ def feedback(task, key, repo):
         parent=node.get('issue') or node.get('pullRequest') or {}
         if parent.get('number')!=task['number'] or parent.get('repository',{}).get('nameWithOwner')!=repo:
             raise rt.JudgeDeferred('feedback identity requires manual assessment')
-        with worker(task,key):
+        with worker(task,key), rt.judging(repo):
             needs,_=intent.feedback_needs(node.get('body') or '')
         if needs!='NOTHING':return True
     return False

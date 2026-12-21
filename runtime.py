@@ -2,6 +2,7 @@
 """Local Codex queue and shared circuit breaker. No model calls on import."""
 from __future__ import annotations
 import contextlib
+import contextvars
 import fcntl
 import hashlib
 import json
@@ -264,7 +265,23 @@ class JudgeDeferred(Paused):
 class PersistenceError(RuntimeError):
     pass
 
+_judge_repo = contextvars.ContextVar('judge_repo', default=None)
+
+
+@contextlib.contextmanager
+def judging(repo):
+    # Intent calls can retry multiple free models. Keep the source repository
+    # available at each reservation, including in concurrent watcher threads.
+    token = _judge_repo.set(repo)
+    try:
+        yield
+    finally:
+        _judge_repo.reset(token)
+
+
 def require_judge(*, model=None, system='', user=''):
+    if not harness_access.pi_revalidated(_judge_repo.get()):
+        raise JudgeDeferred('Pi PR access could not be reverified before screening')
     if model is not None:
         import model_budget
         return model_budget.reserve_judge(model,system,user)
