@@ -316,9 +316,19 @@ class RepoLimitTests(unittest.TestCase):
             current.return_value = {'access':'read_only'}
         with patch.object(pr_followup,'comments',return_value=[]), patch.object(rt,'checkpoint',side_effect=revoke), \
              patch.object(worker,'response_context',return_value=head), patch('subprocess.run') as writes:
-            with self.assertRaisesRegex(rt.Paused,'Pi PR access'):
-                pr_followup.publish(task,'Verified answer.','a'*40)
-            writes.assert_not_called()
+            for description in ('new',''):
+                current.return_value = {'access':'pr'}
+                with self.assertRaisesRegex(rt.Paused,'Pi PR access'):
+                    pr_followup.publish(task,'Verified answer.','a'*40,pr_body=description,original_body='old')
+                writes.assert_not_called()
+                self.assertEqual(rt.getmeta('pr_reply_ledger',[]),[])
+            current.return_value = {'access':'pr'}
+            writes.return_value.returncode = 0
+            writes.return_value.stdout = '{"html_url":"https://example.invalid/posted"}'
+            with patch.object(rt,'checkpoint'):
+                pr_followup.publish(task,'Verified answer.','a'*40,pr_body='new',original_body='old')
+            self.assertEqual(writes.call_count,2)
+            self.assertEqual(len(rt.getmeta('pr_reply_ledger',[])),1)
 
     def test_pi_revisit_only_once_when_known_issue_clears_triage(self):
         import harness_access

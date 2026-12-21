@@ -881,7 +881,12 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     rt.task_state(task['id'],phase='publishing',publication_started=True,branch=branch,head=git(work,'rev-parse','HEAD'))
     rt.checkpoint()
     if key == 'pi':
-        harness_access.require_write(impl)
+        try:
+            harness_access.require_write(impl)
+        except rt.Paused:
+            rt.task_state(task['id'], publication_started=False, phase='pre_push')
+            rt.checkpoint()
+            raise
     git(work,'push','origin',f'HEAD:refs/heads/{branch}')
     if kind=='respond':
         rt.task_state(task['id'],published_at=time.time(),publication_outcome='updated')

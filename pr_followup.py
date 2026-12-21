@@ -102,6 +102,26 @@ def comments(repo, number):
     return [c for page in json.loads(pages) for c in page]
 
 
+def verify_unsent(task, key, reserved):
+    # Only this pre-send denial proves the request did not leave the runner.
+    # Never release the marker on transport errors or an ambiguous response.
+    try:
+        harness_access.require_write(task['repo'])
+    except rt.Paused:
+        with rt.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            state = rt._meta(db, key, {})
+            if (state.get('status') == 'posting' and state.get('task') == task['id']
+                    and state.get('at') == reserved):
+                rt._putmeta(db, key, {'status':'unsent', 'task':task['id'], 'at':reserved})
+                if key.startswith('pr_reply:'):
+                    ledger = rt._meta(db, 'pr_reply_ledger', [])
+                    rt._putmeta(db, 'pr_reply_ledger', [r for r in ledger
+                                if (r.get('key'), r['at']) != (key, reserved)])
+        rt.checkpoint()
+        raise
+
+
 def update_body(task, current, proposed, original):
     """Update a reviewed PR description once, preserving concurrent edits."""
     if not proposed or proposed == (current.get('body') or ''):
@@ -113,11 +133,12 @@ def update_body(task, current, proposed, original):
     key='pr_body:'+hashlib.sha256(task['identity'].encode()).hexdigest()[:24]
     if rt.getmeta(key,{}).get('status') in ('posting','sent'):
         raise rt.Paused('Prior PR description update needs reconciliation; no repeated PATCH')
-    rt.setmeta(key,{'status':'posting','task':task['id'],'at':time.time(),
+    now = time.time()
+    rt.setmeta(key,{'status':'posting','task':task['id'],'at':now,
         'body_sha256':hashlib.sha256(proposed.encode()).hexdigest()})
     rt.checkpoint()
     import subprocess
-    harness_access.require_write(task['repo'])
+    verify_unsent(task, key, now)
     result=subprocess.run(['gh','api','-X','PATCH',f"repos/{task['repo']}/pulls/{task['number']}",'--input','-'],
         input=json.dumps({'body':proposed}),capture_output=True,text=True,timeout=90)
     if result.returncode:raise RuntimeError('PR description update failed or ambiguous; inspect before retry')
@@ -179,7 +200,7 @@ def publish(task, body, expected_head, *, pr_body='', original_body=None):
     payload = json.dumps({'body': body + '\n\n' + marker})
     # Do not use worker.run's read retry path for a mutation.
     import subprocess
-    harness_access.require_write(repo)
+    verify_unsent(task, key, now)
     result = subprocess.run(['gh', 'api', '-X', 'POST',
         f'repos/{repo}/issues/{number}/comments', '--input', '-'],
         input=payload, capture_output=True, text=True, timeout=90)
