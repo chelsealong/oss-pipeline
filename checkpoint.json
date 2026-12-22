@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797923040.285546,
+  "saved_at": 1797923045.9544163,
   "tables": {
     "tasks": [
       {
@@ -33758,11 +33758,11 @@
         "repo": "adk",
         "number": 8849,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1797922120.9708383,
-        "updated": 1797923040.2726567,
+        "updated": 1797923045.9415107,
         "result": "screening budget reached; retain pending work",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "id": 2598,
@@ -60772,10 +60772,6 @@
         "value": "{}"
       },
       {
-        "key": "usage:2597:1:screening-b9fc68b478104df6a27f",
-        "value": "{\"task\": 2597, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-b9fc68b478104df6a27f\", \"at\": 1797922134.6945653, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
         "key": "task:1772",
         "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1797922293.156237}"
       },
@@ -60952,20 +60948,12 @@
         "value": "{\"task\": 2598, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-974d243e45879adc27d9\", \"at\": 1797922595.4295213, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2598",
         "value": "{\"started\": 1797922589.354123, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1797923495.43069, \"folder\": \"jobs/2598/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797922595.4334323}"
       },
       {
         "key": "coordination:google/adk-python#8850",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8850\", \"title\": \"[Bug] LangGraphAgent still sends a discarded turn after Runner.rewind_async()\", \"first_seen\": 1797922580.2347434, \"last_checked\": 1797922836.950635, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#8849",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8849\", \"title\": \"[BUG] RemoteA2aAgent includes a parallel agent\\u2019s reply in the next request\", \"first_seen\": 1797922120.961916, \"last_checked\": 1797922839.4340386, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
         "key": "prwatch_heartbeat",
@@ -61020,12 +61008,8 @@
         "value": "{\"at\": 1797923020.056202, \"tasks\": {\"fix\": {\"blocked\": 1, \"done\": 2, \"queued\": 2, \"skipped\": 14, \"triage_wait\": 2}, \"respond\": {\"blocked\": 2, \"done\": 1, \"skipped\": 1}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797923028.2562447"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1797923035.4090567"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797835875.157093, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797923040.272601, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797913850.8959613}}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -61037,19 +61021,35 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797923036.7894764"
+        "value": "1797923041.7548163"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797923043.260401"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797923038.41827"
+        "value": "1797923043.432867"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1797806312.9330857, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1797835875.157093, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1797923040.272601, \"autogpt\": 1797617973.9606466, \"omnigent\": 1797913850.8959613}}"
+        "key": "detector_heartbeat",
+        "value": "1797923045.4092207"
+      },
+      {
+        "key": "coordination:google/adk-python#8849",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8849\", \"title\": \"[BUG] RemoteA2aAgent includes a parallel agent\\u2019s reply in the next request\", \"first_seen\": 1797922120.961916, \"last_checked\": 1797923045.9292457, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "usage:2597:1:screening-b9fc68b478104df6a27f",
+        "value": "{\"task\": 2597, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-b9fc68b478104df6a27f\", \"at\": 1797923045.9365382, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2597",
-        "value": "{\"started\": 1797923040.272677, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797922134.6986012}"
+        "value": "{\"started\": 1797923040.272677, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1797923945.9377759, \"folder\": \"jobs/2597/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1797923045.9403052}"
       }
     ],
     "calls": [
