@@ -1,3 +1,10 @@
+# December 22 cloud screening budget
+
+The user approved 15 subscription screening calls per rolling five hours and
+45 per rolling 24 hours. These are sublimits within the shared 60 calls per
+five hours. Preserve spending across deployments, independent review slots,
+free-only API restrictions, repository caps and ADK coordination limits.
+
 # December 22 intake recovery
 
 On Omnigent, a single non-reporter maintainer routed by GitHub Actions on
@@ -23,7 +30,7 @@ ceiling from 45 to 60. This is the normal cloud setting, not the earlier tempora
 grant. It counts coding, review, repair and subscription screening calls together;
 it is not a PR quota or an increase to the ChatGPT account's provider allowance.
 Preserve existing spending, independent-review reservations, subscription usage
-thresholds, phase shares, screening/Qwen limits and repository quotas. The phase
+thresholds, phase shares, Qwen limits and repository quotas. The phase
 shares remain soft allocations and may borrow idle capacity under existing rules.
 Deploy through same-commit preflight and concurrent canaries with a graceful cloud
 handover; do not interrupt an active task or introduce paid API fallback.
@@ -155,7 +162,7 @@ local judge token/request budget or 12 KB input ceiling is reached. This is
 not eligibility approval. Before checkout/coding, the existing worker must
 complete full-text semantic screening through the same subscription host in
 read-only mode, then recheck all upstream/claim/duplicate rules. Cap fallback
-at six calls/rolling five hours and 18/rolling day, inside the shared 45-call
+at 15 calls/rolling five hours and 45/rolling day, inside the shared 60-call
 limit, retaining capacity for coding and independent review. Never truncate
 claims or objections. Context over 128 KB needs a visible manual handoff.
 Authentication failures, disabled repos and creation holds are not bypasses.

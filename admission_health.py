@@ -38,6 +38,8 @@ def _pending_restrictions(db, by_repo, task_limits):
 def status():
     import scan
     import watch
+    import model_budget
+    limit_5h,limit_24h=model_budget.screening_limits(rt.config())
     now=time.time()
     try:pending=watch.pending_vet()
     except (OSError,ValueError):pending={}
@@ -102,6 +104,7 @@ def status():
             'codex_call_limit':rt.config().get('codex_sessions_per_5h',45),
             'seconds_since_codex_call':idle_seconds,'judge_tokens_spent_24h':spent,
             'screening_calls_5h':screenings_5h,'screening_calls_24h':screenings_day,
+            'screening_limit_5h':limit_5h,'screening_limit_24h':limit_24h,
             'task_start_limits_reached':task_limits,'recent_wait_tasks_24h':dict(waits_24h),
             'no_work_replacements':replacements,
             'coordination_requests':coordination,

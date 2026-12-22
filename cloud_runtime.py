@@ -151,7 +151,7 @@ def configure(mode):
         # full-discussion classifier amplified bot text and blocked otherwise
         # eligible work. Keep complete author/comment claim checks in scan.vet.
         'judge_max_attempts':2,'judge_max_input_bytes':12000,'judge_issue_triage':False,
-        'codex_screening_fallback':True,'codex_screening_per_5h':6,'codex_screening_per_day':18,
+        'codex_screening_fallback':True,'codex_screening_per_5h':15,'codex_screening_per_day':45,
         'codex_screening_max_bytes':128000,'decouple_discovery':True,
         'judge_free_only_required':True,
         'adk_coordination_enabled':True,'candidate_capacity_precheck':True,'no_work_replacement_limits':{'openclaw':3},

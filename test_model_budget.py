@@ -33,6 +33,44 @@ class BudgetTests(unittest.TestCase):
         for p in self.patches:p.start()
         self.save();rt.setmeta('health',{'ok':True,'at':time.time()});rt.setmeta('worker_heartbeat',time.time())
     def save(self):rt.CONFIG.write_text(json.dumps(self.cfg))
+    def test_cloud_screening_rolls_both_windows_without_resetting_history(self):
+        import admission_health
+        import cloud_runtime
+        now = time.time()
+        task = self.task()
+        # The older entries exercise the daily window independently of the
+        # five-hour window. Existing reservations must survive configure().
+        history = [{'at': now - 6*3600}] * 29 + [{'at': now - 17999}] + [{'at': now - 10}] * 13
+        rt.setmeta('codex_screening_calls', history)
+        with rt.db() as db:
+            db.executemany("INSERT INTO calls VALUES (?,'codex')", [(x['at'],) for x in history])
+        with patch.dict('os.environ',{'CODEX_TEMP_BUDGET':'{}'}):
+            cloud_runtime.configure('live')
+        with patch.object(rt,'checkpoint'), patch.object(rt.time,'time',return_value=now) as clock:
+            def reserve(num):
+                return rt.reserve_call('codex', task=task, phase='screening-'+str(num))
+            self.assertTrue(reserve(1)[0])  # 15 in five hours, 44 in a day
+            self.assertEqual(reserve(2),(False,'screening budget reached; retain pending work'))
+            clock.return_value = now + 2
+            self.assertTrue(reserve(3)[0])  # one five-hour slot reopened
+            self.assertEqual(reserve(4),(False,'screening budget reached; retain pending work'))
+            with patch('watch.pending_vet',return_value={}):
+                status = admission_health.status()
+            self.assertEqual((status['screening_limit_5h'],status['screening_limit_24h']),(15,45))
+            self.assertEqual((status['screening_calls_5h'],status['screening_calls_24h']),(15,45))
+            clock.return_value = now + 18001
+            rt.setmeta('health',{'ok':True,'at':clock.return_value})
+            rt.setmeta('worker_heartbeat',clock.return_value)
+            self.assertEqual(reserve(5),(False,'screening budget reached; retain pending work'))
+            clock.return_value = now + 18*3600 + 1
+            rt.setmeta('health',{'ok':True,'at':clock.return_value})
+            rt.setmeta('worker_heartbeat',clock.return_value)
+            self.assertTrue(reserve(6)[0])
+        self.assertEqual(len(rt.getmeta('codex_screening_calls')),46)
+        self.assertFalse(rt.task_state(task['id']).get('generation_started'))
+        with rt.db() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM calls WHERE kind='codex'").fetchone()[0],46)
+
     def test_cloud_sixty_call_ceiling_preserves_spending_and_review_reservation(self):
         import cloud_runtime
         with patch.dict('os.environ',{'CODEX_TEMP_BUDGET':'{}','QWEN_FREE_ONLY_MODELS':'a,b'}):
@@ -42,7 +80,9 @@ class BudgetTests(unittest.TestCase):
             db.executemany('INSERT INTO calls VALUES (?,?)',[(time.time(),'codex')]*58)
         first=self.task(kind='respond');second=self.task(kind='respond')
         with patch.object(rt,'checkpoint'):
+            self.assertFalse(rt.reserve_call('codex',task=second,phase='screening-low-room')[0])
             self.assertTrue(rt.reserve_call('codex',task=first,phase='generation')[0])
+            self.assertFalse(rt.reserve_call('codex',task=second,phase='screening-reserved')[0])
             self.assertFalse(rt.reserve_call('codex',task=second,phase='generation')[0])
             self.assertTrue(rt.reserve_call('codex',task=first,phase='review')[0])
             self.assertFalse(rt.reserve_call('codex',task=second,phase='review')[0])

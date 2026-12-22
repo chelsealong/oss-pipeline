@@ -35,8 +35,8 @@ class WatchTakeoverTests(unittest.TestCase):
         root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         mock = stack.enter_context
         cfg = {'backend': 'codex-cloud', 'enabled': True, 'codex_screening_fallback': True,
-               'codex_sessions_per_5h': 60, 'codex_screening_per_5h': 6,
-               'codex_screening_per_day': 18, 'codex_review_reservations': True,
+               'codex_sessions_per_5h': 60, 'codex_screening_per_5h': 15,
+               'codex_screening_per_day': 45, 'codex_review_reservations': True,
                'maintain_existing_prs': True, 'max_pending_per_repo': 3}
         mock(patch.object(rt, 'config', return_value=cfg))
         mock(patch.object(rt, 'ROOT', root))

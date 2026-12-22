@@ -148,8 +148,9 @@ Qwen request/token allowance or 12 KB input ceiling prevents a
 judgement, discovery may queue a provisional candidate. An existing worker then
 performs full-text, read-only screening through the shared `gpt-6-sol` subscription
 host before checkout/coding. No claim, competing PR, coordination rule or publication
-review is waived. Fallback screening is capped at 6 calls/5h and 18 calls/24h,
-inside the shared 45-call limit, with two turns retained for coding/review.
+review is waived. Cloud screening is capped at 15 calls per rolling five hours and
+45 per rolling 24 hours. Each call counts toward the shared 60-call ceiling
+per five hours. Screening leaves room for coding and independent review.
 Content above 128 KB gets a visible manual handoff; it is never truncated.
 Failed identical screenings are not replayed indefinitely. Deferred PR feedback
 is refreshed and screened before its checkout as well. Free-only API protection
@@ -166,8 +167,8 @@ Cloud logs emit a bounded Actions warning for that condition. ADK duplicate chec
 run before preparing coordination requests; the controller never sends those
 issue comments automatically.
 
-The existing 45 Codex turns/5h ceiling includes generation and independent
-review. Generation reserves its next review slot. Soft allocation targets are
+The cloud ceiling of 60 Codex turns per five hours includes screening,
+generation and independent review. Generation reserves its next review slot. Soft allocation targets are
 24 new-fix, 10 maintenance, 6 repair and 5 validation turns; idle capacity can
 be borrowed and these targets are not additional quotas. The queue prioritizes
 retained patches. The existing authenticated host reads official quota without

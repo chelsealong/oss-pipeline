@@ -37,6 +37,12 @@ def quota_gate(db, *, starting=False):
     return True, ''
 
 
+def screening_limits(cfg):
+    # Preserve the conservative defaults for local installations without
+    # explicit limits. The cloud controller sets both rolling limits.
+    return cfg.get('codex_screening_per_5h', 6), cfg.get('codex_screening_per_day', 18)
+
+
 def codex_admit(db, task, phase, spent, limit):
     """Reserve the next independent review before admitting generation/repair."""
     cfg = rt.config()
@@ -59,8 +65,9 @@ def codex_admit(db, task, phase, spent, limit):
         return False, 'Codex budget reserved for independent reviews'
     if screening:
         calls = [x for x in rt._meta(db, 'codex_screening_calls', []) if x['at'] > now - 86400 * 7]
-        if (sum(x['at'] > now - 18000 for x in calls) >= cfg.get('codex_screening_per_5h', 6)
-                or sum(x['at'] > now - 86400 for x in calls) >= cfg.get('codex_screening_per_day', 18)):
+        limit_5h, limit_24h = screening_limits(cfg)
+        if (sum(x['at'] > now - 18000 for x in calls) >= limit_5h
+                or sum(x['at'] > now - 86400 for x in calls) >= limit_24h):
             return False, 'screening budget reached; retain pending work'
         if spent + remaining + max(own, 1) + 2 > limit:
             return False, 'screening budget reserved for coding and review'
