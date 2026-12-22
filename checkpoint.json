@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797940280.0549905,
+  "saved_at": 1797940284.929498,
   "tables": {
     "tasks": [
       {
@@ -33875,10 +33875,10 @@
         "repo": "adk",
         "number": 8855,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1797936269.497732,
-        "updated": 1797936278.0996964,
-        "result": "",
+        "updated": 1797940284.3269339,
+        "result": "Issue author opened PR #8856 for the exact per-tool budget feature while validation was running. It changes the same plugin and tests, so the issue is taken. I removed only my edits; the checkout is clean.",
         "attempts": 1
       }
     ],
@@ -60996,16 +60996,8 @@
         "value": "{\"date\": \"2026-12-22\", \"used\": {\"omnigent\": 6, \"spec-kit\": 1, \"adk\": 2}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2606\": {\"remaining\": 1, \"until\": 1797943505.711416}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797925387.2478485, \"group\": \"screening\", \"task\": 2588, \"phase\": \"screening-e90fefe90034c5fe11d7\"}, {\"at\": 1797926320.4164276, \"group\": \"screening\", \"task\": 2600, \"phase\": \"screening-b802c8d0f8389d2485ac\"}, {\"at\": 1797926332.5585868, \"group\": \"screening\", \"task\": 2600, \"phase\": \"screening-885863ff3b43441f8ced\"}, {\"at\": 1797926357.5504491, \"group\": \"new_fix\", \"task\": 2600, \"phase\": \"generation\"}, {\"at\": 1797926974.5278022, \"group\": \"new_fix\", \"task\": 2600, \"phase\": \"review\"}, {\"at\": 1797927606.1519136, \"group\": \"maintenance\", \"task\": 2601, \"phase\": \"generation\"}, {\"at\": 1797927745.014751, \"group\": \"maintenance\", \"task\": 2601, \"phase\": \"review\"}, {\"at\": 1797928667.11086, \"group\": \"new_fix\", \"task\": 2602, \"phase\": \"generation\"}, {\"at\": 1797928932.5166566, \"group\": \"new_fix\", \"task\": 2602, \"phase\": \"review\"}, {\"at\": 1797929626.371476, \"group\": \"screening\", \"task\": 2603, \"phase\": \"screening-b7ff51af432fa5ceb68d\"}, {\"at\": 1797929643.833914, \"group\": \"maintenance\", \"task\": 2603, \"phase\": \"generation\"}, {\"at\": 1797931915.1622572, \"group\": \"screening\", \"task\": 2604, \"phase\": \"screening-fdf01c48203904ed1448\"}, {\"at\": 1797931996.8596375, \"group\": \"screening\", \"task\": 2605, \"phase\": \"screening-9f6cc99c2257a3dccf89\"}, {\"at\": 1797932030.5955458, \"group\": \"new_fix\", \"task\": 2605, \"phase\": \"generation\"}, {\"at\": 1797936305.711416, \"group\": \"new_fix\", \"task\": 2606, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2606",
-        "value": "{\"started\": 1797936278.0997279, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2606/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"60566084d3e4a5c0986db6168740709e6cdb8c9f\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8855#issuecomment-7947687176\", \"generation_started\": 1797936305.711208, \"dispatch_paid_date\": \"2026-12-22\", \"phase_started\": 1797936311.7176957}"
       },
       {
         "key": "coordination:google/adk-python#8618",
@@ -61042,10 +61034,6 @@
       {
         "key": "task:2477",
         "value": "{\"started\": 1797556561.2099662, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797556567.0440586, \"recovery_checked_at\": 1797939241.704343}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797939295.1467261, \"source\": \"authenticated probe\"}"
       },
       {
         "key": "pause",
@@ -61268,12 +61256,28 @@
         "value": "1797940102.9879265"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1797940273.571901, \"windows\": [{\"name\": \"primary\", \"used_percent\": 35, \"resets_at\": 1798322343}]}"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1797940274.3338056"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1797940284.1383188, \"windows\": [{\"name\": \"primary\", \"used_percent\": 35, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797940284.1741014, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2606:1:generation",
+        "value": "{\"task\": 2606, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797940284.2821755, \"seconds\": 3978.572, \"tokens\": {\"totalTokens\": 15641275, \"inputTokens\": 15621481, \"cachedInputTokens\": 15526978, \"cacheWriteInputTokens\": 0, \"outputTokens\": 19794, \"reasoningOutputTokens\": 3950}, \"first_event_ms\": 1797936316333, \"last_event_ms\": 1797940284138, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2606",
+        "value": "{\"started\": 1797936278.0997279, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2606/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"60566084d3e4a5c0986db6168740709e6cdb8c9f\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8855#issuecomment-7947687176\", \"generation_started\": 1797936305.711208, \"dispatch_paid_date\": \"2026-12-22\", \"phase_started\": 1797936311.7176957, \"last_execution_phase\": \"generation\", \"finished\": 1797940284.2847302}"
       }
     ],
     "calls": [
