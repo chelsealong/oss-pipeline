@@ -6,6 +6,35 @@ import runtime as rt
 import repo_limits
 
 
+def _pending_restrictions(db, by_repo, task_limits):
+    """Explain discovery backlog without making live admission checks."""
+    holds = rt.publication_holds()
+    precheck = rt.config().get('candidate_capacity_precheck')
+    restrictions = {}
+    for key, count in by_repo.items():
+        if not count:
+            continue
+        if holds.get(key, 0) > time.time():
+            reason = 'ordinary PR creation remains held'
+        elif key in task_limits:
+            reason = 'daily viable-task budget reached'
+        elif precheck:
+            # Match candidate_budget.admission's 60s cache. Missing, stale or
+            # failed lookups cannot establish a cap and must not hide a stall.
+            cached = rt._meta(db, 'candidate_capacity:' + key, {})
+            if not isinstance(cached, dict) or cached.get('allowed') is not False:
+                continue
+            at = cached.get('at')
+            reason = cached.get('reason')
+            if (type(at) not in (int, float) or not 0 <= time.time() - at < 60
+                    or reason not in ('daily PR cap', f'{key} open PR cap ({repo_limits.open_pr_cap(key)})')):
+                continue
+        else:
+            continue
+        restrictions[key] = {'count': count, 'reason': reason}
+    return restrictions
+
+
 def status():
     import scan
     import watch
@@ -57,14 +86,17 @@ def status():
             "SELECT repo,status FROM tasks WHERE updated>? AND status IN "
             "('human_wait','validation_wait','execution_wait','capacity_wait','publication_wait')",
             (now-86400,)) if not repo_limits.disabled(row['repo']))
+        restrictions=_pending_restrictions(db,by_repo,task_limits)
     idle_seconds=max(0,now-latest) if latest else None
-    waiting=sum(by_repo.values())+waits
+    unrestricted=sum(count for key,count in by_repo.items() if key not in restrictions)
+    waiting=unrestricted+waits
     stalled=bool((waiting or queued) and not running and not budget_wait and (idle_seconds is None or idle_seconds>1800))
     held_idle=bool(not running and not queued and (task_limits or waits_24h or coordination))
     warning=('Candidates are waiting but no work is active; inspect admission budgets and handoffs.' if stalled else
              'No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.' if held_idle else '')
-    return {'state':'budget_wait' if budget_wait else 'stalled' if stalled else 'active' if running else 'queued' if queued else 'waiting' if held_idle else 'idle',
+    return {'state':'budget_wait' if budget_wait else 'stalled' if stalled else 'active' if running else 'queued' if queued else 'waiting' if held_idle or restrictions else 'idle',
             'pending_candidates':sum(by_repo.values()),'pending_by_repo':by_repo,
+            'unrestricted_pending_candidates':unrestricted,'pending_restrictions':restrictions,
             'pending_reasons':dict(reasons),'screening_wait_tasks':waits,'active_tasks':active,
             'running_tasks':running,'queued_tasks':len(queued),'codex_calls_5h':calls_5h,
             'codex_call_limit':rt.config().get('codex_sessions_per_5h',45),
@@ -79,5 +111,5 @@ def status():
 def report(value):
     rt.setmeta('admission_health',{'at':time.time(),**value})
     if value['warning'] and time.time()-rt.getmeta('admission_warning_at',0)>1800:
-        print('::warning title=Pipeline admission stalled::'+value['warning'],flush=True)
+        print('::warning title=Pipeline admission '+value['state']+'::'+value['warning'],flush=True)
         rt.setmeta('admission_warning_at',time.time())

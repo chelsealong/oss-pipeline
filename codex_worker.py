@@ -775,6 +775,8 @@ Do not assert personal human validation.
     schema=RESPONSE_SCHEMA if kind=='respond' else GEN_SCHEMA
     prompt+='\n'+HUMAN_REVIEW_POLICY
     prompt+=publication_contract.prompt(work,key,kind)
+    if key=='omnigent' and kind=='fix':
+        prompt+='\nFor an Omnigent Bug marked both help wanted and triaged, the controller accepts a single triage maintainer only after verifying the GitHub Actions assignment. Check the discussion and linked changes for implementation claims, competing fixes and maintainer objections. Skip any such conflict.\n'
     prompt+='\nBefore editing, identify validation needed for this exact change from CURRENT upstream contribution instructions. Historical outcomes are examples, not additional mandatory gates. Focused tests and direct local behavior checks can be sufficient for submission; do not infer a universal requirement for a live provider, authenticated messaging account, system service, or production deployment. Do not make paid API calls or use personal credentials for validation. If an explicit applicable upstream check or the actual affected behavior needs unavailable hardware/platform/services, cite that requirement and return the specific validation blocker. If upstream explicitly requires human oversight, retain a minimal tested draft for the exact-patch human review workflow and return BLOCKED with reason beginning HUMAN_REVIEW_REQUIRED: before publication review; do not invent approval. Generic optional attestations are not a gate.\n'
     if kind=='respond':
         prompt+='\nHEAD is the validation base; context.json includes the original remote PR. The controller preserves the branch unless GitHub reports an actual merge conflict. Do not rebase/commit yourself or refresh main merely because it advanced. Any approved update must be a fast-forward from the original PR head. Identify any concrete base-related blocker explicitly.\n'
@@ -903,6 +905,13 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
         finish(task,'done',existing[0]['html_url']);return
     if key == 'pi':
         harness_access.require_write(impl)
+    if key == 'omnigent':
+        # The fork push and checkpoint can take long enough for another
+        # contributor to claim the issue. Keep the branch if that happened.
+        ok,why=fix_eligible(key,cfg,num,task)
+        if not ok:
+            finish(task,'blocked','eligibility changed after fork push: '+why)
+            return
     url=run(['gh','pr','create','--repo',impl,'--base',default,'--head',ME+':'+branch,'--title',title,'--body-file',str(bodypath)])
     rt.task_state(task['id'],published_at=time.time(),publication_outcome='created')
     finish(task,'done',url)

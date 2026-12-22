@@ -438,7 +438,7 @@ def trigger_fix(key: str, number: int) -> bool:
             return False
         if key in GATED:
             state = _assignment(scan.REPOS[key]["upstream"], number)
-            if not state or "chelsealong" not in state[1]:
+            if not state or state[0] != 'open' or [u.lower() for u in state[1]] != ['chelsealong']:
                 return False
         if dispatch_fix(key, number):
             budget_charge(key)
@@ -562,6 +562,9 @@ def promote_claims(keys: list[str]) -> int:
                 log(f"  [{key}] #{num} is {state} upstream — dropping claim")
                 continue
             if ME in low:
+                if rt.local() and low != [ME]:
+                    keep.append(num)
+                    continue
                 if already_dispatched(key, num):
                     keep.append(num)
                     continue
@@ -572,7 +575,8 @@ def promote_claims(keys: list[str]) -> int:
                 if dispatch_fix(key, num):
                     if not dry:
                         budget_charge(key)
-                        record_dispatch(key, num)
+                        if not rt.local():
+                            record_dispatch(key, num)
                     n += 1
                 keep.append(num)
                 continue
@@ -749,6 +753,12 @@ def recheck_pending_vet(keys: list[str], limit: int = 4) -> int:
         if rows[key][number].get('retry_after',0)>time.time():continue
         if checked>=limit or not rt.ready()[0]:
             save_pending_vet(rows,before);return accepted
+        if rt.local() and not NO_TRIGGER:
+            if already_dispatched(key,int(number)):
+                del rows[key][number]
+                continue
+            if not rt.room('fix',key)[0]:
+                continue
         checked+=1;cfg=scan.REPOS[key]
         rows[key][number]['checked_at']=time.time()
         try:
@@ -766,7 +776,12 @@ def recheck_pending_vet(keys: list[str], limit: int = 4) -> int:
                 'url':issue['html_url'],'created_at':issue['created_at'],
                 'reason':why,'age_hours':scan.age_hours(issue['created_at']),**extra})
             accepted+=1
-            if not NO_TRIGGER:trigger_fix(key,int(number))
+            if not NO_TRIGGER and not trigger_fix(key,int(number)) and rt.local():
+                if not already_dispatched(key,int(number)):
+                    # A slot, assignment lookup or budget can change between
+                    # vet and trigger. Backfill may overwrite queue/*.json.
+                    rows[key][number]['retry_after']=time.time()+60
+                    continue
         elif MIN_AGE_MARK in why:
             defer(key,int(number),issue['created_at'])
         if MIN_AGE_MARK not in why:
@@ -951,6 +966,8 @@ def recheck_deferred(keys: list[str]) -> int:
                     continue
                 ok, why, extra = scan.vet_candidate(cfg, cfg["upstream"], issue)
             except Exception as e:  # noqa: BLE001
+                if rt.local():
+                    d[key][num_s]=created
                 log(f"  [{key}] #{num_s} deferred re-vet failed: {str(e)[:100]}")
                 continue
             if not ok:
@@ -1043,6 +1060,8 @@ def already_dispatched(key: str, number: int) -> bool:
         if (task and task['status']=='skipped' and task['updated']<time.time()-3*86400
                 and task['attempts']<3 and not rt.task_state(task['id']).get('publication_started')):
             return False
+        if task:
+            return True
     rec = _dispatched().get(key) or {}
     if isinstance(rec, list):                 # pre-migration file
         return number in rec
@@ -1161,8 +1180,8 @@ def drain_queues(keys: list[str]) -> int:
     dry = os.environ.get("DRY_RUN") == "1"
     sent = 0
     for key in keys:
-        if key in GATED:
-            continue                      # those go through claim.sh, not here
+        if key in GATED and not rt.local():
+            continue  # legacy claim.sh path. Managed trigger_fix rechecks ownership.
         f = scan.QUEUE / f"{key}.json"
         if not f.exists():
             continue
@@ -1189,6 +1208,12 @@ def drain_queues(keys: list[str]) -> int:
         upstream = cfg["upstream"]
         for rec in list(cands):
             num = rec["number"]
+            if rt.local():
+                if already_dispatched(key,num):
+                    q["candidates"] = [c for c in q["candidates"] if c["number"] != num]
+                    continue
+                if not rt.room('fix',key)[0]:
+                    break
             # A queued candidate is stale by construction: it was vetted when it
             # was filed and has been sitting here since. On a competitive
             # tracker that is exactly the issue somebody else has taken —
@@ -1198,12 +1223,15 @@ def drain_queues(keys: list[str]) -> int:
             # dispatches on 09-23). Re-vetting here costs one API call and
             # skips the boot entirely. Freshly detected issues do not come
             # through this path and are not re-checked.
-            if not RESCAN_ON_DRAIN:
+            if not RESCAN_ON_DRAIN and not rt.local():
                 pass
             else:
                 try:
                     issue = json.loads(scan.gh(
                         ["api", f"repos/{upstream}/issues/{num}"], timeout=30, kind="other"))
+                    if rt.local() and (issue.get("state") != "open" or "pull_request" in issue):
+                        q["candidates"] = [c for c in q["candidates"] if c["number"] != num]
+                        continue
                     ok, why, _ = scan.vet_candidate(cfg, upstream, issue)
                     if not ok:
                         log(f"  [{key}] #{num} no longer eligible ({why[:70]}) — dropped, no dispatch")
@@ -1211,6 +1239,9 @@ def drain_queues(keys: list[str]) -> int:
                         continue
                 except Exception as e:  # noqa: BLE001
                     # A failed re-check is not evidence the issue is taken.
+                    if rt.local():
+                        log(f"  [{key}] #{num} re-check unavailable, keeping candidate")
+                        continue
                     # Fall through and let the workflow's re-vet decide.
                     log(f"  [{key}] #{num} re-check failed ({str(e)[:60]}), dispatching anyway")
             if already_dispatched(key, num):
@@ -1226,7 +1257,7 @@ def drain_queues(keys: list[str]) -> int:
             # retired the candidate for good and still charged the budget.
             if not trigger_fix(key, num):
                 continue
-            if not dry:
+            if not dry and not rt.local():
                 record_dispatch(key, num)
             q["candidates"] = [c for c in q["candidates"] if c["number"] != num]
             sent += 1

@@ -1,3 +1,10 @@
+# December 22 intake recovery
+
+On Omnigent, a single non-reporter maintainer routed by GitHub Actions on
+a triaged, help-wanted Bug may be a triage contact. Verify the current roster,
+labels and latest assignment at each gate. Keep all claim and linked PR checks.
+Managed LangChain fixes require a current sole assignment to chelsealong.
+
 # December 19 harness coverage
 
 Disable all issue scanning, work, replies and PR maintenance for LlamaIndex,

@@ -37,7 +37,7 @@ def main():
             keys=[k for k,v in scan.REPOS.items() if not v.get('paused')]
             seen=watch.load_seen();bootstrap=not seen
             watch.migrate_screening_waits()
-            last_drain=0;last_scan=0;scan_index=0;last_capture=0;last_pending_vet=0
+            last_drain=0;last_scan=0;scan_index=0;last_capture=0;last_pending_vet=0;last_hold_check=0
         else:
             spec=importlib.util.spec_from_file_location('prwatch',rt.ROOT/'watch-prs.py')
             wp=importlib.util.module_from_spec(spec);spec.loader.exec_module(wp)
@@ -50,14 +50,16 @@ def main():
                 # Discovery must continue while workers are busy. Admission
                 # remains separately bounded by room()/enqueue().
                 is_ready=rt.ready()[0]
+                if args.role=='watch' and (is_ready or rt.config().get('enabled')) and time.time()-last_hold_check>60:
+                    import task_recovery
+                    last_hold_check=time.time()
+                    task_recovery.refresh_publication_holds()
                 if args.role=='watch' and not is_ready and rt.config().get('enabled'):
                     # No model calls while paused. Capture a wider GitHub-only
                     # window so quota resets do not leave only five new issues.
                     if not decoupled and time.time()-last_capture>60:
                         last_capture=time.time()  # Back off failed captures too.
                         watch.sweep(keys,seen,100,bootstrap,vetting=False)
-                        import task_recovery
-                        task_recovery.refresh_publication_holds()
                         watch.save_seen(seen);bootstrap=False;last_capture=time.time()
                 elif args.role=='prwatch' and not is_ready and rt.config().get('enabled'):
                     # Even if the subscription is exhausted, retain assigned issues.
@@ -69,9 +71,6 @@ def main():
                         wp.save_seen(seen)
                 elif is_ready:
                     if args.role=='watch':
-                        if time.time()-last_pending_vet>60:
-                            import task_recovery
-                            task_recovery.refresh_publication_holds()
                         holds=rt.publication_holds()
                         held_keys=[key for key in keys if holds.get(key,0)>time.time()]
                         active_keys=[key for key in keys if key not in held_keys]
@@ -103,7 +102,12 @@ def main():
                             if not res.get('partial'):
                                 (scan.QUEUE/f'{key}.json').write_text(json.dumps(res,indent=2)+'\n')
                                 if res.get('candidates'):last_drain=0
-                            else:watch.log(f'{key}: partial scan, preserving existing queue')
+                            else:
+                                # Keep the prior queue intact. Re-read successful
+                                # discoveries independently before dispatch.
+                                for item in res.get('candidates',[]):
+                                    watch.retain_for_vetting(key,{'number':item['number'],'createdAt':item['created_at']})
+                                watch.log(f'{key}: partial scan, preserving existing queue')
                             last_scan=time.time()
                     else:
                         n=wp.one_pass(seen)

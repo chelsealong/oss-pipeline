@@ -34,6 +34,7 @@ STATE = ROOT / "state"
 REPOS: dict[str, dict] = {
     "omnigent": {
         "upstream": harness_access.OMNIGENT,
+        "triage_ready_labels": {"help wanted", "triaged", "Bug"},
         "searches": ['label:Bug sort:created-desc', 'label:"help wanted" sort:created-desc'],
         "exclude_labels": {"duplicate", "wontfix", "invalid", "security", "needs-info",
                            "validated:already_fixed", "validated:needs_more_info"},
@@ -554,6 +555,10 @@ def search_issues(upstream: str, qualifier: str, limit: int,
     fetch = min(100, max(limit * 4, 30))
     params = ["-f", "state=open", "-f", "sort=created", "-f", "direction=desc",
               "-f", f"per_page={fetch}"]
+    if upstream == 'langchain-ai/langchain' and rt.local():
+        # Its upstream gate requires an assignment. Do not pre-screen the
+        # entire unassigned backlog or lose grants made between rotations.
+        params += ['-f', 'assignee=chelsealong']
     labels = [a or b for a, b in _LABEL_RE.findall(qualifier)]
     if labels:
         params += ["-f", f"labels={','.join(labels)}"]
@@ -564,11 +569,19 @@ def search_issues(upstream: str, qualifier: str, limit: int,
     # `no:assignee` is search-only, so that filter is applied here too — but it
     # is a proxy for "someone is already on this", and on repos that assign a
     # triager to every issue the proxy is simply wrong. See langfuse's config.
-    if ignore_assignees:
-        issues = [i for i in items if "pull_request" not in i]
-    else:
-        issues = [i for i in items if "pull_request" not in i and not i.get("assignees")]
-    return issues[:limit]
+    def in_scope(issue):
+        owners = issue.get("assignees") or []
+        if ignore_assignees or not owners:
+            return True
+        if len(owners) != 1:
+            return False
+        if owners[0].get("login", "").lower() == "chelsealong":
+            return True
+        # Only retain an invitation for verification. vet() must still check
+        # the GitHub assignment actor and the live maintainer roster.
+        return (upstream == harness_access.OMNIGENT
+                and triage_ready(REPOS["omnigent"], {x["name"] for x in issue.get("labels", [])}))
+    return [i for i in items if "pull_request" not in i and in_scope(i)][:limit]
 
 
 def linked_prs(upstream: str, number: int) -> list[str]:
@@ -595,8 +608,8 @@ def linked_prs(upstream: str, number: int) -> list[str]:
     gql = (
         '{repository(owner:"%s",name:"%s"){issue(number:%d){'
         "createdAt "
-        "closedByPullRequestsReferences(first:10,includeClosedPrs:true){nodes{number state}}"
-        "timelineItems(itemTypes:[CROSS_REFERENCED_EVENT],last:30){nodes{"
+        "closedByPullRequestsReferences(first:10,includeClosedPrs:true){pageInfo{hasNextPage} nodes{number state}}"
+        "timelineItems(itemTypes:[CROSS_REFERENCED_EVENT],last:30){pageInfo{hasPreviousPage} nodes{"
         "... on CrossReferencedEvent{source{... on PullRequest{number state}}}}}"
         "}}}" % (owner, name, number)
     )
@@ -604,6 +617,14 @@ def linked_prs(upstream: str, number: int) -> list[str]:
     try:
         d = json.loads(gh(["api", "graphql", "-f", f"query={gql}"]))
         iss = d["data"]["repository"]["issue"] or {}
+        if upstream == harness_access.OMNIGENT and rt.local():
+            refs = iss['closedByPullRequestsReferences']
+            xrefs = iss['timelineItems']
+            if (d.get('errors') or not iss.get('createdAt')
+                    or refs['pageInfo']['hasNextPage'] is not False
+                    or xrefs['pageInfo']['hasPreviousPage'] is not False
+                    or not isinstance(refs['nodes'],list) or not isinstance(xrefs['nodes'],list)):
+                errs.append('partial Omnigent PR references')
         issue_created = iss.get("createdAt") or ""
         for n in (iss.get("closedByPullRequestsReferences") or {}).get("nodes", []) or []:
             if n.get("state") == "CLOSED":
@@ -656,7 +677,7 @@ def linked_prs(upstream: str, number: int) -> list[str]:
     # vet refuses the issue this pass, claim expiry leaves the claim standing —
     # which is right for "unknown", but the reason they log has to be the truth
     # rather than a PR that was never seen.
-    if not hits and len(errs) == 2:
+    if not hits and errs and (len(errs) == 2 or (upstream == harness_access.OMNIGENT and rt.local())):
         return [f"?unknown: {'; '.join(errs)}"[:150]]
 
     return hits
@@ -705,6 +726,8 @@ def claimants(upstream: str, number: int) -> list[str]:
                 who.append(u)
             continue
         if judged >= 15:
+            if upstream == harness_access.OMNIGENT and rt.local():
+                raise rt.JudgeDeferred('claim discussion exceeds bounded context; needs review')
             # A thread this long is a swarm by any reading; stop paying for it.
             break
         with rt.judging(upstream):
@@ -1108,8 +1131,12 @@ def vet(cfg: dict, upstream: str, issue: dict, *, allow_coordination=False) -> t
     labels = {l["name"] for l in issue.get("labels", [])}
     num, title = issue["number"], issue.get("title", "")
     assignees = {a.get('login','').lower() for a in issue.get('assignees',[]) if isinstance(a,dict)}
+    if cfg.get('needs_assignment') and rt.local() and 'chelsealong' not in assignees:
+        return False, 'awaiting upstream assignment', {}
     if not cfg.get('ignore_assignees') and assignees-{'chelsealong'}:
-        return False, 'assigned to another contributor', {}
+        if not (upstream == harness_access.OMNIGENT and triage_ready(cfg, labels)
+                and harness_access.omnigent_intake(issue, gh)):
+            return False, 'assigned to another contributor', {}
     if labels & cfg.get("exclude_labels", set()):
         return False, f"excluded label {sorted(labels & cfg['exclude_labels'])}", {}
     pfx = cfg.get("exclude_label_prefix")
@@ -1174,6 +1201,8 @@ def vet(cfg: dict, upstream: str, issue: dict, *, allow_coordination=False) -> t
 
     prs = linked_prs(upstream, num)
     if prs and str(prs[0]).startswith("?unknown"):
+        if rt.local():
+            raise rt.JudgeDeferred('linked-PR lookup unavailable; retain for recheck')
         return False, f"linked-PR lookup unavailable, deferring: {prs[0][:110]}", {}
     if prs:
         if rt.local() and cfg.get('announce_before_work'):

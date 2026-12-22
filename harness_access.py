@@ -73,3 +73,63 @@ def initialize_pi():
     rt.setmeta('pi_discovery', snapshot)
     print(f"Pi discovery access={snapshot['access']} recent={len(snapshot['issues'])} "
           f"unassigned={len(snapshot['unassigned'])}", flush=True)
+
+
+# Omnigent intake labels contributor-friendly reports and assigns the triage
+# maintainer in the same run. A human assignment is never inferred from a name.
+OMNIGENT_INTAKE = """query Intake($n:Int!){
+  repository(owner:"omnigent-ai",name:"omnigent"){
+    object(expression:"HEAD:.github/MAINTAINER"){...on Blob{text isTruncated}}
+    issue(number:$n){
+      state author{login} assignees(first:2){totalCount nodes{login}}
+      labels(first:50){totalCount nodes{name}}
+      timelineItems(last:1,itemTypes:[ASSIGNED_EVENT,UNASSIGNED_EVENT]){
+        nodes{__typename ...on AssignedEvent{
+          actor{__typename login} assignee{...on User{login}}
+        }}
+      }
+    }
+  }
+}"""
+
+
+def omnigent_intake(issue, gh):
+    """Verify a single automated triage owner each time, including before push."""
+    import runtime as rt
+    owners = issue.get('assignees') or []
+    if not {'Bug', 'help wanted', 'triaged'} <= {x['name'] for x in issue.get('labels', [])}:
+        return False
+    if len(owners) != 1 or not owners[0].get('login'):
+        return False
+    owner = owners[0]['login'].lower()
+    try:
+        response = json.loads(gh(['api', 'graphql', '-f', 'query=' + OMNIGENT_INTAKE,
+                                  '-F', 'n=' + str(issue['number'])]))
+        if response.get('errors'):
+            raise ValueError('partial GitHub result')
+        repo = response['data']['repository']
+        roster, live = repo['object'], repo['issue']
+        if roster['isTruncated'] is not False or not roster['text']:
+            raise ValueError('missing maintainer roster')
+        maintainers = {line.strip().lower() for line in roster['text'].splitlines()}
+        author = (live['author'] or {}).get('login', '').lower()
+        if not author or author != (issue.get('user') or {}).get('login', '').lower():
+            raise ValueError('issue author unavailable or changed')
+        if (live['state'] != 'OPEN' or owner not in maintainers
+                or author == owner
+                or live['assignees']['totalCount'] != 1
+                or live['assignees']['nodes'][0]['login'].lower() != owner):
+            return False
+        labels = live['labels']
+        if (len(labels['nodes']) != labels['totalCount']
+                or {x['name'] for x in labels['nodes']} != {x['name'] for x in issue['labels']}):
+            raise ValueError('issue labels changed')
+        events = live['timelineItems']['nodes']
+        if not events or events[0]['__typename'] != 'AssignedEvent':
+            return False
+        event = events[0]
+        return (event['actor'] == {'__typename': 'Bot', 'login': 'github-actions'}
+                and event['assignee']['login'].lower() == owner)
+    except (OSError, RuntimeError, ValueError, KeyError, IndexError, AttributeError,
+            TypeError, subprocess.SubprocessError) as error:
+        raise rt.JudgeDeferred('Omnigent intake not verified; retain for recheck') from error

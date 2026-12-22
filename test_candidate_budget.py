@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
+import admission_health
 import candidate_budget as cb
 import codex_worker as worker
 import runtime as rt
@@ -141,6 +142,52 @@ class CandidateBudgetTests(unittest.TestCase):
             self.assertEqual(cap.call_count,1)
         with patch.object(worker,'cap_ok',return_value=(True,'')),patch.object(cb.time,'time',return_value=time.time()+61):
             self.assertTrue(cb.admission('openclaw')[0])
+
+    def test_held_and_capped_discoveries_are_not_a_stalled_queue(self):
+        pending={repo:{str(i):{} for i in range(n)} for repo,n in
+                 [('hermes',400),('openclaw',400),('comfyui',162),('langfuse',91)]}
+        now=time.time()
+        with rt.db() as db:
+            db.execute("""INSERT INTO tasks(identity,kind,repo,number,status,updated,result)
+                VALUES ('denied','fix','hermes',1,'error',?,
+                    'missing correct permissions to execute CreatePullRequest')""",(now-864000,))
+        for repo in ('openclaw','comfyui','langfuse'):
+            rt.setmeta('candidate_capacity:'+repo,{'at':now,'allowed':False,'reason':repo+' open PR cap (20)'})
+        with patch.object(watch,'pending_vet',return_value=pending), \
+                patch.object(cb,'admission',side_effect=AssertionError('no live admissions')), \
+                patch.object(worker,'cap_ok',side_effect=AssertionError('no remote checks')):
+            health=admission_health.status()
+            self.assertEqual(health['state'],'waiting')
+            self.assertEqual(health['warning'],'')
+            self.assertEqual(health['pending_candidates'],1053)
+            self.assertEqual(health['pending_reasons'],{'awaiting_admission':1053})
+            self.assertEqual(health['unrestricted_pending_candidates'],0)
+            self.assertEqual(health['pending_restrictions']['hermes'],
+                             {'count':400,'reason':'ordinary PR creation remains held'})
+            self.assertEqual(health['pending_restrictions']['openclaw'],
+                             {'count':400,'reason':'openclaw open PR cap (20)'})
+            # A runnable discovery must remain visible alongside the caps.
+            rt.setmeta('publication_clearance:hermes',{'denied_at':now-864000})
+            health=admission_health.status()
+            self.assertEqual(health['unrestricted_pending_candidates'],400)
+            self.assertEqual(health['state'],'stalled')
+        self.assertEqual(self.calls(),0)
+
+    def test_only_fresh_confirmed_caps_can_hide_a_stall(self):
+        now=time.time()
+        with patch.object(watch,'pending_vet',return_value={'adk':{'42':{}}}):
+            for at,allowed,reason in [(now-61,False,'daily PR cap'),(now+60,False,'daily PR cap'),
+                    (now,False,'publication capacity lookup unavailable; retain candidate'),
+                    (now,True,''),(None,False,'daily PR cap')]:
+                with self.subTest(at=at,allowed=allowed,reason=reason):
+                    rt.setmeta('candidate_capacity:adk',dict(at=at,allowed=allowed,reason=reason))
+                    self.assertEqual(admission_health.status()['state'],'stalled')
+            rt.setmeta('candidate_capacity:adk',dict(at=now,allowed=False,reason='daily PR cap'))
+            self.assertEqual(admission_health.status()['state'],'waiting')
+            with patch.object(rt,'config',return_value=rt.config()|{'candidate_capacity_precheck':False}):
+                self.assertEqual(admission_health.status()['state'],'stalled')
+            self.task(41)
+            self.assertEqual(admission_health.status()['state'],'active')
 
 
 if __name__=='__main__':unittest.main()
