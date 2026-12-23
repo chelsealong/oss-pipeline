@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1797984957.3602111,
+  "saved_at": 1797984962.151062,
   "tables": {
     "tasks": [
       {
@@ -33966,10 +33966,10 @@
         "repo": "omnigent",
         "number": 19094,
         "note": "",
-        "status": "running",
+        "status": "error",
         "created": 1797984005.2490366,
-        "updated": 1797984742.4456465,
-        "result": "",
+        "updated": 1797984957.5307984,
+        "result": "excluded paths: omnigent/harnesses/pi_native/credentials.py",
         "attempts": 1
       },
       {
@@ -61376,10 +61376,6 @@
         "value": "{\"at\": 1797984698.3117378, \"status\": \"unavailable\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1797984736.159567, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2614:1:generation",
         "value": "{\"task\": 2614, \"repo\": \"omnigent\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797984736.162122, \"seconds\": 79.756, \"tokens\": {\"totalTokens\": 311798, \"inputTokens\": 308733, \"cachedInputTokens\": 258578, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3065, \"reasoningOutputTokens\": 1394}, \"first_event_ms\": 1797984666618, \"last_event_ms\": 1797984736157, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -61404,16 +61400,8 @@
         "value": "{\"date\": \"2026-12-23\", \"used\": {\"omnigent\": 3}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2613\": {\"remaining\": 1, \"until\": 1797991965.662334}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797969037.700987, \"group\": \"screening\", \"task\": 2610, \"phase\": \"screening-5a1c9915e94cbdad929c\"}, {\"at\": 1797969157.4037864, \"group\": \"screening\", \"task\": 2611, \"phase\": \"screening-2dfce024c8c6e95d12b0\"}, {\"at\": 1797982385.8100936, \"group\": \"screening\", \"task\": 2612, \"phase\": \"screening-c6b5e98c5fbca1c93575\"}, {\"at\": 1797982402.8122103, \"group\": \"new_fix\", \"task\": 2612, \"phase\": \"generation\"}, {\"at\": 1797984009.4753654, \"group\": \"screening\", \"task\": 2587, \"phase\": \"screening-3c21e940176c571d42d0\"}, {\"at\": 1797984022.1132276, \"group\": \"screening\", \"task\": 2587, \"phase\": \"screening-47cc1b863e68bbe1dbd5\"}, {\"at\": 1797984054.9438176, \"group\": \"new_fix\", \"task\": 2587, \"phase\": \"generation\"}, {\"at\": 1797984429.7845778, \"group\": \"new_fix\", \"task\": 2587, \"phase\": \"review\"}, {\"at\": 1797984656.4067383, \"group\": \"new_fix\", \"task\": 2614, \"phase\": \"generation\"}, {\"at\": 1797984765.662334, \"group\": \"new_fix\", \"task\": 2613, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2613",
-        "value": "{\"started\": 1797984742.4456723, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2613/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"aa99ee821e6d3bc83192f20e464da7f1ed199246\", \"generation_started\": 1797984765.6622028, \"dispatch_paid_date\": \"2026-12-23\", \"phase_started\": 1797984770.5035543}"
       },
       {
         "key": "task:2348",
@@ -61456,20 +61444,40 @@
         "value": "{\"at\": 1797984929.2091644, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1797984942.6683226"
+        "key": "runner_resources",
+        "value": "{\"at\": 1797984957.3453603, \"disk_free_bytes\": 81965142016, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15020834816, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1797984942.890181, \"windows\": [{\"name\": \"primary\", \"used_percent\": 40, \"resets_at\": 1798322343}]}"
+        "value": "{\"at\": 1797984957.4623234, \"windows\": [{\"name\": \"primary\", \"used_percent\": 40, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1797984957.4642663, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2613:1:generation",
+        "value": "{\"task\": 2613, \"repo\": \"omnigent\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1797984957.4712925, \"seconds\": 191.81, \"tokens\": {\"totalTokens\": 1686831, \"inputTokens\": 1680834, \"cachedInputTokens\": 1615483, \"cacheWriteInputTokens\": 0, \"outputTokens\": 5997, \"reasoningOutputTokens\": 1674}, \"first_event_ms\": 1797984775195, \"last_event_ms\": 1797984957462, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2613",
+        "value": "{\"started\": 1797984742.4456723, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2613/attempt-1\", \"attempt\": 1, \"phase\": \"error\", \"base\": \"aa99ee821e6d3bc83192f20e464da7f1ed199246\", \"generation_started\": 1797984765.6622028, \"dispatch_paid_date\": \"2026-12-23\", \"phase_started\": 1797984770.5035543, \"last_execution_phase\": \"generation\", \"finished\": 1797984957.500506}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1797984957.669491"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1797984953.6576102"
+        "value": "1797984958.657726"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1797984954.2890549"
+        "value": "1797984959.306388"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -61481,11 +61489,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1797984954.9432557"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1797984957.3453603, \"disk_free_bytes\": 81965142016, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15020834816, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "1797984959.9850314"
       }
     ],
     "calls": [
