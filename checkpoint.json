@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798003817.2534976,
+  "saved_at": 1798003851.221856,
   "tables": {
     "tasks": [
       {
@@ -34057,10 +34057,10 @@
         "repo": "openclaw/openclaw",
         "number": 224186,
         "note": "{\"authors\": \"clawsweeper\", \"events\": [\"IC_kwDOQb6kR88AAAAB268LYQ@2026-12-23T05:23:00Z\", \"IC_kwDOQb6kR88AAAABzojDQQ@2026-12-23T05:22:20Z\"], \"screening_events\": [\"IC_kwDOQb6kR88AAAAB268LYQ@2026-12-23T05:23:00Z\", \"IC_kwDOQb6kR88AAAABzojDQQ@2026-12-23T05:22:20Z\"], \"is_issue\": false, \"head\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\"}",
-        "status": "running",
+        "status": "blocked",
         "created": 1798003559.9122908,
-        "updated": 1798003567.225359,
-        "result": "",
+        "updated": 1798003851.2070866,
+        "result": "ClawSweeper’s closure recommendation relies on a 15-PR limit. Current upstream CONTRIBUTING.md sets the limit at 20, and the author currently has exactly 20 open PRs. Hosted CI remains action_required; no CI test jobs ran. No source changes were made.",
         "attempts": 1
       },
       {
@@ -61575,72 +61575,60 @@
         "value": "{\"started\": 1798003648.2419796, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2621/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": null, \"phase_started\": 1798003659.4238868, \"screening_requests\": {\"6212fca470a12b933969\": 1798003667.3091414}, \"last_execution_phase\": \"screening-6212fca470a12b933969\", \"finished\": 1798003667.318712}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798003756.6154468, \"state\": \"active\", \"pending_candidates\": 1061, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 164, \"adk\": 0, \"langfuse\": 97, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 661, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}}, \"pending_reasons\": {\"awaiting_admission\": 1061}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 93.57937288284302, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 16, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8850\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8850\", \"title\": \"[Bug] LangGraphAgent still sends a discarded turn after Runner.rewind_async()\", \"first_seen\": 1797922580.2347434, \"last_checked\": 1797922836.950635, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8849\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8849\", \"title\": \"[BUG] RemoteA2aAgent includes a parallel agent\\u2019s reply in the next request\", \"first_seen\": 1797922120.961916, \"last_checked\": 1797923045.9292457, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8853\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8853\", \"title\": \"Proposal: read-only battle.training MCP sample under contributing/samples/mcp\", \"first_seen\": 1797931902.031682, \"last_checked\": 1797931938.6713583, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8871\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8871\", \"title\": \"response_match_score mis-scores CJK Extension A and other ideograph blocks next to digits\", \"first_seen\": 1798003643.2043207, \"last_checked\": 1798003654.6174216, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798003756.617435, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 3, \"error\": 1, \"skipped\": 15}, \"respond\": {\"blocked\": 2, \"done\": 2, \"running\": 1, \"skipped\": 1}}}"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798003769.6592207, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798003770.351427, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798003771.2710903, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798003772.0595992, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798003772.8096352, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798003773.623699, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798003774.5006208, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798003778.52102, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2620:1:generation",
         "value": "{\"task\": 2620, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798003778.5246537, \"seconds\": 115.499, \"tokens\": {\"totalTokens\": 583266, \"inputTokens\": 579316, \"cachedInputTokens\": 516804, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3950, \"reasoningOutputTokens\": 1730}, \"first_event_ms\": 1798003680529, \"last_event_ms\": 1798003778518, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2620\": {\"remaining\": 0, \"until\": 1798010979.7808824}}"
       },
       {
         "key": "codex_allocations",
         "value": "[{\"at\": 1797988367.6672883, \"group\": \"new_fix\", \"task\": 2616, \"phase\": \"generation\"}, {\"at\": 1798003099.592516, \"group\": \"screening\", \"task\": 2619, \"phase\": \"screening-ae9ae1dbb26174d9e3a5\"}, {\"at\": 1798003573.5482235, \"group\": \"screening\", \"task\": 2620, \"phase\": \"screening-82b59a1b4d449dbd790f\"}, {\"at\": 1798003654.6240592, \"group\": \"screening\", \"task\": 2621, \"phase\": \"screening-6212fca470a12b933969\"}, {\"at\": 1798003663.0264523, \"group\": \"maintenance\", \"task\": 2620, \"phase\": \"generation\"}, {\"at\": 1798003779.7808824, \"group\": \"maintenance\", \"task\": 2620, \"phase\": \"reply-review\"}]"
       },
       {
-        "key": "task:2620",
-        "value": "{\"started\": 1798003567.2253854, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2620/attempt-1\", \"attempt\": 1, \"phase\": \"reply-review\", \"base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"phase_started\": 1798003784.6091616, \"screening_requests\": {\"82b59a1b4d449dbd790f\": 1798003586.7445655}, \"remote_base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"base_update\": {\"original_head\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}}"
+        "key": "runner_resources",
+        "value": "{\"at\": 1798003817.2390387, \"disk_free_bytes\": 86412062720, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14791102464, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798003805.3713844, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1798322344}]}"
+        "key": "admission_health",
+        "value": "{\"at\": 1798003822.4176893, \"state\": \"active\", \"pending_candidates\": 1061, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 164, \"adk\": 0, \"langfuse\": 97, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 164, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 97, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1061}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 6, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 42.62707853317261, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 16, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8850\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8850\", \"title\": \"[Bug] LangGraphAgent still sends a discarded turn after Runner.rewind_async()\", \"first_seen\": 1797922580.2347434, \"last_checked\": 1797922836.950635, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8849\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8849\", \"title\": \"[BUG] RemoteA2aAgent includes a parallel agent\\u2019s reply in the next request\", \"first_seen\": 1797922120.961916, \"last_checked\": 1797923045.9292457, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8853\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8853\", \"title\": \"Proposal: read-only battle.training MCP sample under contributing/samples/mcp\", \"first_seen\": 1797931902.031682, \"last_checked\": 1797931938.6713583, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8871\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8871\", \"title\": \"response_match_score mis-scores CJK Extension A and other ideograph blocks next to digits\", \"first_seen\": 1798003643.2043207, \"last_checked\": 1798003654.6174216, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798003822.420212, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 3, \"error\": 1, \"skipped\": 15}, \"respond\": {\"blocked\": 2, \"done\": 2, \"running\": 1, \"skipped\": 1}}}"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798003830.6037822, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1798003831.6821418, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1798003832.5728846, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798003833.361883, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798003834.030924, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798003834.7517452, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1798003835.7187126, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798003810.766809"
+        "value": "1798003840.7683783"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798003812.452971"
+        "value": "1798003847.4537745"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -61652,15 +61640,35 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798003813.8628035"
+        "value": "1798003848.696848"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798003814.635308"
+        "value": "1798003850.76321"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798003817.2390387, \"disk_free_bytes\": 86412062720, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 14791102464, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "codex_quota",
+        "value": "{\"at\": 1798003850.8908699, \"windows\": [{\"name\": \"primary\", \"used_percent\": 41, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798003850.8921187, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2620:1:reply-review",
+        "value": "{\"task\": 2620, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"reply-review\", \"at\": 1798003850.8957834, \"seconds\": 71.116, \"tokens\": {\"totalTokens\": 302625, \"inputTokens\": 300463, \"cachedInputTokens\": 244203, \"cacheWriteInputTokens\": 0, \"outputTokens\": 2162, \"reasoningOutputTokens\": 703}, \"first_event_ms\": 1798003789435, \"last_event_ms\": 1798003850890, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:reply:2620",
+        "value": "{\"status\": \"needs_human\", \"reason\": \"The 20-PR policy and unavailable hosted CI are supported, but the proposed PR body repeats historical test-pass claims without attributable test evidence in this job. ClawSweeper\\u2019s request for real WhatsApp behavior proof also remains unresolved; the reply only acknowledges that no linked account was used.\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2620",
+        "value": "{\"started\": 1798003567.2253854, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2620/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"phase_started\": 1798003784.6091616, \"screening_requests\": {\"82b59a1b4d449dbd790f\": 1798003586.7445655}, \"remote_base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"base_update\": {\"original_head\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"base\": \"696ac7cd382c03bd9f0fa9d66c39e944620663a3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"patch_digest\": \"af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc\", \"last_execution_phase\": \"reply-review\", \"finished\": 1798003851.1025364}"
       }
     ],
     "calls": [
