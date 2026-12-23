@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798063061.5155113,
+  "saved_at": 1798063129.8720229,
   "tables": {
     "tasks": [
       {
@@ -61540,10 +61540,6 @@
         "value": "{\"at\": 1798053552.711264, \"access\": \"read_only\", \"issues\": [13571, 13485, 13484, 13482, 13467, 13451, 13448, 13447, 13445, 13428, 13376, 13258, 13122, 13117, 12965, 12924, 12827, 12807, 12779, 12770, 12756, 12737, 12715, 12713, 12711, 12683, 12664, 12651, 12648, 12644], \"unassigned\": [13571, 13485, 13484, 13482, 13467, 13451, 13448, 13447, 13445, 13428, 13376, 13258, 13122, 13117, 12827, 12807, 12770, 12756, 12713, 12664]}"
       },
       {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "usage:2626:1:screening-7e4ade5ae43bd59932df",
         "value": "{\"task\": 2626, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-7e4ade5ae43bd59932df\", \"at\": 1798055082.0358067, \"seconds\": 12.562, \"tokens\": {\"totalTokens\": 20128, \"inputTokens\": 20091, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 37, \"reasoningOutputTokens\": 11}, \"first_event_ms\": 1798055079721, \"last_event_ms\": 1798055082033, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
@@ -61622,10 +61618,6 @@
       {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798046632.190562, \"group\": \"new_fix\", \"task\": 2624, \"phase\": \"generation\"}, {\"at\": 1798047904.239536, \"group\": \"screening\", \"task\": 2625, \"phase\": \"screening-8ef35d4ed8169539221a\"}, {\"at\": 1798055069.4746983, \"group\": \"screening\", \"task\": 2626, \"phase\": \"screening-7e4ade5ae43bd59932df\"}, {\"at\": 1798055106.7151194, \"group\": \"new_fix\", \"task\": 2626, \"phase\": \"generation\"}, {\"at\": 1798059126.9428396, \"group\": \"screening\", \"task\": 2627, \"phase\": \"screening-dcf81ae54240c9ef9f14\"}, {\"at\": 1798060538.7215083, \"group\": \"new_fix\", \"task\": 2628, \"phase\": \"generation\"}, {\"at\": 1798061261.9862778, \"group\": \"screening\", \"task\": 2629, \"phase\": \"screening-0d590bdc8dd23f1e39e4\"}, {\"at\": 1798061290.3877742, \"group\": \"screening\", \"task\": 2630, \"phase\": \"screening-137e596c49919eee150c\"}]"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798061302.328649, \"source\": \"completed task phase\"}"
       },
       {
         "key": "usage:2630:1:screening-137e596c49919eee150c",
@@ -61812,10 +61804,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798062990.7222786, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1798062992.875811}"
       },
@@ -61840,44 +61828,68 @@
         "value": "{\"started\": 1797556561.2099662, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1797556567.0440586, \"recovery_checked_at\": 1798062995.0859728}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798063000.9240837, \"state\": \"waiting\", \"pending_candidates\": 1066, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 165, \"adk\": 0, \"langfuse\": 101, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 165, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 101, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1066}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1710.5267672538757, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 5, \"screening_calls_24h\": 13, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8887\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8887\", \"title\": \"OpenAPI tool: parameters declared with \\\"content\\\" lose their schema and are sent wrong\", \"first_seen\": 1798061255.6880655, \"last_checked\": 1798062915.5083492, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8886\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8886\", \"title\": \"OpenAPI tool: numbers, booleans and objects break multipart and urlencoded request bodies\", \"first_seen\": 1798061249.7070825, \"last_checked\": 1798062918.008343, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798063000.9260595, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"error\": 1, \"skipped\": 11}, \"respond\": {\"blocked\": 3, \"done\": 2}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798063029.3130012, \"windows\": [{\"name\": \"primary\", \"used_percent\": 42, \"resets_at\": 1798322343}]}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1798063055.11729"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1798063055.2433333"
-      },
-      {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1798063055.6578422, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798063056.3959765, \"allowed\": true, \"reason\": \"\"}"
+        "key": "admission_health",
+        "value": "{\"at\": 1798063069.2143686, \"state\": \"waiting\", \"pending_candidates\": 1066, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 165, \"adk\": 0, \"langfuse\": 101, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 165, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 101, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1066}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1778.81689620018, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 5, \"screening_calls_24h\": 13, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8887\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8887\", \"title\": \"OpenAPI tool: parameters declared with \\\"content\\\" lose their schema and are sent wrong\", \"first_seen\": 1798061255.6880655, \"last_checked\": 1798062915.5083492, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8886\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8886\", \"title\": \"OpenAPI tool: numbers, booleans and objects break multipart and urlencoded request bodies\", \"first_seen\": 1798061249.7070825, \"last_checked\": 1798062918.008343, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1798063056.6079445"
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798063069.2163765, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"error\": 1, \"skipped\": 11}, \"respond\": {\"blocked\": 3, \"done\": 2}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798063109.5607007, \"windows\": [{\"name\": \"primary\", \"used_percent\": 42, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798063109.56219, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798063115.1232514"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798063117.658731, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798063057.2063322, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798063118.491773, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798063058.094895, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1798063119.5419416, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798063120.519775, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798063121.2748907, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798063122.078841, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1798063122.9845061, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798063126.6095014"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798063127.9947798"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -61889,23 +61901,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798063058.4752796"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798063058.8929703, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798063059.654523, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798063060.4056108, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "1798063128.1239357"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1798063061.5006194, \"disk_free_bytes\": 87053471744, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12946767872, \"SwapTotal\": 3221221376, \"SwapFree\": 3221172224}, \"memory_events\": null}"
+        "value": "{\"at\": 1798063129.8569782, \"disk_free_bytes\": 87052808192, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12970315776, \"SwapTotal\": 3221221376, \"SwapFree\": 3221172224}, \"memory_events\": null}"
       }
     ],
     "calls": [
