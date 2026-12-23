@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798060475.4608414,
+  "saved_at": 1798060514.707453,
   "tables": {
     "tasks": [
       {
@@ -34153,6 +34153,19 @@
         "updated": 1798059139.7458217,
         "result": "No unanswered request in current ADK discussion",
         "attempts": 1
+      },
+      {
+        "id": 2628,
+        "identity": "fix:omnigent:19262:",
+        "kind": "fix",
+        "repo": "omnigent",
+        "number": 19262,
+        "note": "",
+        "status": "running",
+        "created": 1798060512.5778375,
+        "updated": 1798060514.6919587,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -61537,10 +61550,6 @@
         "value": "{\"started\": 1798055062.7424777, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2626/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"08f5e50e19f5e588d07be6bae3b4efcea4f0b3ce\", \"phase_started\": 1798055111.441571, \"screening_requests\": {\"7e4ade5ae43bd59932df\": 1798055082.0365736}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8883#issuecomment-8006407538\", \"generation_started\": 1798055106.7149875, \"dispatch_paid_date\": \"2026-12-23\", \"last_execution_phase\": \"generation\", \"finished\": 1798059114.7409904}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798003567.2252176, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798008848.7683773, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798059121.4132917, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798046608.6400163}}"
-      },
-      {
         "key": "cleanup:2626",
         "value": "{\"at\": 1798059124.140687, \"path\": \"/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2626/attempt-1/tool-cache\", \"error\": \"PermissionError\", \"reason\": \"[Errno 13] Permission denied: '/home/runner/work/oss-pipeline/oss-pipeline/.runtime/jobs/2626/attempt-1/tool-cache/xdg-cache/virtualenv/wheel/3.12/image/1/CopyPipV2/5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb/pip'\"}"
       },
@@ -61769,52 +61778,60 @@
         "value": "{\"at\": 1798060410.160278, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798060414.8774104, \"state\": \"waiting\", \"pending_candidates\": 1066, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 165, \"adk\": 0, \"langfuse\": 101, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 165, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 101, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1066}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1287.9246306419373, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 11, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798060414.8792822, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"error\": 1, \"skipped\": 8}, \"respond\": {\"blocked\": 3, \"done\": 2}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798060435.077204, \"windows\": [{\"name\": \"primary\", \"used_percent\": 42, \"resets_at\": 1798322343}]}"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798060445.49012, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798060446.3748426, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798060447.4680068, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798060448.4433315, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798060449.2000413, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798060450.0027978, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
         "key": "candidate_capacity:comfyui",
         "value": "{\"at\": 1798060456.0788293, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798060475.4468434, \"disk_free_bytes\": 86968451072, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12966436864, \"SwapTotal\": 3221221376, \"SwapFree\": 3221172224}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1798060480.304611, \"state\": \"waiting\", \"pending_candidates\": 1066, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 165, \"adk\": 0, \"langfuse\": 101, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 165, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 101, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1066}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1353.3518497943878, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 11, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798060480.3063686, \"tasks\": {\"fix\": {\"blocked\": 2, \"done\": 1, \"error\": 1, \"skipped\": 8}, \"respond\": {\"blocked\": 3, \"done\": 2}}}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798060495.4280913, \"windows\": [{\"name\": \"primary\", \"used_percent\": 42, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798060504.8937943"
+      },
+      {
         "key": "watch_heartbeat",
-        "value": "1798060471.1230977"
+        "value": "1798060506.2488213"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798060507.0743997, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1798060508.050765, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1798060508.9406922, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798060509.7174134, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798060510.3183649, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798060511.118931, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798060471.551523"
+        "value": "1798060511.552435"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -61826,15 +61843,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798060472.8160636"
+        "value": "1798060512.722072"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798060474.8920224"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798003567.2252176, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798008848.7683773, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798059121.4132917, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798060514.6918323}}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798060475.4468434, \"disk_free_bytes\": 86968451072, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12966436864, \"SwapTotal\": 3221221376, \"SwapFree\": 3221172224}, \"memory_events\": null}"
+        "key": "task:2628",
+        "value": "{\"started\": 1798060514.6919837, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
