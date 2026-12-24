@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798077808.5320897,
+  "saved_at": 1798077813.9319968,
   "tables": {
     "tasks": [
       {
@@ -34226,10 +34226,10 @@
         "repo": "adk",
         "number": 8888,
         "note": "",
-        "status": "running",
+        "status": "execution_wait",
         "created": 1798072972.7441509,
-        "updated": 1798072974.2994938,
-        "result": "",
+        "updated": 1798077813.2924757,
+        "result": "Command 'Codex generation' timed out after 4800 seconds",
         "attempts": 1
       }
     ],
@@ -61711,16 +61711,8 @@
         "value": "{\"date\": \"2026-12-24\", \"used\": {\"adk\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2633\": {\"remaining\": 1, \"until\": 1798080202.1664858}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798055069.4746983, \"group\": \"screening\", \"task\": 2626, \"phase\": \"screening-7e4ade5ae43bd59932df\"}, {\"at\": 1798055106.7151194, \"group\": \"new_fix\", \"task\": 2626, \"phase\": \"generation\"}, {\"at\": 1798059126.9428396, \"group\": \"screening\", \"task\": 2627, \"phase\": \"screening-dcf81ae54240c9ef9f14\"}, {\"at\": 1798060538.7215083, \"group\": \"new_fix\", \"task\": 2628, \"phase\": \"generation\"}, {\"at\": 1798061261.9862778, \"group\": \"screening\", \"task\": 2629, \"phase\": \"screening-0d590bdc8dd23f1e39e4\"}, {\"at\": 1798061290.3877742, \"group\": \"screening\", \"task\": 2630, \"phase\": \"screening-137e596c49919eee150c\"}, {\"at\": 1798064846.9123971, \"group\": \"screening\", \"task\": 2631, \"phase\": \"screening-c0e2a8d24b3b8695bbf3\"}, {\"at\": 1798064877.033174, \"group\": \"new_fix\", \"task\": 2631, \"phase\": \"generation\"}, {\"at\": 1798065096.7942164, \"group\": \"new_fix\", \"task\": 2631, \"phase\": \"review\"}, {\"at\": 1798065217.4322667, \"group\": \"repair\", \"task\": 2631, \"phase\": \"remediation\"}, {\"at\": 1798065985.4905787, \"group\": \"repair\", \"task\": 2631, \"phase\": \"rereview\"}, {\"at\": 1798066687.232872, \"group\": \"maintenance\", \"task\": 2632, \"phase\": \"generation\"}, {\"at\": 1798066934.2625732, \"group\": \"maintenance\", \"task\": 2632, \"phase\": \"review\"}, {\"at\": 1798073002.1664858, \"group\": \"new_fix\", \"task\": 2633, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2633",
-        "value": "{\"started\": 1798072974.2995334, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2633/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"671d97114bdfded7ce34af99e0723f841a47d67c\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8888#issuecomment-8014921218\", \"generation_started\": 1798073002.1662712, \"dispatch_paid_date\": \"2026-12-24\", \"phase_started\": 1798073007.787393}"
       },
       {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:checked",
@@ -61995,12 +61987,24 @@
         "value": "{\"at\": 1798075361.921982, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798077790.1601717, \"windows\": [{\"name\": \"primary\", \"used_percent\": 43, \"resets_at\": 1798322343}]}"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1798077801.4468076"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798077812.9962199, \"windows\": [{\"name\": \"primary\", \"used_percent\": 43, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "usage:2633:1:generation",
+        "value": "{\"task\": 2633, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798077813.0622349, \"seconds\": 4810.898, \"tokens\": {\"totalTokens\": 17989841, \"inputTokens\": 17968902, \"cachedInputTokens\": 17843348, \"cacheWriteInputTokens\": 0, \"outputTokens\": 20939, \"reasoningOutputTokens\": 7635}, \"first_event_ms\": 1798073012988, \"last_event_ms\": 1798077812731, \"model\": \"gpt-6-sol\", \"complete\": false, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2633",
+        "value": "{\"started\": 1798072974.2995334, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2633/attempt-1\", \"attempt\": 1, \"phase\": \"execution_wait\", \"base\": \"671d97114bdfded7ce34af99e0723f841a47d67c\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8888#issuecomment-8014921218\", \"generation_started\": 1798073002.1662712, \"dispatch_paid_date\": \"2026-12-24\", \"phase_started\": 1798073007.787393, \"last_execution_phase\": \"generation\", \"finished\": 1798077813.0670035}"
       }
     ],
     "calls": [
