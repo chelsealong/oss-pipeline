@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798139394.8637228,
+  "saved_at": 1798139399.6704895,
   "tables": {
     "tasks": [
       {
@@ -34499,11 +34499,11 @@
         "repo": "adk",
         "number": 8910,
         "note": "",
-        "status": "queued",
+        "status": "running",
         "created": 1798125908.597909,
-        "updated": 1798135078.6857405,
+        "updated": 1798139397.070671,
         "result": "ADK coordination request budget reached; retain task",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2655,
@@ -34512,10 +34512,10 @@
         "repo": "adk",
         "number": 8912,
         "note": "",
-        "status": "running",
+        "status": "blocked",
         "created": 1798129078.0181208,
-        "updated": 1798135215.0705612,
-        "result": "screening budget reached; retain pending work",
+        "updated": 1798139396.7411046,
+        "result": "CONTRIBUTING.md:298–304 requires the full tox matrix before a PR. All four lanes ran, but each failed the same 11 Teams runner tests. The same 11 failures reproduced with this patch’s source edits temporarily removed, so the required gate remains red. The patch is preserved; full evidence is in $OSS_TASK_CACHE/8912-evidence.txt.",
         "attempts": 2
       },
       {
@@ -62423,16 +62423,8 @@
         "value": "{\"task\": 2477, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-62929f637fbe8561375c\", \"at\": 1798134210.792717, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2654",
-        "value": "{\"started\": 1798135071.2327592, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798135978.6831088, \"folder\": null, \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798135078.684941}"
-      },
-      {
         "key": "usage:2655:2:screening-6d4e6f9e901574f2fb0d",
         "value": "{\"task\": 2655, \"repo\": \"adk\", \"attempt\": 2, \"phase\": \"screening-6d4e6f9e901574f2fb0d\", \"at\": 1798135246.0372689, \"seconds\": 21.795, \"tokens\": {\"totalTokens\": 19484, \"inputTokens\": 19457, \"cachedInputTokens\": 11008, \"cacheWriteInputTokens\": 0, \"outputTokens\": 27, \"reasoningOutputTokens\": 0}, \"first_event_ms\": 1798135244092, \"last_event_ms\": 1798135246033, \"model\": null, \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "task:2655",
-        "value": "{\"started\": 1798135215.0705855, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2655/attempt-2\", \"attempt\": 2, \"phase\": \"generation\", \"base\": \"229e79b64a74cfabbec5672c37380e4289f97979\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8912#issuecomment-8039216530\", \"generation_started\": 1798129117.3441546, \"dispatch_paid_date\": \"2026-12-24\", \"phase_started\": 1798135259.1219456, \"last_execution_phase\": \"screening\", \"finished\": 1798134305.5209737, \"resume_progress\": {\"bundle\": \"2655-1.json\", \"sha256\": \"37eab7e923c087b00040fde5ddb455523854e98193be14efe162af591327a0f8\", \"base\": \"229e79b64a74cfabbec5672c37380e4289f97979\", \"phase\": \"generation\"}, \"timeout_continuations\": 1, \"screening_requests\": {\"6d4e6f9e901574f2fb0d\": 1798135246.0391836}, \"progress_rebase_needed\": null, \"progress_restored\": true, \"restored_from\": \"2655-1.json\"}"
       },
       {
         "key": "usage:2659:1:generation",
@@ -62521,10 +62513,6 @@
       {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1798138810.9816878, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798138811.3675668, \"source\": \"completed task phase\"}"
       },
       {
         "key": "usage:2664:1:screening-07e0e699dbd5ccdb084d",
@@ -62751,16 +62739,8 @@
         "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798139146.3941755, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798008848.7683773, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798135215.0705051, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798129456.2901118}}"
-      },
-      {
         "key": "usage:2665:1:screening-65d77cf06b2e3755c0b8",
         "value": "{\"task\": 2665, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"screening-65d77cf06b2e3755c0b8\", \"at\": 1798139152.233135, \"seconds\": 0.001, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2655\": {\"remaining\": 1, \"until\": 1798142452.0586915}}"
       },
       {
         "key": "task:2665",
@@ -62803,16 +62783,16 @@
         "value": "{\"at\": 1798139342.7742577, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798139387.8824294, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1798322343}]}"
+        "key": "worker_heartbeat",
+        "value": "1798139390.1928344"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798139394.8489833, \"disk_free_bytes\": 75232821248, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15111917568, \"SwapTotal\": 3221221376, \"SwapFree\": 3031089152}, \"memory_events\": null}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798139389.9026446"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1798139390.1928344"
+        "value": "1798139394.9027257"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -62824,15 +62804,39 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798139390.9678466"
+        "value": "1798139396.439865"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798139396.6584399, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798139396.6612096, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2655:2:generation",
+        "value": "{\"task\": 2655, \"repo\": \"adk\", \"attempt\": 2, \"phase\": \"generation\", \"at\": 1798139396.6819344, \"seconds\": 4144.624, \"tokens\": {\"totalTokens\": 11396239, \"inputTokens\": 11374835, \"cachedInputTokens\": 11278955, \"cacheWriteInputTokens\": 0, \"outputTokens\": 21404, \"reasoningOutputTokens\": 5815}, \"first_event_ms\": 1798135265957, \"last_event_ms\": 1798139396658, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2655",
+        "value": "{\"started\": 1798135215.0705855, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2655/attempt-2\", \"attempt\": 2, \"phase\": \"blocked\", \"base\": \"229e79b64a74cfabbec5672c37380e4289f97979\", \"coordination_url\": \"https://github.com/google/adk-python/issues/8912#issuecomment-8039216530\", \"generation_started\": 1798129117.3441546, \"dispatch_paid_date\": \"2026-12-24\", \"phase_started\": 1798135259.1219456, \"last_execution_phase\": \"generation\", \"finished\": 1798139396.7004697, \"resume_progress\": {\"bundle\": \"2655-1.json\", \"sha256\": \"37eab7e923c087b00040fde5ddb455523854e98193be14efe162af591327a0f8\", \"base\": \"229e79b64a74cfabbec5672c37380e4289f97979\", \"phase\": \"generation\"}, \"timeout_continuations\": 1, \"screening_requests\": {\"6d4e6f9e901574f2fb0d\": 1798135246.0391836}, \"progress_rebase_needed\": null, \"progress_restored\": true, \"restored_from\": \"2655-1.json\", \"patch_digest\": \"4748fcf78b18be7df5dbb9bec2b25d1166fadc91451a89a58a274b4f458b8347\"}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798139146.3941755, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798008848.7683773, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798139397.0704777, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798129456.2901118}}"
+      },
+      {
+        "key": "task:2654",
+        "value": "{\"started\": 1798139397.0707114, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798135078.684941}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798139392.9053512"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798139394.8489833, \"disk_free_bytes\": 75232821248, \"memory_bytes\": {\"MemTotal\": 16464277504, \"MemAvailable\": 15111917568, \"SwapTotal\": 3221221376, \"SwapFree\": 3031089152}, \"memory_events\": null}"
+        "value": "1798139397.9195008"
       }
     ],
     "calls": [
