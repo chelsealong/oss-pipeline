@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798122259.142682,
+  "saved_at": 1798122275.8500168,
   "tables": {
     "tasks": [
       {
@@ -34408,10 +34408,10 @@
         "repo": "openclaw",
         "number": 232066,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1798119836.2207973,
-        "updated": 1798119839.236828,
-        "result": "",
+        "updated": 1798122275.71663,
+        "result": "VALIDATION_ENVIRONMENT: src/update/AGENTS.md requires an upgrade from latest stable. The Docker upgrade lane built and validated the package tarball, then stopped because scripts/prepublish-plugin-registry-artifact.mjs requires a clean tracked checkout tied to HEAD. This task prohibits committing the patch, so the required upgrade remains unverified. The source and tests are preserved in the checkout.",
         "attempts": 1
       }
     ],
@@ -62057,16 +62057,8 @@
         "value": "{\"date\": \"2026-12-24\", \"used\": {\"adk\": 3, \"openclaw\": 4}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2647\": {\"remaining\": 1, \"until\": 1798127118.1338313}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798109804.6333568, \"group\": \"screening\", \"task\": 2636, \"phase\": \"screening-43631d6c19194c4b632e\"}, {\"at\": 1798109883.1612387, \"group\": \"screening\", \"task\": 2637, \"phase\": \"screening-23c610529e2dd97f469e\"}, {\"at\": 1798111339.9860845, \"group\": \"screening\", \"task\": 2638, \"phase\": \"screening-a0865e1c94c0ff5ef999\"}, {\"at\": 1798113789.2077606, \"group\": \"screening\", \"task\": 2639, \"phase\": \"screening-93e12d714a02972d420c\"}, {\"at\": 1798113821.9601066, \"group\": \"new_fix\", \"task\": 2639, \"phase\": \"generation\"}, {\"at\": 1798116851.4649656, \"group\": \"screening\", \"task\": 2640, \"phase\": \"screening-30d351fd801db163e063\"}, {\"at\": 1798116866.8591263, \"group\": \"screening\", \"task\": 2640, \"phase\": \"screening-69abfdf2ee501b0b4edd\"}, {\"at\": 1798116892.392078, \"group\": \"screening\", \"task\": 2642, \"phase\": \"screening-05083d74952b148f180f\"}, {\"at\": 1798116960.132851, \"group\": \"new_fix\", \"task\": 2642, \"phase\": \"generation\"}, {\"at\": 1798118026.4351575, \"group\": \"screening\", \"task\": 2642, \"phase\": \"screening-449e70abf6ce993586a4\"}, {\"at\": 1798118133.0051692, \"group\": \"new_fix\", \"task\": 2641, \"phase\": \"generation\"}, {\"at\": 1798118833.3359182, \"group\": \"new_fix\", \"task\": 2646, \"phase\": \"generation\"}, {\"at\": 1798119819.075727, \"group\": \"screening\", \"task\": 2646, \"phase\": \"screening-e23d5ad66f01c8f3f8fd\"}, {\"at\": 1798119847.9349024, \"group\": \"screening\", \"task\": 2647, \"phase\": \"screening-4152bdff3fd9004e7421\"}, {\"at\": 1798119918.1338313, \"group\": \"new_fix\", \"task\": 2647, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2647",
-        "value": "{\"started\": 1798119839.238203, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2647/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"f2ac34297c6119c79b93f146ba4246fb6921975f\", \"phase_started\": 1798119922.835781, \"screening_requests\": {\"4152bdff3fd9004e7421\": 1798119860.0575874}, \"generation_started\": 1798119918.1333036, \"dispatch_paid_date\": \"2026-12-24\"}"
       },
       {
         "key": "coordination:google/adk-python#8618",
@@ -62269,10 +62261,6 @@
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8897\", \"title\": \"A2A task is reported as completed while approvals are still open, so an approved action never runs\", \"first_seen\": 1798109791.3468513, \"last_checked\": 1798121579.4895, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798121662.4675863, \"source\": \"authenticated probe\"}"
-      },
-      {
         "key": "pause",
         "value": "{}"
       },
@@ -62346,11 +62334,31 @@
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798122248.7163537"
+        "value": "1798122263.7177331"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798122256.5794384, \"windows\": [{\"name\": \"primary\", \"used_percent\": 50, \"resets_at\": 1798322343}]}"
+        "value": "{\"at\": 1798122275.192838, \"windows\": [{\"name\": \"primary\", \"used_percent\": 50, \"resets_at\": 1798322344}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798122275.2020695, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2647:1:generation",
+        "value": "{\"task\": 2647, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798122275.2323482, \"seconds\": 2357.101, \"tokens\": {\"totalTokens\": 16082669, \"inputTokens\": 16062011, \"cachedInputTokens\": 15899137, \"cacheWriteInputTokens\": 0, \"outputTokens\": 20658, \"reasoningOutputTokens\": 6932}, \"first_event_ms\": 1798119928568, \"last_event_ms\": 1798122275193, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2647",
+        "value": "{\"status\": \"needs_human\", \"task\": 2647, \"repo\": \"openclaw\", \"number\": 232066, \"reason\": \"VALIDATION_ENVIRONMENT: src/update/AGENTS.md requires an upgrade from latest stable. The Docker upgrade lane built and validated the package tarball, then stopped because scripts/prepublish-plugin-registry-artifact.mjs requires a clean tracked checkout tied to HEAD. This task prohibits committing the patch, so the required upgrade remains unverified. The source and tests are preserved in the checkout.\", \"base\": \"f2ac34297c6119c79b93f146ba4246fb6921975f\", \"patch_digest\": \"16f08499b011db44c77f2e13f39cf7771d93803d8f22252c8506eb4b8783aaf3\", \"evidence_bundle\": \"2647-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2647",
+        "value": "{\"started\": 1798119839.238203, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2647/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"f2ac34297c6119c79b93f146ba4246fb6921975f\", \"phase_started\": 1798119922.835781, \"screening_requests\": {\"4152bdff3fd9004e7421\": 1798119860.0575874}, \"generation_started\": 1798119918.1333036, \"dispatch_paid_date\": \"2026-12-24\", \"patch_digest\": \"16f08499b011db44c77f2e13f39cf7771d93803d8f22252c8506eb4b8783aaf3\", \"last_execution_phase\": \"generation\", \"finished\": 1798122275.3992586}"
       }
     ],
     "calls": [
