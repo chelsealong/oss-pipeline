@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798196972.7967176,
+  "saved_at": 1798197039.6650143,
   "tables": {
     "tasks": [
       {
@@ -63045,10 +63045,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8899(OPEN)\", \"xref PR#8899(OPEN)\"]}"
       },
       {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "coordination:google/adk-python#8618",
         "value": "{\"status\": \"approved\", \"source\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7640911973\", \"comment_id\": 7640911973}"
       },
@@ -63107,10 +63103,6 @@
       {
         "key": "usage:2684:1:generation",
         "value": "{\"task\": 2684, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798194994.1160727, \"seconds\": 443.856, \"tokens\": {\"totalTokens\": 3161639, \"inputTokens\": 3152027, \"cachedInputTokens\": 3058009, \"cacheWriteInputTokens\": 0, \"outputTokens\": 9612, \"reasoningOutputTokens\": 3986}, \"first_event_ms\": 1798194563121, \"last_event_ms\": 1798194994104, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798195216.6997507, \"source\": \"completed task phase\"}"
       },
       {
         "key": "usage:2684:1:review",
@@ -63361,14 +63353,6 @@
         "value": "{\"started\": 1798195342.8956985, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195348.2144003, \"recovery_checked_at\": 1798196440.691774}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1798196615.698675"
-      },
-      {
-        "key": "task:2348",
-        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
-      },
-      {
         "key": "coordination:google/adk-python#8935",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#8936(OPEN)\", \"xref PR#8936(OPEN)\"]}"
       },
@@ -63430,55 +63414,67 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1798196912.209892, \"state\": \"active\", \"pending_candidates\": 798, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 169, \"adk\": 0, \"langfuse\": 104, \"spec-kit\": 0, \"openclaw\": 125, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 169, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 104, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 125, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 798}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 1, \"queued_tasks\": 1, \"codex_calls_5h\": 25, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 552.9056587219238, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 43, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 12, \"validation_wait\": 10}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8927\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8927\", \"title\": \"feat(samples): Add a Platinum sandbox sample for EnvironmentToolset\", \"first_seen\": 1798162290.148103, \"last_checked\": 1798196707.736241, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8908\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8908\", \"title\": \"OpenAPI tool: array fields break multipart/form-data request bodies\", \"first_seen\": 1798123429.3850942, \"last_checked\": 1798196718.405353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1798196979.0646918, \"state\": \"active\", \"pending_candidates\": 798, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 169, \"adk\": 0, \"langfuse\": 104, \"spec-kit\": 0, \"openclaw\": 125, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 169, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 104, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 125, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 798}, \"screening_wait_tasks\": 0, \"active_tasks\": 2, \"running_tasks\": 1, \"queued_tasks\": 1, \"codex_calls_5h\": 25, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 619.7506623268127, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 43, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 12, \"validation_wait\": 10}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8927\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8927\", \"title\": \"feat(samples): Add a Platinum sandbox sample for EnvironmentToolset\", \"first_seen\": 1798162290.148103, \"last_checked\": 1798196707.736241, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8908\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8908\", \"title\": \"OpenAPI tool: array fields break multipart/form-data request bodies\", \"first_seen\": 1798123429.3850942, \"last_checked\": 1798196718.405353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798196912.2117238, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 12, \"done\": 3, \"skipped\": 22, \"validation_wait\": 9}, \"respond\": {\"done\": 2, \"queued\": 1, \"running\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
+        "value": "{\"at\": 1798196979.0698903, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 12, \"done\": 3, \"skipped\": 22, \"validation_wait\": 9}, \"respond\": {\"done\": 2, \"queued\": 1, \"running\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1798196979.4457026"
       },
       {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798196922.2673695, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798196987.6092885, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798196922.804986, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798196988.2366662, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798196923.5282245, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1798196988.84631, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798196924.1047502, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798196989.4907055, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798196924.65517, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798196990.0927558, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798196925.2309976, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1798196990.7415304, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798196925.9326043, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798196991.5278666, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798196959.472827, \"windows\": [{\"name\": \"primary\", \"used_percent\": 58, \"resets_at\": 1798322344}]}"
+        "key": "task:2348",
+        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798196961.3664274"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798197022.1509445, \"source\": \"authenticated probe\"}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1798196971.0784996"
+        "key": "pause",
+        "value": "{}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798196971.3275852"
+        "value": "1798197036.3324072"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798197036.378647"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798197036.7056258"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -63490,11 +63486,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798196972.3249307"
+        "value": "1798197037.480136"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798197037.9807482, \"windows\": [{\"name\": \"primary\", \"used_percent\": 58, \"resets_at\": 1798322343}]}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1798196972.7699683, \"disk_free_bytes\": 79186939904, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 10756689920, \"SwapTotal\": 3221221376, \"SwapFree\": 3102568448}, \"memory_events\": null}"
+        "value": "{\"at\": 1798197039.6480336, \"disk_free_bytes\": 79191089152, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12803371008, \"SwapTotal\": 3221221376, \"SwapFree\": 3102601216}, \"memory_events\": null}"
       }
     ],
     "calls": [
