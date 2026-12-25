@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798190790.002864,
+  "saved_at": 1798190812.2344134,
   "tables": {
     "tasks": [
       {
@@ -34746,10 +34746,10 @@
         "repo": "openclaw",
         "number": 232376,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1798189565.422371,
-        "updated": 1798189584.8058789,
-        "result": "",
+        "updated": 1798190812.2192364,
+        "result": "VALIDATION_ENVIRONMENT: The Android visual-proof requirement in .agents/skills/openclaw-pr-maintainer/references/media.md requires inspected before/after captures from the app. This checkout has no emulator binary, system image, device, or /dev/kvm, so I could not verify the software keyboard on Android or capture those images. The tested source and regression patch remains in the checkout.",
         "attempts": 1
       },
       {
@@ -62733,10 +62733,6 @@
         "value": "{\"date\": \"2026-12-25\", \"used\": {\"adk\": 2, \"spec-kit\": 1, \"openclaw\": 2}}"
       },
       {
-        "key": "task:2673",
-        "value": "{\"started\": 1798189584.8059053, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2673/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"d95681f11bbb89e110c9cba36940c1c9f2c39566\", \"phase_started\": 1798189670.1574984, \"screening_requests\": {\"a7d22479b725709b8ef0\": 1798189613.0960155}, \"generation_started\": 1798189664.9296505, \"dispatch_paid_date\": \"2026-12-25\"}"
-      },
-      {
         "key": "coordination:google/adk-python#8618",
         "value": "{\"status\": \"approved\", \"source\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7640911973\", \"comment_id\": 7640911973}"
       },
@@ -62761,16 +62757,8 @@
         "value": "[{\"at\": 1798189571.1331356, \"group\": \"screening\", \"task\": 2672, \"phase\": \"screening-998f69e9ff8d219b2b58\"}, {\"at\": 1798189591.6740072, \"group\": \"screening\", \"task\": 2673, \"phase\": \"screening-a7d22479b725709b8ef0\"}, {\"at\": 1798189612.7481952, \"group\": \"new_fix\", \"task\": 2672, \"phase\": \"generation\"}, {\"at\": 1798189664.9297853, \"group\": \"new_fix\", \"task\": 2673, \"phase\": \"generation\"}, {\"at\": 1798189881.7181835, \"group\": \"screening\", \"task\": 2675, \"phase\": \"screening-b642cb41664ea7777c75\"}]"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798189901.4820905, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2675:1:screening-b642cb41664ea7777c75",
         "value": "{\"task\": 2675, \"repo\": \"google/adk-python\", \"attempt\": 1, \"phase\": \"screening-b642cb41664ea7777c75\", \"at\": 1798189901.5237458, \"seconds\": 19.806, \"tokens\": {\"totalTokens\": 19687, \"inputTokens\": 19623, \"cachedInputTokens\": 0, \"cacheWriteInputTokens\": 0, \"outputTokens\": 64, \"reasoningOutputTokens\": 42}, \"first_event_ms\": 1798189898523, \"last_event_ms\": 1798189901438, \"model\": null, \"complete\": true, \"usage_available\": true}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2673\": {\"remaining\": 1, \"until\": 1798196864.9297853}}"
       },
       {
         "key": "task:2675",
@@ -63037,48 +63025,80 @@
         "value": "{\"at\": 1798190655.9382608, \"safe\": true, \"reason\": \"Verified pre-publication failure and no remote branch/PR\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798190789.9883459, \"disk_free_bytes\": 77617504256, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14919200768, \"SwapTotal\": 3221221376, \"SwapFree\": 3221139456}, \"memory_events\": null}"
+      },
+      {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798190719.6497557, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798190790.6301525, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798190720.352568, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798190791.325658, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798190721.1706054, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1798190791.8828087, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798190721.883577, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798190792.5875978, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798190722.6358848, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798190793.169248, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798190723.4248517, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798190793.889118, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798190724.8666966, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798190794.5484636, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1798190729.443431, \"state\": \"active\", \"pending_candidates\": 813, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 169, \"adk\": 0, \"langfuse\": 104, \"spec-kit\": 0, \"openclaw\": 140, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 140, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 169, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 104, \"reason\": \"langfuse open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 813}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 847.7100088596344, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 33, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 5, \"validation_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8927\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8927\", \"title\": \"feat(samples): Add a Platinum sandbox sample for EnvironmentToolset\", \"first_seen\": 1798162290.148103, \"last_checked\": 1798190379.597217, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8908\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8908\", \"title\": \"OpenAPI tool: array fields break multipart/form-data request bodies\", \"first_seen\": 1798123429.3850942, \"last_checked\": 1798190390.3924189, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+        "value": "{\"at\": 1798190798.310335, \"state\": \"active\", \"pending_candidates\": 813, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 169, \"adk\": 0, \"langfuse\": 104, \"spec-kit\": 0, \"openclaw\": 140, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 140, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 169, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 104, \"reason\": \"langfuse open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 813}, \"screening_wait_tasks\": 0, \"active_tasks\": 3, \"running_tasks\": 1, \"queued_tasks\": 2, \"codex_calls_5h\": 5, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 916.5821976661682, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 33, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 5, \"validation_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8927\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8927\", \"title\": \"feat(samples): Add a Platinum sandbox sample for EnvironmentToolset\", \"first_seen\": 1798162290.148103, \"last_checked\": 1798190379.597217, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8908\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8908\", \"title\": \"OpenAPI tool: array fields break multipart/form-data request bodies\", \"first_seen\": 1798123429.3850942, \"last_checked\": 1798190390.3924189, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798190729.4460151, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 5, \"done\": 2, \"interrupted\": 1, \"queued\": 2, \"running\": 1, \"skipped\": 21, \"validation_wait\": 3}, \"respond\": {\"done\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
+        "value": "{\"at\": 1798190798.3123624, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 5, \"done\": 2, \"interrupted\": 1, \"queued\": 2, \"running\": 1, \"skipped\": 21, \"validation_wait\": 3}, \"respond\": {\"done\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798190780.262257"
+        "value": "1798190810.264926"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798190810.6728544, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1798322343}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798190810.674165, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2673:1:generation",
+        "value": "{\"task\": 2673, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798190810.692906, \"seconds\": 1145.764, \"tokens\": {\"totalTokens\": 17453069, \"inputTokens\": 17434394, \"cachedInputTokens\": 17314967, \"cacheWriteInputTokens\": 0, \"outputTokens\": 18675, \"reasoningOutputTokens\": 5793}, \"first_event_ms\": 1798189675707, \"last_event_ms\": 1798190810673, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798190810.7497432"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798190786.0417426"
+        "value": "1798190811.0422645"
+      },
+      {
+        "key": "followup:task:2673",
+        "value": "{\"status\": \"needs_human\", \"task\": 2673, \"repo\": \"openclaw\", \"number\": 232376, \"reason\": \"VALIDATION_ENVIRONMENT: The Android visual-proof requirement in .agents/skills/openclaw-pr-maintainer/references/media.md requires inspected before/after captures from the app. This checkout has no emulator binary, system image, device, or /dev/kvm, so I could not verify the software keyboard on Android or capture those images. The tested source and regression patch remains in the checkout.\", \"base\": \"d95681f11bbb89e110c9cba36940c1c9f2c39566\", \"patch_digest\": \"c1a84f785246e8486c0bd49e25bc40c26799d2ecfb34d4cfcff7f542b4d8c6ab\", \"evidence_bundle\": \"2673-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2673",
+        "value": "{\"started\": 1798189584.8059053, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2673/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"d95681f11bbb89e110c9cba36940c1c9f2c39566\", \"phase_started\": 1798189670.1574984, \"screening_requests\": {\"a7d22479b725709b8ef0\": 1798189613.0960155}, \"generation_started\": 1798189664.9296505, \"dispatch_paid_date\": \"2026-12-25\", \"patch_digest\": \"c1a84f785246e8486c0bd49e25bc40c26799d2ecfb34d4cfcff7f542b4d8c6ab\", \"last_execution_phase\": \"generation\", \"finished\": 1798190811.467718}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -63090,19 +63110,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798190787.2435055"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798190788.0481367, \"windows\": [{\"name\": \"primary\", \"used_percent\": 56, \"resets_at\": 1798322343}]}"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1798190789.8637342"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798190789.9883459, \"disk_free_bytes\": 77617504256, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14919200768, \"SwapTotal\": 3221221376, \"SwapFree\": 3221139456}, \"memory_events\": null}"
+        "value": "1798190812.1948497"
       }
     ],
     "calls": [
