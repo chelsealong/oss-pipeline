@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798295005.24515,
+  "saved_at": 1798295015.0620337,
   "tables": {
     "tasks": [
       {
@@ -35479,6 +35479,19 @@
         "updated": 1798294579.3861668,
         "result": "Issue #8986 is still open, and the current code preserves a failed attempt’s state. The reporter asks maintainers to choose whether retries should discard those writes or retain and document them. Discarding them would break workflows that use state to resume progress, so the correct contract is unresolved. The contribution request was posted, but no maintainer has chosen an approach.",
         "attempts": 1
+      },
+      {
+        "id": 2730,
+        "identity": "fix:openclaw:233451:",
+        "kind": "fix",
+        "repo": "openclaw",
+        "number": 233451,
+        "note": "",
+        "status": "running",
+        "created": 1798295014.0442953,
+        "updated": 1798295015.0464177,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -64227,10 +64240,6 @@
         "value": "{\"started\": 1798294009.4897583, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2728/attempt-1\", \"attempt\": 1, \"phase\": \"done\", \"base\": \"e616ce8256f3f4ff7ca876001afaa813dfc20d0a\", \"phase_started\": 1798294253.8665042, \"screening_requests\": {\"2ce8e0a966dca7e52173\": 1798294034.5115108}, \"remote_base\": \"e616ce8256f3f4ff7ca876001afaa813dfc20d0a\", \"base_update\": {\"original_head\": \"e616ce8256f3f4ff7ca876001afaa813dfc20d0a\", \"base\": \"e616ce8256f3f4ff7ca876001afaa813dfc20d0a\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"reviewed_screenshots\": [], \"publication_started\": true, \"branch\": \"fix/codex-omnigent-18443\", \"head\": \"cd8079dcb4f50e3fc4a524882d446aba80c65c87\", \"published_at\": 1798294428.6212964, \"publication_outcome\": \"updated\", \"replied_at\": 1798294445.0467446, \"reply_url\": \"https://github.com/omnigent-ai/omnigent/pull/19137#issuecomment-8095059503\", \"last_execution_phase\": \"publishing\", \"finished\": 1798294450.1750867}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798293577.74918, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798241808.4465086, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798294468.6021245, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798294009.4895167}}"
-      },
-      {
         "key": "usage:2729:1:screening-09fafdd1e5ff61e3b885",
         "value": "{\"task\": 2729, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-09fafdd1e5ff61e3b885\", \"at\": 1798294490.0483952, \"seconds\": 14.553, \"tokens\": {\"totalTokens\": 20706, \"inputTokens\": 20571, \"cachedInputTokens\": 10880, \"cacheWriteInputTokens\": 0, \"outputTokens\": 135, \"reasoningOutputTokens\": 107}, \"first_event_ms\": 1798294485676, \"last_event_ms\": 1798294490045, \"model\": null, \"complete\": true, \"usage_available\": true}"
       },
@@ -64531,12 +64540,24 @@
         "value": "{\"at\": 1798294978.7208438, \"tasks\": {\"fix\": {\"blocked\": 2, \"queued\": 2, \"running\": 1, \"skipped\": 11, \"validation_wait\": 2}, \"respond\": {\"blocked\": 6, \"done\": 5, \"skipped\": 2, \"validation_wait\": 1}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798294998.56323"
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2726",
+        "value": "{\"started\": 1798293577.7493572, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2726/attempt-1\", \"attempt\": 1, \"phase\": \"done\", \"base\": \"4c845b675a63388ae0ebf67502415b817882bd4c\", \"generation_started\": 1798293630.5783849, \"dispatch_paid_date\": \"2026-12-26\", \"phase_started\": 1798294686.4456823, \"reviewed_screenshots\": [], \"publication_started\": true, \"branch\": \"fix/codex-openclaw-233447\", \"head\": \"acd822a6cb326a6c2159a07da650780d56cb824a\", \"published_at\": 1798295005.111024, \"publication_outcome\": \"created\", \"last_execution_phase\": \"publishing\", \"finished\": 1798295005.1136842}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798295013.1226702"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798295003.1602652"
+        "value": "1798295013.1604295"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798295013.5642745"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -64548,19 +64569,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798295004.4565375"
+        "value": "1798295014.1794522"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1798295004.9732747"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798295015.0463066, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798241808.4465086, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798294468.6021245, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798294009.4895167}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
-        "key": "task:2726",
-        "value": "{\"started\": 1798293577.7493572, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2726/attempt-1\", \"attempt\": 1, \"phase\": \"done\", \"base\": \"4c845b675a63388ae0ebf67502415b817882bd4c\", \"generation_started\": 1798293630.5783849, \"dispatch_paid_date\": \"2026-12-26\", \"phase_started\": 1798294686.4456823, \"reviewed_screenshots\": [], \"publication_started\": true, \"branch\": \"fix/codex-openclaw-233447\", \"head\": \"acd822a6cb326a6c2159a07da650780d56cb824a\", \"published_at\": 1798295005.111024, \"publication_outcome\": \"created\", \"last_execution_phase\": \"publishing\", \"finished\": 1798295005.1136842}"
+        "key": "task:2730",
+        "value": "{\"started\": 1798295015.0464427, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
