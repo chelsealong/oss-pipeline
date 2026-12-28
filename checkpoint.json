@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798469954.7062635,
+  "saved_at": 1798470021.0209587,
   "tables": {
     "tasks": [
       {
@@ -64870,14 +64870,6 @@
         "value": "{\"at\": 1798468178.3786674, \"access\": \"read_only\", \"issues\": [13727, 13726, 13657, 13608, 13571, 13543, 13485, 13484, 13482, 13467, 13451, 13448, 13447, 13445, 13428, 13376, 13258, 13122, 13117, 12965, 12924, 12827, 12807, 12779, 12770, 12756, 12737, 12715, 12713, 12711], \"unassigned\": [13727, 13726, 13657, 13571, 13485, 13484, 13482, 13467, 13451, 13448, 13447, 13445, 13428, 13376, 13258, 13122, 13117, 12827, 12807, 12770, 12756, 12713]}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798468185.8777559, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "admission_warning_at",
         "value": "1798468740.2720728"
       },
@@ -65038,10 +65030,6 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
-        "key": "task:2348",
-        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
-      },
-      {
         "key": "task:219",
         "value": "{\"recovery_checked_at\": 1798469610.4767299}"
       },
@@ -65122,48 +65110,68 @@
         "value": "{\"started\": 1798295015.0464427, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798295020.638186, \"recovery_checked_at\": 1798469688.1775534}"
       },
       {
+        "key": "prwatch_heartbeat",
+        "value": "1798469942.3468795"
+      },
+      {
+        "key": "task:2348",
+        "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1798469893.9931462, \"state\": \"waiting\", \"pending_candidates\": 1093, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 178, \"adk\": 0, \"langfuse\": 115, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 178, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 115, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1093}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 42661.81684231758, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8999\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8999\", \"title\": \"LlmEventSummarizer sends the whole history in one request with no check against the summarizer model's context window, so compaction fails on every turn once the history outgrows it\", \"first_seen\": 1798328823.3784842, \"last_checked\": 1798426668.0447118, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8988\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8988\", \"title\": \"feat(plugins): adopt ChainedToolResult in ToolOutputClippingPlugin so downstream plugins still run\", \"first_seen\": 1798298897.169879, \"last_checked\": 1798426673.4179041, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8949\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8949\", \"title\": \"Four model classes default to a model that is switched off, or goes on 14 January\", \"first_seen\": 1798218175.0701537, \"last_checked\": 1798426679.2636552, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1798469960.2923205, \"state\": \"waiting\", \"pending_candidates\": 1093, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 178, \"adk\": 0, \"langfuse\": 115, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 0}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 178, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 115, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1093}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 0, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 42728.11595201492, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 0, \"screening_calls_24h\": 0, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8999\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8999\", \"title\": \"LlmEventSummarizer sends the whole history in one request with no check against the summarizer model's context window, so compaction fails on every turn once the history outgrows it\", \"first_seen\": 1798328823.3784842, \"last_checked\": 1798426668.0447118, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8988\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8988\", \"title\": \"feat(plugins): adopt ChainedToolResult in ToolOutputClippingPlugin so downstream plugins still run\", \"first_seen\": 1798298897.169879, \"last_checked\": 1798426673.4179041, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8949\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8949\", \"title\": \"Four model classes default to a model that is switched off, or goes on 14 January\", \"first_seen\": 1798218175.0701537, \"last_checked\": 1798426679.2636552, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798469893.9961593, \"tasks\": {\"fix\": {\"capacity_wait\": 2, \"done\": 1, \"skipped\": 2}, \"respond\": {\"done\": 1}}}"
+        "value": "{\"at\": 1798469960.2953348, \"tasks\": {\"fix\": {\"capacity_wait\": 2, \"done\": 1, \"skipped\": 2}, \"respond\": {\"done\": 1}}}"
       },
       {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798469900.5028262, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+        "value": "{\"at\": 1798469965.6663408, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798469906.1529856, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798469971.4172995, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798469906.9993892, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1798469972.0618134, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798469907.7028508, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798469972.7186332, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798469908.4329183, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798469973.2816415, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798469914.1352262, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1798469979.0640948, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798469919.8632858, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798469984.8479223, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798469990.0776472, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798469934.4789963, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1799021617}]}"
+        "value": "{\"at\": 1798469994.7538433, \"windows\": [{\"name\": \"primary\", \"used_percent\": 6, \"resets_at\": 1799021617}]}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1798469942.3468795"
+        "key": "worker_heartbeat",
+        "value": "1798470013.711663"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798470018.5577483"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -65175,23 +65183,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798469949.8681355"
+        "value": "1798470019.9001033"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798469949.9904904"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798469953.5559294"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1798469953.703718"
+        "value": "1798470020.7091963"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1798469954.6848478, \"disk_free_bytes\": 84321816576, \"memory_bytes\": {\"MemTotal\": 16759283712, \"MemAvailable\": 15460577280, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1798470020.9954813, \"disk_free_bytes\": 84319928320, \"memory_bytes\": {\"MemTotal\": 16759283712, \"MemAvailable\": 15488454656, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
