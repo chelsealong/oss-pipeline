@@ -18,6 +18,26 @@ try {
         enabled:true,provider:'mock',reports:{enabled:true},serve:{port,bind:'127.0.0.1',path:'/voice/webhook'}
       }}}}})
  });
+ stage='reload-voice-service';
+ const config=await g.call('config.get',{});
+ const nextPort=await getFreePort();
+ if (nextPort===port)throw Error('same port');
+ const raw=JSON.stringify({plugins:{entries:{'voice-call':{config:{serve:{port:nextPort}}}}}});
+ const changed=await g.call('config.patch',{baseHash:config.hash,raw},{timeoutMs:50000});
+ if(!changed.ok)throw Error('patch not accepted');
+ stage='observe-new-service';
+ let moved=false;
+ for(let i=0;i<80;i++) {
+  try {
+    await fetch('http://127.0.0.1:'+nextPort+'/voice/webhook',{method:'GET',signal:AbortSignal.timeout(500)});
+    moved=true;break;
+  } catch {}
+  await sleep(500);
+ }
+ if(!moved)throw Error('new service not listening');
+ await sleep(1500);
+ await g.call('config.get',{});
+ console.log('PROOF',JSON.stringify({phase,configPatched:changed.ok,newServiceListening:moved}));
  stage='create-session';
  const requesterSessionKey='agent:qa:summary-proof';
  await g.call('sessions.create',{key:requesterSessionKey,agentId:'qa'});
