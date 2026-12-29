@@ -12,20 +12,9 @@
   },
   "jobs": {
     "check": {
-      "name": "PR ${{ matrix.pr }}",
-      "timeout-minutes": 35,
+      "name": "PR 222952 docs, links, MDX, budget and preview",
       "runs-on": "ubuntu-24.04",
-      "strategy": {
-        "fail-fast": false,
-        "matrix": {
-          "include": [
-            {
-              "pr": "232722",
-              "tree": "8036460360d9bca76fa7701cef6b30640e70de4e"
-            }
-          ]
-        }
-      },
+      "timeout-minutes": 18,
       "steps": [
         {
           "uses": "actions/checkout@v4",
@@ -36,27 +25,31 @@
         {
           "uses": "actions/checkout@v4",
           "with": {
-            "repository": "openclaw/openclaw",
-            "ref": "99ed0ddc59595177f6030ef901ac3251d19b4494",
+            "persist-credentials": false,
+            "repository": "chelsealong/openclaw",
             "path": "project",
-            "persist-credentials": false
+            "ref": "e12f6447ccfc0e18e84de1363157d192594ff62f"
           }
         },
         {
-          "name": "Check tree against candidate",
-          "working-directory": "project",
-          "env": {
-            "PR": "${{ matrix.pr }}",
-            "TREE": "${{ matrix.tree }}"
-          },
-          "run": "set -euo pipefail\ngit apply --index ../\"$PR.patch\"\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho \"Verified $TREE\"\n"
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "repository": "openclaw/docs",
+            "path": "site",
+            "ref": "e65f1de8b4a30c71205fc430bdbdbefe706c4f60"
+          }
         },
         {
-          "name": "Isolated checks",
+          "name": "Check tree",
           "env": {
-            "PR": "${{ matrix.pr }}"
+            "TREE": "dbf48f61ce43a767a36b8dd0471fcb85aa7dca14"
           },
-          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project -e PR node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t files < <(git diff --cached --name-only)\nfailed=0\npnpm exec oxfmt --check \"${files[@]}\" || failed=1\npnpm exec oxlint \"${files[@]}\" || failed=1\nif [ \"$PR\" = 191745 ]; then\n  pnpm test extensions/voice-call/index.test.ts extensions/voice-call/src/service-delivery-context.test.ts src/plugins/services.scheduler-context.test.ts --maxWorkers=1 || failed=1\n  pnpm tsgo:core || failed=1\n  pnpm tsgo:extensions || failed=1\nelse\n  pnpm exec playwright install --with-deps chromium\n  pnpm test:ui:e2e ui/src/e2e/chat-content-copy.e2e.test.ts ui/src/e2e/chat-flow.clipboard.e2e.test.ts --maxWorkers=1 || failed=1\n  pnpm tsgo:ui || failed=1\nfi\nexit \"$failed\"\n'"
+          "run": "set -euo pipefail\ncd project\ngit apply --index ../222952.patch\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho Verified \"$TREE\""
+        },
+        {
+          "name": "Check docs and build page",
+          "run": "set -euo pipefail\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -v \"$GITHUB_WORKSPACE/site:/openclaw-docs\" -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nfailed=0\npnpm docs:check-mdx || failed=1\npnpm docs:budget || failed=1\npnpm docs:check-links || failed=1\npnpm format:docs:check || failed=1\ncd /openclaw-docs && npm ci\ncd /project\npnpm docs:dev -- --page /cli/gateway/service --build-only || failed=1\nexit \"$failed\"\n' "
         }
       ]
     }
