@@ -30,12 +30,14 @@ jobs:
           git config --global --add safe.directory /project
           npm install -g pnpm@12.15.0
           pnpm install --frozen-lockfile
+          node scripts/prepare-vitest-runtime.mjs --with-ai-package
           '
           docker commit wa-deps wa-offline
       - name: Check regression before and after with external networking off
         run: |
           docker run --rm --network=none -v "$GITHUB_WORKSPACE/project:/project" -w /project wa-offline bash -euc '
           pnpm --version
+          export OPENCLAW_E2E_USE_PREBUILT_DIST=1
           target=extensions/whatsapp/src/auto-reply.web-auto-reply.connection-and-logging.e2e.test.ts
           impl=extensions/whatsapp/src/auto-reply/monitor.ts
           git restore --source=HEAD --worktree "$impl"
