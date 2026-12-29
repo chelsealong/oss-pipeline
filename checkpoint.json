@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798574189.697462,
+  "saved_at": 1798574197.8676858,
   "tables": {
     "tasks": [
       {
@@ -36241,11 +36241,11 @@
         "repo": "adk",
         "number": 9058,
         "note": "",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1798574184.5893295,
-        "updated": 1798574189.6740994,
-        "result": "",
-        "attempts": 1
+        "updated": 1798574197.8449228,
+        "result": "screening budget reached; retain pending work",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -65894,10 +65894,6 @@
         "value": "{\"task\": 2787, \"repo\": \"google/adk-python\", \"attempt\": 1, \"phase\": \"screening-793dca3f45877b97e3fe\", \"at\": 1798573332.0239887, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2787",
         "value": "{\"started\": 1798573325.5837624, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798574232.0259724, \"folder\": \"jobs/2787/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798573332.0304673}"
       },
@@ -66062,10 +66058,6 @@
         "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798574129.932785, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
-      },
-      {
         "key": "task:1772",
         "value": "{\"started\": 1794433734.3683045, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/1772/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"remote_base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base_update\": {\"original_head\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"base\": \"9ddb34e34a1c760c4a19c2f1d8510801d5bd7ed3\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1794433749.2429795, \"patch_digest\": \"4fe941f9761d7c805b686c0f14d68074129e92774dc46d8f1d318e3c3378b353\", \"last_execution_phase\": \"generation\", \"finished\": 1794433882.8292596, \"recovery_checked_at\": 1798574133.2937713}"
       },
@@ -66182,16 +66174,12 @@
         "value": "{\"at\": 1798574144.65071, \"tasks\": {\"fix\": {\"human_wait\": 1, \"skipped\": 6}, \"respond\": {\"blocked\": 7, \"done\": 6, \"human_wait\": 1, \"skipped\": 8, \"triage_wait\": 1, \"validation_wait\": 2}}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798574180.4987953"
+        "key": "codex_quota",
+        "value": "{\"at\": 1798574189.0515103, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1799105744}]}"
       },
       {
-        "key": "coordination:google/adk-python#9058",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9058\", \"title\": \"feat(eval): Support offline and trace-based agent evaluation without live agent execution\", \"first_seen\": 1798574184.5709043, \"last_checked\": 1798574184.5709047, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798574186.2900178"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798568063.0303557, \"comfyui\": 1797886242.5538578, \"hermes\": 1798569211.7847872, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798566340.6018293, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798574189.673928, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -66203,23 +66191,39 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798574188.0229263"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798574189.0515103, \"windows\": [{\"name\": \"primary\", \"used_percent\": 28, \"resets_at\": 1799105744}]}"
+        "value": "1798574192.6849687"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798574189.6079857"
+        "value": "1798574194.6314518"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798568063.0303557, \"comfyui\": 1797886242.5538578, \"hermes\": 1798569211.7847872, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798566340.6018293, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798574189.673928, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
+        "key": "worker_heartbeat",
+        "value": "1798574195.500672"
+      },
+      {
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798574195.6540716, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798574196.2902005"
+      },
+      {
+        "key": "coordination:google/adk-python#9058",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9058\", \"title\": \"feat(eval): Support offline and trace-based agent evaluation without live agent execution\", \"first_seen\": 1798574184.5709043, \"last_checked\": 1798574197.8172975, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "usage:2788:1:screening-34f632c8098e904c3486",
+        "value": "{\"task\": 2788, \"repo\": \"adk\", \"attempt\": 1, \"phase\": \"screening-34f632c8098e904c3486\", \"at\": 1798574197.8350866, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
       },
       {
         "key": "task:2788",
-        "value": "{\"started\": 1798574189.674133, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "{\"started\": 1798574189.674133, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798575097.8371859, \"folder\": \"jobs/2788/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798574197.8420827}"
       }
     ],
     "calls": [
