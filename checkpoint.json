@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798508189.1951125,
+  "saved_at": 1798508250.7118318,
   "tables": {
     "tasks": [
       {
@@ -35856,6 +35856,19 @@
         "updated": 1798498883.3395655,
         "result": "Issue #9036 requests a new feature but does not specify whether ADK should serve MCP skills, consume them, or both, or how remote skills should enter ADK’s skill lifecycle. The [MCP Skills specification](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) also requires host decisions about verification and approval. Those integration choices need maintainer direction before a focused change is possible. No code was changed.",
         "attempts": 1
+      },
+      {
+        "id": 2759,
+        "identity": "fix:adk:9040:",
+        "kind": "fix",
+        "repo": "adk",
+        "number": 9040,
+        "note": "",
+        "status": "running",
+        "created": 1798508248.1696813,
+        "updated": 1798508250.6941857,
+        "result": "",
+        "attempts": 1
       }
     ],
     "meta": [
@@ -65052,10 +65065,6 @@
         "value": "{\"started\": 1798498787.0915325, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2758/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"2cdd88730388ad66cfd8689a8be7772803385455\", \"coordination_url\": \"https://github.com/google/adk-python/issues/9036#issuecomment-8167105628\", \"generation_started\": 1798498817.3781211, \"dispatch_paid_date\": \"2026-12-28\", \"phase_started\": 1798498824.0411909, \"last_execution_phase\": \"generation\", \"finished\": 1798498883.1737118}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798297999.0966656, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798501210.016047, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798498787.0913286, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798481290.0847661}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798494971.71877, \"group\": \"screening\", \"task\": 2757, \"phase\": \"screening-c968f72c1cad1a2e3c82\"}, {\"at\": 1798495010.0383146, \"group\": \"new_fix\", \"task\": 2757, \"phase\": \"generation\"}, {\"at\": 1798498817.378304, \"group\": \"new_fix\", \"task\": 2758, \"phase\": \"generation\"}, {\"at\": 1798501222.149002, \"group\": \"new_fix\", \"task\": 2612, \"phase\": \"generation\"}]"
       },
@@ -65190,14 +65199,6 @@
       {
         "key": "publication_check:hermes",
         "value": "{\"at\": 1798507715.9435148, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
-        "key": "coordination:google/adk-python#9037",
-        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9038(OPEN)\", \"xref PR#9038(OPEN)\"]}"
-      },
-      {
-        "key": "coordination:google/adk-python#9036",
-        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/9036#issuecomment-8167105628\", \"comment_id\": 8167105628, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "task:166",
@@ -65348,56 +65349,68 @@
         "value": "{\"started\": 1798295035.9046888, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798295041.7157, \"recovery_checked_at\": 1798508123.173407}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798508189.1816058, \"disk_free_bytes\": 84245803008, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15485054976, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
         "key": "admission_health",
-        "value": "{\"at\": 1798508128.5121136, \"state\": \"waiting\", \"pending_candidates\": 1100, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 179, \"adk\": 0, \"langfuse\": 117, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 4}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 179, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 117, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 4, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1100}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 6906.354075908661, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 1, \"screening_calls_24h\": 5, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8999\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8999\", \"title\": \"LlmEventSummarizer sends the whole history in one request with no check against the summarizer model's context window, so compaction fails on every turn once the history outgrows it\", \"first_seen\": 1798328823.3784842, \"last_checked\": 1798426668.0447118, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8988\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8988\", \"title\": \"feat(plugins): adopt ChainedToolResult in ToolOutputClippingPlugin so downstream plugins still run\", \"first_seen\": 1798298897.169879, \"last_checked\": 1798426673.4179041, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8949\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8949\", \"title\": \"Four model classes default to a model that is switched off, or goes on 14 January\", \"first_seen\": 1798218175.0701537, \"last_checked\": 1798426679.2636552, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1798508193.5080345, \"state\": \"waiting\", \"pending_candidates\": 1100, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 179, \"adk\": 0, \"langfuse\": 117, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 4}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 179, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 117, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 4, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1100}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 4, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 6971.350088357925, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 1, \"screening_calls_24h\": 5, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#8999\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8999\", \"title\": \"LlmEventSummarizer sends the whole history in one request with no check against the summarizer model's context window, so compaction fails on every turn once the history outgrows it\", \"first_seen\": 1798328823.3784842, \"last_checked\": 1798426668.0447118, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8988\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8988\", \"title\": \"feat(plugins): adopt ChainedToolResult in ToolOutputClippingPlugin so downstream plugins still run\", \"first_seen\": 1798298897.169879, \"last_checked\": 1798426673.4179041, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#8949\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/8949\", \"title\": \"Four model classes default to a model that is switched off, or goes on 14 January\", \"first_seen\": 1798218175.0701537, \"last_checked\": 1798426679.2636552, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798508128.5144136, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 1, \"done\": 1, \"skipped\": 7}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
+        "value": "{\"at\": 1798508193.5101867, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 1, \"done\": 1, \"skipped\": 7}, \"respond\": {\"done\": 1, \"skipped\": 1}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798508134.4243002, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1799105744}]}"
+        "value": "{\"at\": 1798508194.7801523, \"windows\": [{\"name\": \"primary\", \"used_percent\": 0, \"resets_at\": 1799105744}]}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798508146.2930737, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798508207.8927426, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "coordination:google/adk-python#9037",
+        "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9038(OPEN)\", \"xref PR#9038(OPEN)\"]}"
+      },
+      {
+        "key": "coordination:google/adk-python#9036",
+        "value": "{\"status\": \"asked\", \"source\": \"https://github.com/google/adk-python/issues/9036#issuecomment-8167105628\", \"comment_id\": 8167105628, \"rule\": \"Upstream requires asking before contributing, not a particular approval phrase.\"}"
       },
       {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798508162.307136, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+        "value": "{\"at\": 1798508227.5672574, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798508163.1500332, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798508228.39384, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798508174.1426303, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798508175.1656272, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798508175.9523144, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798508239.2027645, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798508179.4254336"
+        "value": "1798508239.4310293"
       },
       {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798508181.7486272, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798508240.1497562, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1798508186.1282778"
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798508240.883508, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798508186.7586856"
+        "value": "1798508245.893952"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798508246.129296"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798508246.6320121, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -65409,11 +65422,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798508187.5314875"
+        "value": "1798508247.474056"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798508189.1816058, \"disk_free_bytes\": 84245803008, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15485054976, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "coordination:google/adk-python#9040",
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9040\", \"title\": \"McpToolset with header_provider opens MCP sessions one at a time, so users wait for each other\", \"first_seen\": 1798508247.8815134, \"last_checked\": 1798508247.881514, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+      },
+      {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798297999.0966656, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798501210.016047, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798508250.694083, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798481290.0847661}}"
+      },
+      {
+        "key": "task:2759",
+        "value": "{\"started\": 1798508250.6942105, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
       }
     ],
     "calls": [
