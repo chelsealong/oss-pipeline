@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798566318.6810827,
+  "saved_at": 1798566324.7335196,
   "tables": {
     "tasks": [
       {
@@ -36111,10 +36111,10 @@
         "repo": "omnigent-ai/omnigent",
         "number": 19731,
         "note": "{\"authors\": \"ci\", \"events\": [\"omnigent:renew-first-ci\"], \"screening_events\": [], \"is_issue\": false, \"head\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\"}",
-        "status": "running",
+        "status": "blocked",
         "created": 1798566208.3770232,
-        "updated": 1798566209.1472883,
-        "result": "",
+        "updated": 1798566319.0909553,
+        "result": "Renewal review: The diff is confined to the terminal attach proxy and its tests. The disconnect fix appears needed and consistent with nearby tunnel handling, but I cannot approve without passing regression tests. `git diff --check 4944a411ac82fe77a772b20709dec930dbf82a73 bf58feacd7e30a8acce5c4279febeccf0c184512` passed. The focused `python -m pytest -q -p no:cacheprovider tests/server/routes/test_terminal_attach.py -k 'browser_disconnect_while_forwarding_runner_output or unrelated_browser_send_failure or browser_disconnect_does_not_send_runner_failure_close' --override-ini addopts=''` exited 4 during conftest import: `ModuleNotFoundError: No module named 'sqlalchemy'`; no tests ran. No local project environment or cached wheels were found. Re-run that command in an offline environment with the project dependencies installed.",
         "attempts": 1
       },
       {
@@ -65738,10 +65738,6 @@
         "value": "{\"at\": 1798565688.3006592, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798566082.6092038, \"source\": \"completed task phase\"}"
-      },
-      {
         "key": "usage:2777:1:rereview",
         "value": "{\"task\": 2777, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"rereview\", \"at\": 1798566082.6143064, \"seconds\": 528.102, \"tokens\": {\"totalTokens\": 4107337, \"inputTokens\": 4097857, \"cachedInputTokens\": 3994081, \"cacheWriteInputTokens\": 0, \"outputTokens\": 9480, \"reasoningOutputTokens\": 4597}, \"first_event_ms\": 1798565574090, \"last_event_ms\": 1798566082608, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
@@ -65890,10 +65886,6 @@
         "value": "{\"started\": 1798195279.2083247, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195287.8324988, \"recovery_checked_at\": 1798566245.1720796}"
       },
       {
-        "key": "task:2778",
-        "value": "{\"started\": 1798566209.147312, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2778/attempt-1\", \"attempt\": 1, \"phase\": \"review\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"remote_base\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base_update\": {\"original_head\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"before\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"upstream\": \"4944a411ac82fe77a772b20709dec930dbf82a73\"}, \"phase_started\": 1798566245.6928928}"
-      },
-      {
         "key": "task:2688",
         "value": "{\"started\": 1798195292.4658594, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195302.9349802, \"recovery_checked_at\": 1798566245.981237}"
       },
@@ -65958,14 +65950,6 @@
         "value": "{\"at\": 1798566269.0074985, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798566305.3033345, \"windows\": [{\"name\": \"primary\", \"used_percent\": 27, \"resets_at\": 1799105744}]}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2778\": {\"remaining\": 0, \"until\": 1798573440.3543916}, \"2779\": {\"remaining\": 1, \"until\": 1798573507.940314}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798559598.9878135, \"group\": \"screening\", \"task\": 2760, \"phase\": \"screening-1d700e662c2b4fb1463f\"}, {\"at\": 1798559983.3095672, \"group\": \"screening\", \"task\": 2761, \"phase\": \"screening-a07b4d7169675b37079d\"}, {\"at\": 1798560086.2538419, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"generation\"}, {\"at\": 1798560185.7711494, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-review\"}, {\"at\": 1798560299.8881183, \"group\": \"repair\", \"task\": 2761, \"phase\": \"description-remediation\"}, {\"at\": 1798560361.6397226, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-rereview\"}, {\"at\": 1798560776.2382438, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798560776.2803876, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798560779.1102815, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798560780.1563766, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798560809.9034977, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798560813.2709262, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561046.6455524, \"group\": \"maintenance\", \"task\": 2762, \"phase\": \"generation\"}, {\"at\": 1798561254.734493, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798561254.7480364, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798561257.8127327, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798561258.028546, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798561289.2538106, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561306.481254, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798561481.8143685, \"group\": \"screening\", \"task\": 2763, \"phase\": \"screening-ec9e06b2386216fe0feb\"}, {\"at\": 1798561808.9169307, \"group\": \"screening\", \"task\": 2764, \"phase\": \"screening-817c21348ce0207c2d0b\"}, {\"at\": 1798561834.8201575, \"group\": \"maintenance\", \"task\": 2767, \"phase\": \"generation\"}, {\"at\": 1798561923.1423745, \"group\": \"screening\", \"task\": 2765, \"phase\": \"screening-2043e4c3e93c65ca66f8\"}, {\"at\": 1798561950.0979893, \"group\": \"maintenance\", \"task\": 2768, \"phase\": \"generation\"}, {\"at\": 1798561962.3512769, \"group\": \"screening\", \"task\": 2766, \"phase\": \"screening-927b2cef33f2fb45866c\"}, {\"at\": 1798562142.1756816, \"group\": \"maintenance\", \"task\": 2769, \"phase\": \"generation\"}, {\"at\": 1798562190.449549, \"group\": \"maintenance\", \"task\": 2772, \"phase\": \"generation\"}, {\"at\": 1798562329.8033414, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"generation\"}, {\"at\": 1798562461.2184892, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-review\"}, {\"at\": 1798562515.2624748, \"group\": \"screening\", \"task\": 2773, \"phase\": \"screening-95eb2b719e4852601e2f\"}, {\"at\": 1798562559.538079, \"group\": \"repair\", \"task\": 2770, \"phase\": \"description-remediation\"}, {\"at\": 1798562622.7300122, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-rereview\"}, {\"at\": 1798562861.31081, \"group\": \"maintenance\", \"task\": 2771, \"phase\": \"generation\"}, {\"at\": 1798562986.4131513, \"group\": \"screening\", \"task\": 2774, \"phase\": \"screening-81411e5eeb8585305884\"}, {\"at\": 1798563014.1717818, \"group\": \"screening\", \"task\": 2775, \"phase\": \"screening-7935dc671ed593f73944\"}, {\"at\": 1798563129.1608071, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"generation\"}, {\"at\": 1798563231.1322353, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"reply-review\"}, {\"at\": 1798563633.8984559, \"group\": \"screening\", \"task\": 2776, \"phase\": \"screening-d0e938629e707bb590e6\"}, {\"at\": 1798564005.23374, \"group\": \"screening\", \"task\": 2777, \"phase\": \"screening-c902b4ffcdf350af6d9f\"}, {\"at\": 1798564101.40669, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"generation\"}, {\"at\": 1798564778.6945767, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"review\"}, {\"at\": 1798565156.3451717, \"group\": \"repair\", \"task\": 2777, \"phase\": \"remediation\"}, {\"at\": 1798565554.5130918, \"group\": \"repair\", \"task\": 2777, \"phase\": \"rereview\"}, {\"at\": 1798566240.3543916, \"group\": \"maintenance\", \"task\": 2778, \"phase\": \"review\"}, {\"at\": 1798566307.940314, \"group\": \"maintenance\", \"task\": 2779, \"phase\": \"generation\"}]"
       },
@@ -65974,12 +65958,36 @@
         "value": "{\"started\": 1798566223.1276708, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2779/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"aa45687474e8036ba8c7832379f25409bc79c766\", \"remote_base\": \"aa45687474e8036ba8c7832379f25409bc79c766\", \"base_update\": {\"original_head\": \"aa45687474e8036ba8c7832379f25409bc79c766\", \"base\": \"aa45687474e8036ba8c7832379f25409bc79c766\", \"merged\": false, \"mergeable\": true, \"reason\": \"No confirmed merge conflict\"}, \"phase_started\": 1798566312.9674346}"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1798566314.1619065"
+        "key": "runner_resources",
+        "value": "{\"at\": 1798566318.1255584, \"disk_free_bytes\": 85518118912, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14984421376, \"SwapTotal\": 3221221376, \"SwapFree\": 3069652992}, \"memory_events\": null}"
       },
       {
-        "key": "detector_heartbeat",
-        "value": "1798566314.214094"
+        "key": "worker_heartbeat",
+        "value": "1798566318.1366148"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798566319.0544999, \"windows\": [{\"name\": \"primary\", \"used_percent\": 27, \"resets_at\": 1799105744}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798566319.0566711, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2778:1:review",
+        "value": "{\"task\": 2778, \"repo\": \"omnigent-ai/omnigent\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1798566319.0600905, \"seconds\": 78.708, \"tokens\": {\"totalTokens\": 279909, \"inputTokens\": 276709, \"cachedInputTokens\": 241030, \"cacheWriteInputTokens\": 0, \"outputTokens\": 3200, \"reasoningOutputTokens\": 1008}, \"first_event_ms\": 1798566251229, \"last_event_ms\": 1798566319055, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2779\": {\"remaining\": 1, \"until\": 1798573507.940314}}"
+      },
+      {
+        "key": "task:2778",
+        "value": "{\"started\": 1798566209.147312, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2778/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"remote_base\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base_update\": {\"original_head\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"before\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"upstream\": \"4944a411ac82fe77a772b20709dec930dbf82a73\"}, \"phase_started\": 1798566245.6928928, \"last_execution_phase\": \"review\", \"finished\": 1798566319.0615187}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798566319.1837466"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -65991,15 +65999,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798566315.3351212"
+        "value": "1798566320.5514214"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798566318.1255584, \"disk_free_bytes\": 85518118912, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14984421376, \"SwapTotal\": 3221221376, \"SwapFree\": 3069652992}, \"memory_events\": null}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1798566318.1366148"
+        "key": "detector_heartbeat",
+        "value": "1798566324.2147079"
       }
     ],
     "calls": [
