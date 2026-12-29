@@ -25,16 +25,28 @@ index bc466a5..72c2ccc 100644
      const pseudo = kind === "pseudo";
      const sessionKey = "agent:main:telegram:direct:user";
 diff --git a/src/agents/embedded-agent-runner/run/terminal-resolution.ts b/src/agents/embedded-agent-runner/run/terminal-resolution.ts
-index 156dc05..1873370 100644
+index 156dc05..9323bf1 100644
 --- a/src/agents/embedded-agent-runner/run/terminal-resolution.ts
 +++ b/src/agents/embedded-agent-runner/run/terminal-resolution.ts
-@@ -221,7 +221,8 @@ export async function resolveEmbeddedRunTerminal(input: {
+@@ -214,6 +214,11 @@ export async function resolveEmbeddedRunTerminal(input: {
+   const continuationPending =
+     hasPendingSessionToolHandoff(runParams.replyOperation) ||
+     shouldContinueInteractiveAcceptedSessionSpawns({ attempt, run: runParams });
++  const toolUseWithoutCall =
++    input.attemptAssistant?.stopReason === "toolUse" &&
++    !input.attemptAssistant.content.some((block) => block.type === "toolCall") &&
++    attempt.toolMetas.length === 0 &&
++    attempt.itemLifecycle.startedCount === 0;
+   const replyRecoverySuppressed =
+     continuationPending ||
+     input.prepared.replyDeliveryState !== "missing" ||
+@@ -221,7 +226,8 @@ export async function resolveEmbeddedRunTerminal(input: {
      (!authoredSilenceRequiresResult &&
        ((replyExpectation === "optional" &&
          !textToolCallAttempt &&
 -        !isRejectedBeforeDispatch(attempt)) ||
 +        !isRejectedBeforeDispatch(attempt) &&
-+        input.attemptAssistant?.stopReason !== "toolUse") ||
++        !toolUseWithoutCall) ||
          emptyAssistantReplyIsSilent));
    const replyRecoveryAllowed = !replyRecoverySuppressed && !settledTurnFinalizationAttempted;
    const [nextReasoningOnlyRetryInstruction, nextEmptyResponseRetryInstruction] =
