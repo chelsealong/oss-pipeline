@@ -92,6 +92,61 @@ class AssignmentSafetyTests(unittest.TestCase):
         (evidence / f'{ident}-1.json').write_text(json.dumps({
             'task': ident, 'execution': state, 'diff': base64.b64encode(diff).decode()}))
 
+    def shared(self):
+        self.users.append({'login':'triager'})
+        self.comments[0]['body'] = 'Thanks @chelsealong! Feel free to open a PR with tests.'
+        self.grant = {'__typename':'AssignedEvent','actor':{'login':'maintainer'},
+                      'assignee':{'login':'chelsealong'},'createdAt':'2026-12-12T00:00:10Z'}
+        def gh(args):
+            if 'graphql' not in args:
+                return json.dumps([self.comments])
+            return json.dumps({'data':{'repository':{'issue':{
+                'assignees':{'nodes':self.users},'locked':False,'state':'OPEN',
+                'timelineItems':{'nodes':[self.grant]},
+                'comments':{'nodes':[{'body':c['body'],'author':c['user'],
+                             'authorAssociation':c['author_association'],'createdAt':c['created_at']}
+                            for c in self.comments]}}}}})
+        scan.gh.side_effect = gh
+
+    def test_shared_requires_live_grant_and_honors_untagged_veto(self):
+        self.shared()
+        self.assertTrue(self.eligible())
+        self.comment('Please stop work on this issue.')
+        self.assertFalse(self.eligible())
+        self.comments.pop()
+        self.grant['actor']['login']='other'
+        self.assertFalse(self.eligible())
+        self.grant['actor']['login']='maintainer'
+        self.grant['createdAt']='2026-12-15T01:00:00Z'
+        self.assertFalse(self.eligible())
+
+    def test_shared_does_not_accept_self_assignment_or_another_contributor(self):
+        self.shared()
+        self.grant['actor']['login']='chelsealong'
+        self.assertFalse(self.eligible())
+        self.grant['actor']['login']='maintainer'
+        self.comments[0]['author_association']='NONE'
+        self.assertFalse(self.eligible())
+        self.comments[0]['author_association']='MEMBER'
+        self.users.append({'login':'another'})
+        self.assertFalse(self.eligible())
+
+    def test_late_assignment_restores_precheck_skip_once(self):
+        self.shared()
+        with rt.db() as db:
+            db.execute("UPDATE tasks SET status='skipped',result='assigned to another contributor'")
+        ident = self.task()['id']
+        rt.task_state(ident, terminal=True,last_execution_phase='claimed')
+        self.observe()
+        self.assertEqual(self.task()['status'],'queued')
+        self.assertEqual(self.task()['attempts'],1)
+        self.assertTrue(rt.task_state(ident)['assignment_rechecked'])
+        with rt.db() as db:
+            db.execute("UPDATE tasks SET status='skipped'")
+        rt.task_state(ident,terminal=True)
+        self.observe()
+        self.assertEqual(self.task()['status'],'skipped')
+
     def test_watcher_observes_late_assignment_then_removal(self):
         self.observe()
         self.users = []

@@ -460,12 +460,21 @@ def claimed_issues() -> list[dict]:
     issues = _issue_search(f"commenter:{ME} -author:{ME} {repo_filter}")
     by_key = {(i['_repo'], i['number']): i for i in issues}
     if rt.local() and 'google/adk-python' in repos:
+        since = (datetime.now(timezone.utc)-timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        for issue in _issue_search(f"mentions:{ME} repo:google/adk-python updated:>={since}"):
+            by_key[issue['_repo'], issue['number']] = issue
+        for relation in ('mentions', 'commenter'):
+            search = f"{relation}:{ME} repo:google/adk-python -author:{ME} updated:>={since}"
+            for pr in _issue_search(search, external_pr=True):
+                if (pr.get('author') or {}).get('login', '').lower() != ME:
+                    pr['_external_pr'] = True
+                    by_key[pr['_repo'], pr['number']] = pr
         for issue in _issue_search(f"assignee:{ME} repo:google/adk-python"):
             by_key[issue['_repo'], issue['number']] = issue
     return list(by_key.values())
 
 
-def _issue_search(search):
+def _issue_search(search, *, external_pr=False):
     q = ('{search(type:ISSUE, first:50, after:%%s, query:"is:issue is:open '
          '%s")'
          '{pageInfo{hasNextPage endCursor} nodes{'
@@ -476,6 +485,8 @@ def _issue_search(search):
          ' labels(first:20){nodes{name}}'
          ' comments(last:20){nodes{id createdAt updatedAt author{login} authorAssociation body}}'
          '}}}}' % (search,))
+    if external_pr:
+        q = q.replace('is:issue is:open', 'is:pr is:open').replace('... on Issue{', '... on PullRequest{')
     nodes: list[dict] = []
     cursor, pages = "null", 0
     while pages < MAX_PR_PAGES:
@@ -792,6 +803,8 @@ def actionable(item: dict, pr: dict) -> tuple[bool, str]:
         if not item.get("ours"):
             return False, "check fails for every fork (no secrets/licence), not ours to fix"
         return True, "our own check is failing"
+    if item['kind'] == 'linked_issue' and item.get('assoc') in ('OWNER','MEMBER','COLLABORATOR'):
+        return True, 'direct maintainer request on the linked issue'
     if author == ME:
         return False, "our own comment (replying would loop)"
     if _norm(author) in NOISE_AUTHORS:
@@ -882,12 +895,21 @@ def one_pass(seen: dict) -> int:
     if rt.local():
         import adk_followup
         pending = []
+        linked = {}
+        for pr in prs:
+            if pr.get('_repo') == adk_followup.REPO and linked_issue(pr):
+                linked.setdefault(linked_issue(pr), []).append(pr)
         for issue in issues:
             if issue.get('_repo') != adk_followup.REPO or not issue.get('_is_issue'):
                 pending.append(issue)
             elif not (DRY_RUN or RESEED or pr_followup.response_paused(scan.REPOS['adk'])):
                 try:
-                    adk_followup.observe(issue, seen)
+                    matches = linked.get(issue['number'], [])
+                    routed = []
+                    if len(matches) == 1 and not issue.get('_external_pr'):
+                        routed = adk_followup.linked_feedback(issue, matches[0])
+                        matches[0]['_linked_feedback'] = adk_followup.unhandled_linked(matches[0]['number'], routed)
+                    adk_followup.observe(issue, seen, routed={item['id'] for item in routed})
                 except Exception as exc:
                     # One unavailable issue must not take PR maintenance offline.
                     print(f"::warning::ADK follow-up #{issue['number']} deferred ({type(exc).__name__})", flush=True)
@@ -956,7 +978,7 @@ def one_pass(seen: dict) -> int:
 
         fresh = []
         judge_wait=rec.setdefault('judge_wait',{})
-        current_items = feedback_items(pr)
+        current_items = feedback_items(pr) + pr.get("_linked_feedback", [])
         for item in current_items:
             if item["id"] in known:
                 continue
@@ -991,6 +1013,9 @@ def one_pass(seen: dict) -> int:
         # Never mix a maintenance-only merge with real review work.
         if len(fresh) > 1 or any(i['id'] in judge_wait for i in current_items):
             fresh = [item for item in fresh if item['id'] != omnigent_refresh.EVENT]
+        # An edit on the linked issue must not invalidate a batch of PR checks.
+        if any(i['kind'] != 'linked_issue' for i in fresh):
+            fresh = [i for i in fresh if i['kind'] != 'linked_issue']
         if not fresh:
             continue
         if rt.local() and pr.get('_is_issue'):
@@ -1022,7 +1047,10 @@ def one_pass(seen: dict) -> int:
         log(f"  [{key}] {len(fresh)} new item(s) from {who} [{budget} budget]; "
             f"labels: {', '.join(labels) or '-'}")
         head=((pr.get('commits') or {}).get('nodes') or [{}])[0].get('commit',{}).get('oid')
-        note = json.dumps({"authors": who, "events": sorted(i["id"] for i in fresh),
+        linked_ids = sorted(i['id'] for i in fresh if i['kind'] == 'linked_issue')
+        note = json.dumps({"authors": who,
+            "events": sorted(i["id"] for i in fresh),
+            **({"linked_feedback_issue": linked_issue(pr), "linked_feedback_events": linked_ids} if linked_ids else {}),
             **({"claim_screening": True, "claim_issue": linked_issue(pr)} if claim_screening else {}),
             "screening_events":sorted(i['id'] for i in fresh if i.get('screening_required')),
             "is_issue": bool(pr.get("_is_issue")), "head": head}) if rt.local() else who

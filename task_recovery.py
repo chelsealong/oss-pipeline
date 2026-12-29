@@ -492,7 +492,7 @@ def audited_unpublished(task, *, assigned_retry=False):
     known_phase=phase in ('checkout','generation','review','remediation','description-remediation','rereview','validation')
     if assigned_retry:
         import adk_followup
-        if not adk_followup.retry_candidate(task,state):
+        if not (adk_followup.retry_candidate(task,state) or adk_followup.assignment_skip(task,state)):
             return False,'Missing retained ADK validation failure'
     elif not read_failure and not repaired_infrastructure(task,state) and not submission_regression(task,state) and not (task['status']=='interrupted' and known_phase):
         return False,'No positive evidence of a pre-publication interruption'
@@ -518,6 +518,12 @@ def requeue(task,repair=None):
         if not rt._room(db,current['kind'],current['repo'])[0]:return False
         state=rt._meta(db,f"task:{task['id']}",{})
         if state.get('publication_started'):return False
+        if repair=='adk_reassigned':
+            import adk_followup
+            if not adk_followup.assignment_skip(current,state):return False
+            if state.get('generation_started') and (not progress or progress != state.get('resume_progress')):
+                return False
+            state['assignment_required']=True
         if repair=='adk_assignment' and (not progress or state.get('assignment_rechecked')
                 or progress['base']!=state.get('base') or progress['phase']!='generation'):
             return False
@@ -530,7 +536,7 @@ def requeue(task,repair=None):
         if repair:
             marker={'ui_screenshot_delivery':'ui_evidence_repaired','checkpoint_resource_failure':'checkpoint_repaired',
                     'adk_coordination_policy':'coordination_policy_rechecked',
-                    'adk_assignment':'assignment_rechecked',
+                    'adk_assignment':'assignment_rechecked','adk_reassigned':'assignment_rechecked',
                     'adk_tox_environment':'adk_tox_repaired',
                     'adk_crewai_storage':'adk_crewai_repaired',
                     'adk_matrix_deadline':'adk_deadline_repaired',

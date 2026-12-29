@@ -23,7 +23,7 @@ def response_paused(cfg):
 
 
 def linked_issue(body):
-    match = re.search(r'(?i)(?:closes|fixes|resolves)\s+#(\d+)', body or '')
+    match = re.search(r'(?i)\b(?:closes|fixes|resolves)\s*:?\s*#(\d+)', body or '')
     return int(match.group(1)) if match else None
 
 

@@ -11,7 +11,9 @@ import time
 import runtime as rt
 
 ADK_DISCUSSION = ('Check for actionable requests addressed to @chelsealong. Return NOTHING for '
-                  'thanks, requests to stand down, competing work or an internal fix already in review. '
+                  'thanks or a request to stand down with no other ask. If someone is doing the fix '
+                  'but invites independent review, reproduction or testing, classify that as REPLY. '
+                  'Never propose taking over their work. '
                   'For CODE or REPLY provide a concise proposed draft for human review. Do not invent '
                   'actions, test results, commitments or an ETA. Never send it.')
 
@@ -146,7 +148,12 @@ def feedback(task, key, repo):
         node=data.get('data',{}).get('node')
         if node is None:continue  # Deleted event, no remaining request.
         parent=node.get('issue') or node.get('pullRequest') or {}
-        if parent.get('number')!=task['number'] or parent.get('repository',{}).get('nameWithOwner')!=repo:
+        expected = task['number']
+        if event in note.get('linked_feedback_events', []):
+            if repo != 'google/adk-python' or not node.get('issue') or not note.get('linked_feedback_issue'):
+                raise rt.JudgeDeferred('linked feedback identity requires manual assessment')
+            expected = note['linked_feedback_issue']
+        if parent.get('number')!=expected or parent.get('repository',{}).get('nameWithOwner')!=repo:
             raise rt.JudgeDeferred('feedback identity requires manual assessment')
         with worker(task,key), rt.judging(repo):
             needs,_=intent.feedback_needs(node.get('body') or '')

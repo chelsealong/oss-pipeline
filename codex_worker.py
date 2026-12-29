@@ -580,17 +580,21 @@ claim, distinguish completed fixes from proposals, passing tests from unavailabl
 and user-reported CLA signing from GitHub's actual CLA status. Never fabricate human review,
 live provider tests, promises of future work, or successful checks. No credentials/private logs.
 If proposed-pr-body.txt is nonempty, also verify that description update against the original PR
-body in context.json: preserve relevant scope, provenance and disclosure; add required headings
+body in context.json: preserve relevant scope, provenance and disclosure; distinguish baseline
+claims from new reviewer-supplied evidence and attribute each to its source. Add required headings
 truthfully; never tick an unfulfilled human-review, validation or legal-attestation checkbox.
 Do not approve generic status/thanks, a duplicate answer already posted, or stale resolved feedback.
 Missing hardware/signoff may be explained honestly; it must not be described as validated.
 Do not change files, commit, push or post. tests_verified means the reply's supporting evidence
 was verified, not that all code checks pass. Set repairable=true ONLY for wording or attribution correctable from evidence already present. Clearly attribute historical test claims rather than presenting them as newly verified. Missing real proof, code defects, human/signoff requirements, duplicate replies and unavailable external validation remain repairable=false. Never lower evidence requirements. APPROVE only if safe to send.
 ''',work,folder/('reply-review.json' if round_no==0 else 'reply-rereview.json'),
-            REVIEW_SCHEMA,timeout=900,repo_key=key,task=task)
+            REVIEW_SCHEMA,timeout=1800 if key=='adk' else 900,repo_key=key,task=task)
         if before!=fingerprint(work) or git(work,'rev-parse','HEAD')!=base:
             raise RuntimeError('Reply reviewer changed the patch; approval invalid')
         if review['verdict']=='APPROVE' and review['tests_verified']:
+            if key == 'adk' and json.loads(task.get('note') or '{}').get('linked_feedback_events'):
+                import adk_followup
+                adk_followup.validate_linked(task,response_context(task['repo'],task['number']))
             return pr_followup.publish(task,body,publication_head or base,pr_body=pr_body,original_body=original_body)
         rt.setmeta(f"followup:reply:{task['id']}",{'status':'needs_human','reason':review['reason']})
         if round_no or not review['repairable']:return None
@@ -627,6 +631,7 @@ def process_one(task):
     key,cfg=configs(task); num=task['number']; kind=task['kind']
     impl=cfg.get('implements_in') or cfg['upstream']
     pr=None
+    linked_requests=[]
     if kind=='fix':
         ok,why=cap_ok(key,impl)
         if not ok:
@@ -638,6 +643,12 @@ def process_one(task):
         if not ok: finish(task,'skipped',why);return
     else:
         pr=response_context(impl,num)
+        note=json.loads(task.get('note') or '{}')
+        if note.get('linked_feedback_events'):
+            import adk_followup
+            task,linked_requests=adk_followup.bind_linked(task,pr)
+            if not linked_requests and set(note['events']) == set(note['linked_feedback_events']):
+                finish(task,'skipped','Linked issue feedback changed or already answered');return
         import screening
         if not screening.feedback(task,key,impl):
             finish(task,'skipped','Fresh read-only screening found no actionable feedback');return
@@ -682,7 +693,7 @@ def process_one(task):
     continued=execution.restore_progress(task,work,base) if not human_review else False
     git(work,'config','user.name',ME);git(work,'config','user.email',EMAIL)
     context={'task':dict(task),'config':{k:list(v) if isinstance(v,set) else v for k,v in cfg.items()},'pr':pr,
-             'human_review':human_review}
+             'linked_issue_requests':linked_requests, 'human_review':human_review}
     issue_repo=impl if pr else cfg['upstream']
     context['issue']=api(f'repos/{issue_repo}/issues/{num}')
     if key=='adk':
@@ -712,6 +723,9 @@ Repository-specific assignment policy: ignore_assignees={cfg.get('ignore_assigne
 When true, assignment is triage ownership, not evidence of an implementation claim; require an actual
 claim or competing PR before skipping on ownership grounds. Still follow current upstream policy.
 
+For ADK, linked_issue_requests in context.json are feedback on the EXISTING PR. Check that
+each request still applies to its current head. A collaborator may keep a triage assignee
+on an issue while assigning it to us explicitly. Check the invitation and other claims.
 For fixes, establish a real, still-present bug and re-check competing open PRs by issue number AND affected
 files/symbols before implementation. Skip if taken, ambiguous, already fixed, out of scope, or upstream disallows
 autonomous contributions. For responses, address only still-unresolved actionable feedback or failing checks.
@@ -815,6 +829,9 @@ Do not assert personal human validation.
             else:hold_result(task,result['reason']+(' Reply: '+url if url else ''),work)
         return
     if git(work,'rev-parse','HEAD')!=base: raise RuntimeError('generator unexpectedly committed')
+    if key=='adk' and not human_review:
+        hold_result(task,'HUMAN_REVIEW_REQUIRED: ADK requires the author to understand and run the exact patch',work)
+        return
     if kind=='respond' and not result['body'].strip():
         hold_result(task,'Response code update is missing its factual follow-up reply',work);return
     scope_check(work,key)
@@ -868,6 +885,9 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     else:
         current=response_context(impl,num)
         if current['head']['sha']!=pr['head']['sha']:raise rt.Paused('PR head moved; refusing push')
+        if linked_requests:
+            import adk_followup
+            adk_followup.validate_linked(task,current)
     import screenshot_evidence
     screenshot_evidence.publish(rt.task_state(task['id']).get('reviewed_screenshots',[]))
     title=result['title'].strip().splitlines()[0]

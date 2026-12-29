@@ -1055,9 +1055,9 @@ def coordination_allowed(upstream, issue):
                 continue
             body = re.sub(r'^\s*>.*$', '', body, flags=re.M)
             if not ADK_MENTION.search(body):
-                # An explicit stop on a solely assigned task applies even
+                # An explicit stop on an assigned task applies even
                 # without a tag. Only a directed approval may lift a hold.
-                if (assigned == {'chelsealong'} and not re.search(r'(?<![\w@])@[\w-]+', body)
+                if ('chelsealong' in assigned and not re.search(r'(?<![\w@])@[\w-]+', body)
                         and re.search(r"\b(?:stop|pause) (?:work|working|this)|hold off|"
                                       r"(?:taking|taken|take) (?:it |this )?over internally|"
                                       r"already in review internally|(?:do not|don['’]t) (?:submit|open a PR|work on)",
@@ -1134,7 +1134,11 @@ def vet(cfg: dict, upstream: str, issue: dict, *, allow_coordination=False) -> t
     if cfg.get('needs_assignment') and rt.local() and 'chelsealong' not in assignees:
         return False, 'awaiting upstream assignment', {}
     if not cfg.get('ignore_assignees') and assignees-{'chelsealong'}:
-        if not (upstream == harness_access.OMNIGENT and triage_ready(cfg, labels)
+        adk_grant = False
+        if upstream == 'google/adk-python' and rt.local() and 'chelsealong' in assignees:
+            import adk_followup
+            adk_grant = adk_followup.owned(issue)
+        if not adk_grant and not (upstream == harness_access.OMNIGENT and triage_ready(cfg, labels)
                 and harness_access.omnigent_intake(issue, gh)):
             return False, 'assigned to another contributor', {}
     if labels & cfg.get("exclude_labels", set()):

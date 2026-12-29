@@ -57,6 +57,7 @@ class WatchTakeoverTests(unittest.TestCase):
         mock(patch.object(self.watch, 'DRY_RUN', False))
         mock(patch.object(self.watch, 'RESEED', False))
         self.prs = mock(patch.object(self.watch, 'open_prs', return_value=[]))
+        self.original_search = self.watch.claimed_issues
         self.issues = mock(patch.object(self.watch, 'claimed_issues', return_value=[]))
         self.gh = mock(patch.object(scan, 'gh', return_value='[]'))
         self.users = [{'login': 'chelsealong'}]
@@ -78,6 +79,122 @@ class WatchTakeoverTests(unittest.TestCase):
     def responses(self):
         with rt.db() as db:
             return [dict(r) for r in db.execute("SELECT * FROM tasks WHERE kind='respond' ORDER BY id")]
+
+    def test_recent_mention_without_prior_comment_routes_only_to_private_review(self):
+        self.users[:] = [{'login':'other'}]
+        self.messages[:] = [comment('ask', '@chelsealong can you test the existing PR?')]
+        self.messages[0]['createdAt'] = self.messages[0]['updatedAt'] = time.strftime(
+            '%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        item = dict(self.issue, repository={'nameWithOwner':adk.REPO})
+        def search(args):
+            nodes = [item] if 'mentions:chelsealong repo:google/adk-python updated:>=' in args[-1] else []
+            return json.dumps({'data':{'search':{'nodes':nodes}}})
+        with patch.object(self.watch, 'upstreams', return_value=[adk.REPO]), patch.object(scan,'gh', side_effect=search):
+            issues = self.original_search()
+        self.assertEqual(len(issues), 1)
+        self.issues.return_value = issues
+        self.watch.one_pass({})
+        self.watch.one_pass({})
+        task, = self.responses()
+        note = json.loads(task['note'])
+        self.assertTrue(note['is_issue'])
+        self.assertEqual(note['adk_discussion'], 1)
+        adk.review(task, note)
+        self.classify.assert_called_once()
+
+    def test_invitation_on_another_authors_pr_cannot_be_claimed_or_published(self):
+        self.messages[:] = [comment('invite', '@chelsealong please verify this PR')]
+        self.messages[0]['createdAt'] = self.messages[0]['updatedAt'] = time.strftime(
+            '%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        item = dict(self.issue, repository={'nameWithOwner':adk.REPO}, author={'login':'reporter'})
+        def search(args):
+            nodes = [item] if 'is:pr is:open mentions:chelsealong' in args[-1] and 'on PullRequest{' in args[-1] else []
+            return json.dumps({'data':{'search':{'nodes':nodes}}})
+        with patch.object(self.watch, 'upstreams', return_value=[adk.REPO]), patch.object(scan,'gh', side_effect=search):
+            self.issues.return_value = self.original_search()
+        with patch.object(adk,'route',side_effect=AssertionError('Unexpected assignment')):
+            self.watch.one_pass({})
+        task, = self.responses()
+        note = json.loads(task['note'])
+        self.assertTrue(note['external_pr'])
+        self.assertTrue(note['is_issue'])
+        self.assertEqual(adk.review(task,note)[0], 'skipped')
+        with patch.object(worker,'api',return_value={'number':8618,'state':'open','pull_request':{},
+                          'title':'Their PR','user':{'login':'reporter'}}), patch('builtins.print'):
+            self.assertEqual(adk.review(task,note)[0],'blocked')
+        self.classify.assert_called_once()
+        self.assertTrue(self.classify.call_args.args[1]['external_pr'])
+        self.assertIn('/pull/8618',rt.getmeta(f"followup:discussion:{task['id']}")['url'])
+
+    def test_untagged_reporter_request_after_our_offer_is_draft_only(self):
+        self.users.clear()
+        self.issue['author'] = {'login':'reporter'}
+        def request(author,body):
+            c=comment(author,body,author=author,role='NONE')
+            c['createdAt']=c['updatedAt']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+            return c
+        self.messages.extend([request('other','Could you check?'), request('reporter','Could you test @another?')])
+        adk.observe(self.issue,{})
+        self.assertFalse(self.responses())
+        self.messages.append(request('reporter',"I'll implement this myself. Can you reproduce it on MySQL?"))
+        adk.observe(self.issue,{})
+        task,=self.responses()
+        with patch.object(worker,'api',return_value={'number':8618,'state':'open',
+                          'title':'Retries','user':{'login':'reporter'}}),patch('builtins.print'):
+            adk.review(task,json.loads(task['note']))
+        self.assertEqual(self.classify.call_args.args[1]['messages'],[self.messages[-1]['body']])
+
+    def test_linked_issue_review_goes_to_existing_pr_once_even_if_assigned_elsewhere(self):
+        self.users[:] = [{'login':'maintainer'}]
+        self.messages.append(comment('request','@chelsealong could you fix the JSON case in #8815?'))
+        self.issues.return_value = [self.issue]
+        self.prs.return_value = [{'number':8815, '_repo':adk.REPO, 'body':'Closes: #8618',
+            'createdAt':'2026-12-17T04:00:00Z', 'commits':{'nodes':[{'commit':{'oid':'abc'}}]}}]
+        self.gh.return_value = json.dumps([list(map(rest,self.messages))])
+        seen = {}
+        with patch.object(self.watch,'feedback_items',return_value=[]):
+            self.watch.one_pass(seen)
+            self.watch.one_pass(seen)
+        task, = self.responses()
+        self.assertEqual(task['number'],8815)
+        note=json.loads(task['note'])
+        self.assertEqual(note['linked_feedback_issue'],8618)
+        self.assertFalse(note['is_issue'])
+        pr={'number':8815,'body':'Closes: #8618','head':{'sha':'abc'}}
+        self.assertEqual(adk.refresh_linked(task,pr), [rest(self.messages[-1])])
+        adk.validate_linked(task,pr)
+        with rt.db() as db:
+            db.execute("UPDATE tasks SET status='done' WHERE id=?", (task['id'],))
+        self.prs.return_value[0]['commits']['nodes'][0]['commit']['oid']='def'
+        with patch.object(self.watch,'feedback_items',return_value=[]):
+            self.watch.one_pass({})
+        self.assertEqual(len(self.responses()),1)
+        self.assertFalse(adk.refresh_linked(task,dict(pr,body='Fixes #8')))
+        newer = dict(pr,head={'sha':'def'})
+        self.assertFalse(adk.refresh_linked(task,newer))
+        rebound, pending = adk.bind_linked(task,newer)
+        self.assertEqual(pending,[rest(self.messages[-1])])
+        adk.validate_linked(rebound,newer)
+        with self.assertRaises(rt.Paused):
+            adk.validate_linked(rebound,pr)
+        self.assertEqual(json.loads(task['note'])['head'],'abc')
+        self.messages[-1]['updatedAt']='2026-12-19T01:00:00Z'
+        self.gh.return_value = json.dumps([list(map(rest,self.messages))])
+        self.assertFalse(adk.refresh_linked(task,pr))
+        with self.assertRaises(rt.Paused):
+            adk.validate_linked(task,pr)
+
+    def test_linked_message_must_be_current_direct_and_for_the_correct_pr(self):
+        pr={'number':8815,'body':'Fixes #8618','createdAt':'2026-12-17T04:00:00Z'}
+        self.messages.extend([comment('a','@somebody can you update?',18),
+                              comment('b','@chelsealong update #7766?',18,'someone','NONE'),
+                              comment('c','@chelsealong update?',16),
+                              comment('p','@chelsealong can you review PR #7766?',18)])
+        self.assertFalse(adk.linked_feedback(self.issue,pr))
+        self.messages.append(comment('d','@chelsealong fix #8815',19))
+        self.assertEqual(len(adk.linked_feedback(self.issue,pr)),1)
+        self.messages.append(comment('e','Done',20,'chelsealong','CONTRIBUTOR'))
+        self.assertFalse(adk.linked_feedback(self.issue,pr))
 
     def test_linked_claim_wait_cannot_starve_pr_checks(self):
         self.prs.return_value = [{'number': 8815, '_repo': adk.REPO,
