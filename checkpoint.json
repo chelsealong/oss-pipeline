@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798559975.8842783,
+  "saved_at": 1798559981.154505,
   "tables": {
     "tasks": [
       {
@@ -65407,10 +65407,6 @@
         "value": "{\"at\": 1798559822.2472875, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798559913.3185282, \"disk_free_bytes\": 84286124032, \"memory_bytes\": {\"MemTotal\": 16760315904, \"MemAvailable\": 15433555968, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
-      },
-      {
         "key": "admission_health",
         "value": "{\"at\": 1798559918.6190443, \"state\": \"waiting\", \"pending_candidates\": 1107, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 180, \"adk\": 0, \"langfuse\": 121, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 6}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 180, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 121, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 6, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1107}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 319.61675000190735, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 1, \"screening_calls_24h\": 5, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9047\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9047\", \"title\": \"Claude: tool results escape non-ASCII text, so Japanese results are several times longer\", \"first_seen\": 1798538931.0282023, \"last_checked\": 1798541098.9763324, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
@@ -65463,6 +65459,14 @@
         "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
+        "key": "scheduler",
+        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798559975.860124, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798501210.016047, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798508250.694083, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798481290.0847661}}"
+      },
+      {
+        "key": "task:2761",
+        "value": "{\"started\": 1798559975.8603187, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+      },
+      {
         "key": "discovery_triage_ready:omnigent",
         "value": "{\"18137\": true, \"18146\": true, \"18346\": true, \"18347\": true, \"18348\": true, \"18349\": true, \"18350\": true, \"18358\": true, \"18443\": true, \"18471\": true, \"18548\": true, \"18644\": true, \"18784\": true, \"18798\": true, \"18838\": true, \"18859\": true, \"18875\": true, \"18907\": true, \"19043\": true, \"19061\": true, \"19066\": true, \"19071\": true, \"19085\": true, \"19094\": true, \"19233\": true, \"19247\": true, \"19265\": true, \"19363\": true, \"19366\": true, \"19465\": true, \"19467\": true, \"19468\": true, \"19500\": true, \"19517\": true, \"19520\": true, \"19547\": true, \"19713\": true, \"19736\": true, \"19746\": true, \"19802\": true, \"19900\": true}"
       },
@@ -65472,23 +65476,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798559972.1790545"
+        "value": "1798559976.724167"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798559973.2988315"
+        "value": "1798559978.3252203"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798559980.058585, \"disk_free_bytes\": 84283695104, \"memory_bytes\": {\"MemTotal\": 16760315904, \"MemAvailable\": 15374409728, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798559975.359946"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798559975.860124, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798501210.016047, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798508250.694083, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798481290.0847661}}"
-      },
-      {
-        "key": "task:2761",
-        "value": "{\"started\": 1798559975.8603187, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
+        "value": "1798559980.3600361"
       }
     ],
     "calls": [
