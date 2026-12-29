@@ -1,0 +1,402 @@
+diff --git a/ui/src/components/copy-button-state.ts b/ui/src/components/copy-button-state.ts
+index bb4daf0cc..90159d9e7 100644
+--- a/ui/src/components/copy-button-state.ts
++++ b/ui/src/components/copy-button-state.ts
+@@ -9,6 +9,7 @@ export function copyMarkdownLabel(): string {
+ }
+ 
+ type CopyButtonTargets = {
++  copy?: () => boolean;
+   label?: HTMLElement;
+   feedback?: HTMLElement;
+   announcement?: HTMLElement;
+@@ -65,7 +66,7 @@ export async function handleCopyButton(
+   setButtonLabel(button, targets, idleLabel);
+ 
+   const isCurrent = () => button.isConnected && button.dataset.copyAttempt === attempt;
+-  const copied = await copyToClipboard(text, isCurrent);
++  const copied = targets.copy?.() || (await copyToClipboard(text, isCurrent));
+   delete button.dataset.copyState;
+   button.removeAttribute("aria-busy");
+   button.disabled = false;
+diff --git a/ui/src/components/markdown-math-element.ts b/ui/src/components/markdown-math-element.ts
+index 4b73b6624..219fe03a9 100644
+--- a/ui/src/components/markdown-math-element.ts
++++ b/ui/src/components/markdown-math-element.ts
+@@ -27,26 +27,67 @@ export function selectedMathHtml(range: Range, text: string) {
+   const html = document.createElement("div");
+   html.append(range.cloneContents());
+   const copies = Array.from(html.getElementsByTagName("openclaw-markdown-math"));
+-  if (copies.length === 0) {
++  const originals = selectedMathElements(range);
++  copies.forEach((copy, index) => {
++    const source = getRenderedMarkdownMathSource(originals[index] ?? null);
++    if (source) {
++      copy.textContent = source.literal;
++    }
++  });
++  for (const element of Array.from(html.getElementsByTagName("*"))) {
++    if (
++      element.matches(
++        "[inert], [hidden], .code-block-header, .markdown-table__actions, button, input",
++      )
++    ) {
++      element.remove();
++    }
++  }
++  for (const wrapper of html.getElementsByClassName("code-block-wrapper--json")) {
++    const hidden = wrapper.classList.contains("is-json-raw")
++      ? "code-block-json-tree"
++      : "code-block-viewport";
++    wrapper.getElementsByClassName(hidden)[0]?.remove();
++  }
++  if (copies.length === 0 && originals.length > 0) {
+     html.textContent = text;
+-  } else {
+-    const originals = selectedMathElements(range);
+-    copies.forEach((copy, index) => {
+-      const source = getRenderedMarkdownMathSource(originals[index] ?? null);
+-      if (source) {
+-        copy.textContent = source.literal;
+-      }
+-    });
+   }
+   const ancestor = range.commonAncestorContainer;
+   const root = ancestor instanceof Element ? ancestor : ancestor.parentElement;
+-  const link = root?.closest("a");
+-  if (link) {
+-    const copy = link.cloneNode(false);
+-    while (html.firstChild) {
+-      copy.appendChild(html.firstChild);
++  for (
++    let parent = root;
++    parent && !parent.classList.contains("chat-text");
++    parent = parent.parentElement
++  ) {
++    if (
++      parent.matches(
++        "a, strong, em, code, s, del, h1, h2, h3, h4, h5, h6, table, thead, tbody, tfoot, tr, th, td, ol, ul, li",
++      )
++    ) {
++      const copy = parent.cloneNode(false);
++      if (parent instanceof HTMLOListElement) {
++        const items = Array.from(parent.children).filter(
++          (child): child is HTMLLIElement => child instanceof HTMLLIElement,
++        );
++        let number = parent.hasAttribute("start")
++          ? parent.start
++          : parent.reversed
++            ? items.length
++            : 1;
++        for (const item of items) {
++          if (item.hasAttribute("value")) {
++            number = item.value;
++          }
++          if (range.intersectsNode(item)) {
++            (copy as HTMLOListElement).start = number;
++            break;
++          }
++          number += parent.reversed ? -1 : 1;
++        }
++      }
++      [...html.childNodes].forEach((child) => copy.appendChild(child));
++      html.append(copy);
+     }
+-    html.append(copy);
+   }
+   for (const anchor of html.getElementsByTagName("a")) {
+     anchor.setAttribute("href", anchor.href);
+@@ -59,6 +100,9 @@ export function selectedMathParts(range: Range, readText = (part: Range) => part
+   const part = range.cloneRange();
+   let previousDisplay = false;
+   for (const leaf of selectedMathElements(range)) {
++    if (leaf.closest("[inert], [hidden]")) {
++      continue;
++    }
+     const math = getRenderedMarkdownMathSource(leaf);
+     if (math) {
+       part.setEndBefore(leaf);
+diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
+index ac44ff751..91b33ee19 100644
+--- a/ui/src/e2e/chat-content-copy.e2e.test.ts
++++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
+@@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
+ const selectionParagraph = "Select just these words for the clipboard.";
+ const fractionSentence = String.raw`The probability is \(\frac{1}{2}\) for this outcome.`;
+ const linkedFractionSentence = String.raw`A linked fraction \(\frac{3}{4}\) stays intact.`;
++const richSelectionMarkdown =
++  '# Clipboard heading\n\n**Bold words** and [linked words](https://example.com/selection).\n\n\\(PUBLIC_FORMULA\\)\n\n| Item | Value |\n| --- | --- |\n| One | Two |\n\n4. Alpha\n5. Bravo\n6. Charlie\n\nBefore tree.\n\n```json\n{"secret":42}\n```\n\nAfter tree.';
++const nonbreakingCode = "A\u00a0B";
+ const assistantMarkdown = [
+   selectionParagraph,
+   `[${linkedFractionSentence}](#copy-reference)`,
+@@ -67,6 +70,20 @@ async function withClipboard(run: (page: Page) => Promise<void>) {
+   });
+ }
+ 
++const clipboardHtml = (page: Page) =>
++  page.evaluate(
++    async () => await (await (await navigator.clipboard.read())[0]!.getType("text/html")).text(),
++  );
++const clipboardLink = (page: Page) =>
++  page.evaluate(async () => {
++    const item = (await navigator.clipboard.read())[0]!;
++    const html = item.types.includes("text/html")
++      ? await (await item.getType("text/html")).text()
++      : "";
++    const content = new DOMParser().parseFromString(html, "text/html");
++    return { text: content.body.textContent, href: content.querySelector("a")?.href };
++  });
++
+ suite.define(() => {
+   it("keeps an expanded table on append and retires it when the same chat resets", async () => {
+     await suite.withPage(createControlUiE2eContextOptions(), async ({ page }) => {
+@@ -164,6 +181,12 @@ suite.define(() => {
+           message("assistant", "copy-display", 3, [
+             { type: "text", text: "Opening explanation.\n\n$$E=mc^2$$\n\nClosing explanation." },
+           ]),
++          message("assistant", "copy-rich-selection", 4, [
++            { type: "text", text: richSelectionMarkdown },
++          ]),
++          message("assistant", "copy-nonbreaking-code", 5, [
++            { type: "text", text: `\`\`\`text\n${nonbreakingCode}\n\`\`\`` },
++          ]),
+         ],
+       });
+       await page.goto(`${suite.server.baseUrl}chat`);
+@@ -209,21 +232,112 @@ suite.define(() => {
+       for (const [target, text, href] of [
+         [sentence, fractionSentence, "https://example.com/probability"],
+         [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
++        [
++          linkedFraction.locator("openclaw-markdown-math"),
++          String.raw`\(\frac{3}{4}\)`,
++          new URL("#copy-reference", page.url()).href,
++        ],
+       ] as const) {
+         await target.evaluate((element) => window.getSelection()?.selectAllChildren(element));
+         await page.evaluate(() => navigator.clipboard.writeText("Before keyboard copy."));
+         await page.keyboard.press("ControlOrMeta+C");
+         await polledClipboard(page).toBe(text);
+-        const richCopy = await page.evaluate(async () => {
+-          const item = (await navigator.clipboard.read())[0]!;
+-          const html = item.types.includes("text/html")
+-            ? await (await item.getType("text/html")).text()
+-            : "";
+-          const content = new DOMParser().parseFromString(html, "text/html");
+-          return { text: content.body.textContent, href: content.querySelector("a")?.href };
+-        });
+-        expect(richCopy).toEqual({ text, href });
++        expect(await clipboardLink(page)).toEqual({ text, href });
+       }
++      await sentence.evaluate((element) => window.getSelection()?.selectAllChildren(element));
++      await page.evaluate(() => navigator.clipboard.writeText("Before menu copy."));
++      await fraction.click({ button: "right" });
++      await page.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      await polledClipboard(page).toBe(fractionSentence);
++      expect(await clipboardLink(page)).toEqual({
++        text: fractionSentence,
++        href: "https://example.com/probability",
++      });
++      const richSelection = page.locator('.chat-bubble[data-entry-id="copy-rich-selection"]');
++      await richSelection.locator(".chat-text").evaluate((element) => {
++        const preview = document.createElement("div");
++        preview.className = "chat-thinking chat-thinking--preview";
++        preview.inert = true;
++        preview.textContent = "Collapsed reasoning sentinel.";
++        const math = document.createElement("openclaw-markdown-math");
++        math.textContent = String.raw`\(PRIVATE_FORMULA\)`;
++        preview.append(math);
++        element.insertBefore(preview, element.querySelector("p"));
++      });
++      await richSelection.locator(".chat-thinking .katex").waitFor();
++      await richSelection.locator(".chat-text > p .katex").first().waitFor();
++      await richSelection
++        .locator(".chat-text")
++        .evaluate((element) => window.getSelection()?.selectAllChildren(element));
++      await richSelection.locator("h1").click({ button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      const ordinaryHtml = await clipboardHtml(page);
++      expect(ordinaryHtml).toMatch(/<h1[^>]*>.*Clipboard heading.*<\/h1>/s);
++      expect(ordinaryHtml).toContain('href="https://example.com/selection"');
++      expect(ordinaryHtml).toMatch(/<td[^>]*>.*One.*<\/td>.*<td[^>]*>.*Two.*<\/td>/s);
++      expect(ordinaryHtml).not.toContain("code-block-viewport");
++      expect(ordinaryHtml).not.toContain("data-code=");
++      expect(ordinaryHtml).not.toContain("Collapsed reasoning sentinel.");
++      expect(ordinaryHtml).toContain("PUBLIC_FORMULA");
++      expect(ordinaryHtml).not.toContain("PRIVATE_FORMULA");
++      const ordinaryText = await page.evaluate(() => navigator.clipboard.readText());
++      expect(ordinaryText).not.toContain("Collapsed reasoning sentinel.");
++      expect(ordinaryText).not.toContain("PRIVATE_FORMULA");
++      const headingPoint = await richSelection.locator("h1").evaluate((element) => {
++        const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
++        window.getSelection()?.setBaseAndExtent(text, 0, text, 9);
++        const bounds = window.getSelection()!.getRangeAt(0).getBoundingClientRect();
++        return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
++      });
++      await page.mouse.click(headingPoint.x, headingPoint.y, { button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await clipboardHtml(page)).toMatch(/<h1[^>]*>Clipboard<\/h1>/);
++      const tablePoint = await richSelection
++        .locator("tr")
++        .last()
++        .evaluate((row) => {
++          const cells = row.querySelectorAll("td");
++          const first = document.createTreeWalker(cells[0]!, NodeFilter.SHOW_TEXT).nextNode()!;
++          const last = document.createTreeWalker(cells[1]!, NodeFilter.SHOW_TEXT).nextNode()!;
++          window.getSelection()?.setBaseAndExtent(first, 0, last, 3);
++          const range = document.createRange();
++          range.setStart(first, 0);
++          range.setEnd(first, 3);
++          const bounds = range.getBoundingClientRect();
++          return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
++        });
++      await page.mouse.click(tablePoint.x, tablePoint.y, { button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await clipboardHtml(page)).toMatch(
++        /<table[^>]*>.*<tr[^>]*>.*<td[^>]*>One.*<\/td>.*<td[^>]*>.*Two.*<\/td>/s,
++      );
++      const listPoint = await richSelection.locator("ol").evaluate((list) => {
++        const items = list.querySelectorAll("li");
++        const first = document.createTreeWalker(items[1]!, NodeFilter.SHOW_TEXT).nextNode()!;
++        const last = document.createTreeWalker(items[2]!, NodeFilter.SHOW_TEXT).nextNode()!;
++        window.getSelection()?.setBaseAndExtent(first, 0, last, last.textContent!.length);
++        const bounds = window.getSelection()!.getRangeAt(0).getBoundingClientRect();
++        return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
++      });
++      await page.mouse.click(listPoint.x, listPoint.y, { button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await clipboardHtml(page)).toMatch(/<ol[^>]*start="5"[^>]*>.*Bravo.*Charlie.*<\/ol>/s);
++      await richSelection.locator("strong").evaluate((element) => {
++        const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
++        window.getSelection()?.setBaseAndExtent(text, 0, text, 4);
++      });
++      await richSelection.locator("strong").click({ button: "right", position: { x: 5, y: 5 } });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await clipboardHtml(page)).toMatch(/<strong[^>]*>.*Bold.*<\/strong>/s);
++      const codeWithNonbreakingSpace = page.locator(
++        '.chat-bubble[data-entry-id="copy-nonbreaking-code"]',
++      );
++      await codeWithNonbreakingSpace
++        .locator("code")
++        .evaluate((element) => window.getSelection()?.selectAllChildren(element));
++      await codeWithNonbreakingSpace.locator("code").click({ button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(nonbreakingCode);
+       await sentence.evaluate((element) => {
+         const label = document
+           .createTreeWalker(element.querySelector("a")!, NodeFilter.SHOW_TEXT)
+diff --git a/ui/src/e2e/chat-flow.clipboard.e2e.test.ts b/ui/src/e2e/chat-flow.clipboard.e2e.test.ts
+index 001e15a37..5cccb9cd9 100644
+--- a/ui/src/e2e/chat-flow.clipboard.e2e.test.ts
++++ b/ui/src/e2e/chat-flow.clipboard.e2e.test.ts
+@@ -294,7 +294,7 @@ suite.define(() => {
+         }
+         expect(await copy.isDisabled()).toBe(false);
+         await resolveClipboard(page, failed);
+-        await expectClipboard(page, 1, 0, text);
++        await expectClipboard(page, 1, 1, text);
+         expect(await copy.count()).toBe(1);
+         expect(await copy.isDisabled()).toBe(false);
+         expect(
+diff --git a/ui/src/lib/clipboard.ts b/ui/src/lib/clipboard.ts
+index fbcc70c2d..ebef71214 100644
+--- a/ui/src/lib/clipboard.ts
++++ b/ui/src/lib/clipboard.ts
+@@ -1,5 +1,6 @@
+ import { registryFor } from "../components/overlay-registry.ts";
+ import { resolveTransientContainer } from "../components/transient-container.ts";
++import { listen } from "./reactive/listener.ts";
+ 
+ let clipboardWriteAttempt = 0;
+ 
+@@ -8,6 +9,29 @@ export function beginClipboardCopy(): () => boolean {
+   return () => attempt === clipboardWriteAttempt;
+ }
+ 
++export function copySelection(data: { text: string; html: string }): boolean {
++  beginClipboardCopy();
++  let wroteData = false;
++  const writeData = (event: ClipboardEvent) => {
++    if (!event.clipboardData) {
++      return;
++    }
++    event.clipboardData.setData("text/plain", data.text);
++    event.clipboardData.setData("text/html", data.html);
++    event.preventDefault();
++    wroteData = true;
++  };
++  const stop = listen(document, "copy", writeData, { capture: true });
++  try {
++    const copied = document.execCommand("copy");
++    return copied && wroteData;
++  } catch {
++    return false;
++  } finally {
++    stop();
++  }
++}
++
+ export function copyToClipboard(
+   text: string,
+   shouldFallback?: () => boolean,
+diff --git a/ui/src/pages/chat/components/chat-thread-interactions.ts b/ui/src/pages/chat/components/chat-thread-interactions.ts
+index d204cedbf..e4cdfcf3e 100644
+--- a/ui/src/pages/chat/components/chat-thread-interactions.ts
++++ b/ui/src/pages/chat/components/chat-thread-interactions.ts
+@@ -30,6 +30,7 @@ import type {
+   MessageGroup,
+   ChatRunError,
+ } from "../../../lib/chat/chat-types.ts";
++import { copySelection } from "../../../lib/clipboard.ts";
+ import type { PresentationValue } from "../../../lib/presentation.ts";
+ import { listen } from "../../../lib/reactive/listener.ts";
+ import type { ModelProviderSettingsAction } from "../../model-providers/settings-action.ts";
+@@ -659,7 +660,12 @@ export function handleTranscriptContextMenu(
+   event.stopPropagation();
+   removeReplyContextMenu();
+   const actions: ThreadMenuAction[] = [];
+-  const appendCopyAction = (label: string, text: string, resolveText?: () => string) => {
++  const appendCopyAction = (
++    label: string,
++    text: string,
++    resolveText?: () => string,
++    copy?: (text: string) => boolean,
++  ) => {
+     if (!text) {
+       return;
+     }
+@@ -668,18 +674,25 @@ export function handleTranscriptContextMenu(
+       tooltip: label,
+       onClick: (copyEvent, labelElement) => {
+         const copyText = resolveText?.() || text;
+-        void handleCopyButton(copyEvent, copyText, label, { label: labelElement }).then(
+-          (copied) => {
+-            if (copied && activeReplyContextMenu?.element === menu) {
+-              removeReplyContextMenu(props.paneId);
+-            }
+-          },
+-        );
++        void handleCopyButton(copyEvent, copyText, label, {
++          label: labelElement,
++          copy: copy ? () => copy(copyText) : undefined,
++        }).then((copied) => {
++          if (copied && activeReplyContextMenu?.element === menu) {
++            removeReplyContextMenu(props.paneId);
++          }
++        });
+       },
+     });
+   };
+   if (selectedText) {
+-    appendCopyAction(t("chat.messages.copySelection"), selectedText, readSelectedText);
++    appendCopyAction(t("chat.messages.copySelection"), selectedText, readSelectedText, (text) => {
++      const selection = window.getSelection();
++      if (!selection || selection.rangeCount !== 1 || !readSelectedText()) {
++        return false;
++      }
++      return copySelection({ text, html: selectedMathHtml(selection.getRangeAt(0), text) });
++    });
+   }
+   if (contentCopy) {
+     appendCopyAction(contentCopy.label, contentCopy.text);
