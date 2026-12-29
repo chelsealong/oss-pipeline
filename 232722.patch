@@ -148,7 +148,7 @@ index 4b73b6624..b94b4a0b8 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..5c19ba5cd 100644
+index ac44ff751..24a9b6ca0 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -206,7 +206,7 @@ index ac44ff751..5c19ba5cd 100644
        const assistant = page.locator('.chat-bubble[data-entry-id="copy-assistant"]');
        const menu = page.locator(".chat-reply-context-menu");
        const copy = async (target: Locator, label: string, text: string) => {
-@@ -209,21 +235,150 @@ suite.define(() => {
+@@ -209,21 +235,156 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -272,9 +272,12 @@ index ac44ff751..5c19ba5cd 100644
 +      expect(ordinaryHtml).not.toContain("code-block-viewport");
 +      expect(ordinaryHtml).toContain("hiddenGroup");
 +      expect(ordinaryHtml).not.toContain("COLLAPSED_VALUE");
-+      expect(ordinaryHtml).toContain("[x] Finished task");
++      const taskLabels = await page.evaluate((html) => {
++        const doc = new DOMParser().parseFromString(html, "text/html");
++        return Array.from(doc.querySelectorAll("li.task-list-item"), (item) => item.textContent);
++      }, ordinaryHtml);
++      expect(taskLabels).toEqual(["[x] Finished task", "[ ] Pending task"]);
 +      expect(ordinaryHtml.match(/\[x\]/g)).toHaveLength(1);
-+      expect(ordinaryHtml).toContain("[ ] Pending task");
 +      expect(ordinaryHtml).not.toContain("<input");
 +      expect(ordinaryHtml).not.toContain("data-code=");
 +      expect(ordinaryHtml).not.toContain("Collapsed reasoning sentinel.");
@@ -360,9 +363,12 @@ index ac44ff751..5c19ba5cd 100644
 +      await codeWithNonbreakingSpace.locator("code").click({ button: "right" });
 +      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
 +      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(nonbreakingCode);
-+      expect(await clipboardHtml(page)).toMatch(
-+        /<pre[^>]*>.*<code[^>]*>.*\n {2}indented.*<\/code>.*<\/pre>/s,
++      const copiedCode = await page.evaluate(
++        (html) =>
++          new DOMParser().parseFromString(html, "text/html").querySelector("pre code")?.textContent,
++        await clipboardHtml(page),
 +      );
++      expect(copiedCode).toBe(nonbreakingCode);
        await sentence.evaluate((element) => {
          const label = document
            .createTreeWalker(element.querySelector("a")!, NodeFilter.SHOW_TEXT)
