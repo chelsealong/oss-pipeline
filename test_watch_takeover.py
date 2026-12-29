@@ -80,6 +80,23 @@ class WatchTakeoverTests(unittest.TestCase):
         with rt.db() as db:
             return [dict(r) for r in db.execute("SELECT * FROM tasks WHERE kind='respond' ORDER BY id")]
 
+    def test_clawsweeper_receipt_is_not_a_second_review(self):
+        pr={'_repo':'openclaw/openclaw'}
+        receipt='<!-- clawsweeper-command-ack:123 -->\n<!-- clawsweeper-command-status:1:re_review:command-123 -->'
+        item={'kind':'comment','author':'clawsweeper','body':receipt}
+        with patch.object(intent,'feedback_needs',return_value=('CODE','review')) as judge:
+            self.assertFalse(self.watch.actionable(item,pr)[0])
+            done = (receipt + '\n🦞👀\n<!-- clawsweeper-command-progress:start -->\nRe-review progress:'
+                    '\n- State: Complete\n- Detail: Handoff completed.'
+                    '\n- Run: https://github.com/openclaw/clawsweeper/actions/runs/123'
+                    '\n- Updated: 2026-12-29T15:58:20.744Z\n<!-- clawsweeper-command-progress:end -->')
+            self.assertFalse(self.watch.actionable(dict(item,body=done),pr)[0])
+            judge.assert_not_called()
+            for body in (receipt+'\nState: Failed', 'Fix the account selector', receipt+' @chelsealong',
+                         done.replace('Complete','Cancelled'), done+'\nFix the tests.',
+                         done.replace('Handoff completed.', 'Please update the patch.')):
+                self.assertTrue(self.watch.actionable(dict(item,body=body),pr)[0])
+
     def test_recent_mention_without_prior_comment_routes_only_to_private_review(self):
         self.users[:] = [{'login':'other'}]
         self.messages[:] = [comment('ask', '@chelsealong can you test the existing PR?')]

@@ -796,6 +796,20 @@ def standing_item(pr: dict) -> dict | None:
                     "Re-read the reviewer's last verdict and satisfy it."}
 
 
+def command_receipt(body: str) -> bool:
+    """Match only the bot's acknowledgement envelope, never a verdict or request."""
+    if re.search(r"fail|denied|reject|error|block|cancel|abort|action required|please|"
+                 r"needs attention|@chelsealong|\[ \]|\?", body, re.I):
+        return False
+    return bool(re.fullmatch(
+        r"<!-- clawsweeper-command-ack:\d+ -->\s*"
+        r"<!-- clawsweeper-command-status:[\w:-]+ -->\s*(?:🦞👀)?\s*"
+        r"(?:<!-- clawsweeper-command-progress:start -->\s*Re-review progress:\s*"
+        r"- State: (?:Queued|Running|In progress|Complete)\s*"
+        r"- Detail: [^\r\n]+\s*- Run: https://github.com/openclaw/clawsweeper/actions/runs/\d+\s*"
+        r"- Updated: [0-9TZ:.-]+\s*<!-- clawsweeper-command-progress:end -->)?\s*",body))
+
+
 def actionable(item: dict, pr: dict) -> tuple[bool, str]:
     """Whether this feedback warrants a response."""
     author = item["author"]
@@ -807,6 +821,9 @@ def actionable(item: dict, pr: dict) -> tuple[bool, str]:
         return True, 'direct maintainer request on the linked issue'
     if author == ME:
         return False, "our own comment (replying would loop)"
+    if (pr.get('_repo') == 'openclaw/openclaw' and _norm(author) == 'clawsweeper'
+            and item['kind'] == 'comment' and command_receipt(item['body'])):
+        return False, "command receipt only, the actual review is a separate comment"
     if _norm(author) in NOISE_AUTHORS:
         return False, f"status-only author {author}"
     # An APPROVED review with no body needs nothing.

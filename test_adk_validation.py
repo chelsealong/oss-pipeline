@@ -15,6 +15,25 @@ import task_recovery
 
 
 class AdkValidationTests(unittest.TestCase):
+    def test_teams_pins_must_be_complete_identical_and_numeric(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/'tox.ini').write_text('[tox]\nenvlist = py311, py312, py313, py314\n')
+            self.assertFalse(adk_validation.teams_lock_guidance(root))
+            names=('activity','hosting-aiohttp','authentication-msal','hosting-core')
+            pins=''.join(f'microsoft-agents-{name}==1.9.0\n' for name in names)
+            for minor in range(11,15):
+                path=root/f'constraints-3.{minor}.txt'
+                path.write_text(pins)
+            hint=adk_validation.teams_lock_guidance(root)
+            self.assertEqual(hint.count(' -P microsoft-agents-'),4)
+            for version in ('1.11.0','1.9.0; exit','1.*'):
+                path.write_text(pins.replace('1.9.0',version))
+                self.assertFalse(adk_validation.teams_lock_guidance(root))
+            path.write_text(pins)
+            (root/'uv.lock').touch()
+            self.assertFalse(adk_validation.teams_lock_guidance(root))
+
     def test_observed_adk_deadline_recovery_is_exact_and_once_only(self):
         task=dict(id=2127,kind='fix',repo='adk',number=8398,attempts=3,
                   status='execution_wait',result="Command 'Codex generation' timed out after 1200 seconds")

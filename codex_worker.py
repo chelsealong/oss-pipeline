@@ -223,6 +223,8 @@ def _agent(prompt, work, output, schema=None, timeout=1800, probe=False, repo_ke
         import adk_validation
         adk_validation.prepare_cloud_cache(cache)
         prompt+=adk_validation.configure(env)
+        if not read_only:
+            prompt+=adk_validation.teams_lock_guidance(work)
     for name in ('OPENAI_API_KEY','CODEX_API_KEY','ANTHROPIC_API_KEY','CLAUDE_CODE_OAUTH_TOKEN',
                  'GH_TOKEN','GITHUB_TOKEN','GH_PAT','QWEN_API_KEY','DASHSCOPE_API_KEY','CODEX_AUTH_JSON','OSS_ARTIFACT_KEY',
                  'GITHUB_STEP_SUMMARY','GITHUB_OUTPUT','GITHUB_ENV','GITHUB_PATH','GITHUB_STATE'):

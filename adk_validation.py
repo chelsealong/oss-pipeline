@@ -1,5 +1,6 @@
 """Keep ADK's complete tox suite inside the task's writable cache roots."""
 import os
+import re
 from pathlib import Path
 import sys
 
@@ -48,3 +49,40 @@ def configure(env):
             'directories through tox. Keep this environment when running tox; '
             'run the complete upstream interpreter matrix. Do not edit tox.ini, '
             'skip tests/interpreters, or treat a baseline failure as a passing check.\n')
+
+def teams_lock_guidance(work):
+    """Use the checkout's own test versions only while they agree across tox."""
+    root = Path(work)
+    targets = ('activity', 'authentication-msal', 'hosting-aiohttp', 'hosting-core')
+    names = ['microsoft-agents-' + key for key in targets]
+    pins = []
+    try:
+        if (root / 'uv.lock').exists():
+            return ''
+        tox = root / 'tox.ini'
+        if tox.is_symlink() or not tox.is_file() or tox.stat().st_size > 128_000:
+            return ''
+        config = tox.read_text()
+        if not re.search(r'(?m)^envlist\s*= *py311, *py312, *py313, *py314 *$', config):
+            return ''
+        for minor in (11, 12, 13, 14):
+            path = root / f'constraints-3.{minor}.txt'
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 2_000_000:
+                return ''
+            lines = path.read_text().splitlines()
+            matrix = [line for name in names for line in lines if line.startswith(name+'==')]
+            if len(matrix) != len(names) or any(
+                    not re.fullmatch(re.escape(name)+r'==[0-9]+(?:\.[0-9]+){2}', line)
+                    for name, line in zip(names, matrix)):
+                return ''
+            if pins and matrix != pins:
+                return ''
+            pins = matrix
+    except (OSError, UnicodeError):
+        return ''
+    command = 'uv lock' + ''.join(' -P ' + pin for pin in pins)
+    return (f'\nFor the full ADK tox run, first create the ignored local lock with `{command}`. '
+            'These four Teams SDK pins are identical in all supported upstream constraints files. '
+            'Verify the resolved versions and disclose them with the test results. '
+            'Do not edit tracked dependency files or skip failing tests. If resolution fails, '
+            'report it and do not claim passing validation.\n')
