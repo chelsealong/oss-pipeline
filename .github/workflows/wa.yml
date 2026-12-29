@@ -1,0 +1,54 @@
+name: WhatsApp account recovery regressions
+on:
+  push:
+    branches: [validation/whatsapp-review-dec29]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: chelsealong/openclaw
+          path: project
+          ref: 696ac7cd382c03bd9f0fa9d66c39e944620663a3
+      - name: Verify candidate
+        working-directory: project
+        run: |
+          git apply --index ../changes.patch
+          git diff --cached --check
+          test "$(git write-tree)" = "e985a1dafe13188d60fd394bb6d1b4a3bebb1a7b"
+      - name: Install pinned dependencies in an isolated container
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
+          git config --global --add safe.directory /project
+          npm install -g pnpm@12.15.0
+          pnpm install --frozen-lockfile
+          '
+      - name: Check regression before and after with external networking off
+        run: |
+          docker run --rm --network=none -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
+          git config --global --add safe.directory /project
+          target=extensions/whatsapp/src/auto-reply.web-auto-reply.connection-and-logging.e2e.test.ts
+          impl=extensions/whatsapp/src/auto-reply/monitor.ts
+          git restore --source=HEAD --worktree "$impl"
+          if pnpm test "$target" --maxWorkers=1 >/tmp/before 2>&1; then echo "Expected red"; exit 1; fi
+          tail -60 /tmp/before
+          git restore --worktree "$impl"
+          git diff --exit-code
+          failed=0
+          pnpm test "$target" --maxWorkers=1 || failed=1
+          pnpm exec oxfmt --check "$target" "$impl" || failed=1
+          pnpm exec oxlint "$target" "$impl" || failed=1
+          pnpm lint:extensions:no-src-outside-plugin-sdk || failed=1
+          pnpm lint:extensions:no-relative-outside-package || failed=1
+          pnpm tsgo:extensions || failed=1
+          pnpm tsgo:extensions:test || failed=1
+          exit "$failed"
+          '
