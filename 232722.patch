@@ -20,7 +20,7 @@ index bb4daf0cc..90159d9e7 100644
    button.removeAttribute("aria-busy");
    button.disabled = false;
 diff --git a/ui/src/components/markdown-math-element.ts b/ui/src/components/markdown-math-element.ts
-index 4b73b6624..3771e14a7 100644
+index 4b73b6624..b94b4a0b8 100644
 --- a/ui/src/components/markdown-math-element.ts
 +++ b/ui/src/components/markdown-math-element.ts
 @@ -23,30 +23,96 @@ function selectedMathElements(range: Range) {
@@ -88,6 +88,10 @@ index 4b73b6624..3771e14a7 100644
 +    }
 +  }
 +  for (const element of Array.from(html.getElementsByTagName("*"))) {
++    if (element.matches("[inert], [hidden]")) {
++      element.remove();
++      continue;
++    }
 +    if (element instanceof HTMLDetailsElement && !element.open) {
 +      const summary = Array.from(element.children).find((child) => child.tagName === "SUMMARY");
 +      element.replaceChildren(...(summary ? [summary] : []));
@@ -99,11 +103,7 @@ index 4b73b6624..3771e14a7 100644
 +      element.replaceWith(element.checked ? "[x]" : "[ ]");
 +      continue;
 +    }
-+    if (
-+      element.matches(
-+        "[inert], [hidden], .code-block-header, .markdown-table__actions, button, input",
-+      )
-+    ) {
++    if (element.matches(".code-block-header, .markdown-table__actions, button, input")) {
 +      element.remove();
 +    }
 +  }
@@ -148,7 +148,7 @@ index 4b73b6624..3771e14a7 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..b6d698cab 100644
+index ac44ff751..ddacbf67b 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -195,7 +195,7 @@ index ac44ff751..b6d698cab 100644
          ],
        });
        await page.goto(`${suite.server.baseUrl}chat`);
-@@ -209,21 +232,142 @@ suite.define(() => {
+@@ -209,21 +232,150 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -238,6 +238,13 @@ index ac44ff751..b6d698cab 100644
 +        const math = document.createElement("openclaw-markdown-math");
 +        math.textContent = String.raw`\(PRIVATE_FORMULA\)`;
 +        preview.append(math);
++        const hiddenTask = document.createElement("input");
++        hiddenTask.type = "checkbox";
++        hiddenTask.className = "task-list-item-checkbox";
++        hiddenTask.disabled = true;
++        hiddenTask.hidden = true;
++        hiddenTask.checked = true;
++        element.append(hiddenTask);
 +        element.insertBefore(preview, element.querySelector("p"));
 +      });
 +      await richSelection.locator(".chat-thinking .katex").waitFor();
@@ -255,6 +262,7 @@ index ac44ff751..b6d698cab 100644
 +      expect(ordinaryHtml).toContain("hiddenGroup");
 +      expect(ordinaryHtml).not.toContain("COLLAPSED_VALUE");
 +      expect(ordinaryHtml).toContain("[x] Finished task");
++      expect(ordinaryHtml.match(/\[x\]/g)).toHaveLength(1);
 +      expect(ordinaryHtml).toContain("[ ] Pending task");
 +      expect(ordinaryHtml).not.toContain("<input");
 +      expect(ordinaryHtml).not.toContain("data-code=");
