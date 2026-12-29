@@ -1,4 +1,4 @@
-name: OpenClaw realtime bridge proof
+name: OpenClaw serial rollback proof
 on:
   push:
     branches: [validation/voice-rollback-191745-dec29]
@@ -30,8 +30,7 @@ jobs:
           git diff --cached --check
           test "$(git write-tree)" = "$TREE"
           echo "Verified $PROOF_PHASE $TREE"
-          sed -i 's/const scheduler = createTestGatewayScheduler();/const scheduler = createTestGatewayScheduler("fake-timers");/' src/gateway/server-plugin-reload.recovery.test-support.ts
-          cat ../realtime.txt >> src/gateway/server-plugin-reload.recovery.test.ts
+          cat ../rollback.txt >> src/gateway/server-plugin-reload.recovery.test.ts
       - name: Install frozen dependencies without credentials
         run: |
           set -euo pipefail
@@ -41,7 +40,7 @@ jobs:
             pnpm install --frozen-lockfile >/tmp/deps.log 2>&1 || { tail -20 /tmp/deps.log; exit 1; }
           '
           docker commit dependencies proof:local > /dev/null
-      - name: Probe registered realtime bridge without network
+      - name: Probe rejected job through serial rollback without network
         run: |
           set -euo pipefail
           docker run --rm --network=none -e PROOF_PHASE -v "$GITHUB_WORKSPACE/project:/project" -w /project proof:local bash -euc '
