@@ -1,0 +1,90 @@
+
+it('PROOF returns openclaw_agent_consult over registered realtime bridge after a successful serial reload', async () => {
+  const { appendFileSync } = await import('node:fs');
+  const { mkdtempSync } = await import('node:fs');
+  const trace=(stage,extra={})=>appendFileSync('/tmp/proof.jsonl', JSON.stringify({stage,...extra})+'\n');
+  const bridgeResult=vi.fn();
+  let connected;
+  const simulatedProvider = {
+    id:'openai', label:'Loopback test', isConfigured:()=>true,
+    createBridge(request) {
+      return makeBridge({connect:async()=>{connected=request},submitToolResult:bridgeResult});
+    }
+  };
+  const resolveProvider=vi.fn(async()=>({provider:simulatedProvider,providerConfig:{},agentId:'main'}));
+  vi.doMock('../../extensions/voice-call/src/realtime-voice.runtime.js',()=>({resolveConfiguredRealtimeVoiceProviderAsync:resolveProvider}));
+  const {default:voice}=await import('../../extensions/voice-call/index.js');
+  const {createVoiceCallStateRuntimeForTests}=await import('../../extensions/voice-call/src/manager.test-harness.js');
+  const {createMockSessionRuntime}=await import('../../extensions/voice-call/src/runtime.fast-context.test-support.js');
+  const {makeBridge}=await import('../../extensions/voice-call/src/webhook/realtime-call-control.test-helpers.js');
+  const {connectWs,startUpgradeWsServer}=await import('../../extensions/voice-call/src/websocket-test-support.js');
+  let activeAtAgentTurn=false, schedulerAtAgentTurn=false;
+  const { resolvePluginServiceScheduler } = await import('../plugins/service-scheduler-binding.js');
+  const runner=vi.fn(async()=>{
+    activeAtAgentTurn=pluginInstance(fixture.registryOwner.registry,'first').hasActiveCall;
+    schedulerAtAgentTurn=resolvePluginServiceScheduler()===current().scheduler;
+    return {payloads:[{text:'Synthetic proof delivered.'}],meta:{}};
+  });
+  const agent={
+    defaults:{provider:'openai',model:'gpt-5.4'}, resolveAgentDir:()=>'/tmp/agent',
+    resolveAgentWorkspaceDir:()=>'/tmp/workspace',resolveAgentIdentity:()=>undefined,
+    resolveThinkingDefault:()=>'high',resolveAgentTimeoutMs:()=>30000,ensureAgentWorkspace:async()=>{},
+    session:createMockSessionRuntime({}),runCommandFromIngress:runner,
+    runEmbeddedAgent:()=>{throw Error('embedded model disabled')}
+  };
+  const current=()=>globalThis[Symbol.for('openclaw.voice-call.runtimeCoordinator')].current;
+  let publish, starts=0, stops=0;
+  const fixture=await createRecoveryFixture({
+    generationOverlap:false, abortOnCandidateStart:false,
+    registerFirst(api) {
+      voice.register({
+        config:{agents:{entries:{main:{}}}},pluginConfig:{enabled:true,provider:'mock',agentId:'main',
+          inboundPolicy:'open',staleCallReaperSeconds:0,store:mkdtempSync('/tmp/voice-proof-'),realtime:{enabled:true}},
+        runtime:{agent,state:createVoiceCallStateRuntimeForTests()},
+        logger:{info:vi.fn(),warn:vi.fn(),error:vi.fn(),debug:vi.fn()},
+        registerGatewayMethod(){}, registerCli(){}, registerTool(){},
+        on(name,cb){if(name==='gateway_start') publish=cb},
+        registerService(service){
+          api.registerService({...service, start(ctx){starts++;return service.start(ctx)},stop(ctx){stops++;return service.stop(ctx)}});
+        }
+      });
+    }
+  });
+  const old=current(), previous=old.scheduler;
+  publish();
+  await old.ensureRuntime();
+  trace('voice-started',{starts,stops});
+  await fixture.reload();
+  publish();
+  const next=current();
+  expect(previous.signal.aborted).toBe(true);
+  expect(next.scheduler.signal.aborted).toBe(false);
+  expect(next===old).toBe(false);
+  expect(fixture.registryOwner.registry===fixture.previousRegistry).toBe(false);
+  const runtime=await next.ensureRuntime();
+  trace('voice-replaced',{starts,stops,oldClosed:previous.signal.aborted,newOpen:!next.scheduler.signal.aborted});
+  const handler=runtime.webhookServer.getRealtimeHandler();
+  const start={callSid:'synthetic-call',streamSid:'synthetic-stream'};
+  const {streamUrl}=handler.issueStreamSession({providerName:'twilio',callId:start.callSid,direction:'inbound',from:'+15550009999',to:'+15550001001'});
+  const server=await startUpgradeWsServer({urlPath:new URL(streamUrl).pathname,onUpgrade:handler.handleWebSocketUpgrade.bind(handler)});
+  let ws;
+  try {
+    ws=await connectWs(server.url);
+    ws.send(JSON.stringify({event:'start',start}));
+    await vi.waitFor(()=>expect(Boolean(connected)).toBe(true),{timeout:6000});
+    const name='openclaw_agent_consult';
+    trace('realtime-connected',{providerSelections:resolveProvider.mock.calls.length,tool:name});
+    connected.onToolCall({itemId:'item',callId:'proof',name,args:{question:'Check the synthetic deployment.'}});
+    await vi.waitFor(()=>expect(bridgeResult.mock.calls.length).toBeGreaterThan(0),{timeout:8000});
+    const matched=bridgeResult.mock.calls.some(([id,r])=>id==='proof' && r?.text==='Synthetic proof delivered.');
+    trace('realtime-submitted',{agentTurns:runner.mock.calls.length,activeAtAgentTurn,schedulerAtAgentTurn,submitted:bridgeResult.mock.calls.length,matched});
+    expect(matched).toBe(true);
+    expect(runner).toHaveBeenCalledOnce();
+    expect(activeAtAgentTurn).toBe(true);
+    expect(schedulerAtAgentTurn).toBe(true);
+  } finally {
+    connected?.onClose?.('completed');
+    ws?.terminate();
+    await server.close();
+  }
+},50000);

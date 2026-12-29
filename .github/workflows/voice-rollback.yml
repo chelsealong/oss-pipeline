@@ -1,4 +1,4 @@
-name: OpenClaw serial rollback proof
+name: OpenClaw realtime bridge proof
 on:
   push:
     branches: [validation/voice-rollback-191745-dec29]
@@ -30,7 +30,8 @@ jobs:
           git diff --cached --check
           test "$(git write-tree)" = "$TREE"
           echo "Verified $PROOF_PHASE $TREE"
-          cat ../rollback.txt >> src/gateway/server-plugin-reload.recovery.test.ts
+          sed -i 's/const scheduler = createTestGatewayScheduler();/const scheduler = createTestGatewayScheduler("fake-timers");/' src/gateway/server-plugin-reload.recovery.test-support.ts
+          cat ../realtime.txt >> src/gateway/server-plugin-reload.recovery.test.ts
       - name: Install frozen dependencies without credentials
         run: |
           set -euo pipefail
@@ -40,7 +41,7 @@ jobs:
             pnpm install --frozen-lockfile >/tmp/deps.log 2>&1 || { tail -20 /tmp/deps.log; exit 1; }
           '
           docker commit dependencies proof:local > /dev/null
-      - name: Probe serial rollback without network
+      - name: Probe registered realtime bridge without network
         run: |
           set -euo pipefail
           docker run --rm --network=none -e PROOF_PHASE -v "$GITHUB_WORKSPACE/project:/project" -w /project proof:local bash -euc '
@@ -49,6 +50,7 @@ jobs:
             status=0
             timeout 190 pnpm test src/gateway/server-plugin-reload.recovery.test.ts -t PROOF --maxWorkers=1 > /tmp/test.log 2>&1 || status=$?
             cat /tmp/proof.jsonl
+            sed -i -E "s#(https?|wss?)://[^ ]+#URL#g; s/[+]?[0-9]{10,}/REDACTED/g; s/(session|stream|Call|call)[iI]d: [^ ]+/id-removed/g; s/([0-9]+[.]){3}[0-9]+/REDACTED/g" /tmp/test.log
             grep -E " (passed|failed|skipped)|Error:|FAIL |Error \[|^Error|Expected:|Received:|^Unknown|^ ERR" /tmp/test.log | tail -20 || true
             if [ "$status" != 0 ]; then tail -22 /tmp/test.log; exit 1; fi
             test -s /tmp/proof.jsonl
