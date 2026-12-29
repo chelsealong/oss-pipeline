@@ -26,20 +26,22 @@ jobs:
           test "$(git write-tree)" = "e985a1dafe13188d60fd394bb6d1b4a3bebb1a7b"
       - name: Install pinned dependencies in an isolated container
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
+          docker run --name wa-deps -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
           git config --global --add safe.directory /project
           npm install -g pnpm@12.15.0
           pnpm install --frozen-lockfile
           '
+          docker commit wa-deps wa-offline
       - name: Check regression before and after with external networking off
         run: |
-          docker run --rm --network=none -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
-          git config --global --add safe.directory /project
+          docker run --rm --network=none -v "$GITHUB_WORKSPACE/project:/project" -w /project wa-offline bash -euc '
+          pnpm --version
           target=extensions/whatsapp/src/auto-reply.web-auto-reply.connection-and-logging.e2e.test.ts
           impl=extensions/whatsapp/src/auto-reply/monitor.ts
           git restore --source=HEAD --worktree "$impl"
           if pnpm test "$target" --maxWorkers=1 >/tmp/before 2>&1; then echo "Expected red"; exit 1; fi
-          tail -60 /tmp/before
+          tail -64 /tmp/before
+          grep -q -- "--account" /tmp/before
           git restore --worktree "$impl"
           git diff --exit-code
           failed=0
