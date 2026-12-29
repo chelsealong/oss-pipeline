@@ -8,7 +8,7 @@ const host=createQaGatewayChild(),port=await getFreePort();
 let stage='startup';
 try {
  const g=await host.start({repoRoot,
-    command:{executablePath:process.execPath,cwd:repoRoot,argsPrefix:['--import',path.join(repoRoot,'scripts/tsx.mjs'),path.join(repoRoot,'src/entry.ts')]},
+    command:{executablePath:process.execPath,cwd:repoRoot,argsPrefix:[path.join(repoRoot,'dist/index.js')],usePackagedPlugins:true},
     providerBaseUrl:mock.baseUrl+'/v1',providerMode:'mock-openai',
     transportBaseUrl:'http://127.0.0.1',controlUiEnabled:false,
     enabledPluginIds:['voice-call'],
@@ -40,6 +40,7 @@ try {
  if(phase==='candidate'&&(!report||unavailable||!traced))process.exitCode=1;
 } catch(err) {
  const msg=String(err?.message??err).split('\n')[0].replace(/[a-f0-9]{20,}/gi,'[redacted]').slice(0,140);
+ console.log('PROOF categories', [...new Set((String(err?.message??'').match(/schema|plugin|invalid|timeout|ENOENT|not found|missing|permission|refused|listening|exited|disabled|unsupported/gi)??[]))]);
  console.log('PROOF failure',phase,stage,msg);
  process.exitCode=1;
 } finally {
