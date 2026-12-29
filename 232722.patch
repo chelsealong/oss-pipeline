@@ -148,7 +148,7 @@ index 4b73b6624..b94b4a0b8 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..24a9b6ca0 100644
+index ac44ff751..394ddb0de 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -206,7 +206,7 @@ index ac44ff751..24a9b6ca0 100644
        const assistant = page.locator('.chat-bubble[data-entry-id="copy-assistant"]');
        const menu = page.locator(".chat-reply-context-menu");
        const copy = async (target: Locator, label: string, text: string) => {
-@@ -209,21 +235,156 @@ suite.define(() => {
+@@ -209,21 +235,157 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -368,7 +368,8 @@ index ac44ff751..24a9b6ca0 100644
 +          new DOMParser().parseFromString(html, "text/html").querySelector("pre code")?.textContent,
 +        await clipboardHtml(page),
 +      );
-+      expect(copiedCode).toBe(nonbreakingCode);
++      // The selected fenced code DOM includes the newline before the closing fence.
++      expect(copiedCode).toBe(`${nonbreakingCode}\n`);
        await sentence.evaluate((element) => {
          const label = document
            .createTreeWalker(element.querySelector("a")!, NodeFilter.SHOW_TEXT)
