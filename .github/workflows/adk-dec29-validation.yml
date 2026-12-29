@@ -1,4 +1,4 @@
-name: ADK December 29 exact-commit validation
+name: ADK December 29 repository Teams constraints
 on:
   push:
     branches: [validation/adk-dec29]
@@ -31,5 +31,22 @@ jobs:
           PY_VERSION: ${{ matrix.python }}
         run: |
           python -m pip install uv==0.13.13 tox==4.67.17 tox-uv
-          uv lock
+          # Resolve the Teams SDK versions recorded by each revision for this interpreter.
+          mapfile -t pins < <(grep '^microsoft-agents-.*==' "constraints-$PY_VERSION.txt")
+          test "${#pins[@]}" = 4
+          args=()
+          for pin in "${pins[@]}"; do args+=(-P "$pin"); done
+          uv lock "${args[@]}"
+          python - <<'PYTHON'
+          import tomllib
+          import os
+          from pathlib import Path
+          packages = tomllib.loads(Path("uv.lock").read_text())["package"]
+          pins = Path("constraints-" + os.environ["PY_VERSION"] + ".txt").read_text().splitlines()
+          for entry in packages:
+              if entry["name"].startswith("microsoft-agents-"):
+                  locked = f"{entry['name']}=={entry['version']}"
+                  print(locked)
+                  assert locked in pins
+          PYTHON
           tox -e "py${PY_VERSION/./}"
