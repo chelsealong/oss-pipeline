@@ -43,7 +43,7 @@
         {
           "name": "Check tree",
           "env": {
-            "TREE": "e1e730b29277f5e7e10c1ffaf0a6e65ff507a040"
+            "TREE": "0b3e27f9682726912d67fac2581604db87faebca"
           },
           "run": "set -euo pipefail\ncd project\ngit apply --index ../222952.patch\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho Verified \"$TREE\""
         },

@@ -1,8 +1,8 @@
 diff --git a/docs/cli/gateway/service.md b/docs/cli/gateway/service.md
-index 030b602e8..461282414 100644
+index 030b602e8..486cb83cb 100644
 --- a/docs/cli/gateway/service.md
 +++ b/docs/cli/gateway/service.md
-@@ -202,17 +202,21 @@ openclaw gateway restart
+@@ -202,17 +202,22 @@ openclaw gateway restart
  ```
  
  You can also set `OPENCLAW_WRAPPER` when you run `gateway install`. Later
@@ -26,11 +26,12 @@ index 030b602e8..461282414 100644
 -Replace `19001` with your installed port.
 +Use your recorded port. For Bun or standalone, replace `--runtime node` with
 +`--runtime bun` or `--runtime standalone`. For a pinned Node or Bun executable,
-+use `--runtime-path` with the original absolute path instead of `--runtime`.
++keep the matching `--runtime` and add `--runtime-path` with the original
++absolute path. For example, use `--runtime bun --runtime-path /absolute/path/to/bun`.
  
  #### Set the macOS LaunchAgent umask
  
-@@ -221,34 +225,39 @@ and its child processes inherit it. Files they create in a shared directory can
+@@ -221,34 +226,45 @@ and its child processes inherit it. Files they create in a shared directory can
  then be inaccessible to another account. OpenClaw can replace manual plist edits
  when it reinstalls or repairs the service.
  
@@ -55,22 +56,30 @@ index 030b602e8..461282414 100644
 +paths from `Command:`, keep any runtime options before the CLI path, and use
 +the recorded port. Putting the same Node directory first on `PATH` also
 +preserves the runtime for child commands that use `/usr/bin/env node`.
++The example creates a new wrapper and prints its path. Save it for later.
  
  ```bash
++(
++set -e
  mkdir -p "$HOME/.local/bin"
 -cat > "$HOME/.local/bin/openclaw-shared" <<'EOF'
-+cat > "$HOME/.local/bin/openclaw-shared" <<'EOF_WRAPPER'
++wrapper=$(mktemp "$HOME/.local/bin/openclaw-shared.XXXXXXXX")
++printf '%s\n' "$wrapper"
++cat > "$wrapper" <<'EOF_WRAPPER'
  #!/bin/sh
 +node_bin="/absolute/path/to/node"
 +export PATH="${node_bin%/*}:$PATH"
  umask 007
 -exec /absolute/path/to/node /absolute/path/to/openclaw/dist/index.js "$@"
 -EOF
+-chmod +x "$HOME/.local/bin/openclaw-shared"
+-openclaw gateway install --port 19001 --wrapper "$HOME/.local/bin/openclaw-shared" --force
 +exec "$node_bin" "/absolute/path/to/openclaw/dist/index.js" "$@"
 +EOF_WRAPPER
- chmod +x "$HOME/.local/bin/openclaw-shared"
- openclaw gateway install --port 19001 --wrapper "$HOME/.local/bin/openclaw-shared" --force
++chmod 700 "$wrapper"
++openclaw gateway install --port 19001 --wrapper "$wrapper" --force
  openclaw gateway restart
++)
  ```
  
 -Keep the same port when you remove this wrapper.
