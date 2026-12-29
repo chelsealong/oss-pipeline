@@ -148,7 +148,7 @@ index 4b73b6624..b94b4a0b8 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..ddacbf67b 100644
+index ac44ff751..5c19ba5cd 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -182,7 +182,7 @@ index ac44ff751..ddacbf67b 100644
  suite.define(() => {
    it("keeps an expanded table on append and retires it when the same chat resets", async () => {
      await suite.withPage(createControlUiE2eContextOptions(), async ({ page }) => {
-@@ -164,6 +181,12 @@ suite.define(() => {
+@@ -164,13 +181,22 @@ suite.define(() => {
            message("assistant", "copy-display", 3, [
              { type: "text", text: "Opening explanation.\n\n$$E=mc^2$$\n\nClosing explanation." },
            ]),
@@ -195,7 +195,18 @@ index ac44ff751..ddacbf67b 100644
          ],
        });
        await page.goto(`${suite.server.baseUrl}chat`);
-@@ -209,21 +232,150 @@ suite.define(() => {
+       await gateway.waitForRequest("sessions.messages.subscribe");
++      const user = page.locator('.chat-bubble[data-entry-id="copy-user"]');
++      // Move past nested code scrollers before wheeling the transcript itself.
++      await user.evaluate((element) => element.scrollIntoView({ block: "start" }));
++      await waitForChatScrollIdle(page);
+       await scrollChatThreadToTop(page);
+       await waitForChatScrollIdle(page);
+-      const user = page.locator('.chat-bubble[data-entry-id="copy-user"]');
+       const assistant = page.locator('.chat-bubble[data-entry-id="copy-assistant"]');
+       const menu = page.locator(".chat-reply-context-menu");
+       const copy = async (target: Locator, label: string, text: string) => {
+@@ -209,21 +235,150 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -350,7 +361,7 @@ index ac44ff751..ddacbf67b 100644
 +      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
 +      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(nonbreakingCode);
 +      expect(await clipboardHtml(page)).toMatch(
-+        /<pre[^>]*>.*<code[^>]*>.*\n  indented.*<\/code>.*<\/pre>/s,
++        /<pre[^>]*>.*<code[^>]*>.*\n {2}indented.*<\/code>.*<\/pre>/s,
 +      );
        await sentence.evaluate((element) => {
          const label = document
