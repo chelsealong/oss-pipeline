@@ -1,0 +1,40 @@
+diff --git a/src/agents/embedded-agent-runner/run/terminal-resolution.tool-use-without-call.test.ts b/src/agents/embedded-agent-runner/run/terminal-resolution.tool-use-without-call.test.ts
+index bc466a5..72c2ccc 100644
+--- a/src/agents/embedded-agent-runner/run/terminal-resolution.tool-use-without-call.test.ts
++++ b/src/agents/embedded-agent-runner/run/terminal-resolution.tool-use-without-call.test.ts
+@@ -51,6 +51,21 @@ function toolUseStopWithoutCall(
+ describe("terminal resolution for a tool-use stop without a tool call", () => {
+   beforeEach(() => vi.clearAllMocks());
+ 
++  it("reports an empty tool-use stop as a failed optional cron turn", async () => {
++    const input = makeTerminalInput({
++      ...toolUseStopWithoutCall(textAssistant("", { stopReason: "toolUse", content: [] })),
++      runParams: { terminalReplyExpectation: "optional" },
++    });
++
++    let resolved = await resolveEmbeddedRunTerminal(input);
++    if (resolved.action === "retry") {
++      resolved = await resolveEmbeddedRunTerminal(input);
++    }
++    expectComplete(resolved);
++    expect(resolved.result.meta.error).toMatchObject({ kind: "incomplete_turn" });
++    expect(resolved.result.meta.stopReason).toBe("error");
++  });
++
+   it.each(["pseudo", "toolUse", "length"] as const)("recovers %s", async (kind) => {
+     const pseudo = kind === "pseudo";
+     const sessionKey = "agent:main:telegram:direct:user";
+diff --git a/src/agents/embedded-agent-runner/run/terminal-resolution.ts b/src/agents/embedded-agent-runner/run/terminal-resolution.ts
+index 156dc05..1873370 100644
+--- a/src/agents/embedded-agent-runner/run/terminal-resolution.ts
++++ b/src/agents/embedded-agent-runner/run/terminal-resolution.ts
+@@ -221,7 +221,8 @@ export async function resolveEmbeddedRunTerminal(input: {
+     (!authoredSilenceRequiresResult &&
+       ((replyExpectation === "optional" &&
+         !textToolCallAttempt &&
+-        !isRejectedBeforeDispatch(attempt)) ||
++        !isRejectedBeforeDispatch(attempt) &&
++        input.attemptAssistant?.stopReason !== "toolUse") ||
+         emptyAssistantReplyIsSilent));
+   const replyRecoveryAllowed = !replyRecoverySuppressed && !settledTurnFinalizationAttempted;
+   const [nextReasoningOnlyRetryInstruction, nextEmptyResponseRetryInstruction] =

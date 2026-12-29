@@ -1,0 +1,71 @@
+{
+  "name": "OpenClaw two-PR isolated validation",
+  "on": {
+    "push": {
+      "branches": [
+        "validation/oc-pair-219917-198173-dec29"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "check": {
+      "name": "OpenClaw merge validation #${{ matrix.pr }}",
+      "timeout-minutes": 28,
+      "runs-on": "ubuntu-24.04",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "219917",
+              "tree": "eddf48fd630302388d55a5b7eb594d0e5fe7846e",
+              "tests": "src/agents/embedded-agent-runner/run/terminal-resolution.auth.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.refusal.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.rejected-tool-call.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.settle-wake.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.settled-request.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.text-tool-call.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.tool-error.test.ts src/agents/embedded-agent-runner/run/terminal-resolution.tool-use-without-call.test.ts"
+            },
+            {
+              "pr": "198173",
+              "tree": "86a34fbb98f738fdff1082a58d2b028139d67203",
+              "tests": "src/agents/agent-bundle-mcp-runtime-config.test.ts src/agents/tools-effective-inventory.cold-provider.test.ts src/gateway/server-methods/tools-effective.test.ts ui/src/pages/chat/components/chat-composer-menu.test.tsx"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "repository": "openclaw/openclaw",
+            "ref": "8070e95248cb0b7792b7da3897f7d318aa83c582",
+            "path": "project",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Verify candidate tree",
+          "working-directory": "project",
+          "env": {
+            "PR": "${{ matrix.pr }}",
+            "TREE": "${{ matrix.tree }}"
+          },
+          "run": "set -euo pipefail\ngit apply --index ../\"$PR.patch\"\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho \"Verified $TREE\"\ngit diff --cached --stat\n"
+        },
+        {
+          "name": "Run isolated tests, format, lint and type checks",
+          "env": {
+            "TESTS": "${{ matrix.tests }}",
+            "PR": "${{ matrix.pr }}"
+          },
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project -e TESTS -e PR node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t files < <(git diff --cached --name-only)\nmapfile -t tsfiles < <(git diff --cached --name-only -- \"*.ts\" \"*.tsx\")\nread -r -a tests <<< \"$TESTS\"\nfailed=0\npnpm exec oxfmt --check \"${files[@]}\" || failed=1\npnpm exec oxlint \"${tsfiles[@]}\" || failed=1\npnpm test \"${tests[@]}\" --maxWorkers=1 || failed=1\npnpm tsgo:core || failed=1\nif [ \"$PR\" = 198173 ]; then pnpm tsgo:ui || failed=1; fi\nexit \"$failed\"\n'"
+        }
+      ]
+    }
+  }
+}
