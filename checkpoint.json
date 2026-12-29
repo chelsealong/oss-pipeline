@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798566240.3734396,
+  "saved_at": 1798566245.7170916,
   "tables": {
     "tasks": [
       {
@@ -36129,6 +36129,19 @@
         "updated": 1798566223.127533,
         "result": "",
         "attempts": 1
+      },
+      {
+        "id": 2780,
+        "identity": "fix:spec-kit:6014:",
+        "kind": "fix",
+        "repo": "spec-kit",
+        "number": 6014,
+        "note": "",
+        "status": "queued",
+        "created": 1798566242.5142171,
+        "updated": 1798566242.5142171,
+        "result": "",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -65605,10 +65618,6 @@
         "value": "{\"task\": 2777, \"repo\": \"openclaw/openclaw\", \"attempt\": 1, \"phase\": \"review\", \"at\": 1798565146.8447475, \"seconds\": 368.152, \"tokens\": {\"totalTokens\": 1553208, \"inputTokens\": 1547120, \"cachedInputTokens\": 1485722, \"cacheWriteInputTokens\": 0, \"outputTokens\": 6088, \"reasoningOutputTokens\": 2413}, \"first_event_ms\": 1798564799187, \"last_event_ms\": 1798565146839, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "task:2686",
-        "value": "{\"started\": 1798195279.2083247, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195287.8324988, \"recovery_checked_at\": 1798565338.0895746}"
-      },
-      {
         "key": "task:2688",
         "value": "{\"started\": 1798195292.4658594, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195302.9349802, \"recovery_checked_at\": 1798565339.0473456}"
       },
@@ -65889,10 +65898,6 @@
         "value": "{\"at\": 1798566179.4360857, \"disk_free_bytes\": 87640989696, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 15103913984, \"SwapTotal\": 3221221376, \"SwapFree\": 3023826944}, \"memory_events\": null}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798566183.657682, \"windows\": [{\"name\": \"primary\", \"used_percent\": 27, \"resets_at\": 1799105744}]}"
-      },
-      {
         "key": "admission_health",
         "value": "{\"at\": 1798566184.3870718, \"state\": \"waiting\", \"pending_candidates\": 1108, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 181, \"adk\": 0, \"langfuse\": 121, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 6}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 181, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 121, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 6, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1108}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 43, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 629.8643000125885, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 11, \"screening_calls_24h\": 13, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 1, \"validation_wait\": 1, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9047\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9047\", \"title\": \"Claude: tool results escape non-ASCII text, so Japanese results are several times longer\", \"first_seen\": 1798538931.0282023, \"last_checked\": 1798541098.9763324, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9049\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9049\", \"title\": \"AgentRegistry.get_remote_a2a_agent crashes when an agent is named \\\"user\\\"\", \"first_seen\": 1798561589.611882, \"last_checked\": 1798561589.6118822, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
@@ -65949,12 +65954,36 @@
         "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798566223.1273975, \"comfyui\": 1797886242.5538578, \"hermes\": 1795158844.7137928, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798501210.016047, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798562509.4215071, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798566228.1269321"
-      },
-      {
         "key": "task:2779",
         "value": "{\"started\": 1798566223.1276708, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2779/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": null, \"remote_base\": \"aa45687474e8036ba8c7832379f25409bc79c766\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{\"2778\": {\"remaining\": 0, \"until\": 1798573440.3543916}}"
+      },
+      {
+        "key": "codex_allocations",
+        "value": "[{\"at\": 1798559598.9878135, \"group\": \"screening\", \"task\": 2760, \"phase\": \"screening-1d700e662c2b4fb1463f\"}, {\"at\": 1798559983.3095672, \"group\": \"screening\", \"task\": 2761, \"phase\": \"screening-a07b4d7169675b37079d\"}, {\"at\": 1798560086.2538419, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"generation\"}, {\"at\": 1798560185.7711494, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-review\"}, {\"at\": 1798560299.8881183, \"group\": \"repair\", \"task\": 2761, \"phase\": \"description-remediation\"}, {\"at\": 1798560361.6397226, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-rereview\"}, {\"at\": 1798560776.2382438, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798560776.2803876, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798560779.1102815, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798560780.1563766, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798560809.9034977, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798560813.2709262, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561046.6455524, \"group\": \"maintenance\", \"task\": 2762, \"phase\": \"generation\"}, {\"at\": 1798561254.734493, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798561254.7480364, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798561257.8127327, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798561258.028546, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798561289.2538106, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561306.481254, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798561481.8143685, \"group\": \"screening\", \"task\": 2763, \"phase\": \"screening-ec9e06b2386216fe0feb\"}, {\"at\": 1798561808.9169307, \"group\": \"screening\", \"task\": 2764, \"phase\": \"screening-817c21348ce0207c2d0b\"}, {\"at\": 1798561834.8201575, \"group\": \"maintenance\", \"task\": 2767, \"phase\": \"generation\"}, {\"at\": 1798561923.1423745, \"group\": \"screening\", \"task\": 2765, \"phase\": \"screening-2043e4c3e93c65ca66f8\"}, {\"at\": 1798561950.0979893, \"group\": \"maintenance\", \"task\": 2768, \"phase\": \"generation\"}, {\"at\": 1798561962.3512769, \"group\": \"screening\", \"task\": 2766, \"phase\": \"screening-927b2cef33f2fb45866c\"}, {\"at\": 1798562142.1756816, \"group\": \"maintenance\", \"task\": 2769, \"phase\": \"generation\"}, {\"at\": 1798562190.449549, \"group\": \"maintenance\", \"task\": 2772, \"phase\": \"generation\"}, {\"at\": 1798562329.8033414, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"generation\"}, {\"at\": 1798562461.2184892, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-review\"}, {\"at\": 1798562515.2624748, \"group\": \"screening\", \"task\": 2773, \"phase\": \"screening-95eb2b719e4852601e2f\"}, {\"at\": 1798562559.538079, \"group\": \"repair\", \"task\": 2770, \"phase\": \"description-remediation\"}, {\"at\": 1798562622.7300122, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-rereview\"}, {\"at\": 1798562861.31081, \"group\": \"maintenance\", \"task\": 2771, \"phase\": \"generation\"}, {\"at\": 1798562986.4131513, \"group\": \"screening\", \"task\": 2774, \"phase\": \"screening-81411e5eeb8585305884\"}, {\"at\": 1798563014.1717818, \"group\": \"screening\", \"task\": 2775, \"phase\": \"screening-7935dc671ed593f73944\"}, {\"at\": 1798563129.1608071, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"generation\"}, {\"at\": 1798563231.1322353, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"reply-review\"}, {\"at\": 1798563633.8984559, \"group\": \"screening\", \"task\": 2776, \"phase\": \"screening-d0e938629e707bb590e6\"}, {\"at\": 1798564005.23374, \"group\": \"screening\", \"task\": 2777, \"phase\": \"screening-c902b4ffcdf350af6d9f\"}, {\"at\": 1798564101.40669, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"generation\"}, {\"at\": 1798564778.6945767, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"review\"}, {\"at\": 1798565156.3451717, \"group\": \"repair\", \"task\": 2777, \"phase\": \"remediation\"}, {\"at\": 1798565554.5130918, \"group\": \"repair\", \"task\": 2777, \"phase\": \"rereview\"}, {\"at\": 1798566240.3543916, \"group\": \"maintenance\", \"task\": 2778, \"phase\": \"review\"}]"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798566240.938373"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798566243.1281059"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798566244.09263, \"windows\": [{\"name\": \"primary\", \"used_percent\": 27, \"resets_at\": 1799105744}]}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798566244.2116296"
+      },
+      {
+        "key": "task:2686",
+        "value": "{\"started\": 1798195279.2083247, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798195287.8324988, \"recovery_checked_at\": 1798566245.1720796}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -65966,27 +65995,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798566235.566429"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1798566235.9210546"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798566239.2115672"
+        "value": "1798566245.6486504"
       },
       {
         "key": "task:2778",
-        "value": "{\"started\": 1798566209.147312, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2778/attempt-1\", \"attempt\": 1, \"phase\": \"checkout\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"remote_base\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base_update\": {\"original_head\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"before\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"upstream\": \"4944a411ac82fe77a772b20709dec930dbf82a73\"}}"
-      },
-      {
-        "key": "codex_review_leases",
-        "value": "{\"2778\": {\"remaining\": 0, \"until\": 1798573440.3543916}}"
-      },
-      {
-        "key": "codex_allocations",
-        "value": "[{\"at\": 1798559598.9878135, \"group\": \"screening\", \"task\": 2760, \"phase\": \"screening-1d700e662c2b4fb1463f\"}, {\"at\": 1798559983.3095672, \"group\": \"screening\", \"task\": 2761, \"phase\": \"screening-a07b4d7169675b37079d\"}, {\"at\": 1798560086.2538419, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"generation\"}, {\"at\": 1798560185.7711494, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-review\"}, {\"at\": 1798560299.8881183, \"group\": \"repair\", \"task\": 2761, \"phase\": \"description-remediation\"}, {\"at\": 1798560361.6397226, \"group\": \"maintenance\", \"task\": 2761, \"phase\": \"reply-rereview\"}, {\"at\": 1798560776.2382438, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798560776.2803876, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798560779.1102815, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798560780.1563766, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798560809.9034977, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798560813.2709262, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561046.6455524, \"group\": \"maintenance\", \"task\": 2762, \"phase\": \"generation\"}, {\"at\": 1798561254.734493, \"group\": \"validation\", \"task\": 1, \"phase\": \"screening-363adc4f15dc4de1e999\"}, {\"at\": 1798561254.7480364, \"group\": \"validation\", \"task\": 2, \"phase\": \"screening-4aed921b9b34ef56d7ec\"}, {\"at\": 1798561257.8127327, \"group\": \"validation\", \"task\": 2, \"phase\": \"generation\"}, {\"at\": 1798561258.028546, \"group\": \"validation\", \"task\": 1, \"phase\": \"generation\"}, {\"at\": 1798561289.2538106, \"group\": \"validation\", \"task\": 2, \"phase\": \"review\"}, {\"at\": 1798561306.481254, \"group\": \"validation\", \"task\": 1, \"phase\": \"review\"}, {\"at\": 1798561481.8143685, \"group\": \"screening\", \"task\": 2763, \"phase\": \"screening-ec9e06b2386216fe0feb\"}, {\"at\": 1798561808.9169307, \"group\": \"screening\", \"task\": 2764, \"phase\": \"screening-817c21348ce0207c2d0b\"}, {\"at\": 1798561834.8201575, \"group\": \"maintenance\", \"task\": 2767, \"phase\": \"generation\"}, {\"at\": 1798561923.1423745, \"group\": \"screening\", \"task\": 2765, \"phase\": \"screening-2043e4c3e93c65ca66f8\"}, {\"at\": 1798561950.0979893, \"group\": \"maintenance\", \"task\": 2768, \"phase\": \"generation\"}, {\"at\": 1798561962.3512769, \"group\": \"screening\", \"task\": 2766, \"phase\": \"screening-927b2cef33f2fb45866c\"}, {\"at\": 1798562142.1756816, \"group\": \"maintenance\", \"task\": 2769, \"phase\": \"generation\"}, {\"at\": 1798562190.449549, \"group\": \"maintenance\", \"task\": 2772, \"phase\": \"generation\"}, {\"at\": 1798562329.8033414, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"generation\"}, {\"at\": 1798562461.2184892, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-review\"}, {\"at\": 1798562515.2624748, \"group\": \"screening\", \"task\": 2773, \"phase\": \"screening-95eb2b719e4852601e2f\"}, {\"at\": 1798562559.538079, \"group\": \"repair\", \"task\": 2770, \"phase\": \"description-remediation\"}, {\"at\": 1798562622.7300122, \"group\": \"maintenance\", \"task\": 2770, \"phase\": \"reply-rereview\"}, {\"at\": 1798562861.31081, \"group\": \"maintenance\", \"task\": 2771, \"phase\": \"generation\"}, {\"at\": 1798562986.4131513, \"group\": \"screening\", \"task\": 2774, \"phase\": \"screening-81411e5eeb8585305884\"}, {\"at\": 1798563014.1717818, \"group\": \"screening\", \"task\": 2775, \"phase\": \"screening-7935dc671ed593f73944\"}, {\"at\": 1798563129.1608071, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"generation\"}, {\"at\": 1798563231.1322353, \"group\": \"maintenance\", \"task\": 2775, \"phase\": \"reply-review\"}, {\"at\": 1798563633.8984559, \"group\": \"screening\", \"task\": 2776, \"phase\": \"screening-d0e938629e707bb590e6\"}, {\"at\": 1798564005.23374, \"group\": \"screening\", \"task\": 2777, \"phase\": \"screening-c902b4ffcdf350af6d9f\"}, {\"at\": 1798564101.40669, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"generation\"}, {\"at\": 1798564778.6945767, \"group\": \"maintenance\", \"task\": 2777, \"phase\": \"review\"}, {\"at\": 1798565156.3451717, \"group\": \"repair\", \"task\": 2777, \"phase\": \"remediation\"}, {\"at\": 1798565554.5130918, \"group\": \"repair\", \"task\": 2777, \"phase\": \"rereview\"}, {\"at\": 1798566240.3543916, \"group\": \"maintenance\", \"task\": 2778, \"phase\": \"review\"}]"
+        "value": "{\"started\": 1798566209.147312, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2778/attempt-1\", \"attempt\": 1, \"phase\": \"review\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"remote_base\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base_update\": {\"original_head\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"before\": \"dab1db64cc066a5b5d8307ccb336dbf622c1a2a7\", \"base\": \"bf58feacd7e30a8acce5c4279febeccf0c184512\", \"upstream\": \"4944a411ac82fe77a772b20709dec930dbf82a73\"}, \"phase_started\": 1798566245.6928928}"
       }
     ],
     "calls": [
