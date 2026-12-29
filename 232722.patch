@@ -117,7 +117,7 @@ index 4b73b6624..219fe03a9 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..91b33ee19 100644
+index ac44ff751..ce0f95735 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -164,7 +164,7 @@ index ac44ff751..91b33ee19 100644
          ],
        });
        await page.goto(`${suite.server.baseUrl}chat`);
-@@ -209,21 +232,112 @@ suite.define(() => {
+@@ -209,21 +232,120 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -228,6 +228,12 @@ index ac44ff751..91b33ee19 100644
 +      const ordinaryText = await page.evaluate(() => navigator.clipboard.readText());
 +      expect(ordinaryText).not.toContain("Collapsed reasoning sentinel.");
 +      expect(ordinaryText).not.toContain("PRIVATE_FORMULA");
++      // Raw mouse coordinates need the selected range to stay in the viewport.
++      const centerForSelection = async (target: Locator) => {
++        await target.evaluate((element) => element.scrollIntoView({ block: "center" }));
++        await waitForChatScrollIdle(page);
++      };
++      await centerForSelection(richSelection.locator("h1"));
 +      const headingPoint = await richSelection.locator("h1").evaluate((element) => {
 +        const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
 +        window.getSelection()?.setBaseAndExtent(text, 0, text, 9);
@@ -237,6 +243,7 @@ index ac44ff751..91b33ee19 100644
 +      await page.mouse.click(headingPoint.x, headingPoint.y, { button: "right" });
 +      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
 +      expect(await clipboardHtml(page)).toMatch(/<h1[^>]*>Clipboard<\/h1>/);
++      await centerForSelection(richSelection.locator("tr").last());
 +      const tablePoint = await richSelection
 +        .locator("tr")
 +        .last()
@@ -256,6 +263,7 @@ index ac44ff751..91b33ee19 100644
 +      expect(await clipboardHtml(page)).toMatch(
 +        /<table[^>]*>.*<tr[^>]*>.*<td[^>]*>One.*<\/td>.*<td[^>]*>.*Two.*<\/td>/s,
 +      );
++      await centerForSelection(richSelection.locator("ol"));
 +      const listPoint = await richSelection.locator("ol").evaluate((list) => {
 +        const items = list.querySelectorAll("li");
 +        const first = document.createTreeWalker(items[1]!, NodeFilter.SHOW_TEXT).nextNode()!;

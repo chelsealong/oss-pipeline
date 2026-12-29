@@ -12,9 +12,20 @@
   },
   "jobs": {
     "check": {
+      "name": "PR ${{ matrix.pr }}",
+      "timeout-minutes": 35,
       "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 18,
-      "name": "PR 224186 offline socket proof",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "include": [
+            {
+              "pr": "232722",
+              "tree": "2393e83b660fe0e31b0897115fc31a9bf4b03a2e"
+            }
+          ]
+        }
+      },
       "steps": [
         {
           "uses": "actions/checkout@v4",
@@ -25,20 +36,27 @@
         {
           "uses": "actions/checkout@v4",
           "with": {
-            "persist-credentials": false,
-            "repository": "chelsealong/openclaw",
+            "repository": "openclaw/openclaw",
+            "ref": "99ed0ddc59595177f6030ef901ac3251d19b4494",
             "path": "project",
-            "fetch-depth": 2,
-            "ref": "696ac7cd382c03bd9f0fa9d66c39e944620663a3"
+            "persist-credentials": false
           }
         },
         {
-          "name": "Install frozen dependencies in uncredentialed container",
-          "run": "set -euo pipefail\ncp whatsapp.mts project/proof.mts\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\n'"
+          "name": "Check tree against candidate",
+          "working-directory": "project",
+          "env": {
+            "PR": "${{ matrix.pr }}",
+            "TREE": "${{ matrix.tree }}"
+          },
+          "run": "set -euo pipefail\ngit apply --index ../\"$PR.patch\"\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho \"Verified $TREE\"\n"
         },
         {
-          "name": "Run both revisions with outbound network disabled",
-          "run": "set -euo pipefail\ndocker run --rm --network=none -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnode --version\ntest \"$(git rev-parse HEAD^)\" = \"bd75e2fb2a4e3c0a8f245fd9541ab951e2f2f829\"\nfor phase in base candidate; do\n if [ \"$phase\" = \"base\" ]; then git restore --source=HEAD^ --worktree extensions/whatsapp/src/auto-reply/monitor.ts; else git restore --source=HEAD --worktree extensions/whatsapp/src/auto-reply/monitor.ts; fi\n OPENCLAW_STATE_DIR=/tmp/state-$phase HOME=/tmp/home-$phase timeout 100 node --import ./scripts/tsx.mjs proof.mts \"$phase\" > /tmp/results 2>&1 || { grep -E \"^(Error|TypeError|SyntaxError|ReferenceError|AssertionError|PROOF|[[:space:]]+at |[+-] )\" /tmp/results | head -30; exit 1; }\n grep -E \"^PROOF|WhatsApp Web connection closed during setup\" /tmp/results\ndone\n'"
+          "name": "Isolated checks",
+          "env": {
+            "PR": "${{ matrix.pr }}"
+          },
+          "run": "docker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project -e PR node:24.22.3-bookworm bash -euc '\nset -euo pipefail\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nmapfile -t files < <(git diff --cached --name-only)\nfailed=0\npnpm exec oxfmt --check \"${files[@]}\" || failed=1\npnpm exec oxlint \"${files[@]}\" || failed=1\nif [ \"$PR\" = 191745 ]; then\n  pnpm test extensions/voice-call/index.test.ts extensions/voice-call/src/service-delivery-context.test.ts src/plugins/services.scheduler-context.test.ts --maxWorkers=1 || failed=1\n  pnpm tsgo:core || failed=1\n  pnpm tsgo:extensions || failed=1\nelse\n  pnpm exec playwright install --with-deps chromium\n  pnpm test:ui:e2e ui/src/e2e/chat-content-copy.e2e.test.ts ui/src/e2e/chat-flow.clipboard.e2e.test.ts --maxWorkers=1 || failed=1\n  pnpm tsgo:ui || failed=1\nfi\nexit \"$failed\"\n'"
         }
       ]
     }
