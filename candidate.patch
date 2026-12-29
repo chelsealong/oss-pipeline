@@ -1,0 +1,570 @@
+diff --git a/extensions/voice-call/index.test.ts b/extensions/voice-call/index.test.ts
+index 55746a226..ec8b5c898 100644
+--- a/extensions/voice-call/index.test.ts
++++ b/extensions/voice-call/index.test.ts
+@@ -2,6 +2,11 @@ import { AsyncLocalStorage } from "node:async_hooks";
+ import { Command } from "commander";
+ import { createDeferred } from "openclaw/plugin-sdk/extension-shared";
+ import { MAX_TIMER_TIMEOUT_MS } from "openclaw/plugin-sdk/number-runtime";
++import {
++  createGatewaySchedulerClock,
++  createTestGatewayScheduler,
++  createTestPluginServiceScheduler,
++} from "openclaw/plugin-sdk/plugin-test-api";
+ import { Value } from "typebox/value";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import type { VoiceCallRuntime } from "./runtime-entry.js";
+@@ -909,12 +914,29 @@ describe("runtime lifecycle", () => {
+     const aService = register("+15550000001");
+     const concrete = aService.tool();
+     const invoke = (tool: VoiceCallTestTool) => actor.run("requesting-caller", () => call(tool));
++    const clock = createGatewaySchedulerClock();
++    const scheduler = createTestPluginServiceScheduler(createTestGatewayScheduler(clock.clock));
+     const start = (service: ReturnType<typeof register>, name: string) =>
+-      actor.run(name, () => service.service.start(serviceContext));
+-    const readContext = (index: number) =>
+-      actor.run("requesting-caller", () =>
++      actor.run(name, () =>
++        service.service.start({
++          ...serviceContext,
++          scheduler: {
++            ...scheduler,
++            schedule: (params) =>
++              scheduler.schedule({
++                ...params,
++                run: () => actor.run(name, params.run),
++              }),
++          },
++        }),
++      );
++    const readContext = async (index: number) => {
++      const pending = actor.run("requesting-caller", () =>
+         createRuntime.mock.calls[index]?.[0].runInServiceContext?.(() => actor.getStore()),
+       );
++      await clock.advanceBy(1);
++      return await pending;
++    };
+     expect(start(aService, "service-a")).toBeUndefined();
+     await invoke(concrete);
+     const cold = registerVoiceCall({ registrationMode: "tool-discovery" }).toolFactory({});
+@@ -923,7 +945,7 @@ describe("runtime lifecycle", () => {
+     await invoke(concrete);
+     await invoke(cold);
+     expect(a.initiateCall).toHaveBeenCalledTimes(3);
+-    expect(readContext(0)).toBe("service-a");
++    expect(await readContext(0)).toBe("service-a");
+     const stopped = aService.service.stop?.(serviceContext);
+     await stopping.promise;
+     expect(createRuntime).toHaveBeenCalledTimes(1);
+@@ -937,7 +959,7 @@ describe("runtime lifecycle", () => {
+     await gatewayCall(bService, "call-b");
+     expect(b.initiateCall).toHaveBeenCalledTimes(4);
+     expect(createRuntime.mock.calls[1]?.[0].config.toNumber).toBe("+15550000002");
+-    expect([readContext(0), readContext(1)]).toEqual(["service-a", "service-b"]);
++    expect([await readContext(0), await readContext(1)]).toEqual(["service-a", "service-b"]);
+     await bService.service.stop?.(serviceContext);
+     expect(b.stop).toHaveBeenCalledOnce();
+     expectError(await invoke(concrete), "requires service startup");
+diff --git a/extensions/voice-call/index.ts b/extensions/voice-call/index.ts
+index 912ba18f4..f268035ff 100644
+--- a/extensions/voice-call/index.ts
++++ b/extensions/voice-call/index.ts
+@@ -1,4 +1,3 @@
+-import { AsyncLocalStorage } from "node:async_hooks";
+ import { randomUUID } from "node:crypto";
+ import { formatErrorMessage } from "openclaw/plugin-sdk/error-runtime";
+ import { ErrorCodes, errorShape } from "openclaw/plugin-sdk/gateway-runtime";
+@@ -28,6 +27,7 @@ import {
+   VoiceCallCommandInputError,
+ } from "./src/command-service.js";
+ import { resolveVoiceCallConfig, validateProviderConfig } from "./src/config.js";
++import { scheduleServiceDelivery } from "./src/service-delivery-context.js";
+ import { TELEPHONY_DEFAULT_TTS_TIMEOUT_MS } from "./src/telephony-tts.js";
+ import { voiceCallOperationFields, VoiceCallToolSchema } from "./src/tool-schema.js";
+ 
+@@ -50,7 +50,7 @@ const VOICE_CALL_RUNTIME_COORDINATOR_KEY = Symbol.for("openclaw.voice-call.runti
+ 
+ type VoiceCallRuntimeRegistration = {
+   scheduler?: PluginServiceSchedulerV1;
+-  runInServiceContext?: <T>(run: () => T) => T;
++  runInServiceContext?: <T>(run: () => T) => T | Promise<Awaited<T>>;
+   serviceHealth?: Parameters<
+     Parameters<OpenClawPluginApi["registerService"]>[0]["start"]
+   >[0]["serviceHealth"];
+@@ -601,8 +601,8 @@ export default definePluginEntry({
+           return;
+         }
+         runtimeRegistration.scheduler = ctx.scheduler;
+-        const serviceContext = AsyncLocalStorage.snapshot();
+-        runtimeRegistration.runInServiceContext = (run) => serviceContext(run);
++        runtimeRegistration.runInServiceContext = (run) =>
++          scheduleServiceDelivery(ctx.scheduler, run);
+         runtimeRegistration.serviceHealth = ctx.serviceHealth;
+         publicationWait = new AbortController();
+         runtimeCoordinator.current = runtimeRegistration;
+diff --git a/extensions/voice-call/src/call-delivery-runtime.ts b/extensions/voice-call/src/call-delivery-runtime.ts
+index b235e554c..ee78b9b2a 100644
+--- a/extensions/voice-call/src/call-delivery-runtime.ts
++++ b/extensions/voice-call/src/call-delivery-runtime.ts
+@@ -123,7 +123,7 @@ export function createCallDeliveryRuntime(params: {
+     subagent: Pick<PluginRuntime["subagent"], "complete">;
+   };
+   manager: CallManager;
+-  runInServiceContext: <T>(run: () => T) => T;
++  runInServiceContext: <T>(run: () => T) => T | Promise<Awaited<T>>;
+   logger: PluginLogger;
+ }): { observe: (call: CallRecord) => Promise<void>; stop: () => Promise<void> } {
+   const abort = new AbortController();
+diff --git a/extensions/voice-call/src/runtime.ts b/extensions/voice-call/src/runtime.ts
+index 01607cac6..03c3c18a9 100644
+--- a/extensions/voice-call/src/runtime.ts
++++ b/extensions/voice-call/src/runtime.ts
+@@ -222,7 +222,7 @@ export async function createVoiceCallRuntime(params: {
+   ttsRuntime?: TelephonyTtsRuntime;
+   logger?: PluginLogger;
+   deliveryRuntime?: Pick<OpenClawPluginApi["runtime"], "gateway" | "subagent">;
+-  runInServiceContext?: <T>(run: () => T) => T;
++  runInServiceContext?: <T>(run: () => T) => T | Promise<Awaited<T>>;
+   whenPublished?: () => Promise<void>;
+ }): Promise<VoiceCallRuntime> {
+   params.scheduler.signal.throwIfAborted();
+diff --git a/extensions/voice-call/src/service-delivery-context.test.ts b/extensions/voice-call/src/service-delivery-context.test.ts
+new file mode 100644
+index 000000000..0fe9b6f77
+--- /dev/null
++++ b/extensions/voice-call/src/service-delivery-context.test.ts
+@@ -0,0 +1,61 @@
++import {
++  createGatewaySchedulerClock,
++  createTestGatewayScheduler,
++  createTestPluginServiceScheduler,
++} from "openclaw/plugin-sdk/plugin-test-api";
++import { expect, it, vi } from "vitest";
++import { scheduleServiceDelivery } from "./service-delivery-context.js";
++
++it("dispatches delivery through the service scheduler and propagates its result", async () => {
++  const clock = createGatewaySchedulerClock();
++  const scheduler = createTestPluginServiceScheduler(createTestGatewayScheduler(clock.clock));
++  const run = vi.fn(async () => "summary");
++  const pending = scheduleServiceDelivery(scheduler, run);
++  expect(run).not.toHaveBeenCalled();
++  await clock.advanceBy(1);
++  await expect(pending).resolves.toBe("summary");
++  await scheduler.stop();
++});
++
++it("rejects queued delivery when its service closes, without running it", async () => {
++  const clock = createGatewaySchedulerClock();
++  const scheduler = createTestPluginServiceScheduler(createTestGatewayScheduler(clock.clock));
++  const run = vi.fn();
++  const pending = scheduleServiceDelivery(scheduler, run);
++  const rejection = expect(pending).rejects.toBeDefined();
++  await scheduler.stop();
++  await rejection;
++  await clock.advanceBy(1);
++  expect(run).not.toHaveBeenCalled();
++  await expect(scheduleServiceDelivery(scheduler, run)).rejects.toBeDefined();
++});
++
++it.each([true, false])(
++  "settles a refused delivery before service stop (already refused: %s)",
++  async (early) => {
++    const scheduler = createTestPluginServiceScheduler();
++    const refusal = new Error("service quiesced");
++    const dispatch = new AbortController();
++    const run = vi.fn();
++    try {
++      if (early) {
++        dispatch.abort(refusal);
++      }
++      const pending = scheduleServiceDelivery(
++        {
++          ...scheduler,
++          schedule() {
++            return { dispatchFailure: dispatch.signal, cancel() {}, stop: async () => {} };
++          },
++        },
++        run,
++      );
++      dispatch.abort(refusal);
++      await expect(pending).rejects.toBe(refusal);
++      expect(scheduler.signal.aborted).toBe(false);
++      expect(run).not.toHaveBeenCalled();
++    } finally {
++      await scheduler.stop();
++    }
++  },
++);
+diff --git a/extensions/voice-call/src/service-delivery-context.ts b/extensions/voice-call/src/service-delivery-context.ts
+new file mode 100644
+index 000000000..c63f6e137
+--- /dev/null
++++ b/extensions/voice-call/src/service-delivery-context.ts
+@@ -0,0 +1,47 @@
++import { randomUUID } from "node:crypto";
++import type { PluginServiceSchedulerV1 } from "openclaw/plugin-sdk/plugin-entry";
++
++/** Run delivery under the service owner, never a snapshot of the startup caller. */
++export function scheduleServiceDelivery<T>(
++  scheduler: PluginServiceSchedulerV1,
++  run: () => T,
++): Promise<Awaited<T>> {
++  return new Promise((resolve, reject) => {
++    let failure: AbortSignal | undefined;
++    const onAbort = () => {
++      failure?.removeEventListener("abort", onAbort);
++      scheduler.signal.removeEventListener("abort", onAbort);
++      reject(failure?.reason ?? scheduler.signal.reason ?? new Error("Voice Call service stopped"));
++    };
++    if (scheduler.signal.aborted) {
++      onAbort();
++      return;
++    }
++    scheduler.signal.addEventListener("abort", onAbort, { once: true });
++    try {
++      const job = scheduler.schedule({
++        id: `voicecall-delivery:${randomUUID()}`,
++        delayMs: 0,
++        run: async () => {
++          try {
++            resolve(await run());
++          } catch (error) {
++            reject(error);
++          } finally {
++            failure?.removeEventListener("abort", onAbort);
++            scheduler.signal.removeEventListener("abort", onAbort);
++          }
++        },
++      });
++      failure = job.dispatchFailure;
++      if (failure?.aborted || scheduler.signal.aborted) {
++        onAbort();
++      } else {
++        failure?.addEventListener("abort", onAbort, { once: true });
++      }
++    } catch (error) {
++      scheduler.signal.removeEventListener("abort", onAbort);
++      reject(error);
++    }
++  });
++}
+diff --git a/src/plugins/service-scheduler-context.ts b/src/plugins/service-scheduler-context.ts
+index e2bbcc82c..338c46d3d 100644
+--- a/src/plugins/service-scheduler-context.ts
++++ b/src/plugins/service-scheduler-context.ts
+@@ -5,7 +5,7 @@ import type { PluginRuntimeCapabilityLease } from "./capability-lease.js";
+ import { withPluginHttpRouteRegistry } from "./http-registry.js";
+ import { getBoundLegacyPluginSdkResourceHost } from "./legacy-sdk-resource-host.js";
+ import { pluginInstanceInvocation } from "./plugin-instance-invocation.js";
+-import type { PluginInstanceHandle } from "./plugin-instance-scope.js";
++import { pluginInvocationContext, type PluginInstanceHandle } from "./plugin-instance-scope.js";
+ import { getPluginRecordRegistry } from "./registry-lifecycle.js";
+ import { getPluginRegistryRuntime } from "./registry-runtime-binding.js";
+ import type { PluginRecord, PluginRegistry } from "./registry-types.js";
+@@ -13,6 +13,15 @@ import {
+   getGatewayContextResolver,
+   withPluginRuntimeGatewayContextResolver,
+ } from "./runtime/gateway-request-scope.js";
++import { runOutsidePluginRuntimeGenerationScope } from "./runtime/generation-scope.js";
++
++export function runPluginServiceStartup<T>(run: () => T): T {
++  return runOutsideOperatorToolGatewayAuthority(() =>
++    runOutsidePluginRuntimeGenerationScope(() =>
++      pluginInvocationContext.exit(() => pluginInstanceInvocation.exit(run)),
++    ),
++  );
++}
+ 
+ export function createPluginServiceSchedulerRunner(owner: {
+   registry: PluginRegistry;
+diff --git a/src/plugins/service-scheduler.test.ts b/src/plugins/service-scheduler.test.ts
+index 22507e2ab..4ebecfffb 100644
+--- a/src/plugins/service-scheduler.test.ts
++++ b/src/plugins/service-scheduler.test.ts
+@@ -119,3 +119,37 @@ describe("plugin service scheduling", () => {
+     await owner.stop();
+   });
+ });
++
++it("does not report a started callback failure as a dispatch refusal", async () => {
++  const { time, owner, gateway } = fixture((run) => run());
++  const run = vi.fn(async () => {
++    throw new Error("callback failed");
++  });
++  try {
++    const job = owner.schedule({ id: "callback", delayMs: 1, run });
++    await time.advanceBy(1);
++    expect(run).toHaveBeenCalledOnce();
++    expect(job.dispatchFailure?.aborted).toBe(false);
++  } finally {
++    await owner.stop();
++    await gateway.stop();
++  }
++});
++
++it("signals a synchronous owner refusal without running the callback", async () => {
++  const refusal = new Error("owner unavailable");
++  const { time, owner, gateway } = fixture(() => {
++    throw refusal;
++  });
++  const run = vi.fn();
++  try {
++    const job = owner.schedule({ id: "refused", delayMs: 1, run });
++    await time.advanceBy(1);
++    expect(run).not.toHaveBeenCalled();
++    expect(job.dispatchFailure?.reason).toBe(refusal);
++    expect(owner.signal.aborted).toBe(false);
++  } finally {
++    await owner.stop();
++    await gateway.stop();
++  }
++});
+diff --git a/src/plugins/service-scheduler.ts b/src/plugins/service-scheduler.ts
+index c99f2b7ce..4d87fa8c5 100644
+--- a/src/plugins/service-scheduler.ts
++++ b/src/plugins/service-scheduler.ts
+@@ -9,9 +9,30 @@ export type PluginServiceSchedulerOwner = {
+   close: () => Promise<void> | undefined;
+ };
+ 
++type ServiceRunner = (run: () => void | Promise<unknown>) => void | Promise<unknown>;
++
++async function dispatchOnce(
++  runOwned: ServiceRunner,
++  run: () => void | Promise<unknown>,
++  failure: AbortController,
++) {
++  let entered = false;
++  try {
++    await runOwned(() => {
++      entered = true;
++      return run();
++    });
++  } catch (error) {
++    if (!entered) {
++      failure.abort(error);
++    }
++    throw error;
++  }
++}
++
+ export function createPluginServiceScheduler(
+   scheduler: GatewayScheduler,
+-  initialRun?: (run: () => void | Promise<unknown>) => void | Promise<unknown>,
++  initialRun?: ServiceRunner,
+ ): PluginServiceSchedulerOwner {
+   let runOwned = initialRun;
+   const createScope = (parent?: Set<PluginServiceSchedulerOwner>): PluginServiceSchedulerOwner => {
+@@ -56,16 +77,22 @@ export function createPluginServiceScheduler(
+       now: owner.now,
+       schedule: (params) => {
+         assertOpen();
++        const failure =
++          runOwned && params.everyMs === undefined ? new AbortController() : undefined;
+         const schedule = () =>
+           owner.schedule({
+             ...params,
+             id: `${prefix}${params.id}`,
+             run: () =>
+-              withPluginServiceScheduler(scope, () =>
+-                runOwned ? runOwned(params.run) : params.run(),
+-              ),
++              withPluginServiceScheduler(scope, () => {
++                if (!runOwned) {
++                  return params.run();
++                }
++                return failure ? dispatchOnce(runOwned, params.run, failure) : runOwned(params.run);
++              }),
+           });
+-        return runOwned ? runInDetachedAsyncContext(schedule) : schedule();
++        const job = runOwned ? runInDetachedAsyncContext(schedule) : schedule();
++        return failure ? { ...job, dispatchFailure: failure.signal } : job;
+       },
+       scope: () => {
+         assertOpen();
+diff --git a/src/plugins/service-scheduler.types.ts b/src/plugins/service-scheduler.types.ts
+index c05a505b6..4e4a1c5a5 100644
+--- a/src/plugins/service-scheduler.types.ts
++++ b/src/plugins/service-scheduler.types.ts
+@@ -10,6 +10,8 @@ export type PluginServiceSchedulerV1 = {
+       run: () => void | Promise<unknown>;
+     } & ({ atMs: number } | { delayMs: number }),
+   ) => {
++    /** Aborts if the owner rejects a one-shot job before its callback starts. */
++    readonly dispatchFailure?: AbortSignal;
+     cancel: () => void;
+     stop: () => Promise<void>;
+   };
+diff --git a/src/plugins/services.scheduler-context.test.ts b/src/plugins/services.scheduler-context.test.ts
+index d57867b1c..8b9c71ebc 100644
+--- a/src/plugins/services.scheduler-context.test.ts
++++ b/src/plugins/services.scheduler-context.test.ts
+@@ -20,6 +20,8 @@ import {
+   readOnlyWorkerScope,
+ } from "../infra/sqlite-readonly-worker-context.js";
+ import { createAuthRateLimiter } from "../plugin-sdk/webhook-ingress.js";
++import { enqueueCommandInLane } from "../process/command-queue.js";
++import { runWithGatewayRootWorkAdmissionForTest } from "../process/gateway-work-admission.test-helpers.js";
+ import { trackAsyncWork } from "../shared/async-work-scope.js";
+ import { createDeferredCore } from "../shared/deferred.js";
+ import {
+@@ -149,12 +151,14 @@ it.each([undefined, false])(
+     const clock = createGatewaySchedulerClock();
+     const scheduler = createTestGatewayScheduler(clock.clock);
+     let ticks = 0;
++    let owner: PluginServiceSchedulerV1 | undefined;
+     registry.services.push(
+       createServiceRegistration(
+         {
+           apiVersion: 2,
+           id: record.id,
+           start({ scheduler: serviceScheduler }) {
++            owner = serviceScheduler;
+             serviceScheduler.schedule({
+               id: "ordinary-tick",
+               delayMs: 1,
+@@ -173,8 +177,24 @@ it.each([undefined, false])(
+       await clock.advanceBy(1);
+       expect(ticks).toBe(1);
+       instance.quiesce();
++      assert.ok(owner);
++      let entered = false;
++      const job = owner.schedule({
++        id: "refused-delivery",
++        delayMs: 0,
++        run: () => {
++          entered = true;
++        },
++      });
+       await clock.advanceBy(1);
+       expect(ticks).toBe(1);
++      expect(entered).toBe(false);
++      expect(job.dispatchFailure?.aborted).toBe(true);
++      expect(owner.signal.aborted).toBe(false);
++      instance.resume();
++      await clock.advanceBy(1);
++      expect(ticks).toBe(2);
++      expect(entered).toBe(false);
+     } finally {
+       await services.stop();
+       await scheduler.stop();
+@@ -359,13 +379,9 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
+   const scheduler = createTestGatewayScheduler(clock.clock);
+   const resourceHost = new LegacyPluginSdkResourceHost();
+   resourceHost.bindScheduler(scheduler);
+-  let opened = false;
+-  registry.services.push({
+-    id: "standalone",
+-    pluginId: "standalone",
+-    source: "synthetic",
+-    origin: "workspace",
+-    service: {
++  let serviceSnapshot: ReturnType<typeof AsyncLocalStorage.snapshot> | undefined;
++  registry.services.push(
++    createServiceRegistration({
+       apiVersion: 2,
+       id: "standalone",
+       start({ scheduler: serviceScheduler }) {
+@@ -374,22 +390,24 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
+           delayMs: 1,
+           run: () => {
+             expect(getBoundLegacyPluginSdkResourceHost()).toBe(resourceHost);
+-            const limiter = createAuthRateLimiter();
+-            limiter.dispose();
+-            opened = true;
++            createAuthRateLimiter().dispose();
++            serviceSnapshot = AsyncLocalStorage.snapshot();
+           },
+         });
+       },
+-    },
+-  });
++    }),
++  );
+   const readers = createSqliteReadOnlyWorkerScope();
+-  const services = await resourceHost.run(() =>
+-    readers.run(() => startPluginServices({ registry, config: {}, scheduler })),
++  const services = await runWithGatewayRootWorkAdmissionForTest(() =>
++    resourceHost.run(() =>
++      readers.run(() => startPluginServices({ registry, config: {}, scheduler })),
++    ),
+   );
+   await readers.close();
+   try {
+     await clock.advanceBy(1);
+-    expect(opened).toBe(true);
++    assert.ok(serviceSnapshot);
++    await serviceSnapshot(() => enqueueCommandInLane("service", async () => {}));
+   } finally {
+     await services.stop();
+     await scheduler.stop();
+diff --git a/src/plugins/services.ts b/src/plugins/services.ts
+index f43772a09..62a25f85a 100644
+--- a/src/plugins/services.ts
++++ b/src/plugins/services.ts
+@@ -1,6 +1,5 @@
+ import { STATE_DIR } from "../config/paths.js";
+ import type { OpenClawConfig } from "../config/types.openclaw.js";
+-import { runOutsideOperatorToolGatewayAuthority } from "../gateway/operator-tool-gateway-authority.js";
+ import { createScheduledGatewayRunner } from "../gateway/scheduled-run-gateway-context.js";
+ import { waitForDiagnosticEventsDrained } from "../infra/diagnostic-events.js";
+ import { formatErrorMessage } from "../infra/errors.js";
+@@ -15,7 +14,6 @@ import { createDeferredCore } from "../shared/deferred.js";
+ import { createPluginRuntimeCapabilityLease } from "./capability-lease.js";
+ import { createPluginServiceGatewayEvents } from "./gateway-events.js";
+ import { withPluginHttpRouteRegistry } from "./http-registry.js";
+-import { pluginInstanceInvocation } from "./plugin-instance-invocation.js";
+ import {
+   getPluginInstance,
+   pluginInvocationContext,
+@@ -27,7 +25,6 @@ import { getPluginRecordRegistry } from "./registry-lifecycle.js";
+ import { getPluginRegistryRuntime } from "./registry-runtime-binding.js";
+ import type { PluginServiceRegistration } from "./registry-types.js";
+ import { getGatewayContextResolver } from "./runtime/gateway-request-scope.js";
+-import { runOutsidePluginRuntimeGenerationScope } from "./runtime/generation-scope.js";
+ import { pluginRuntimeLoaderLogger } from "./runtime/load-context.js";
+ import { createPluginServiceAutomationCapabilities } from "./service-automation-capabilities.js";
+ import { createPluginServiceCatalogExports } from "./service-catalog-exports.js";
+@@ -44,7 +41,10 @@ import type {
+ } from "./service-lifecycle.types.js";
+ import { createPluginServiceNodeInvoker } from "./service-nodes.js";
+ import { withPluginServiceScheduler } from "./service-scheduler-binding.js";
+-import { createPluginServiceSchedulerRunner } from "./service-scheduler-context.js";
++import {
++  createPluginServiceSchedulerRunner,
++  runPluginServiceStartup,
++} from "./service-scheduler-context.js";
+ import { createPluginServiceScheduler } from "./service-scheduler.js";
+ import { encodeStartupTraceSegment } from "./startup-trace-segment.js";
+ import type { OpenClawPluginServiceContextV3 } from "./types.js";
+@@ -633,21 +633,15 @@ async function startPreparedPluginServices({
+             withPluginRetentionOwner({ serviceId: id }, () =>
+               withPluginServiceScheduler(scheduling.scheduler, () => service.start(serviceContext)),
+             );
+-          await runOutsideOperatorToolGatewayAuthority(() =>
+-            runOutsidePluginRuntimeGenerationScope(() =>
+-              pluginInvocationContext.exit(() =>
+-                pluginInstanceInvocation.exit(() =>
+-                  runServiceStart(async () =>
+-                    withPluginHttpRouteRegistry(
+-                      registry,
+-                      () =>
+-                        ownedService.startupConsumer
+-                          ? ownedService.startupConsumer.run(start)
+-                          : start(),
+-                      lease,
+-                    ),
+-                  ),
+-                ),
++          // Startup remains part of the admitted reload transaction, including rollback
++          // while admission is paused. Long-lived work uses the service scheduler.
++          await runPluginServiceStartup(() =>
++            runServiceStart(async () =>
++              withPluginHttpRouteRegistry(
++                registry,
++                () =>
++                  ownedService.startupConsumer ? ownedService.startupConsumer.run(start) : start(),
++                lease,
+               ),
+             ),
+           );

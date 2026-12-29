@@ -36,12 +36,13 @@ it('PROOF exercises Voice Call service refusal through serial Gateway rollback',
     trace('serial-draining');
     const t=performance.now();
     let outcome='pending';
-    const attempt=scheduleServiceDelivery(original,()=>++entered).then(
+    let failed; const observed={ signal:original.signal, schedule(params){const job=original.schedule(params); failed=job.dispatchFailure; return job;} };
+    const attempt=scheduleServiceDelivery(observed,()=>++entered).then(
       ()=>{outcome='ran'},
       error=>{outcome=/no longer active/i.test(String(error))?'owner-refused':'other-rejection'}
     );
     await Promise.race([attempt,new Promise(r=>setTimeout(r,1200))]);
-    trace('dispatch',{outcome,elapsedMs:Math.round(performance.now()-t),extraListeners:listeners()-initial});
+    trace('dispatch',{outcome,dispatchAborted:failed?.aborted,elapsedMs:Math.round(performance.now()-t),extraListeners:listeners()-initial});
     expect(entered).toBe(0);
     expect(stops).toBe(0);
     expect(original.signal.aborted).toBe(false);
@@ -60,6 +61,7 @@ it('PROOF exercises Voice Call service refusal through serial Gateway rollback',
       expect(outcome).toBe('pending');
     } else {
       expect(outcome).toBe('owner-refused');
+      expect(failed?.aborted).toBe(true);
       expect(listeners()).toBe(initial);
     }
   } finally {
