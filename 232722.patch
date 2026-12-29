@@ -20,14 +20,45 @@ index bb4daf0cc..90159d9e7 100644
    button.removeAttribute("aria-busy");
    button.disabled = false;
 diff --git a/ui/src/components/markdown-math-element.ts b/ui/src/components/markdown-math-element.ts
-index 4b73b6624..219fe03a9 100644
+index 4b73b6624..3771e14a7 100644
 --- a/ui/src/components/markdown-math-element.ts
 +++ b/ui/src/components/markdown-math-element.ts
-@@ -27,26 +27,67 @@ export function selectedMathHtml(range: Range, text: string) {
+@@ -23,30 +23,96 @@ function selectedMathElements(range: Range) {
+   return Array.from(leaves).filter((leaf) => range.intersectsNode(leaf));
+ }
+ 
++function preserveListStart(range: Range, list: HTMLOListElement, copy: HTMLOListElement) {
++  const items = Array.from(list.children).filter(
++    (child): child is HTMLLIElement => child instanceof HTMLLIElement,
++  );
++  let number = list.hasAttribute("start") ? list.start : list.reversed ? items.length : 1;
++  for (const item of items) {
++    if (item.hasAttribute("value")) {
++      number = item.value;
++    }
++    if (range.intersectsNode(item)) {
++      copy.start = number;
++      return;
++    }
++    number += list.reversed ? -1 : 1;
++  }
++}
++
+ export function selectedMathHtml(range: Range, text: string) {
    const html = document.createElement("div");
    html.append(range.cloneContents());
    const copies = Array.from(html.getElementsByTagName("openclaw-markdown-math"));
 -  if (copies.length === 0) {
+-    html.textContent = text;
+-  } else {
+-    const originals = selectedMathElements(range);
+-    copies.forEach((copy, index) => {
+-      const source = getRenderedMarkdownMathSource(originals[index] ?? null);
+-      if (source) {
+-        copy.textContent = source.literal;
+-      }
+-    });
+-  }
 +  const originals = selectedMathElements(range);
 +  copies.forEach((copy, index) => {
 +    const source = getRenderedMarkdownMathSource(originals[index] ?? null);
@@ -35,7 +66,39 @@ index 4b73b6624..219fe03a9 100644
 +      copy.textContent = source.literal;
 +    }
 +  });
+   const ancestor = range.commonAncestorContainer;
+   const root = ancestor instanceof Element ? ancestor : ancestor.parentElement;
+-  const link = root?.closest("a");
+-  if (link) {
+-    const copy = link.cloneNode(false);
+-    while (html.firstChild) {
+-      copy.appendChild(html.firstChild);
++  // A range ending outside its starting list already contains a partial list.
++  // Match the cloned lists before filtering out any hidden descendants.
++  const lists = html.getElementsByTagName("ol");
++  if (root && lists.length) {
++    const originalLists = Array.from(root.getElementsByTagName("ol")).filter((list) =>
++      range.intersectsNode(list),
++    );
++    for (const [index, list] of originalLists.entries()) {
++      const copy = lists[index];
++      if (copy) {
++        preserveListStart(range, list, copy);
++      }
++    }
++  }
 +  for (const element of Array.from(html.getElementsByTagName("*"))) {
++    if (element instanceof HTMLDetailsElement && !element.open) {
++      const summary = Array.from(element.children).find((child) => child.tagName === "SUMMARY");
++      element.replaceChildren(...(summary ? [summary] : []));
++    }
++    if (
++      element instanceof HTMLInputElement &&
++      element.matches(".task-list-item-checkbox[type=checkbox]:disabled")
++    ) {
++      element.replaceWith(element.checked ? "[x]" : "[ ]");
++      continue;
++    }
 +    if (
 +      element.matches(
 +        "[inert], [hidden], .code-block-header, .markdown-table__actions, button, input",
@@ -51,23 +114,8 @@ index 4b73b6624..219fe03a9 100644
 +    wrapper.getElementsByClassName(hidden)[0]?.remove();
 +  }
 +  if (copies.length === 0 && originals.length > 0) {
-     html.textContent = text;
--  } else {
--    const originals = selectedMathElements(range);
--    copies.forEach((copy, index) => {
--      const source = getRenderedMarkdownMathSource(originals[index] ?? null);
--      if (source) {
--        copy.textContent = source.literal;
--      }
--    });
-   }
-   const ancestor = range.commonAncestorContainer;
-   const root = ancestor instanceof Element ? ancestor : ancestor.parentElement;
--  const link = root?.closest("a");
--  if (link) {
--    const copy = link.cloneNode(false);
--    while (html.firstChild) {
--      copy.appendChild(html.firstChild);
++    html.textContent = text;
++  }
 +  for (
 +    let parent = root;
 +    parent && !parent.classList.contains("chat-text");
@@ -75,29 +123,12 @@ index 4b73b6624..219fe03a9 100644
 +  ) {
 +    if (
 +      parent.matches(
-+        "a, strong, em, code, s, del, h1, h2, h3, h4, h5, h6, table, thead, tbody, tfoot, tr, th, td, ol, ul, li",
++        "a, strong, em, code, pre, s, del, h1, h2, h3, h4, h5, h6, table, thead, tbody, tfoot, tr, th, td, ol, ul, li",
 +      )
 +    ) {
 +      const copy = parent.cloneNode(false);
-+      if (parent instanceof HTMLOListElement) {
-+        const items = Array.from(parent.children).filter(
-+          (child): child is HTMLLIElement => child instanceof HTMLLIElement,
-+        );
-+        let number = parent.hasAttribute("start")
-+          ? parent.start
-+          : parent.reversed
-+            ? items.length
-+            : 1;
-+        for (const item of items) {
-+          if (item.hasAttribute("value")) {
-+            number = item.value;
-+          }
-+          if (range.intersectsNode(item)) {
-+            (copy as HTMLOListElement).start = number;
-+            break;
-+          }
-+          number += parent.reversed ? -1 : 1;
-+        }
++      if (parent instanceof HTMLOListElement && copy instanceof HTMLOListElement) {
++        preserveListStart(range, parent, copy);
 +      }
 +      [...html.childNodes].forEach((child) => copy.appendChild(child));
 +      html.append(copy);
@@ -106,7 +137,7 @@ index 4b73b6624..219fe03a9 100644
    }
    for (const anchor of html.getElementsByTagName("a")) {
      anchor.setAttribute("href", anchor.href);
-@@ -59,6 +100,9 @@ export function selectedMathParts(range: Range, readText = (part: Range) => part
+@@ -59,6 +125,9 @@ export function selectedMathParts(range: Range, readText = (part: Range) => part
    const part = range.cloneRange();
    let previousDisplay = false;
    for (const leaf of selectedMathElements(range)) {
@@ -117,7 +148,7 @@ index 4b73b6624..219fe03a9 100644
      if (math) {
        part.setEndBefore(leaf);
 diff --git a/ui/src/e2e/chat-content-copy.e2e.test.ts b/ui/src/e2e/chat-content-copy.e2e.test.ts
-index ac44ff751..ce0f95735 100644
+index ac44ff751..b6d698cab 100644
 --- a/ui/src/e2e/chat-content-copy.e2e.test.ts
 +++ b/ui/src/e2e/chat-content-copy.e2e.test.ts
 @@ -31,6 +31,9 @@ const tableText = "Name\tValue\nalpha\t1\ncafé\t<ready>";
@@ -125,8 +156,8 @@ index ac44ff751..ce0f95735 100644
  const fractionSentence = String.raw`The probability is \(\frac{1}{2}\) for this outcome.`;
  const linkedFractionSentence = String.raw`A linked fraction \(\frac{3}{4}\) stays intact.`;
 +const richSelectionMarkdown =
-+  '# Clipboard heading\n\n**Bold words** and [linked words](https://example.com/selection).\n\n\\(PUBLIC_FORMULA\\)\n\n| Item | Value |\n| --- | --- |\n| One | Two |\n\n4. Alpha\n5. Bravo\n6. Charlie\n\nBefore tree.\n\n```json\n{"secret":42}\n```\n\nAfter tree.';
-+const nonbreakingCode = "A\u00a0B";
++  '# Clipboard heading\n\n**Bold words** and [linked words](https://example.com/selection).\n\n\\(PUBLIC_FORMULA\\)\n\n| Item | Value |\n| --- | --- |\n| One | Two |\n\n4. Alpha\n5. Bravo\n6. Charlie\n\nBefore tree.\n\n```json\n{"outer":{"hiddenGroup":{"secret":"COLLAPSED_VALUE"}}}\n```\n\nAfter tree.\n\n- [x] Finished task\n- [ ] Pending task';
++const nonbreakingCode = "A\u00a0B\n  indented";
  const assistantMarkdown = [
    selectionParagraph,
    `[${linkedFractionSentence}](#copy-reference)`,
@@ -164,7 +195,7 @@ index ac44ff751..ce0f95735 100644
          ],
        });
        await page.goto(`${suite.server.baseUrl}chat`);
-@@ -209,21 +232,120 @@ suite.define(() => {
+@@ -209,21 +232,142 @@ suite.define(() => {
        for (const [target, text, href] of [
          [sentence, fractionSentence, "https://example.com/probability"],
          [linkedFraction, linkedFractionSentence, new URL("#copy-reference", page.url()).href],
@@ -221,6 +252,11 @@ index ac44ff751..ce0f95735 100644
 +      expect(ordinaryHtml).toContain('href="https://example.com/selection"');
 +      expect(ordinaryHtml).toMatch(/<td[^>]*>.*One.*<\/td>.*<td[^>]*>.*Two.*<\/td>/s);
 +      expect(ordinaryHtml).not.toContain("code-block-viewport");
++      expect(ordinaryHtml).toContain("hiddenGroup");
++      expect(ordinaryHtml).not.toContain("COLLAPSED_VALUE");
++      expect(ordinaryHtml).toContain("[x] Finished task");
++      expect(ordinaryHtml).toContain("[ ] Pending task");
++      expect(ordinaryHtml).not.toContain("<input");
 +      expect(ordinaryHtml).not.toContain("data-code=");
 +      expect(ordinaryHtml).not.toContain("Collapsed reasoning sentinel.");
 +      expect(ordinaryHtml).toContain("PUBLIC_FORMULA");
@@ -275,6 +311,20 @@ index ac44ff751..ce0f95735 100644
 +      await page.mouse.click(listPoint.x, listPoint.y, { button: "right" });
 +      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
 +      expect(await clipboardHtml(page)).toMatch(/<ol[^>]*start="5"[^>]*>.*Bravo.*Charlie.*<\/ol>/s);
++      const throughProse = await richSelection.locator("ol").evaluate((list) => {
++        const first = document
++          .createTreeWalker(list.querySelectorAll("li")[1]!, NodeFilter.SHOW_TEXT)
++          .nextNode()!;
++        const end = list.nextElementSibling!;
++        window.getSelection()?.setBaseAndExtent(first, 0, end, end.childNodes.length);
++        const bounds = window.getSelection()!.getRangeAt(0).getClientRects()[0]!;
++        return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
++      });
++      await page.mouse.click(throughProse.x, throughProse.y, { button: "right" });
++      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
++      expect(await clipboardHtml(page)).toMatch(
++        /<ol[^>]*start="5"[^>]*>.*Bravo.*Charlie.*<\/ol>.*Before tree\./s,
++      );
 +      await richSelection.locator("strong").evaluate((element) => {
 +        const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
 +        window.getSelection()?.setBaseAndExtent(text, 0, text, 4);
@@ -291,6 +341,9 @@ index ac44ff751..ce0f95735 100644
 +      await codeWithNonbreakingSpace.locator("code").click({ button: "right" });
 +      await menu.getByRole("menuitem", { name: "Copy", exact: true }).click();
 +      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(nonbreakingCode);
++      expect(await clipboardHtml(page)).toMatch(
++        /<pre[^>]*>.*<code[^>]*>.*\n  indented.*<\/code>.*<\/pre>/s,
++      );
        await sentence.evaluate((element) => {
          const label = document
            .createTreeWalker(element.querySelector("a")!, NodeFilter.SHOW_TEXT)
