@@ -7,6 +7,10 @@ import { setRuntimeConfigSnapshot } from './src/plugin-sdk/runtime-config-snapsh
 import { setLoggerOverride } from './src/plugin-sdk/runtime-env.ts';
 import { monitorWebChannel } from './extensions/whatsapp/src/auto-reply/monitor.ts';
 
+import { createRuntimeChannel } from './src/plugins/runtime/runtime-channel.ts';
+import { setWhatsAppRuntime } from './extensions/whatsapp/src/runtime.ts';
+const channelRuntime=createRuntimeChannel();
+setWhatsAppRuntime({channel:channelRuntime});
 const phase = process.argv[2];
 const folder = process.env.OPENCLAW_STATE_DIR!;
 const logfile = folder + '/events.log';
@@ -27,7 +31,7 @@ process.env.OPENCLAW_WHATSAPP_WEB_SOCKET_URL='ws://127.0.0.1:'+server.address().
 try {
  for (const id of ['east','west']) {
    await monitorWebChannel(false,undefined,true,undefined,undefined,undefined,{
-     accountId:id, socketTiming:{connectTimeoutMs:700},reconnect:{maxAttempts:2,initialMs:250,jitter:0}
+     accountId:id, channelRuntime, socketTiming:{connectTimeoutMs:700},reconnect:{maxAttempts:2,initialMs:250,jitter:0}
    });
  }
  await sleep(200);
