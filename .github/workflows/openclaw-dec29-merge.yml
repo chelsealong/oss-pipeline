@@ -14,7 +14,7 @@
     "check": {
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 18,
-      "name": "PR 224186 offline socket proof",
+      "name": "PR 191745 local Gateway, synthetic call and mock summary",
       "steps": [
         {
           "uses": "actions/checkout@v4",
@@ -26,19 +26,19 @@
           "uses": "actions/checkout@v4",
           "with": {
             "persist-credentials": false,
-            "repository": "chelsealong/openclaw",
+            "repository": "openclaw/openclaw",
             "path": "project",
-            "fetch-depth": 2,
-            "ref": "696ac7cd382c03bd9f0fa9d66c39e944620663a3"
+            "fetch-depth": 1,
+            "ref": "99ed0ddc59595177f6030ef901ac3251d19b4494"
           }
         },
         {
           "name": "Install frozen dependencies in uncredentialed container",
-          "run": "set -euo pipefail\ncp whatsapp.mts project/proof.mts\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\n'"
+          "run": "set -euo pipefail\ncp voice.mts project/proof.mts\ncp 191745.patch project/proof.patch\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\n'"
         },
         {
           "name": "Run both revisions with outbound network disabled",
-          "run": "set -euo pipefail\ndocker run --rm --network=none -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnode --version\ntest \"$(git rev-parse HEAD^)\" = \"bd75e2fb2a4e3c0a8f245fd9541ab951e2f2f829\"\nfor phase in base candidate; do\n if [ \"$phase\" = \"base\" ]; then git restore --source=HEAD^ --worktree extensions/whatsapp/src/auto-reply/monitor.ts; else git restore --source=HEAD --worktree extensions/whatsapp/src/auto-reply/monitor.ts; fi\n OPENCLAW_STATE_DIR=/tmp/state-$phase HOME=/tmp/home-$phase timeout 100 node --import ./scripts/tsx.mjs proof.mts \"$phase\" > /tmp/results 2>&1 || { grep -E \"^(Error|TypeError|SyntaxError|ReferenceError|AssertionError|PROOF|[[:space:]]+at |[+-] )\" /tmp/results | head -30; exit 1; }\n grep -E \"^PROOF|WhatsApp Web connection closed during setup\" /tmp/results\ndone\n'"
+          "run": "set -euo pipefail\ndocker run --rm --network=none -v \"$GITHUB_WORKSPACE/project:/project\" -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnode --version\nfor phase in base candidate; do\n if [ \"$phase\" = \"candidate\" ]; then git apply --index proof.patch; test \"$(git write-tree)\" = \"4917d7ac5d0baef20dcbe3dc9b9f4511bdcead3f\"; fi\n mkdir -p /tmp/home-$phase\n HOME=/tmp/home-$phase timeout 160 node --import ./scripts/tsx.mjs proof.mts \"$phase\" > /tmp/results 2>&1 || { grep -E \"^(Error|TypeError|SyntaxError|ReferenceError|AssertionError|PROOF|[[:space:]]+at )\" /tmp/results | head -24; exit 1; }\n grep -E \"^PROOF\" /tmp/results\ndone\n'"
         }
       ]
     }
