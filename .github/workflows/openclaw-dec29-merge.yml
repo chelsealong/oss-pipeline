@@ -12,9 +12,9 @@
   },
   "jobs": {
     "check": {
+      "name": "PR 222952 docs, links, MDX, budget and preview",
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 18,
-      "name": "PR 191745 built Gateway, synthetic call and mock summary ${{ matrix.phase }}",
       "steps": [
         {
           "uses": "actions/checkout@v4",
@@ -26,36 +26,32 @@
           "uses": "actions/checkout@v4",
           "with": {
             "persist-credentials": false,
-            "repository": "openclaw/openclaw",
+            "repository": "chelsealong/openclaw",
             "path": "project",
-            "fetch-depth": 1,
-            "ref": "99ed0ddc59595177f6030ef901ac3251d19b4494"
+            "ref": "33336be816cc7862b88edbe5699de5dc893b8de9"
           }
         },
         {
-          "name": "Install frozen dependencies in uncredentialed container",
-          "run": "set -euo pipefail\ncp voice.mts project/proof.mts\ncp 191745.patch project/proof.patch\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -e PHASE -w /project node:24.22.3-bookworm bash -euc '\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\nif [ \"$PHASE\" = \"candidate\" ]; then git apply --index proof.patch; test \"$(git write-tree)\" = \"4917d7ac5d0baef20dcbe3dc9b9f4511bdcead3f\"; fi\npnpm install --frozen-lockfile\nOPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1 pnpm build >/tmp/build.log 2>&1 || { tail -35 /tmp/build.log; exit 1; }\n'",
-          "env": {
-            "PHASE": "${{ matrix.phase }}"
+          "uses": "actions/checkout@v4",
+          "with": {
+            "persist-credentials": false,
+            "repository": "openclaw/docs",
+            "path": "site",
+            "ref": "e65f1de8b4a30c71205fc430bdbdbefe706c4f60"
           }
         },
         {
-          "name": "Run built Gateway with outbound network disabled",
-          "run": "set -euo pipefail\ndocker run --rm --network=none -v \"$GITHUB_WORKSPACE/project:/project\" -e PHASE -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnode --version\nphase=\"$PHASE\"\n\n mkdir -p /tmp/home-$phase\n HOME=/tmp/home-$phase timeout 210 node --import ./scripts/tsx.mjs proof.mts \"$phase\" > /tmp/results 2>&1 || { grep -E \"^(Error|TypeError|SyntaxError|ReferenceError|AssertionError|PROOF|[[:space:]]+at )\" /tmp/results | head -24; exit 1; }\n grep -E \"^PROOF\" /tmp/results\n'",
+          "name": "Check tree",
           "env": {
-            "PHASE": "${{ matrix.phase }}"
-          }
+            "TREE": "e1e730b29277f5e7e10c1ffaf0a6e65ff507a040"
+          },
+          "run": "set -euo pipefail\ncd project\ngit apply --index ../222952.patch\ngit diff --cached --check\ntest \"$(git write-tree)\" = \"$TREE\"\necho Verified \"$TREE\""
+        },
+        {
+          "name": "Check docs and build page",
+          "run": "set -euo pipefail\ndocker run --rm -v \"$GITHUB_WORKSPACE/project:/project\" -v \"$GITHUB_WORKSPACE/site:/openclaw-docs\" -w /project node:24.22.3-bookworm bash -euc '\nset -o pipefail\ngit config --global --add safe.directory /project\nnpm install -g pnpm@12.15.0\npnpm install --frozen-lockfile\nfailed=0\npnpm docs:check-mdx || failed=1\npnpm docs:budget || failed=1\npnpm docs:check-links || failed=1\npnpm format:docs:check || failed=1\ncd /openclaw-docs && npm ci\ncd /project\npnpm docs:dev -- --page /cli/gateway/service --build-only || failed=1\nexit \"$failed\"\n' "
         }
-      ],
-      "strategy": {
-        "fail-fast": false,
-        "matrix": {
-          "phase": [
-            "base",
-            "candidate"
-          ]
-        }
-      }
+      ]
     }
   }
 }
