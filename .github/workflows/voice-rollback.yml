@@ -1,0 +1,55 @@
+name: OpenClaw serial rollback proof
+on:
+  push:
+    branches: [validation/voice-rollback-191745-dec29]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PROOF_PHASE: before
+      TREE: 4917d7ac5d0baef20dcbe3dc9b9f4511bdcead3f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: openclaw/openclaw
+          ref: 99ed0ddc59595177f6030ef901ac3251d19b4494
+          path: project
+          fetch-depth: 1
+      - name: Reconstruct and check exact upstream tree
+        run: |
+          set -euo pipefail
+          cd project
+          git apply --index "../$PROOF_PHASE.patch"
+          git diff --cached --check
+          test "$(git write-tree)" = "$TREE"
+          echo "Verified $PROOF_PHASE $TREE"
+          cat ../rollback.txt >> src/gateway/server-plugin-reload.recovery.test.ts
+      - name: Install frozen dependencies without credentials
+        run: |
+          set -euo pipefail
+          docker run --name dependencies -v "$GITHUB_WORKSPACE/project:/project" -w /project node:24.22.3-bookworm bash -euc '
+            git config --global --add safe.directory /project
+            npm install -g pnpm@12.15.0
+            pnpm install --frozen-lockfile >/tmp/deps.log 2>&1 || { tail -20 /tmp/deps.log; exit 1; }
+          '
+          docker commit dependencies proof:local > /dev/null
+      - name: Probe serial rollback without network
+        run: |
+          set -euo pipefail
+          docker run --rm --network=none -e PROOF_PHASE -v "$GITHUB_WORKSPACE/project:/project" -w /project proof:local bash -euc '
+            node --version
+            touch /tmp/proof.jsonl
+            status=0
+            timeout 190 pnpm test src/gateway/server-plugin-reload.recovery.test.ts -t PROOF --maxWorkers=1 > /tmp/test.log 2>&1 || status=$?
+            cat /tmp/proof.jsonl
+            grep -E " (passed|failed|skipped)|Error:|FAIL |Error \[|^Error|Expected:|Received:|^Unknown|^ ERR" /tmp/test.log | tail -20 || true
+            if [ "$status" != 0 ]; then tail -22 /tmp/test.log; exit 1; fi
+            test -s /tmp/proof.jsonl
+          '

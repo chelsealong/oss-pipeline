@@ -1,0 +1,68 @@
+
+it('PROOF exercises Voice Call service refusal through serial Gateway rollback', async () => {
+  const { appendFileSync } = await import('node:fs');
+  const { getEventListeners } = await import('node:events');
+  const { scheduleServiceDelivery } = await import('../../extensions/voice-call/src/service-delivery-context.js');
+  const controller = new AbortController();
+  let starts = 0, stops = 0, entered = 0, controls = 0;
+  let scheduler;
+  const fixture = await createRecoveryFixture({
+    abortOnCandidateStart:false,
+    waitForDrain:true,
+    generationOverlap:false,
+    drainSignal:controller.signal,
+    registerFirst(api) {
+      api.registerService({
+        apiVersion:2, id:'voice-proof',
+        start(ctx) { starts += 1; scheduler = ctx.scheduler; },
+        stop() { stops += 1; }
+      });
+    }
+  });
+  const original = scheduler;
+  const instance = fixture.instance();
+  const trace = (stage,extra={}) => {
+    appendFileSync('/tmp/proof.jsonl', JSON.stringify({stage,starts,stops,entered,controls,accepting:instance.acceptingCalls,aborted:original.signal.aborted,originalOwner:fixture.registryOwner.registry===fixture.previousRegistry,...extra})+'\n');
+  };
+  expect(starts).toBe(1);
+  await expect(scheduleServiceDelivery(original,()=>++controls)).resolves.toBe(1);
+  const listeners=()=>getEventListeners(original.signal,'abort').length;
+  const initial = listeners();
+  trace('ready');
+  const scope = new PluginInvocationScope(fixture.previousRegistry,[instance],{retained:true});
+  const reloading = fixture.reload().catch((error:unknown)=>error);
+  try {
+    await vi.waitFor(()=>expect(instance.acceptingCalls).toBe(false),{timeout:10000});
+    trace('serial-draining');
+    const t=performance.now();
+    let outcome='pending';
+    const attempt=scheduleServiceDelivery(original,()=>++entered).then(
+      ()=>{outcome='ran'},
+      error=>{outcome=/no longer active/i.test(String(error))?'owner-refused':'other-rejection'}
+    );
+    await Promise.race([attempt,new Promise(r=>setTimeout(r,1200))]);
+    trace('dispatch',{outcome,elapsedMs:Math.round(performance.now()-t),extraListeners:listeners()-initial});
+    expect(entered).toBe(0);
+    expect(stops).toBe(0);
+    expect(original.signal.aborted).toBe(false);
+    controller.abort(new Error("operator cancelled after held call"));
+    expect(await reloading).toMatchObject({message:expect.stringContaining("operator cancelled")});
+    expect(fixture.registryOwner.registry).toBe(fixture.previousRegistry);
+    expect(instance.acceptingCalls).toBe(true);
+    expect(scheduler).toBe(original);
+    await expect(scheduleServiceDelivery(original,()=>++controls)).resolves.toBe(2);
+    trace('rolled-back',{outcome,extraListeners:listeners()-initial});
+    expect(entered).toBe(0);
+    expect(starts).toBe(1);
+    expect(stops).toBe(0);
+    expect(original.signal.aborted).toBe(false);
+    if (process.env.PROOF_PHASE==='before') {
+      expect(outcome).toBe('pending');
+    } else {
+      expect(outcome).toBe('owner-refused');
+      expect(listeners()).toBe(initial);
+    }
+  } finally {
+    controller.abort(); scope.release(); await reloading;
+  }
+}, 35000);
