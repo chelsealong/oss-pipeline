@@ -235,7 +235,11 @@ def bind_linked(task, pr):
     note['head'] = pr['head']['sha']
     current = dict(task, note=json.dumps(note))
     requests = refresh_linked(current, pr)
-    note['linked_feedback_events'] = [event(c) for c in requests]
+    active = [event(c) for c in requests]
+    stale = set(note['linked_feedback_events']) - set(active)
+    for field in ('events', 'screening_events'):
+        note[field] = [e for e in note.get(field, []) if e not in stale]
+    note['linked_feedback_events'] = active
     return dict(task, note=json.dumps(note)), requests
 
 

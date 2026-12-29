@@ -184,6 +184,22 @@ class WatchTakeoverTests(unittest.TestCase):
         with self.assertRaises(rt.Paused):
             adk.validate_linked(task,pr)
 
+    def test_removed_issue_request_cannot_block_another_screening_after_a_push(self):
+        a,b = [comment(c, '@chelsealong can you test #8815?',18,c,'NONE') for c in ('a','b')]
+        events = [adk.event(a), adk.event(b)]
+        note = dict(linked_feedback_issue=8618,linked_feedback_events=events,head='old',
+                    screening_events=events,events=events)
+        task = dict(identity='keep',repo=adk.REPO,number=8815,note=json.dumps(note))
+        self.gh.return_value = json.dumps([[rest(b)]])
+        newer = dict(number=8815,body='Closes: #8618',head={'sha':'new'})
+        bound, requests = adk.bind_linked(task,newer)
+        self.assertEqual(requests,[rest(b)])
+        self.assertEqual(bound['identity'],task['identity'])
+        for field in ('linked_feedback_events','events','screening_events'):
+            self.assertEqual(json.loads(bound['note'])[field],[adk.event(b)])
+        adk.validate_linked(bound,newer)
+        self.assertEqual(json.loads(task['note']),note)
+
     def test_linked_message_must_be_current_direct_and_for_the_correct_pr(self):
         pr={'number':8815,'body':'Fixes #8618','createdAt':'2026-12-17T04:00:00Z'}
         self.messages.extend([comment('a','@somebody can you update?',18),
