@@ -130,10 +130,10 @@ index 01607cac6..03c3c18a9 100644
    params.scheduler.signal.throwIfAborted();
 diff --git a/extensions/voice-call/src/service-delivery-context.test.ts b/extensions/voice-call/src/service-delivery-context.test.ts
 new file mode 100644
-index 000000000..f413125f9
+index 000000000..0fe9b6f77
 --- /dev/null
 +++ b/extensions/voice-call/src/service-delivery-context.test.ts
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,61 @@
 +import {
 +  createGatewaySchedulerClock,
 +  createTestGatewayScheduler,
@@ -166,34 +166,41 @@ index 000000000..f413125f9
 +  await expect(scheduleServiceDelivery(scheduler, run)).rejects.toBeDefined();
 +});
 +
-+it("settles a refused delivery before the service stops", async () => {
-+  const scheduler = createTestPluginServiceScheduler();
-+  const refusal = new Error("service quiesced");
-+  const run = vi.fn();
-+  try {
-+    const pending = scheduleServiceDelivery(
-+      {
-+        ...scheduler,
-+        schedule(params) {
-+          void params.onDispatchError?.(refusal);
-+          return { cancel() {}, stop: async () => {} };
++it.each([true, false])(
++  "settles a refused delivery before service stop (already refused: %s)",
++  async (early) => {
++    const scheduler = createTestPluginServiceScheduler();
++    const refusal = new Error("service quiesced");
++    const dispatch = new AbortController();
++    const run = vi.fn();
++    try {
++      if (early) {
++        dispatch.abort(refusal);
++      }
++      const pending = scheduleServiceDelivery(
++        {
++          ...scheduler,
++          schedule() {
++            return { dispatchFailure: dispatch.signal, cancel() {}, stop: async () => {} };
++          },
 +        },
-+      },
-+      run,
-+    );
-+    await expect(pending).rejects.toBe(refusal);
-+    expect(scheduler.signal.aborted).toBe(false);
-+    expect(run).not.toHaveBeenCalled();
-+  } finally {
-+    await scheduler.stop();
-+  }
-+});
++        run,
++      );
++      dispatch.abort(refusal);
++      await expect(pending).rejects.toBe(refusal);
++      expect(scheduler.signal.aborted).toBe(false);
++      expect(run).not.toHaveBeenCalled();
++    } finally {
++      await scheduler.stop();
++    }
++  },
++);
 diff --git a/extensions/voice-call/src/service-delivery-context.ts b/extensions/voice-call/src/service-delivery-context.ts
 new file mode 100644
-index 000000000..cb6a70613
+index 000000000..c63f6e137
 --- /dev/null
 +++ b/extensions/voice-call/src/service-delivery-context.ts
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,47 @@
 +import { randomUUID } from "node:crypto";
 +import type { PluginServiceSchedulerV1 } from "openclaw/plugin-sdk/plugin-entry";
 +
@@ -203,34 +210,41 @@ index 000000000..cb6a70613
 +  run: () => T,
 +): Promise<Awaited<T>> {
 +  return new Promise((resolve, reject) => {
-+    const onAbort = () =>
-+      reject(scheduler.signal.reason ?? new Error("Voice Call service stopped"));
++    let failure: AbortSignal | undefined;
++    const onAbort = () => {
++      failure?.removeEventListener("abort", onAbort);
++      scheduler.signal.removeEventListener("abort", onAbort);
++      reject(failure?.reason ?? scheduler.signal.reason ?? new Error("Voice Call service stopped"));
++    };
 +    if (scheduler.signal.aborted) {
 +      onAbort();
 +      return;
 +    }
 +    scheduler.signal.addEventListener("abort", onAbort, { once: true });
-+    const rejectDispatch = (error: unknown) => {
-+      scheduler.signal.removeEventListener("abort", onAbort);
-+      reject(error);
-+    };
 +    try {
-+      scheduler.schedule({
++      const job = scheduler.schedule({
 +        id: `voicecall-delivery:${randomUUID()}`,
 +        delayMs: 0,
-+        onDispatchError: rejectDispatch,
 +        run: async () => {
 +          try {
 +            resolve(await run());
 +          } catch (error) {
 +            reject(error);
 +          } finally {
++            failure?.removeEventListener("abort", onAbort);
 +            scheduler.signal.removeEventListener("abort", onAbort);
 +          }
 +        },
 +      });
++      failure = job.dispatchFailure;
++      if (failure?.aborted || scheduler.signal.aborted) {
++        onAbort();
++      } else {
++        failure?.addEventListener("abort", onAbort, { once: true });
++      }
 +    } catch (error) {
-+      rejectDispatch(error);
++      scheduler.signal.removeEventListener("abort", onAbort);
++      reject(error);
 +    }
 +  });
 +}
@@ -264,64 +278,61 @@ index e2bbcc82c..338c46d3d 100644
  export function createPluginServiceSchedulerRunner(owner: {
    registry: PluginRegistry;
 diff --git a/src/plugins/service-scheduler.test.ts b/src/plugins/service-scheduler.test.ts
-index 22507e2ab..fc07b3700 100644
+index 22507e2ab..4ebecfffb 100644
 --- a/src/plugins/service-scheduler.test.ts
 +++ b/src/plugins/service-scheduler.test.ts
-@@ -119,3 +119,40 @@ describe("plugin service scheduling", () => {
+@@ -119,3 +119,37 @@ describe("plugin service scheduling", () => {
      await owner.stop();
    });
  });
 +
 +it("does not report a started callback failure as a dispatch refusal", async () => {
 +  const { time, owner, gateway } = fixture((run) => run());
-+  const onDispatchError = vi.fn();
 +  const run = vi.fn(async () => {
 +    throw new Error("callback failed");
 +  });
 +  try {
-+    owner.schedule({ id: "callback", delayMs: 1, run, onDispatchError });
++    const job = owner.schedule({ id: "callback", delayMs: 1, run });
 +    await time.advanceBy(1);
 +    expect(run).toHaveBeenCalledOnce();
-+    expect(onDispatchError).not.toHaveBeenCalled();
++    expect(job.dispatchFailure?.aborted).toBe(false);
 +  } finally {
 +    await owner.stop();
 +    await gateway.stop();
 +  }
 +});
 +
-+it("observes failed refusal notification without running the callback", async () => {
++it("signals a synchronous owner refusal without running the callback", async () => {
 +  const refusal = new Error("owner unavailable");
 +  const { time, owner, gateway } = fixture(() => {
 +    throw refusal;
 +  });
-+  const onDispatchError = vi.fn(async () => {
-+    throw new Error("notification failed");
-+  });
 +  const run = vi.fn();
 +  try {
-+    owner.schedule({ id: "refused", delayMs: 1, run, onDispatchError });
++    const job = owner.schedule({ id: "refused", delayMs: 1, run });
 +    await time.advanceBy(1);
 +    expect(run).not.toHaveBeenCalled();
-+    expect(onDispatchError).toHaveBeenCalledExactlyOnceWith(refusal);
++    expect(job.dispatchFailure?.reason).toBe(refusal);
++    expect(owner.signal.aborted).toBe(false);
 +  } finally {
 +    await owner.stop();
 +    await gateway.stop();
 +  }
 +});
 diff --git a/src/plugins/service-scheduler.ts b/src/plugins/service-scheduler.ts
-index c99f2b7ce..04687a919 100644
+index c99f2b7ce..4d87fa8c5 100644
 --- a/src/plugins/service-scheduler.ts
 +++ b/src/plugins/service-scheduler.ts
-@@ -9,9 +9,37 @@ export type PluginServiceSchedulerOwner = {
+@@ -9,9 +9,30 @@ export type PluginServiceSchedulerOwner = {
    close: () => Promise<void> | undefined;
  };
  
 +type ServiceRunner = (run: () => void | Promise<unknown>) => void | Promise<unknown>;
 +
-+async function dispatchWithNotification(
++async function dispatchOnce(
 +  runOwned: ServiceRunner,
 +  run: () => void | Promise<unknown>,
-+  notify: (error: unknown) => void | Promise<void>,
++  failure: AbortController,
 +) {
 +  let entered = false;
 +  try {
@@ -331,14 +342,7 @@ index c99f2b7ce..04687a919 100644
 +    });
 +  } catch (error) {
 +    if (!entered) {
-+      try {
-+        await notify(error);
-+      } catch (notificationError) {
-+        throw new AggregateError(
-+          [error, notificationError],
-+          "Service dispatch and notification failed",
-+        );
-+      }
++      failure.abort(error);
 +    }
 +    throw error;
 +  }
@@ -351,7 +355,14 @@ index c99f2b7ce..04687a919 100644
  ): PluginServiceSchedulerOwner {
    let runOwned = initialRun;
    const createScope = (parent?: Set<PluginServiceSchedulerOwner>): PluginServiceSchedulerOwner => {
-@@ -61,9 +89,14 @@ export function createPluginServiceScheduler(
+@@ -56,16 +77,22 @@ export function createPluginServiceScheduler(
+       now: owner.now,
+       schedule: (params) => {
+         assertOpen();
++        const failure =
++          runOwned && params.everyMs === undefined ? new AbortController() : undefined;
+         const schedule = () =>
+           owner.schedule({
              ...params,
              id: `${prefix}${params.id}`,
              run: () =>
@@ -362,28 +373,30 @@ index c99f2b7ce..04687a919 100644
 +                if (!runOwned) {
 +                  return params.run();
 +                }
-+                return params.onDispatchError
-+                  ? dispatchWithNotification(runOwned, params.run, params.onDispatchError)
-+                  : runOwned(params.run);
++                return failure ? dispatchOnce(runOwned, params.run, failure) : runOwned(params.run);
 +              }),
            });
-         return runOwned ? runInDetachedAsyncContext(schedule) : schedule();
+-        return runOwned ? runInDetachedAsyncContext(schedule) : schedule();
++        const job = runOwned ? runInDetachedAsyncContext(schedule) : schedule();
++        return failure ? { ...job, dispatchFailure: failure.signal } : job;
        },
+       scope: () => {
+         assertOpen();
 diff --git a/src/plugins/service-scheduler.types.ts b/src/plugins/service-scheduler.types.ts
-index c05a505b6..aa93fa846 100644
+index c05a505b6..4e4a1c5a5 100644
 --- a/src/plugins/service-scheduler.types.ts
 +++ b/src/plugins/service-scheduler.types.ts
-@@ -7,6 +7,8 @@ export type PluginServiceSchedulerV1 = {
-       id: string;
-       everyMs?: number;
-       mode?: "replace" | "earliest";
-+      /** Notify a waiting caller only if the owner refuses dispatch before run starts. */
-+      onDispatchError?: (error: unknown) => void | Promise<void>;
+@@ -10,6 +10,8 @@ export type PluginServiceSchedulerV1 = {
        run: () => void | Promise<unknown>;
      } & ({ atMs: number } | { delayMs: number }),
    ) => {
++    /** Aborts if the owner rejects a one-shot job before its callback starts. */
++    readonly dispatchFailure?: AbortSignal;
+     cancel: () => void;
+     stop: () => Promise<void>;
+   };
 diff --git a/src/plugins/services.scheduler-context.test.ts b/src/plugins/services.scheduler-context.test.ts
-index d57867b1c..4f63c2db5 100644
+index d57867b1c..8b9c71ebc 100644
 --- a/src/plugins/services.scheduler-context.test.ts
 +++ b/src/plugins/services.scheduler-context.test.ts
 @@ -20,6 +20,8 @@ import {
@@ -395,41 +408,47 @@ index d57867b1c..4f63c2db5 100644
  import { trackAsyncWork } from "../shared/async-work-scope.js";
  import { createDeferredCore } from "../shared/deferred.js";
  import {
-@@ -149,14 +151,20 @@ it.each([undefined, false])(
+@@ -149,12 +151,14 @@ it.each([undefined, false])(
      const clock = createGatewaySchedulerClock();
      const scheduler = createTestGatewayScheduler(clock.clock);
      let ticks = 0;
-+    const refusals: unknown[] = [];
-+    let signal: AbortSignal | undefined;
++    let owner: PluginServiceSchedulerV1 | undefined;
      registry.services.push(
        createServiceRegistration(
          {
            apiVersion: 2,
            id: record.id,
            start({ scheduler: serviceScheduler }) {
-+            signal = serviceScheduler.signal;
++            owner = serviceScheduler;
              serviceScheduler.schedule({
                id: "ordinary-tick",
-+              onDispatchError: (error) => {
-+                refusals.push(error);
-+              },
                delayMs: 1,
-               everyMs: 1,
-               run: () => {
-@@ -175,6 +183,12 @@ it.each([undefined, false])(
-       instance.quiesce();
+@@ -173,8 +177,24 @@ it.each([undefined, false])(
        await clock.advanceBy(1);
        expect(ticks).toBe(1);
-+      expect(refusals).toHaveLength(1);
-+      expect(signal?.aborted).toBe(false);
+       instance.quiesce();
++      assert.ok(owner);
++      let entered = false;
++      const job = owner.schedule({
++        id: "refused-delivery",
++        delayMs: 0,
++        run: () => {
++          entered = true;
++        },
++      });
+       await clock.advanceBy(1);
+       expect(ticks).toBe(1);
++      expect(entered).toBe(false);
++      expect(job.dispatchFailure?.aborted).toBe(true);
++      expect(owner.signal.aborted).toBe(false);
 +      instance.resume();
 +      await clock.advanceBy(1);
 +      expect(ticks).toBe(2);
-+      expect(refusals).toHaveLength(1);
++      expect(entered).toBe(false);
      } finally {
        await services.stop();
        await scheduler.stop();
-@@ -359,13 +373,9 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
+@@ -359,13 +379,9 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
    const scheduler = createTestGatewayScheduler(clock.clock);
    const resourceHost = new LegacyPluginSdkResourceHost();
    resourceHost.bindScheduler(scheduler);
@@ -446,7 +465,7 @@ index d57867b1c..4f63c2db5 100644
        apiVersion: 2,
        id: "standalone",
        start({ scheduler: serviceScheduler }) {
-@@ -374,22 +384,24 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
+@@ -374,22 +390,24 @@ it("keeps standalone scheduled services free of an unbound Gateway resolver", as
            delayMs: 1,
            run: () => {
              expect(getBoundLegacyPluginSdkResourceHost()).toBe(resourceHost);
