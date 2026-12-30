@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798590657.1646123,
+  "saved_at": 1798590723.7687714,
   "tables": {
     "tasks": [
       {
@@ -66576,10 +66576,6 @@
         "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798590189.1238077}"
       },
       {
-        "key": "prwatch_heartbeat",
-        "value": "1798590338.0949948"
-      },
-      {
         "key": "coordination:google/adk-python#9062",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9063(OPEN)\", \"xref PR#9063(OPEN)\"]}"
       },
@@ -66597,43 +66593,59 @@
       },
       {
         "key": "admission_health",
-        "value": "{\"at\": 1798590595.9106288, \"state\": \"waiting\", \"pending_candidates\": 1117, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 185, \"adk\": 0, \"langfuse\": 122, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 10}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 185, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 122, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 10, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1117}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 36, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 630.2502629756927, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 13, \"screening_calls_24h\": 28, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9047\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9047\", \"title\": \"Claude: tool results escape non-ASCII text, so Japanese results are several times longer\", \"first_seen\": 1798538931.0282023, \"last_checked\": 1798541098.9763324, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9049\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9049\", \"title\": \"AgentRegistry.get_remote_a2a_agent crashes when an agent is named \\\"user\\\"\", \"first_seen\": 1798561589.611882, \"last_checked\": 1798561589.6118822, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9057\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9057\", \"title\": \"Eval can pass an unanswered turn after ReflectAndRetryModelPlugin exhausts its retries\", \"first_seen\": 1798570696.2895021, \"last_checked\": 1798571054.961466, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9058\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9058\", \"title\": \"feat(eval): Support offline and trace-based agent evaluation without live agent execution\", \"first_seen\": 1798574184.5709043, \"last_checked\": 1798574197.8172975, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
+        "value": "{\"at\": 1798590662.4929245, \"state\": \"waiting\", \"pending_candidates\": 1117, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 185, \"adk\": 0, \"langfuse\": 122, \"spec-kit\": 0, \"openclaw\": 400, \"omnigent\": 10}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 185, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 122, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 400, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 10, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 1117}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 36, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 696.8321855068207, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 13, \"screening_calls_24h\": 28, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 0, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9047\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9047\", \"title\": \"Claude: tool results escape non-ASCII text, so Japanese results are several times longer\", \"first_seen\": 1798538931.0282023, \"last_checked\": 1798541098.9763324, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9049\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9049\", \"title\": \"AgentRegistry.get_remote_a2a_agent crashes when an agent is named \\\"user\\\"\", \"first_seen\": 1798561589.611882, \"last_checked\": 1798561589.6118822, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9057\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9057\", \"title\": \"Eval can pass an unanswered turn after ReflectAndRetryModelPlugin exhausts its retries\", \"first_seen\": 1798570696.2895021, \"last_checked\": 1798571054.961466, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9058\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9058\", \"title\": \"feat(eval): Support offline and trace-based agent evaluation without live agent execution\", \"first_seen\": 1798574184.5709043, \"last_checked\": 1798574197.8172975, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798590595.9139733, \"tasks\": {\"fix\": {\"human_wait\": 1, \"skipped\": 6}, \"respond\": {\"blocked\": 11, \"done\": 11, \"human_wait\": 1, \"skipped\": 12, \"validation_wait\": 2}}}"
+        "value": "{\"at\": 1798590662.49628, \"tasks\": {\"fix\": {\"human_wait\": 1, \"skipped\": 6}, \"respond\": {\"blocked\": 11, \"done\": 11, \"human_wait\": 1, \"skipped\": 12, \"validation_wait\": 2}}}"
       },
       {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798590620.5818076, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+        "value": "{\"at\": 1798590681.8684723, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
       },
       {
         "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798590621.492514, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798590682.682857, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798590622.2664416, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+        "value": "{\"at\": 1798590683.5682297, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798590623.00132, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798590684.3821025, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798590623.8516102, \"allowed\": true, \"reason\": \"\"}"
+        "value": "{\"at\": 1798590685.0681734, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798590624.7565153, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+        "value": "{\"at\": 1798590685.917606, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
         "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798590625.7878695, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798590686.7454422, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1798590704.7792416"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798590650.573695"
+        "value": "1798590710.5798635"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798590716.4869215, \"windows\": [{\"name\": \"primary\", \"used_percent\": 31, \"resets_at\": 1799105744}]}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798590721.0809932"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798590721.9194806"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -66645,23 +66657,11 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798590652.3963668"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1798590655.937422"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798590656.0796561"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798590656.1376138, \"windows\": [{\"name\": \"primary\", \"used_percent\": 31, \"resets_at\": 1799105744}]}"
+        "value": "1798590722.369891"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1798590657.1414757, \"disk_free_bytes\": 84081901568, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15328776192, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "value": "{\"at\": 1798590723.7330537, \"disk_free_bytes\": 84079460352, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15323344896, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
       }
     ],
     "calls": [
