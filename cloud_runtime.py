@@ -269,6 +269,8 @@ def run(mode,seconds):
             if mode=='live':
                 import harness_access
                 harness_access.initialize_pi()
+                import task_lessons
+                task_lessons.seed()
             import repo_limits
             creation_holds=rt.publication_holds()
             with rt.db() as db:

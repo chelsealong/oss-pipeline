@@ -7,6 +7,32 @@ conditions and validation records.
 
 # OSS pipeline — managed Codex runtime
 
+## Automatic cross-task learning
+
+The Codex worker records recognized skips, blockers, validation failures and
+independent review objections in the queue database. A second review must
+approve the remediation and verify its tests before the worker labels the
+objection repaired. This describes internal review only. Upstream acceptance
+is tracked separately.
+
+At live startup the first deployment seeds memory from up to 1,000 eligible
+outcomes in the last 30 days. Each repository retains up to 48 observations,
+one per issue or PR and category. Eight slots can protect recent verified
+repairs from bursts of skips. Observations expire from retrieval after 30 days.
+The public `codex-state` checkpoint carries the `lessons:v1:` metadata keys
+across runner changes. Lesson records contain only numeric task and issue
+identifiers, timestamps, categories, event types and allowlisted topics.
+Keep free-form text and credentials out of these keys. Original task
+evidence follows its own retention rules.
+
+A later task gets up to four controller-written suggestions (1,200 characters
+total), ranked by topic overlap, verified repair, recurrence and recency.
+The current issue or PR is excluded. The independent reviewer still evaluates
+the actual patch from scratch. The learning path uses a fixed vocabulary,
+makes no model calls, and passes no free-form result text between tasks.
+Existing curated lessons, same-task recovery, spending limits, upstream
+policies, testing and publication gates continue to apply.
+
 ## Lightweight checkout for development and independent review
 
 Clone only the source branch to retain its complete history without downloading
