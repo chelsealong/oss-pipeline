@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798686321.5451424,
+  "saved_at": 1798686326.8149014,
   "tables": {
     "tasks": [
       {
@@ -34902,11 +34902,11 @@
         "repo": "openclaw",
         "number": 232527,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1798195258.3108099,
-        "updated": 1798685417.5441508,
+        "updated": 1798686322.9873118,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2686,
@@ -66901,10 +66901,6 @@
         "value": "{\"task\": 2685, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-2b0b0ce9c9b14a5fb4bd\", \"at\": 1798685417.5408468, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
-        "key": "task:2685",
-        "value": "{\"started\": 1798685408.0154355, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798686317.5417607, \"folder\": \"jobs/2685/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798685417.5432801, \"recovery_checked_at\": 1798684450.035161, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
-      },
-      {
         "key": "task:2748",
         "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798685522.780262}"
       },
@@ -67007,10 +67003,6 @@
       {
         "key": "pr_followup_upgrade:NousResearch/hermes-agent#125871:error",
         "value": "{\"at\": 1798686120.025517, \"reason\": \"PR closed or not owned by our fork\"}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798685408.015296, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798661962.1831555, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798686177.1361794, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
         "key": "adk_coordination_ledger",
@@ -67157,12 +67149,24 @@
         "value": "1798686307.7428222"
       },
       {
-        "key": "worker_heartbeat",
-        "value": "1798686310.5156398"
+        "key": "task:219",
+        "value": "{\"recovery_checked_at\": 1798686320.0446713}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798686315.9954703, \"windows\": [{\"name\": \"primary\", \"used_percent\": 13, \"resets_at\": 1799201750}]}"
+        "key": "recovery_audit:219",
+        "value": "{\"at\": 1798686320.63022, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:222",
+        "value": "{\"recovery_checked_at\": 1798686320.6313033}"
+      },
+      {
+        "key": "recovery_audit:222",
+        "value": "{\"at\": 1798686321.2744455, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798686321.528759, \"disk_free_bytes\": 87290126336, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14869368832, \"SwapTotal\": 3221221376, \"SwapFree\": 3220570112}, \"memory_events\": null}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -67174,35 +67178,31 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798686317.9247186"
+        "value": "1798686322.4872313"
       },
       {
-        "key": "task:219",
-        "value": "{\"recovery_checked_at\": 1798686320.0446713}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798686322.9870656, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798661962.1831555, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798686177.1361794, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
+      },
+      {
+        "key": "task:2685",
+        "value": "{\"started\": 1798686322.9873662, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798685417.5432801, \"recovery_checked_at\": 1798684450.035161, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798686325.5164642"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798686320.6042545"
+        "value": "1798686325.6196544"
       },
       {
-        "key": "recovery_audit:219",
-        "value": "{\"at\": 1798686320.63022, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "task:222",
-        "value": "{\"recovery_checked_at\": 1798686320.6313033}"
+        "key": "codex_quota",
+        "value": "{\"at\": 1798686325.929916, \"windows\": [{\"name\": \"primary\", \"used_percent\": 13, \"resets_at\": 1799201750}]}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798686321.2583294"
-      },
-      {
-        "key": "recovery_audit:222",
-        "value": "{\"at\": 1798686321.2744455, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
-      },
-      {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798686321.528759, \"disk_free_bytes\": 87290126336, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 14869368832, \"SwapTotal\": 3221221376, \"SwapFree\": 3220570112}, \"memory_events\": null}"
+        "value": "1798686326.2584298"
       }
     ],
     "calls": [
