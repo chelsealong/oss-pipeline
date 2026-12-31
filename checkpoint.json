@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798737515.9946516,
+  "saved_at": 1798737575.3807304,
   "tables": {
     "tasks": [
       {
@@ -36748,11 +36748,11 @@
         "repo": "adk",
         "number": 9107,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1798699761.8377163,
-        "updated": 1798736673.612074,
+        "updated": 1798737575.3544939,
         "result": "ADK coordination request budget reached; retain task",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2828,
@@ -67567,24 +67567,8 @@
         "value": "{}"
       },
       {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798735717.845149, \"source\": \"authenticated probe\"}"
-      },
-      {
-        "key": "pause",
-        "value": "{}"
-      },
-      {
         "key": "admission_warning_at",
         "value": "1798735781.3652086"
-      },
-      {
-        "key": "task:2827",
-        "value": "{\"started\": 1798736666.7142766, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798737573.6072078, \"folder\": null, \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798736673.6106288}"
-      },
-      {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798703354.8246825, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798727100.6928537, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798736680.1759126, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
         "key": "coordination:google/adk-python#9090",
@@ -67743,6 +67727,62 @@
         "value": "{\"status\": \"needs_human\", \"task\": 177, \"reason\": \"Recovery check failed: PR closed or not owned by our fork\"}"
       },
       {
+        "key": "task:219",
+        "value": "{\"recovery_checked_at\": 1798737181.815367}"
+      },
+      {
+        "key": "recovery_audit:219",
+        "value": "{\"at\": 1798737182.4821935, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:222",
+        "value": "{\"recovery_checked_at\": 1798737182.4897177}"
+      },
+      {
+        "key": "recovery_audit:222",
+        "value": "{\"at\": 1798737182.9654405, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+      },
+      {
+        "key": "task:2748",
+        "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798737183.4998462}"
+      },
+      {
+        "key": "task:2830",
+        "value": "{\"started\": 1798702229.4067981, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798702236.5596852, \"recovery_checked_at\": 1798737184.4808066}"
+      },
+      {
+        "key": "task:2685",
+        "value": "{\"started\": 1798702251.8534179, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798702257.7387247, \"recovery_checked_at\": 1798737185.1079304, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
+      },
+      {
+        "key": "publication_check:hermes",
+        "value": "{\"at\": 1798737429.2542791, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
+      },
+      {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798737515.973822, \"disk_free_bytes\": 83998580736, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15401779200, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1798737521.1255202, \"state\": \"stalled\", \"pending_candidates\": 935, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 194, \"adk\": 0, \"langfuse\": 131, \"spec-kit\": 0, \"openclaw\": 195, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 194, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 131, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 195, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 935}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 10411.152284383774, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 0, \"screening_calls_24h\": 34, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 2, \"validation_wait\": 5, \"human_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 1, \"remaining\": 2, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9095\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9095\", \"title\": \"`run_async` hangs when a parallel tool call fails while another one runs a nested `Workflow` whose node raises during cancellation\", \"first_seen\": 1798697906.1823313, \"last_checked\": 1798717612.0488372, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9124\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9124\", \"title\": \"Add shared contract/conformance test suites for artifact and memory services\", \"first_seen\": 1798724232.0276978, \"last_checked\": 1798724232.0276985, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9096\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9096\", \"title\": \"`ParallelAgent` hangs when one sub-agent fails while another one is closing a nested run: `Runner` swallows the cancellation\", \"first_seen\": 1798697957.2438068, \"last_checked\": 1798726198.6074326, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798736687.1272123, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9119\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9119\", \"title\": \"feat(integrations): Add ChronoVMEnvironment for bare-metal KVM microVM sandboxes\", \"first_seen\": 1798717674.2030075, \"last_checked\": 1798737150.354472, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798737153.062413, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9098\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9098\", \"title\": \"`load_memory` sends images to the model as base64 text\", \"first_seen\": 1798698408.7448778, \"last_checked\": 1798737161.5816648, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798737521.1338284, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 1, \"human_wait\": 4, \"skipped\": 25, \"triage_wait\": 2, \"validation_wait\": 5}, \"respond\": {\"blocked\": 3, \"done\": 4, \"skipped\": 3}}}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798737525.3127682, \"source\": \"authenticated probe\"}"
+      },
+      {
+        "key": "pause",
+        "value": "{}"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798737533.713401, \"windows\": [{\"name\": \"primary\", \"used_percent\": 19, \"resets_at\": 1799201750}]}"
+      },
+      {
         "key": "coordination:google/adk-python#9128",
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9129(OPEN)\", \"xref PR#9129(OPEN)\"]}"
       },
@@ -67752,7 +67792,7 @@
       },
       {
         "key": "coordination:google/adk-python#9119",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9119\", \"title\": \"feat(integrations): Add ChronoVMEnvironment for bare-metal KVM microVM sandboxes\", \"first_seen\": 1798717674.2030075, \"last_checked\": 1798737150.354472, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9119\", \"title\": \"feat(integrations): Add ChronoVMEnvironment for bare-metal KVM microVM sandboxes\", \"first_seen\": 1798717674.2030075, \"last_checked\": 1798737548.4739988, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
         "key": "coordination:google/adk-python#9117",
@@ -67763,8 +67803,12 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9112(OPEN)\", \"xref PR#9112(OPEN)\"]}"
       },
       {
+        "key": "prwatch_heartbeat",
+        "value": "1798737550.2415185"
+      },
+      {
         "key": "coordination:google/adk-python#9107",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798737153.062413, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798737551.1498013, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
         "key": "coordination:google/adk-python#9106",
@@ -67800,39 +67844,35 @@
       },
       {
         "key": "coordination:google/adk-python#9098",
-        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9098\", \"title\": \"`load_memory` sends images to the model as base64 text\", \"first_seen\": 1798698408.7448778, \"last_checked\": 1798737161.5816648, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
+        "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9098\", \"title\": \"`load_memory` sends images to the model as base64 text\", \"first_seen\": 1798698408.7448778, \"last_checked\": 1798737559.7754104, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
       },
       {
-        "key": "task:219",
-        "value": "{\"recovery_checked_at\": 1798737181.815367}"
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798737565.3961334, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
       },
       {
-        "key": "recovery_audit:219",
-        "value": "{\"at\": 1798737182.4821935, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1798737566.0957553, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:222",
-        "value": "{\"recovery_checked_at\": 1798737182.4897177}"
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1798737566.8369584, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
       },
       {
-        "key": "recovery_audit:222",
-        "value": "{\"at\": 1798737182.9654405, \"safe\": false, \"reason\": \"Current PR head must match the retained base\"}"
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798737567.5879111, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2748",
-        "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798737183.4998462}"
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798737568.4884486, \"allowed\": true, \"reason\": \"\"}"
       },
       {
-        "key": "task:2830",
-        "value": "{\"started\": 1798702229.4067981, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798702236.5596852, \"recovery_checked_at\": 1798737184.4808066}"
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798737569.1797323, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
       },
       {
-        "key": "task:2685",
-        "value": "{\"started\": 1798702251.8534179, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798702257.7387247, \"recovery_checked_at\": 1798737185.1079304, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
-      },
-      {
-        "key": "prwatch_heartbeat",
-        "value": "1798737186.4170628"
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1798737570.0168607, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "task:2755",
@@ -67843,56 +67883,12 @@
         "value": "{\"started\": 1797031021.1720822, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2348/attempt-1\", \"attempt\": 1, \"phase\": \"blocked\", \"base\": \"d78434ee4e90f38a5858b0cf129aaa2f096dc6a4\", \"phase_started\": 1797031066.6734993, \"screening_requests\": {\"a36dfe43609e54ff6900\": 1797031041.7195234}, \"coordination_url\": \"https://github.com/google/adk-python/issues/8618#issuecomment-7638419208\", \"generation_started\": 1797031061.9109728, \"dispatch_paid_date\": \"2026-12-11\", \"patch_digest\": \"a7c11d49dbc244d1afb8c5ba5c7f16e14114d8255f3d1f900f778cbe5cc42047\", \"last_execution_phase\": \"generation\", \"finished\": 1797035284.7712724, \"assignment_required\": true}"
       },
       {
-        "key": "publication_check:hermes",
-        "value": "{\"at\": 1798737429.2542791, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
-      },
-      {
-        "key": "admission_health",
-        "value": "{\"at\": 1798737455.0304077, \"state\": \"stalled\", \"pending_candidates\": 932, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 194, \"adk\": 0, \"langfuse\": 131, \"spec-kit\": 0, \"openclaw\": 192, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 194, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 131, \"reason\": \"langfuse open PR cap (20)\"}, \"openclaw\": {\"count\": 192, \"reason\": \"openclaw open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 932}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 1, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 10345.057403087616, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 0, \"screening_calls_24h\": 34, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"capacity_wait\": 2, \"validation_wait\": 5, \"human_wait\": 4}, \"no_work_replacements\": {\"openclaw\": {\"used\": 1, \"remaining\": 2, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9095\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9095\", \"title\": \"`run_async` hangs when a parallel tool call fails while another one runs a nested `Workflow` whose node raises during cancellation\", \"first_seen\": 1798697906.1823313, \"last_checked\": 1798717612.0488372, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9124\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9124\", \"title\": \"Add shared contract/conformance test suites for artifact and memory services\", \"first_seen\": 1798724232.0276978, \"last_checked\": 1798724232.0276985, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9096\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9096\", \"title\": \"`ParallelAgent` hangs when one sub-agent fails while another one is closing a nested run: `Runner` swallows the cancellation\", \"first_seen\": 1798697957.2438068, \"last_checked\": 1798726198.6074326, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798736687.1272123, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9119\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9119\", \"title\": \"feat(integrations): Add ChronoVMEnvironment for bare-metal KVM microVM sandboxes\", \"first_seen\": 1798717674.2030075, \"last_checked\": 1798737150.354472, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798737153.062413, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9098\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9098\", \"title\": \"`load_memory` sends images to the model as base64 text\", \"first_seen\": 1798698408.7448778, \"last_checked\": 1798737161.5816648, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798737455.0341287, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 1, \"human_wait\": 4, \"skipped\": 25, \"triage_wait\": 2, \"validation_wait\": 5}, \"respond\": {\"blocked\": 3, \"done\": 4, \"skipped\": 3}}}"
-      },
-      {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798737473.416042, \"windows\": [{\"name\": \"primary\", \"used_percent\": 19, \"resets_at\": 1799201750}]}"
-      },
-      {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798737495.5406601, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798737496.464617, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798737497.1812255, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798737497.8627589, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798737498.415059, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798737499.1555643, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798737499.9096758, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "detector_heartbeat",
-        "value": "1798737512.4700503"
+        "value": "1798737572.4712887"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798737512.701089"
+        "value": "1798737572.7156804"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -67904,15 +67900,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798737513.7234554"
+        "value": "1798737573.8805964"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798737515.3652964"
+        "value": "1798737575.0304735"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798737515.973822, \"disk_free_bytes\": 83998580736, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15401779200, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798703354.8246825, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798727100.6928537, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798737575.3544066, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
+      },
+      {
+        "key": "task:2827",
+        "value": "{\"started\": 1798737575.3545215, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798736673.6106288}"
       }
     ],
     "calls": [
