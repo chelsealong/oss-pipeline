@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798691779.7676826,
+  "saved_at": 1798691815.1814046,
   "tables": {
     "tasks": [
       {
@@ -34902,11 +34902,11 @@
         "repo": "openclaw",
         "number": 232527,
         "note": "",
-        "status": "triage_wait",
+        "status": "running",
         "created": 1798195258.3108099,
-        "updated": 1798690907.59104,
+        "updated": 1798691815.161342,
         "result": "screening budget reached; retain pending work",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "id": 2686,
@@ -66954,20 +66954,12 @@
         "value": "{\"started\": 1798690134.9272335, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2820/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"345588edfca66298f636d6dcebcde98095ead6e0\", \"coordination_url\": \"https://github.com/google/adk-python/issues/9089#issuecomment-8243810891\", \"generation_started\": 1798690163.580919, \"dispatch_paid_date\": \"2026-12-31\", \"phase_started\": 1798690169.3469632}"
       },
       {
-        "key": "scheduler",
-        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798690898.1966665, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798686631.6295588, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798690134.9270864, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
-      },
-      {
         "key": "usage:2685:1:screening-2b0b0ce9c9b14a5fb4bd",
         "value": "{\"task\": 2685, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"screening-2b0b0ce9c9b14a5fb4bd\", \"at\": 1798690907.5877788, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
       },
       {
         "key": "codex_review_leases",
         "value": "{\"2820\": {\"remaining\": 1, \"until\": 1798697363.5810726}}"
-      },
-      {
-        "key": "task:2685",
-        "value": "{\"started\": 1798690898.1967542, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1798691807.5886712, \"folder\": \"jobs/2685/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798690907.5901453, \"recovery_checked_at\": 1798684450.035161, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
       },
       {
         "key": "publication_check:hermes",
@@ -67056,10 +67048,6 @@
       {
         "key": "task:2748",
         "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798691116.6525042}"
-      },
-      {
-        "key": "prwatch_heartbeat",
-        "value": "1798691438.105625"
       },
       {
         "key": "task:2755",
@@ -67190,14 +67178,6 @@
         "value": "{\"at\": 1798691714.0813992, \"reason\": \"PR closed or not owned by our fork\"}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798691719.1686025, \"state\": \"active\", \"pending_candidates\": 732, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 191, \"adk\": 0, \"langfuse\": 126, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 191, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 126, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 732}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 25, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1555.5772199630737, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 20, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9067\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9067\", \"title\": \"Runner.run_async ignores an explicit invocation_id when new_message contains a function_response for another invocation, silently resuming the wrong invocation\", \"first_seen\": 1798605473.0978816, \"last_checked\": 1798605531.0172353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9068\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9068\", \"title\": \"[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \\u2014 $30 USDC fixed\", \"first_seen\": 1798611475.0494483, \"last_checked\": 1798651012.2418902, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798691686.6757271, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798691719.1704252, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 1, \"running\": 1, \"skipped\": 24, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {\"blocked\": 2}}}"
-      },
-      {
         "key": "candidate_capacity:omnigent",
         "value": "{\"at\": 1798691760.514267, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
       },
@@ -67230,16 +67210,32 @@
         "value": "{\"at\": 1798691766.8560452, \"windows\": [{\"name\": \"primary\", \"used_percent\": 13, \"resets_at\": 1799201750}]}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798691779.7520416, \"disk_free_bytes\": 78922969088, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12856963072, \"SwapTotal\": 3221221376, \"SwapFree\": 3098722304}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1798691784.9934635, \"state\": \"active\", \"pending_candidates\": 732, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 191, \"adk\": 0, \"langfuse\": 126, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 191, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 126, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 732}, \"screening_wait_tasks\": 1, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 25, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1621.402764081955, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 20, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"human_wait\": 1}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9067\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9067\", \"title\": \"Runner.run_async ignores an explicit invocation_id when new_message contains a function_response for another invocation, silently resuming the wrong invocation\", \"first_seen\": 1798605473.0978816, \"last_checked\": 1798605531.0172353, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9068\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9068\", \"title\": \"[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \\u2014 $30 USDC fixed\", \"first_seen\": 1798611475.0494483, \"last_checked\": 1798651012.2418902, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798691686.6757271, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798691784.9955082, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 1, \"running\": 1, \"skipped\": 24, \"triage_wait\": 1, \"validation_wait\": 3}, \"respond\": {\"blocked\": 2}}}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1798691771.265073"
+        "value": "1798691801.26811"
+      },
+      {
+        "key": "prwatch_heartbeat",
+        "value": "1798691805.052782"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798691775.178543"
+        "value": "1798691810.2919984"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798691776.3746789"
+        "value": "1798691811.3753"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -67251,11 +67247,15 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798691777.721156"
+        "value": "1798691812.6600275"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798691779.7520416, \"disk_free_bytes\": 78922969088, \"memory_bytes\": {\"MemTotal\": 16464273408, \"MemAvailable\": 12856963072, \"SwapTotal\": 3221221376, \"SwapFree\": 3098722304}, \"memory_events\": null}"
+        "key": "scheduler",
+        "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798691815.161257, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798686631.6295588, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798690134.9270864, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
+      },
+      {
+        "key": "task:2685",
+        "value": "{\"started\": 1798691815.161369, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798690907.5901453, \"recovery_checked_at\": 1798684450.035161, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
       }
     ],
     "calls": [
