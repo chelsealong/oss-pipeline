@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798727115.2538655,
+  "saved_at": 1798727155.4533527,
   "tables": {
     "tasks": [
       {
@@ -36930,10 +36930,10 @@
         "repo": "spec-kit",
         "number": 6025,
         "note": "",
-        "status": "running",
+        "status": "skipped",
         "created": 1798727095.4182339,
-        "updated": 1798727100.693001,
-        "result": "",
+        "updated": 1798727155.2552764,
+        "result": "The fix depends on version-validation helpers in the still-open [PR #5942](https://github.com/github/spec-kit/pull/5942). That PR changes the same event module and tests, and its author requested this cleanup as a separate follow-up. Implementing it against this checkout would duplicate prerequisite work and risk a conflicting patch. Revisit after #5942 lands.",
         "attempts": 1
       }
     ],
@@ -67483,10 +67483,6 @@
         "value": "{\"task\": 2840, \"repo\": \"github/spec-kit\", \"attempt\": 1, \"phase\": \"rereview\", \"at\": 1798719084.7649076, \"seconds\": 140.192, \"tokens\": {\"totalTokens\": 691150, \"inputTokens\": 686841, \"cachedInputTokens\": 641383, \"cacheWriteInputTokens\": 0, \"outputTokens\": 4309, \"reasoningOutputTokens\": 1894}, \"first_event_ms\": 1798718957731, \"last_event_ms\": 1798719084752, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
       },
       {
-        "key": "lessons:v1:spec-kit",
-        "value": "[{\"id\": 2274, \"number\": 5682, \"at\": 1796253703, \"event\": \"blocked\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2373, \"number\": 5831, \"at\": 1797173627, \"event\": \"skipped\", \"rule\": \"scope\", \"topics\": [\"cli\", \"docs\"]}, {\"id\": 2377, \"number\": 5839, \"at\": 1797247457, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2568, \"number\": 5134, \"at\": 1797816405, \"event\": \"blocked\", \"rule\": \"regression\", \"topics\": []}, {\"id\": 2574, \"number\": 5005, \"at\": 1797838095, \"event\": \"blocked\", \"rule\": \"regression\", \"topics\": [\"cli\", \"mcp\", \"pytest\"]}, {\"id\": 2610, \"number\": 5947, \"at\": 1797969056, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2611, \"number\": 5948, \"at\": 1797969168, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2693, \"number\": 5976, \"at\": 1798198966, \"event\": \"skipped\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2692, \"number\": 5975, \"at\": 1798208287, \"event\": \"skipped\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2810, \"number\": 6018, \"at\": 1798661983, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2840, \"number\": 5935, \"at\": 1798719084, \"event\": \"repaired\", \"rule\": \"regression\", \"topics\": [\"cli\", \"workflow\"]}]"
-      },
-      {
         "key": "pr_body:10ca3ed73afb8955877a7977",
         "value": "{\"status\": \"sent\", \"task\": 2840, \"at\": 1798719106.9155607}"
       },
@@ -67517,10 +67513,6 @@
       {
         "key": "coordination:google/adk-python#9096",
         "value": "{\"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9096\", \"title\": \"`ParallelAgent` hangs when one sub-agent fails while another one is closing a nested run: `Runner` swallows the cancellation\", \"first_seen\": 1798697957.2438068, \"last_checked\": 1798726198.6074326, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798726483.2697701, \"source\": \"authenticated probe\"}"
       },
       {
         "key": "pause",
@@ -67815,44 +67807,12 @@
         "value": "{\"at\": 1798727059.4432795, \"denied_at\": 1793711972.0665295, \"status\": \"held\"}"
       },
       {
-        "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798727065.1103342, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
-      },
-      {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798727065.7620778, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798727066.4441507, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798727067.2142649, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798727067.720475, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798727068.4534302, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798727069.160545, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
-      },
-      {
         "key": "scheduler",
         "value": "{\"prefer\": \"respond\", \"repos\": {\"openclaw\": 1798703354.8246825, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798727100.6928537, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798726573.3122773, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
         "key": "runner_resources",
         "value": "{\"at\": 1798727101.0720842, \"disk_free_bytes\": 83971743744, \"memory_bytes\": {\"MemTotal\": 16760311808, \"MemAvailable\": 15370231808, \"SwapTotal\": 3221221376, \"SwapFree\": 3221221376}, \"memory_events\": null}"
-      },
-      {
-        "key": "worker_heartbeat",
-        "value": "1798727109.1293855"
       },
       {
         "key": "admission_health",
@@ -67863,10 +67823,6 @@
         "value": "{\"at\": 1798727109.5004246, \"tasks\": {\"fix\": {\"blocked\": 1, \"capacity_wait\": 2, \"done\": 1, \"human_wait\": 4, \"running\": 1, \"skipped\": 24, \"triage_wait\": 2, \"validation_wait\": 5}, \"respond\": {\"blocked\": 4, \"done\": 4, \"skipped\": 3}}}"
       },
       {
-        "key": "codex_quota",
-        "value": "{\"at\": 1798727109.8736346, \"windows\": [{\"name\": \"primary\", \"used_percent\": 19, \"resets_at\": 1799201750}]}"
-      },
-      {
         "key": "fix_sessions",
         "value": "[{\"repo\": \"spec-kit\", \"task\": 2841, \"at\": 1798727109.9605827}]"
       },
@@ -67875,20 +67831,72 @@
         "value": "{\"date\": \"2026-12-31\", \"used\": {\"openclaw\": 10, \"adk\": 5, \"spec-kit\": 1}, \"replacement_used\": {\"openclaw\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2841\": {\"remaining\": 1, \"until\": 1798734309.9607186}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798711409.6453311, \"group\": \"screening\", \"task\": 2836, \"phase\": \"screening-2281a4f2e9a06b9af797\"}, {\"at\": 1798716558.212533, \"group\": \"screening\", \"task\": 2837, \"phase\": \"screening-ee0a2c3f59179ad31168\"}, {\"at\": 1798716576.0952694, \"group\": \"maintenance\", \"task\": 2837, \"phase\": \"generation\"}, {\"at\": 1798716663.8040583, \"group\": \"maintenance\", \"task\": 2837, \"phase\": \"review\"}, {\"at\": 1798716774.2895985, \"group\": \"screening\", \"task\": 2838, \"phase\": \"screening-5fa69c7196334e1773f6\"}, {\"at\": 1798717656.8765216, \"group\": \"screening\", \"task\": 2839, \"phase\": \"screening-1927447b3adfe896801d\"}, {\"at\": 1798717674.815291, \"group\": \"maintenance\", \"task\": 2839, \"phase\": \"generation\"}, {\"at\": 1798717918.7112892, \"group\": \"maintenance\", \"task\": 2839, \"phase\": \"review\"}, {\"at\": 1798718392.909988, \"group\": \"screening\", \"task\": 2840, \"phase\": \"screening-c6bb2788d4a3259221b4\"}, {\"at\": 1798718419.4489121, \"group\": \"maintenance\", \"task\": 2840, \"phase\": \"generation\"}, {\"at\": 1798718659.682617, \"group\": \"maintenance\", \"task\": 2840, \"phase\": \"review\"}, {\"at\": 1798718838.664002, \"group\": \"repair\", \"task\": 2840, \"phase\": \"remediation\"}, {\"at\": 1798718944.5740507, \"group\": \"repair\", \"task\": 2840, \"phase\": \"rereview\"}, {\"at\": 1798727109.9607186, \"group\": \"new_fix\", \"task\": 2841, \"phase\": \"generation\"}]"
       },
       {
-        "key": "watch_heartbeat",
-        "value": "1798727110.4631863"
+        "key": "candidate_capacity:omnigent",
+        "value": "{\"at\": 1798727140.7461452, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1798727141.3463109, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1798727141.9803975, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798727142.5924332, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798727143.121286, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798727143.7890081, \"allowed\": false, \"reason\": \"openclaw open PR cap (20)\"}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1798727144.6016836, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "detector_heartbeat",
-        "value": "1798727114.0262542"
+        "value": "1798727154.0270503"
+      },
+      {
+        "key": "worker_heartbeat",
+        "value": "1798727154.1343493"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798727154.6257787"
+      },
+      {
+        "key": "codex_quota",
+        "value": "{\"at\": 1798727155.1371856, \"windows\": [{\"name\": \"primary\", \"used_percent\": 19, \"resets_at\": 1799201750}]}"
+      },
+      {
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798727155.1390283, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2841:1:generation",
+        "value": "{\"task\": 2841, \"repo\": \"spec-kit\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798727155.1412466, \"seconds\": 45.182, \"tokens\": {\"totalTokens\": 242443, \"inputTokens\": 240963, \"cachedInputTokens\": 186286, \"cacheWriteInputTokens\": 0, \"outputTokens\": 1480, \"reasoningOutputTokens\": 365}, \"first_event_ms\": 1798727120059, \"last_event_ms\": 1798727155137, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2841",
+        "value": "{\"started\": 1798727100.6930249, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2841/attempt-1\", \"attempt\": 1, \"phase\": \"skipped\", \"base\": \"571736d35db0f0611f2faf90bc0703f2eb632670\", \"generation_started\": 1798727109.9605832, \"dispatch_paid_date\": \"2026-12-31\", \"phase_started\": 1798727115.235549, \"last_execution_phase\": \"generation\", \"finished\": 1798727155.1432672}"
+      },
+      {
+        "key": "lessons:v1:spec-kit",
+        "value": "[{\"id\": 2274, \"number\": 5682, \"at\": 1796253703, \"event\": \"blocked\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2373, \"number\": 5831, \"at\": 1797173627, \"event\": \"skipped\", \"rule\": \"scope\", \"topics\": [\"cli\", \"docs\"]}, {\"id\": 2377, \"number\": 5839, \"at\": 1797247457, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2568, \"number\": 5134, \"at\": 1797816405, \"event\": \"blocked\", \"rule\": \"regression\", \"topics\": []}, {\"id\": 2574, \"number\": 5005, \"at\": 1797838095, \"event\": \"blocked\", \"rule\": \"regression\", \"topics\": [\"cli\", \"mcp\", \"pytest\"]}, {\"id\": 2610, \"number\": 5947, \"at\": 1797969056, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2611, \"number\": 5948, \"at\": 1797969168, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2693, \"number\": 5976, \"at\": 1798198966, \"event\": \"skipped\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2692, \"number\": 5975, \"at\": 1798208287, \"event\": \"skipped\", \"rule\": \"duplicate\", \"topics\": []}, {\"id\": 2810, \"number\": 6018, \"at\": 1798661983, \"event\": \"skipped\", \"rule\": \"ownership\", \"topics\": []}, {\"id\": 2840, \"number\": 5935, \"at\": 1798719084, \"event\": \"repaired\", \"rule\": \"regression\", \"topics\": [\"cli\", \"workflow\"]}, {\"id\": 2841, \"number\": 6025, \"at\": 1798727155, \"event\": \"skipped\", \"rule\": \"duplicate\", \"topics\": []}]"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -67900,11 +67908,7 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798727115.0973346"
-      },
-      {
-        "key": "task:2841",
-        "value": "{\"started\": 1798727100.6930249, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2841/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"571736d35db0f0611f2faf90bc0703f2eb632670\", \"generation_started\": 1798727109.9605832, \"dispatch_paid_date\": \"2026-12-31\", \"phase_started\": 1798727115.235549}"
+        "value": "1798727155.278945"
       }
     ],
     "calls": [
