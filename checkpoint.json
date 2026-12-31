@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798697103.237267,
+  "saved_at": 1798697109.0297017,
   "tables": {
     "tasks": [
       {
@@ -36709,11 +36709,11 @@
         "repo": "google/adk-python",
         "number": 9005,
         "note": "{\"adk_discussion\": 1, \"events\": [\"IC_kwDOOSaYQ88AAAAB633q8g@2026-12-31T05:59:02Z\"], \"external_pr\": true, \"is_issue\": true}",
-        "status": "running",
+        "status": "triage_wait",
         "created": 1798697097.2797508,
-        "updated": 1798697099.3002257,
-        "result": "",
-        "attempts": 1
+        "updated": 1798697109.0117376,
+        "result": "screening budget reached; retain pending work",
+        "attempts": 0
       }
     ],
     "meta": [
@@ -67058,10 +67058,6 @@
         "value": "{\"started\": 1798696561.0268435, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798697473.3014033, \"folder\": \"jobs/2685/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798696573.3045146, \"recovery_checked_at\": 1798684450.035161, \"phase_started\": 1798684499.4091737, \"screening_requests\": {\"5867e539d3c07c682868\": 1798684480.9253485, \"975b89076fd644af6e87\": 1798684493.8327086, \"194456714e914553661e\": 1798684507.0431683}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{}"
-      },
-      {
         "key": "task:2822",
         "value": "{\"started\": 1798696593.696572, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 1798697501.006954, \"folder\": null, \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798696601.0099437}"
       },
@@ -67270,14 +67266,6 @@
         "value": "{\"status\": \"not_needed\", \"reason\": \"Existing linked PR; no coordination message should be sent.\", \"prs\": [\"closing-ref PR#9077(OPEN)\", \"xref PR#9077(OPEN)\"]}"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798697036.245875, \"state\": \"waiting\", \"pending_candidates\": 733, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 191, \"adk\": 0, \"langfuse\": 127, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 191, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 127, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 733}, \"screening_wait_tasks\": 2, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 27, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1224.190153837204, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 20, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9068\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9068\", \"title\": \"[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \\u2014 $30 USDC fixed\", \"first_seen\": 1798611475.0494483, \"last_checked\": 1798651012.2418902, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798697006.170182, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798697036.2526748, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 2, \"skipped\": 25, \"triage_wait\": 2, \"validation_wait\": 3}, \"respond\": {\"blocked\": 2}}}"
-      },
-      {
         "key": "prwatch_heartbeat",
         "value": "1798697075.7747889"
       },
@@ -67330,20 +67318,24 @@
         "value": "{\"prefer\": \"fix\", \"repos\": {\"openclaw\": 1798696561.026729, \"comfyui\": 1797886242.5538578, \"hermes\": 1798591137.1612332, \"langfuse\": 1797879813.9914355, \"firecrawl\": 1791627722.0891626, \"mem0\": 1791614333.2471364, \"llama-index\": 1797661149.994876, \"langfuse-python\": 1794746482.1502907, \"spec-kit\": 1798686631.6295588, \"crawl4ai\": 1791353431.2624507, \"dify\": 1796297067.8345006, \"litellm\": 1791438141.3063986, \"adk\": 1798697099.300034, \"autogpt\": 1797617973.9606466, \"omnigent\": 1798566209.147162}}"
       },
       {
-        "key": "task:2824",
-        "value": "{\"started\": 1798697099.3002577, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"claimed\", \"base\": null}"
-      },
-      {
         "key": "worker_heartbeat",
         "value": "1798697099.5295825"
       },
       {
+        "key": "admission_health",
+        "value": "{\"at\": 1798697103.279693, \"state\": \"active\", \"pending_candidates\": 733, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 191, \"adk\": 0, \"langfuse\": 127, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 15}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 191, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 127, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 15, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 733}, \"screening_wait_tasks\": 2, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 27, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1291.2235565185547, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 15, \"screening_calls_24h\": 20, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 3, \"human_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 3, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9068\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9068\", \"title\": \"[Bounty Proposal][Docs] Japanese (ja) README (README.ja.md) \\u2014 $30 USDC fixed\", \"first_seen\": 1798611475.0494483, \"last_checked\": 1798651012.2418902, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9090\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9090\", \"title\": \"Tool-catalog poisoning: measured 81.7% bare follow rate (reproducible benchmark) \\u2014 verdict hook proposal for BaseTool execution\", \"first_seen\": 1798690902.2474504, \"last_checked\": 1798697006.170182, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798697103.2824295, \"tasks\": {\"fix\": {\"blocked\": 1, \"human_wait\": 2, \"skipped\": 25, \"triage_wait\": 2, \"validation_wait\": 3}, \"respond\": {\"blocked\": 2, \"running\": 1}}}"
+      },
+      {
         "key": "detector_heartbeat",
-        "value": "1798697100.449338"
+        "value": "1798697105.4494193"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798697100.8174677"
+        "value": "1798697105.8356688"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -67355,7 +67347,19 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798697101.8351676"
+        "value": "1798697106.7740011"
+      },
+      {
+        "key": "usage:2824:1:screening-89c37cebc67f68e4fab0",
+        "value": "{\"task\": 2824, \"repo\": \"google/adk-python\", \"attempt\": 1, \"phase\": \"screening-89c37cebc67f68e4fab0\", \"at\": 1798697109.0060806, \"seconds\": 0.002, \"tokens\": null, \"first_event_ms\": null, \"last_event_ms\": null, \"model\": null, \"complete\": false, \"usage_available\": false}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2824",
+        "value": "{\"started\": 1798697099.3002577, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 1798698009.007443, \"folder\": \"jobs/2824/attempt-1\", \"attempt\": 1, \"phase\": \"triage_wait\", \"base\": null, \"last_execution_phase\": \"screening\", \"finished\": 1798697109.0101154}"
       }
     ],
     "calls": [
