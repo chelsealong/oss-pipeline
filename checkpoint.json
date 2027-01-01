@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798830070.0198734,
+  "saved_at": 1798830078.5486407,
   "tables": {
     "tasks": [
       {
@@ -37333,10 +37333,10 @@
         "repo": "openclaw",
         "number": 238624,
         "note": "",
-        "status": "running",
+        "status": "execution_wait",
         "created": 1798827588.3806717,
-        "updated": 1798827595.2540467,
-        "result": "",
+        "updated": 1798830078.3716629,
+        "result": "Command 'Codex generation' timed out after 2400 seconds",
         "attempts": 1
       },
       {
@@ -68459,16 +68459,8 @@
         "value": "{\"date\": \"2027-01-01\", \"used\": {\"openclaw\": 10, \"adk\": 3, \"spec-kit\": 1}, \"replacement_used\": {\"openclaw\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2872\": {\"remaining\": 1, \"until\": 1798834862.9688323}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798812570.9538436, \"group\": \"screening\", \"task\": 2868, \"phase\": \"screening-b3078ed029269b94549a\"}, {\"at\": 1798812641.8660088, \"group\": \"new_fix\", \"task\": 2868, \"phase\": \"generation\"}, {\"at\": 1798814474.8551457, \"group\": \"screening\", \"task\": 2869, \"phase\": \"screening-e952d0b0a9ebacd85659\"}, {\"at\": 1798814552.1678252, \"group\": \"new_fix\", \"task\": 2869, \"phase\": \"generation\"}, {\"at\": 1798819778.9940627, \"group\": \"screening\", \"task\": 2870, \"phase\": \"screening-3f2f1218cf57c7e54666\"}, {\"at\": 1798819845.9987543, \"group\": \"new_fix\", \"task\": 2870, \"phase\": \"generation\"}, {\"at\": 1798822372.7381756, \"group\": \"screening\", \"task\": 2871, \"phase\": \"screening-b1220ccb44e3cb8d5a34\"}, {\"at\": 1798822442.0099204, \"group\": \"new_fix\", \"task\": 2871, \"phase\": \"generation\"}, {\"at\": 1798825917.476873, \"group\": \"screening\", \"task\": 2780, \"phase\": \"screening-fe6d2baab8bdcc0cb014\"}, {\"at\": 1798825931.5806994, \"group\": \"screening\", \"task\": 2780, \"phase\": \"screening-0d88999fc97eca61b027\"}, {\"at\": 1798825949.062827, \"group\": \"new_fix\", \"task\": 2780, \"phase\": \"generation\"}, {\"at\": 1798827662.9688323, \"group\": \"new_fix\", \"task\": 2872, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2872",
-        "value": "{\"started\": 1798827595.2557127, \"worker_slot\": 0, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2872/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"e778f287f978b0eb7c3fb2c617bfabed5ceda20b\", \"replacement_candidate_verified\": 1798827606.4481723, \"dispatch_replacement\": true, \"generation_started\": 1798827662.9681013, \"dispatch_paid_date\": \"2027-01-01\", \"phase_started\": 1798827671.9371643}"
       },
       {
         "key": "task:219",
@@ -68772,11 +68764,23 @@
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798830061.265314"
+        "value": "1798830076.3595839"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798830064.536816, \"windows\": [{\"name\": \"primary\", \"used_percent\": 20, \"resets_at\": 1799372037}]}"
+        "value": "{\"at\": 1798830077.5424309, \"windows\": [{\"name\": \"primary\", \"used_percent\": 20, \"resets_at\": 1799372037}]}"
+      },
+      {
+        "key": "usage:2872:1:generation",
+        "value": "{\"task\": 2872, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798830077.9402692, \"seconds\": 2414.975, \"tokens\": {\"totalTokens\": 27842880, \"inputTokens\": 27824798, \"cachedInputTokens\": 27650836, \"cacheWriteInputTokens\": 0, \"outputTokens\": 18082, \"reasoningOutputTokens\": 4636}, \"first_event_ms\": 1798827677504, \"last_event_ms\": 1798830074256, \"model\": \"gpt-6-sol\", \"complete\": false, \"usage_available\": true}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2872",
+        "value": "{\"started\": 1798827595.2557127, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2872/attempt-1\", \"attempt\": 1, \"phase\": \"execution_wait\", \"base\": \"e778f287f978b0eb7c3fb2c617bfabed5ceda20b\", \"replacement_candidate_verified\": 1798827606.4481723, \"dispatch_replacement\": true, \"generation_started\": 1798827662.9681013, \"dispatch_paid_date\": \"2027-01-01\", \"phase_started\": 1798827671.9371643, \"last_execution_phase\": \"generation\", \"finished\": 1798830077.954571}"
       }
     ],
     "calls": [
