@@ -17,6 +17,22 @@ def sample(meminfo=Path('/proc/meminfo'), events=Path('/sys/fs/cgroup/memory.eve
     return result
 
 
+def parallel_headroom(disk, cgroup=Path('/sys/fs/cgroup')):
+    """Require room for two 4 GiB heaps and two 5 GiB checkouts on the same runner."""
+    try:
+        data=sample(disk=disk)
+        available=(data['memory_bytes'] or {}).get('MemAvailable',0)
+        try:
+            limit=(cgroup/'memory.max').read_text().strip()
+        except FileNotFoundError:
+            limit='max'  # Runner without a cgroup v2 controller.
+        if limit!='max':
+            available=min(available,int(limit)-int((cgroup/'memory.current').read_text()))
+        return available>=8*1024**3 and data['disk_free_bytes']>=10*1024**3
+    except (OSError,ValueError,TypeError,KeyError):
+        return False
+
+
 def process_memory(proc=Path('/proc')):
     """Only PID, executable name and RSS; never argv, environments or contents."""
     rows=[]

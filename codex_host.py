@@ -16,6 +16,7 @@ import subprocess
 import threading
 import time
 import runtime as rt
+import competing_pr
 
 def clean_environment():
     env=dict(os.environ)
@@ -105,6 +106,7 @@ def run_turn(host,request,emit):
         'sandbox':'read-only' if probe else 'workspace-write','ephemeral':True,
         'config':{'shell_environment_policy.set':request.get('cache_env',{})}})['thread']['id']
     stream=queue.Queue();host.streams[thread]=stream;turn_id=None;completed=False
+    stop_watch=threading.Event();competing=None
     try:
         params={'threadId':thread,'model':request['model'],'cwd':work,'approvalPolicy':'never',
             'input':[{'type':'text','text':request['prompt']}],
@@ -113,29 +115,43 @@ def run_turn(host,request,emit):
         if request.get('effort'):params['effort']=request['effort']
         turn_id=host.call('turn/start',params)['turn']['id']
         deadline=time.monotonic()+request['timeout'];answer=''
+        competing_pr.start(request,stream,stop_watch)
         while time.monotonic()<deadline:
             try:event=stream.get(timeout=min(5,max(.1,deadline-time.monotonic())))
             except queue.Empty:continue
+            if isinstance(event,competing_pr.Superseded):
+                # Only this turn. Keep consuming events until the server confirms
+                # termination. A racing natural completion uses the regular gates.
+                competing=event
+                try:host.call('turn/interrupt',{'threadId':thread,'turnId':turn_id},timeout=15)
+                except (RuntimeError,queue.Empty):pass
+                continue
             emit({'event':event})
             method=event.get('method');data=event.get('params',{})
             if method=='host/exited':raise RuntimeError('Codex: app-server exited')
             if method=='item/completed' and data.get('item',{}).get('type')=='agentMessage':
                 answer=data['item']['text']
             if method=='turn/completed':
+                if data['turn'].get('id')!=turn_id:continue
                 completed=True
+                if competing and data['turn']['status']=='interrupted':
+                    emit({'superseded':str(competing)})
+                    return
                 if data['turn']['status']!='completed':
                     raise RuntimeError('Codex: '+str(data['turn'].get('error') or data['turn']['status'])[:500])
                 if not answer:raise RuntimeError('Codex: completed without structured answer')
                 emit({'complete':True,'text':answer});return
         raise subprocess.TimeoutExpired('Codex '+request.get('phase','turn'),request['timeout'])
     finally:
+        stop_watch.set()
         if turn_id and not completed:
             try:
                 host.call('turn/interrupt',{'threadId':thread,'turnId':turn_id},timeout=15)
                 end=time.monotonic()+30
                 while time.monotonic()<end:
                     event=stream.get(timeout=max(.1,end-time.monotonic()))
-                    if event.get('method')=='turn/completed':break
+                    if (isinstance(event,dict) and event.get('method')=='turn/completed'
+                            and event['params']['turn'].get('id')==turn_id):break
                 else:raise RuntimeError('Turn did not stop')
             except Exception:
                 # An unconfirmed interruption cannot leave an agent writing
@@ -172,6 +188,7 @@ def execute(request,output):
                 message=json.loads(line)
                 if 'event'in message:
                     events.write(json.dumps(message['event'])+'\n');events.flush()
+                if message.get('superseded'):raise competing_pr.Superseded(message['superseded'])
                 if message.get('timed_out'):raise subprocess.TimeoutExpired('Codex '+request['phase'],request['timeout'])
                 if 'error'in message:raise RuntimeError(message['error'])
                 if message.get('complete'):

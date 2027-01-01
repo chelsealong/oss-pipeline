@@ -110,3 +110,56 @@ def admission(repo):
         ok, why = False, 'publication capacity lookup unavailable; retain candidate'
     rt.setmeta(name, {'at': time.time(), 'allowed': ok, 'reason': why})
     return ok, why
+
+
+def prefer_fresh(db, candidates, chosen, order, schedule):
+    """Allocate one existing start among comparable new fixes. Never raise a cap.
+
+    Keep original response/resumption priorities, oldest-repo fallback and at
+    most one weighted promotion before returning to the fair rotation.
+    """
+    if (not rt.config().get('candidate_capacity_precheck') or chosen['kind']!='fix'
+            or chosen.get('attempts') or chosen.get('_parallel_openclaw')):
+        return chosen
+    if schedule.pop('fair_fix_next', False):
+        return chosen
+    now = time.time()
+    # Leave previously started work and older queued jobs in their original order.
+    def fresh(task):
+        state = rt._meta(db, f"task:{task['id']}", {})
+        return (task['kind']=='fix' and not task.get('attempts') and not task.get('_parallel_openclaw')
+                and not state.get('resume_progress') and not state.get('generation_started'))
+    if not fresh(chosen):
+        return chosen
+    options = {}
+    for task in sorted(candidates, key=order):
+        if fresh(task):
+            options.setdefault(task['repo'],task)
+    if len(options)<2 or any(now-task['created']>=900 for task in options.values()):
+        return chosen
+    day = time.strftime('%Y-%m-%d',time.gmtime(now))
+    scores = {}
+    for key in options:
+        slots = rt._meta(db,'pr_headroom:'+key,{})
+        if (not isinstance(slots,dict) or slots.get('date')!=day
+                or type(slots.get('at')) not in (int,float) or not 0<=now-slots['at']<60
+                or any(type(slots.get(k)) is not int or slots[k]<=0 for k in ('open','daily'))):
+            return chosen
+        # Only count starts that reached generation. Expired holds, pre-screen
+        # rejections, issue requests and model-free skips are not coding attempts.
+        attempts = published = 0
+        for row in db.execute("""SELECT id,status,result FROM tasks WHERE kind='fix'
+                AND repo=? AND updated>=? AND status IN ('done','skipped','blocked','error',
+                'validation_wait','human_wait')""",(key,now-7*86400)):
+            state = rt._meta(db,f"task:{row['id']}",{})
+            if (state.get('generation_started') or 0)<now-7*86400:
+                continue
+            attempts += 1
+            published += int(row['status']=='done' and '/pull/' in (row['result'] or ''))
+        # Smooth sparse observations. Two free slots saturate a two-worker runner.
+        scores[key] = (published+1)/(attempts+2) * min(2,slots['daily'],slots['open'])
+    winner = max(options,key=scores.get)
+    if scores[winner] > scores[chosen['repo']]:
+        schedule['fair_fix_next']=True
+        return options[winner]
+    return chosen

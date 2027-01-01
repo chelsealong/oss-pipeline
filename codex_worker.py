@@ -19,6 +19,8 @@ import runtime as rt
 import work_evidence
 import task_recovery
 import task_lessons
+import competing_pr
+import oc_validation
 import pr_followup
 import execution_support as execution
 import repo_limits
@@ -245,6 +247,8 @@ def _agent(prompt, work, output, schema=None, timeout=1800, probe=False, repo_ke
         request={'prompt':prompt,'work':str(work),'roots':roots,'schema':schema,'model':model,
             'effort':effort,'cache_env':{k:env[k] for k in cache_names if k in env},
             'timeout':timeout,'probe':probe,'read_only':read_only,'phase':output.stem}
+        if not read_only and not probe and rt.config().get('backend')=='codex-cloud':
+            request['competition']=competing_pr.target(task,output.stem)
         text=codex_host.execute(request,output)
         if not probe:rt.setmeta('health',{'ok':True,'at':time.time(),'source':'completed task phase'})
         return validate_result(json.loads(text),schema) if schema else text
@@ -357,7 +361,7 @@ def hold_result(task,reason,work=None):
         rt.setmeta(f"followup:task:{task['id']}",{'status':'needs_human','task':task['id'],
             'repo':task['repo'],'number':task['number'],'reason':reason,
             'base':state.get('base'),'patch_digest':state.get('patch_digest'),
-            'evidence_bundle':f"{task['id']}-{state.get('attempt',1)}.json.enc"})
+            'evidence_bundle':f"{task['id']}-{state.get('attempt',1)}.json.enc" if state.get('folder') else None})
     finish(task,status,reason)
 
 def configs(task):
@@ -381,6 +385,12 @@ def fix_eligible(key,cfg,number,task=None):
     up=cfg['upstream']
     issue=api(f'repos/{up}/issues/{number}')
     if issue['state']!='open': return False,'issue closed'
+    if (key=='openclaw' and task and task.get('attempts')==1
+            and rt.config().get('cloud_environment')):
+        state=rt.task_state(task['id'])
+        if not state.get('generation_started') and not state.get('resume_progress'):
+            if why:=oc_validation.visual_hold(issue):
+                return False,why
     if key == 'adk' and task:
         import adk_followup
         if adk_followup.owned(issue):
@@ -412,16 +422,88 @@ def fix_eligible(key,cfg,number,task=None):
             ok,why,_=scan.vet(cfg,up,current)
     return ok,why
 
-def cap_ok(key, impl):
+@contextlib.contextmanager
+def publication_guard(key, kind):
+    """Serialize final OpenClaw capacity checks through durable PR publication."""
+    if key!='openclaw' or kind!='fix':
+        yield
+        return
+    import fcntl
+    rt.DATA.mkdir(parents=True,exist_ok=True)
+    with (rt.DATA/'openclaw-publication.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        yield
+
+
+def creation_receipt(task, url=None):
+    """Under publication_guard, reserve before POST and reconcile by number on success."""
+    now=time.time()
+    with rt.db() as db:
+        db.execute('BEGIN IMMEDIATE')
+        rows={k:v for k,v in rt._meta(db,'openclaw_creations',{}).items() if v['at']>now-86400}
+        found=re.fullmatch(r'https://github.com/openclaw/openclaw/pull/(\d+)/?',url or '')
+        rows[str(task['id'])]={'at':now,'number':int(found[1]) if found else None}
+        rt._putmeta(db,'openclaw_creations',rows)
+        db.execute("DELETE FROM meta WHERE key IN ('pr_headroom:openclaw','candidate_capacity:openclaw')")
+    if not url:
+        rt.checkpoint()  # Ambiguous POSTs cannot quietly free a publication slot.
+
+
+def pr_headroom(key, impl):
+    """Fresh daily and open slots. Include our own writes while search indexes catch up."""
+    if repo_limits.disabled(key) or repo_limits.disabled(impl):
+        return 0,0
+    now=time.time()
+    day=time.strftime('%Y-%m-%d',time.gmtime(now))
+    prs=json.loads(run(['gh','pr','list','--repo',impl,'--author',ME,'--state','all','--limit','100',
+                       '--search','created:>='+day,'--json','number,state']))
+    daily=CAPS.get(key,repo_limits.DEFAULT_PR_CAP)-len(prs)
+    if daily<=0:return 0,0
+    opens=json.loads(run(['gh','pr','list','--repo',impl,'--author',ME,'--state','open','--limit','100','--json','number']))
+    available=repo_limits.open_pr_cap(key)-len(opens)
+    if key=='openclaw':
+        today={p.get('number'):p.get('state') for p in prs}
+        visible={p.get('number') for p in opens}
+        for receipt in rt.getmeta('openclaw_creations',{}).values():
+            if receipt['at']<=now-86400:continue
+            n=receipt['number']
+            if time.strftime('%Y-%m-%d',time.gmtime(receipt['at']))==day and (not n or n not in today):
+                daily-=1
+            if not n or (n not in visible and today.get(n) not in ('MERGED','CLOSED')):
+                # A missing record is not proof of closure. Confirm a prior-day closure
+                # when the polling window crosses UTC midnight.
+                if n and n not in today and api(f'repos/{impl}/pulls/{n}').get('state')=='closed':
+                    continue
+                available-=1
+    return max(0,daily),max(0,available)
+
+
+def cap_ok(key, impl, *, slots=1):
     if repo_limits.disabled(key) or repo_limits.disabled(impl):
         return False,repo_limits.DISABLED_REASON
-    prs=json.loads(run(['gh','pr','list','--repo',impl,'--author',ME,'--state','all','--limit','100',
-                       '--search','created:>='+time.strftime('%Y-%m-%d',time.gmtime()),'--json','number']))
-    if len(prs)>=CAPS.get(key,repo_limits.DEFAULT_PR_CAP): return False,'daily PR cap'
-    opens=json.loads(run(['gh','pr','list','--repo',impl,'--author',ME,'--state','open','--limit','100','--json','number']))
-    maximum=repo_limits.open_pr_cap(key)
-    if len(opens)>=maximum: return False,f'{key} open PR cap ({maximum})'
+    now=time.time()
+    if key=='openclaw' and rt.publication_holds().get(key,0)>now:
+        return False,'ordinary PR creation remains held'
+    daily,available=pr_headroom(key,impl)
+    if rt.config().get('candidate_capacity_precheck'):
+        # next_queued holds BEGIN IMMEDIATE. Never query GitHub in that transaction.
+        rt.setmeta('pr_headroom:'+key,dict(at=now,date=time.strftime('%Y-%m-%d',time.gmtime(now)),
+                                          daily=daily,open=available))
+    if daily<slots:return False,'daily PR cap'
+    if available<slots:return False,f'{key} open PR cap ({repo_limits.open_pr_cap(key)})'
     return True,''
+
+
+def initial_capacity(task,key,impl):
+    if not task.pop('_parallel_openclaw',False):
+        return cap_ok(key,impl)
+    # The first worker might have finished while this claim was checkpointed.
+    with publication_guard(key,'fix'):
+        with rt.db() as db:
+            other=db.execute("SELECT 1 FROM tasks WHERE id!=? AND repo=? AND status='running'",
+                             (task['id'],key)).fetchone()
+        return cap_ok(key,impl,slots=2 if other else 1)
+
 
 def response_context(repo,number):
     pr=api(f'repos/{repo}/pulls/{number}')
@@ -475,6 +557,7 @@ def review_patch(task, work, folder, key, base, result, prompt):
     description_repaired=False
     first_objection=None
     prompt+=publication_contract.prompt(work,key,task['kind'])
+    prompt+=oc_validation.prompt(work,key,task['kind'],base)
     if key=='adk':
         prompt+='\nVerify full tox results from raw command logs for the exact current patch and base, and independently run focused regression/lint checks. A completed unchanged four-interpreter matrix need not be rerun solely because this is review. Summaries, incomplete runs, different patches or missing raw logs are insufficient; require new applicable validation. Never waive upstream tests or claim unrun checks.\n'
     for round_no in range(2):
@@ -558,7 +641,7 @@ resolved with permitted local work, return BLOCKED and explain. Refresh the prop
 actual test evidence in the requested JSON. Never claim human verification. Foreground commands only.
 Run the actual upstream pre-PR checks. For OpenClaw, PR CI supplies broad proof; check:changed
 is an optional diagnostic, not a controller prerequisite. Disclose any observed failure honestly.
-'''+repo_limits.size_policy(key)+publication_contract.prompt(work,key,task['kind']),work,folder/'remediation.json',RESPONSE_SCHEMA if task['kind']=='respond' else GEN_SCHEMA,timeout=1200,repo_key=key,task=task)
+'''+repo_limits.size_policy(key)+publication_contract.prompt(work,key,task['kind'])+oc_validation.prompt(work,key,task['kind'],base),work,folder/'remediation.json',RESPONSE_SCHEMA if task['kind']=='respond' else GEN_SCHEMA,timeout=1200,repo_key=key,task=task)
         if result['outcome']!='READY':
             return result,{'verdict':'BLOCK','reason':result['reason'],'repairable':False,'tests_verified':False}
         if git(work,'rev-parse','HEAD')!=base:raise RuntimeError('remediation unexpectedly committed')
@@ -570,6 +653,9 @@ def process(task):
     import validation_setup
     with validation_setup.session(task):
         try:return process_one(task)
+        except competing_pr.Superseded as error:
+            # Preserve work and spending. No fabricated generation.json or credit.
+            finish(task,'skipped',str(error))
         except validation_setup.ValidationUnavailable as error:
             relative=rt.task_state(task['id']).get('folder')
             work=rt.DATA/relative/'work' if relative else None
@@ -644,14 +730,19 @@ def process_one(task):
     pr=None
     linked_requests=[]
     if kind=='fix':
-        ok,why=cap_ok(key,impl)
+        ok,why=initial_capacity(task,key,impl)
         if not ok:
             # Temporary capacity is not an abandoned contribution. Refund the
             # pre-check-only claim; no checkout/model/publication occurred.
             with rt.db() as db:db.execute('UPDATE tasks SET attempts=MAX(0,attempts-1) WHERE id=?',(task['id'],))
             finish(task,'capacity_wait',why);return
         ok,why=fix_eligible(key,cfg,num,task)
-        if not ok: finish(task,'skipped',why);return
+        if not ok:
+            if why.startswith('VALIDATION_ENVIRONMENT:'):
+                hold_result(task,why)
+            else:
+                finish(task,'skipped',why)
+            return
     else:
         pr=response_context(impl,num)
         note=json.loads(task.get('note') or '{}')
@@ -814,6 +905,7 @@ Do not assert personal human validation.
         prompt+='\nFor web-only changes, read web/AGENTS.md Quick Commands and use the web-scoped lint/typecheck scripts, not root Turbo tasks that also build unrelated Rust packages. Run the same full web lint with --concurrency=1 to bound memory, sequentially with typecheck. Inspect actual upstream requirements; never describe unavailable or failing checks as passed.\n'
     if key=='adk':
         prompt+='\nThis generation phase allows up to 80 minutes so the full required four-interpreter tox matrix can finish. Keep raw complete foreground test output in the task cache, record exact base and patch identity with the result, and give the independent reviewer its paths. Do not skip matrix lanes or replace test results with summary assertions. Existing model-call and spending limits are unchanged.\n'
+    prompt+=oc_validation.prompt(work,key,kind,base)
     result=agent(prompt,work,folder/'generation.json',schema,timeout=generation_timeout(key,continued),repo_key=key,task=task)
     if (key=='langfuse' and result['outcome']=='BLOCKED'
             and task_recovery.wait_kind(result['reason'])=='validation_wait'):
@@ -880,71 +972,94 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     added=sum(int(x.split('\t')[0]) for x in git(work,'diff','--cached','--numstat').splitlines() if x.split('\t')[0].isdigit())
     if added>repo_limits.MAX_ADDED_LINES.get(key,100000):
         finish(task,'blocked',f'patch too large: +{added}');return
-    if not rt.ready(check_budget=False)[0]: raise rt.Paused(rt.ready(check_budget=False)[1])
-    if key=='pi':
-        import harness_access
-        if not harness_access.pi_revalidated(key):
-            hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi PR access could not be reverified',work);return
-        if not human_review:
-            hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi requires the author to understand the exact patch',work);return
-    if kind=='fix':
-        ok,why=cap_ok(key,impl)
-        if not ok:finish(task,'capacity_wait','final eligibility: '+why);return
-        if ok:ok,why=fix_eligible(key,cfg,num,task)
-        if not ok:finish(task,'blocked','final eligibility: '+why);return
-    else:
-        current=response_context(impl,num)
-        if current['head']['sha']!=pr['head']['sha']:raise rt.Paused('PR head moved; refusing push')
-        if linked_requests:
-            import adk_followup
-            adk_followup.validate_linked(task,current)
-    import screenshot_evidence
-    screenshot_evidence.publish(rt.task_state(task['id']).get('reviewed_screenshots',[]))
-    title=result['title'].strip().splitlines()[0]
-    if not title or re.search(r'Co-Authored-By:',title,re.I):raise RuntimeError('invalid commit title')
-    commit_reviewed(work,key,impl,title)
-    if git(work,'show','-s','--format=%ae','HEAD')!=EMAIL or re.search(r'^Co-Authored-By:',git(work,'show','-s','--format=%B','HEAD'),re.I|re.M):
-        raise RuntimeError('Commit identity/trailer gate failed')
-    if git(work,'remote','get-url','origin')!=fork['clone_url']:
-        raise RuntimeError('Fork remote changed during task')
-    body=result['body']
-    if not re.search(r'Codex',body,re.I):body+='\n\nAI disclosure: generated and automatically reviewed with Codex.\n'
-    bodypath=folder/'pr-body.md';bodypath.write_text(body)
-    rt.task_state(task['id'],phase='publishing',publication_started=True,branch=branch,head=git(work,'rev-parse','HEAD'))
-    rt.checkpoint()
-    if key == 'pi':
-        try:
-            harness_access.require_write(impl)
-        except rt.Paused:
-            rt.task_state(task['id'], publication_started=False, phase='pre_push')
-            rt.checkpoint()
-            raise
-    git(work,'push','origin',f'HEAD:refs/heads/{branch}')
-    if kind=='respond':
-        rt.task_state(task['id'],published_at=time.time(),publication_outcome='updated')
-        head=git(work,'rev-parse','HEAD')
+    with publication_guard(key,kind):
+        if not rt.ready(check_budget=False)[0]: raise rt.Paused(rt.ready(check_budget=False)[1])
+        if key=='pi':
+            import harness_access
+            if not harness_access.pi_revalidated(key):
+                hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi PR access could not be reverified',work);return
+            if not human_review:
+                hold_result(task,'HUMAN_REVIEW_REQUIRED: Pi requires the author to understand the exact patch',work);return
+        if kind=='fix':
+            ok,why=cap_ok(key,impl)
+            if not ok:finish(task,'capacity_wait','final eligibility: '+why);return
+            if ok:ok,why=fix_eligible(key,cfg,num,task)
+            if not ok:finish(task,'blocked','final eligibility: '+why);return
+        else:
+            current=response_context(impl,num)
+            if current['head']['sha']!=pr['head']['sha']:raise rt.Paused('PR head moved; refusing push')
+            if linked_requests:
+                import adk_followup
+                adk_followup.validate_linked(task,current)
+        import screenshot_evidence
+        screenshot_evidence.publish(rt.task_state(task['id']).get('reviewed_screenshots',[]))
+        title=result['title'].strip().splitlines()[0]
+        if not title or re.search(r'Co-Authored-By:',title,re.I):raise RuntimeError('invalid commit title')
+        commit_reviewed(work,key,impl,title)
+        if git(work,'show','-s','--format=%ae','HEAD')!=EMAIL or re.search(r'^Co-Authored-By:',git(work,'show','-s','--format=%B','HEAD'),re.I|re.M):
+            raise RuntimeError('Commit identity/trailer gate failed')
+        if git(work,'remote','get-url','origin')!=fork['clone_url']:
+            raise RuntimeError('Fork remote changed during task')
+        body=result['body']
+        if not re.search(r'Codex',body,re.I):body+='\n\nAI disclosure: generated and automatically reviewed with Codex.\n'
+        bodypath=folder/'pr-body.md';bodypath.write_text(body)
+        rt.task_state(task['id'],phase='publishing',publication_started=True,branch=branch,head=git(work,'rev-parse','HEAD'))
         rt.checkpoint()
-        url=pr_followup.publish(task,result['body']+'\n\nCommit: https://github.com/'+impl+'/commit/'+head,head,
-            pr_body=result.get('pr_body',''),original_body=pr.get('body') or '')
-        finish(task,'done','Updated '+pr['html_url']+' commit '+head+'; replied '+url);return
-    if key=='transformers':
-        finish(task,'done','prepare-only branch '+branch);return
-    existing=prs_for_branch(impl,branch)
-    if existing:
-        rt.task_state(task['id'],published_at=time.time(),publication_outcome='reconciled')
-        finish(task,'done',existing[0]['html_url']);return
-    if key == 'pi':
-        harness_access.require_write(impl)
-    if key == 'omnigent':
-        # The fork push and checkpoint can take long enough for another
-        # contributor to claim the issue. Keep the branch if that happened.
-        ok,why=fix_eligible(key,cfg,num,task)
+        if key == 'pi':
+            try:
+                harness_access.require_write(impl)
+            except rt.Paused:
+                rt.task_state(task['id'], publication_started=False, phase='pre_push')
+                rt.checkpoint()
+                raise
+        git(work,'push','origin',f'HEAD:refs/heads/{branch}')
+        if kind=='respond':
+            rt.task_state(task['id'],published_at=time.time(),publication_outcome='updated')
+            head=git(work,'rev-parse','HEAD')
+            rt.checkpoint()
+            url=pr_followup.publish(task,result['body']+'\n\nCommit: https://github.com/'+impl+'/commit/'+head,head,
+                pr_body=result.get('pr_body',''),original_body=pr.get('body') or '')
+            finish(task,'done','Updated '+pr['html_url']+' commit '+head+'; replied '+url);return
+        if key=='transformers':
+            finish(task,'done','prepare-only branch '+branch);return
+        existing=prs_for_branch(impl,branch)
+        if existing:
+            rt.task_state(task['id'],published_at=time.time(),publication_outcome='reconciled')
+            finish(task,'done',existing[0]['html_url']);return
+        if key == 'pi':
+            harness_access.require_write(impl)
+        if key == 'omnigent':
+            # The fork push and checkpoint can take long enough for another
+            # contributor to claim the issue. Keep the branch if that happened.
+            ok,why=fix_eligible(key,cfg,num,task)
+            if not ok:
+                finish(task,'blocked','eligibility changed after fork push: '+why)
+                return
+        publish_new_pr(task,key,impl,default,branch,title,bodypath)
+
+
+def publish_new_pr(task,key,impl,default,branch,title,bodypath):
+    # Caller holds publication_guard until success or a denial has been recorded.
+    if key=='openclaw':
+        # A slow push, checkpoint or claim recheck can consume the last available slot.
+        ok,why=cap_ok(key,impl)
         if not ok:
-            finish(task,'blocked','eligibility changed after fork push: '+why)
+            finish(task,'blocked','capacity changed after fork push: '+why)
             return
-    url=run(['gh','pr','create','--repo',impl,'--base',default,'--head',ME+':'+branch,'--title',title,'--body-file',str(bodypath)])
+        creation_receipt(task)
+    try:
+        url=run(['gh','pr','create','--repo',impl,'--base',default,'--head',ME+':'+branch,'--title',title,'--body-file',str(bodypath)])
+    except RuntimeError as error:
+        if key!='openclaw' or not repo_pr_permission_denied(task,error):
+            raise
+        # The peer may already be waiting for this lock. Record the existing
+        # repo-level hold before another worker can pass its final checks.
+        finish(task,'error',str(error))
+        return
+    if key=='openclaw':creation_receipt(task,url)
     rt.task_state(task['id'],published_at=time.time(),publication_outcome='created')
     finish(task,'done',url)
+
 
 def canary(task):
     """Exercise real launchd auth, sandbox writes, tests and separate review locally."""
@@ -1022,6 +1137,30 @@ def heartbeat(stop):
         rt.setmeta('worker_heartbeat',time.time())
         stop.wait(15)
 
+def can_share_openclaw(db, running, row, state):
+    """Allow a second independent first attempt only after the first has paid for generation."""
+    if (len(running)!=1 or row['repo']!='openclaw' or row['kind']!='fix'
+            or row['status']!='queued' or row['attempts'] or state.get('generation_started')
+            or state.get('publication_started') or state.get('resume_progress')):
+        return False
+    other=running[0]
+    if (other['kind']!='fix' or other['repo']!='openclaw' or other['attempts']!=1
+            or other['number']==row['number']):
+        return False
+    peer=rt._meta(db,f"task:{other['id']}",{})
+    if (not peer.get('generation_started') or peer.get('phase')!='generation'
+            or peer.get('resume_progress') or peer.get('publication_started')):
+        return False
+    slots=rt._meta(db,'pr_headroom:openclaw',{})
+    now=time.time()
+    if (not isinstance(slots,dict) or type(slots.get('at')) not in (int,float)
+            or not 0<=now-slots['at']<60 or slots.get('date')!=time.strftime('%Y-%m-%d',time.gmtime(now))
+            or any(type(slots.get(k)) is not int or slots[k]<2 for k in ('open','daily'))):
+        return False
+    import runner_resources
+    return runner_resources.parallel_headroom(rt.DATA)
+
+
 def next_queued(db, holds):
     repo_limits.hold_pending(db)
     for row in db.execute("SELECT * FROM tasks WHERE status='triage_wait'").fetchall():
@@ -1042,19 +1181,24 @@ def next_queued(db, holds):
             db.execute("UPDATE tasks SET status='queued',updated=? WHERE id=?",(time.time(),row['id']))
             state=rt._meta(db,f"task:{row['id']}",{});state.update(phase='queued',publication_hold_until=0)
             rt._putmeta(db,f"task:{row['id']}",state)
-    active={rt.repo_key(r[0]) for r in db.execute("SELECT repo FROM tasks WHERE status='running'")}
+    running=db.execute("SELECT * FROM tasks WHERE status='running'").fetchall()
+    active={rt.repo_key(r['repo']) for r in running}
     if 'langfuse' in active:return None  # Synthetic services + full lint need the shared runner.
     schedule=rt._meta(db,'scheduler',{'prefer':'respond','repos':{}})
     candidates=[]
     for row in db.execute("SELECT * FROM tasks WHERE status IN ('queued','retry_wait') ORDER BY id"):
         state=rt._meta(db,f"task:{row['id']}",{})
-        if state.get('retry_after',0)>time.time() or rt.repo_key(row['repo']) in active:continue
+        if state.get('retry_after',0)>time.time():continue
+        parallel=rt.repo_key(row['repo']) in active
+        if parallel and not can_share_openclaw(db,running,row,state):continue
         if row['kind']=='fix' and holds.get(row['repo'],0)>time.time():
             continue
         if row['kind']=='fix' and not state.get('generation_started') and not rt.dispatch_headroom(row['repo'])[0]:continue
         import model_budget
         if not model_budget.queue_ready(db,state):continue
-        candidates.append(dict(row))
+        candidate=dict(row)
+        if parallel:candidate['_parallel_openclaw']=True
+        candidates.append(candidate)
     if not candidates:return None
     if active and any(rt.repo_key(t['repo'])=='langfuse' for t in candidates):
         return None  # Let existing work finish before admitting this heavy task.
@@ -1064,9 +1208,11 @@ def next_queued(db, holds):
         # competing PR opened a median of 38 minutes after the issue. Take the
         # newest such task first; started work and feedback stay oldest-first.
         fresh=t['kind']=='fix' and not state.get('generation_started')
-        return (not bool(state.get('resume_progress')),t['kind']!=schedule['prefer'],
+        return (bool(t.get('_parallel_openclaw')),not bool(state.get('resume_progress')),t['kind']!=schedule['prefer'],
             schedule['repos'].get(rt.repo_key(t['repo']),0),fresh,-t['created'] if fresh else t['created'])
     chosen=min(candidates,key=order)
+    import candidate_budget
+    chosen=candidate_budget.prefer_fresh(db,candidates,chosen,order,schedule)
     schedule['prefer']='fix' if chosen['kind']=='respond' else 'respond'
     schedule['repos'][rt.repo_key(chosen['repo'])]=time.time()
     rt._putmeta(db,'scheduler',schedule)

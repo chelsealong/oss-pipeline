@@ -1,3 +1,17 @@
+# January 1, 2027 cloud intake and validation
+
+OpenClaw may run two independent new fixes only with two available daily and
+open PR slots and enough runner resources. Serialize publication and reserve
+capacity across GitHub indexing delays. Prefer recent yield and available slots
+only among eligible fresh fixes, alternating with fair scheduling. Keep all
+existing review, repository and spending limits.
+During initial OpenClaw and ADK generation, require two positive checks of
+the same other contributor's same-repository closing PR before interrupting
+that turn. Require server confirmation. Keep normal final eligibility checks.
+Hold Android visual fixes without a target before generation. For OpenClaw
+upgrade proof, use a disposable remote-free snapshot only in the task cache.
+The snapshot alone never proves a test passed.
+
 # December 22 cloud screening budget
 
 The user approved 15 subscription screening calls per rolling five hours and
@@ -109,7 +123,8 @@ invalid or disabled configuration fails closed.
 checkouts, durable SQLite tasks, separate generation/review phases and
 controller-only publication. Never run two independent CLI authentication
 owners on the same refreshable login. Task claims and budgets are atomic;
-at most one task per upstream repository runs at a time.
+at most one task per upstream repository runs at a time except for the
+bounded OpenClaw case above.
 `local_service.py discover` owns issue detection; `local_service.py watch` owns
 candidate screening and periodic reconciliation;
 `local_service.py prwatch` handles PR feedback. The legacy Claude GitHub Actions
