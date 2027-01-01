@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798824457.4147027,
+  "saved_at": 1798824474.6504242,
   "tables": {
     "tasks": [
       {
@@ -37320,10 +37320,10 @@
         "repo": "openclaw",
         "number": 238582,
         "note": "",
-        "status": "running",
+        "status": "validation_wait",
         "created": 1798822360.0692565,
-        "updated": 1798822366.040193,
-        "result": "",
+        "updated": 1798824474.5339122,
+        "result": "VALIDATION_ENVIRONMENT: src/update/AGENTS.md requires a published upgrade proof. The Docker lane built and verified the patched package, then stopped before the upgrade: its registry step requires a clean committed HEAD, while this task prohibits commits. The tested patch remains in the checkout.",
         "attempts": 1
       }
     ],
@@ -68377,16 +68377,8 @@
         "value": "{\"date\": \"2027-01-01\", \"used\": {\"openclaw\": 10, \"adk\": 3, \"spec-kit\": 1}}"
       },
       {
-        "key": "codex_review_leases",
-        "value": "{\"2871\": {\"remaining\": 1, \"until\": 1798829642.0099204}}"
-      },
-      {
         "key": "codex_allocations",
         "value": "[{\"at\": 1798812570.9538436, \"group\": \"screening\", \"task\": 2868, \"phase\": \"screening-b3078ed029269b94549a\"}, {\"at\": 1798812641.8660088, \"group\": \"new_fix\", \"task\": 2868, \"phase\": \"generation\"}, {\"at\": 1798814474.8551457, \"group\": \"screening\", \"task\": 2869, \"phase\": \"screening-e952d0b0a9ebacd85659\"}, {\"at\": 1798814552.1678252, \"group\": \"new_fix\", \"task\": 2869, \"phase\": \"generation\"}, {\"at\": 1798819778.9940627, \"group\": \"screening\", \"task\": 2870, \"phase\": \"screening-3f2f1218cf57c7e54666\"}, {\"at\": 1798819845.9987543, \"group\": \"new_fix\", \"task\": 2870, \"phase\": \"generation\"}, {\"at\": 1798822372.7381756, \"group\": \"screening\", \"task\": 2871, \"phase\": \"screening-b1220ccb44e3cb8d5a34\"}, {\"at\": 1798822442.0099204, \"group\": \"new_fix\", \"task\": 2871, \"phase\": \"generation\"}]"
-      },
-      {
-        "key": "task:2871",
-        "value": "{\"started\": 1798822366.0404747, \"worker_slot\": 1, \"terminal\": false, \"retry_after\": 0, \"folder\": \"jobs/2871/attempt-1\", \"attempt\": 1, \"phase\": \"generation\", \"base\": \"946de22c02d4030e8b93f81f688c41f819637d85\", \"phase_started\": 1798822446.9913497, \"screening_requests\": {\"b1220ccb44e3cb8d5a34\": 1798822386.0507038}, \"generation_started\": 1798822442.0096982, \"dispatch_paid_date\": \"2027-01-01\"}"
       },
       {
         "key": "coordination:google/adk-python#9028",
@@ -68499,10 +68491,6 @@
       {
         "key": "task:2748",
         "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798823985.6182926}"
-      },
-      {
-        "key": "health",
-        "value": "{\"ok\": true, \"at\": 1798824193.00914, \"source\": \"authenticated probe\"}"
       },
       {
         "key": "pause",
@@ -68653,14 +68641,6 @@
         "value": "1798824390.3094494"
       },
       {
-        "key": "admission_health",
-        "value": "{\"at\": 1798824396.4512558, \"state\": \"active\", \"pending_candidates\": 745, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 195, \"adk\": 0, \"langfuse\": 132, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 18}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 195, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 132, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 18, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 745}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 1954.428372144699, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 31, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 2, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9143\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9143\", \"title\": \"Evaluation: check if an agent update handles tool failures worse\", \"first_seen\": 1798755489.6279507, \"last_checked\": 1798824206.4797807, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798824212.0742316, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
-      },
-      {
-        "key": "throughput_24h",
-        "value": "{\"at\": 1798824396.4664598, \"tasks\": {\"fix\": {\"done\": 2, \"running\": 1, \"skipped\": 20, \"validation_wait\": 1}, \"respond\": {\"blocked\": 4, \"done\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
-      },
-      {
         "key": "task:2755",
         "value": "{\"started\": 1798481412.779056, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 2, \"phase\": \"skipped\", \"base\": null, \"phase_started\": 1798476250.5510216, \"screening_requests\": {\"c978c612ca36db7fd5f7\": 1798476214.9668527}, \"coordination_url\": \"https://github.com/google/adk-python/issues/9028#issuecomment-8157301680\", \"generation_started\": 1798476244.8474958, \"dispatch_paid_date\": \"2026-12-28\", \"last_execution_phase\": \"claimed\", \"finished\": 1798481419.2130795, \"resume_progress\": {\"bundle\": \"2755-1.json\", \"sha256\": \"4fd94e5ec4795ad3590b3c99cdde578ca620274431a8a9d8e51c3354e08e9830\", \"base\": \"580c24ee4a96436b039dbabd41f403f1719c791d\", \"phase\": \"generation\"}, \"timeout_continuations\": 1, \"assignment_required\": true}"
       },
@@ -68697,16 +68677,20 @@
         "value": "{\"at\": 1798824423.3606663, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
+        "key": "runner_resources",
+        "value": "{\"at\": 1798824457.3951478, \"disk_free_bytes\": 74265341952, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15523381248, \"SwapTotal\": 3221221376, \"SwapFree\": 2713989120}, \"memory_events\": null}"
+      },
+      {
+        "key": "admission_health",
+        "value": "{\"at\": 1798824462.55314, \"state\": \"active\", \"pending_candidates\": 745, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 195, \"adk\": 0, \"langfuse\": 132, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 18}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 195, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 132, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 18, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 745}, \"screening_wait_tasks\": 0, \"active_tasks\": 1, \"running_tasks\": 1, \"queued_tasks\": 0, \"codex_calls_5h\": 8, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 2020.525093793869, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 4, \"screening_calls_24h\": 31, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 2}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 2, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9143\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9143\", \"title\": \"Evaluation: check if an agent update handles tool failures worse\", \"first_seen\": 1798755489.6279507, \"last_checked\": 1798824206.4797807, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798824212.0742316, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"\"}"
+      },
+      {
+        "key": "throughput_24h",
+        "value": "{\"at\": 1798824462.5571666, \"tasks\": {\"fix\": {\"done\": 2, \"running\": 1, \"skipped\": 20, \"validation_wait\": 1}, \"respond\": {\"blocked\": 4, \"done\": 1, \"skipped\": 4, \"validation_wait\": 1}}}"
+      },
+      {
         "key": "worker_heartbeat",
-        "value": "1798824447.7483335"
-      },
-      {
-        "key": "watch_heartbeat",
-        "value": "1798824453.5206556"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798824453.748232"
+        "value": "1798824462.7498991"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -68718,15 +68702,39 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798824454.8175485"
+        "value": "1798824469.7822928"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798824473.7487376"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798824456.048301, \"windows\": [{\"name\": \"primary\", \"used_percent\": 12, \"resets_at\": 1799372037}]}"
+        "value": "{\"at\": 1798824473.8870516, \"windows\": [{\"name\": \"primary\", \"used_percent\": 12, \"resets_at\": 1799372037}]}"
       },
       {
-        "key": "runner_resources",
-        "value": "{\"at\": 1798824457.3951478, \"disk_free_bytes\": 74265341952, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15523381248, \"SwapTotal\": 3221221376, \"SwapFree\": 2713989120}, \"memory_events\": null}"
+        "key": "health",
+        "value": "{\"ok\": true, \"at\": 1798824473.8968573, \"source\": \"completed task phase\"}"
+      },
+      {
+        "key": "usage:2871:1:generation",
+        "value": "{\"task\": 2871, \"repo\": \"openclaw\", \"attempt\": 1, \"phase\": \"generation\", \"at\": 1798824473.9365997, \"seconds\": 2031.928, \"tokens\": {\"totalTokens\": 17399366, \"inputTokens\": 17384006, \"cachedInputTokens\": 17223096, \"cacheWriteInputTokens\": 0, \"outputTokens\": 15360, \"reasoningOutputTokens\": 4577}, \"first_event_ms\": 1798822453015, \"last_event_ms\": 1798824473888, \"model\": \"gpt-6-sol\", \"complete\": true, \"usage_available\": true}"
+      },
+      {
+        "key": "followup:task:2871",
+        "value": "{\"status\": \"needs_human\", \"task\": 2871, \"repo\": \"openclaw\", \"number\": 238582, \"reason\": \"VALIDATION_ENVIRONMENT: src/update/AGENTS.md requires a published upgrade proof. The Docker lane built and verified the patched package, then stopped before the upgrade: its registry step requires a clean committed HEAD, while this task prohibits commits. The tested patch remains in the checkout.\", \"base\": \"946de22c02d4030e8b93f81f688c41f819637d85\", \"patch_digest\": \"4bc0d90476a2bfbd8bd0aa984d2eb5f8815b0553f172ec852ecc9214653ac413\", \"evidence_bundle\": \"2871-1.json.enc\"}"
+      },
+      {
+        "key": "codex_review_leases",
+        "value": "{}"
+      },
+      {
+        "key": "task:2871",
+        "value": "{\"started\": 1798822366.0404747, \"worker_slot\": 1, \"terminal\": true, \"retry_after\": 0, \"folder\": \"jobs/2871/attempt-1\", \"attempt\": 1, \"phase\": \"validation_wait\", \"base\": \"946de22c02d4030e8b93f81f688c41f819637d85\", \"phase_started\": 1798822446.9913497, \"screening_requests\": {\"b1220ccb44e3cb8d5a34\": 1798822386.0507038}, \"generation_started\": 1798822442.0096982, \"dispatch_paid_date\": \"2027-01-01\", \"patch_digest\": \"4bc0d90476a2bfbd8bd0aa984d2eb5f8815b0553f172ec852ecc9214653ac413\", \"last_execution_phase\": \"generation\", \"finished\": 1798824474.1580913}"
+      },
+      {
+        "key": "watch_heartbeat",
+        "value": "1798824474.297696"
       }
     ],
     "calls": [
