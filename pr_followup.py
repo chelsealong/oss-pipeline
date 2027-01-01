@@ -146,7 +146,7 @@ def update_body(task, current, proposed, original):
     rt.checkpoint()
 
 
-def publish(task, body, expected_head, *, pr_body='', original_body=None):
+def publish(task, body, expected_head, *, pr_body='', original_body=None, before_post=None):
     """Publish at most one reviewed reply for this durable feedback identity."""
     import codex_worker as worker
     if not rt.config().get('public_pr_replies'):
@@ -200,6 +200,10 @@ def publish(task, body, expected_head, *, pr_body='', original_body=None):
     payload = json.dumps({'body': body + '\n\n' + marker})
     # Do not use worker.run's read retry path for a mutation.
     import subprocess
+    if before_post is not None and not before_post():
+        rt.setmeta(key, {'status':'unsent','task':task['id'],'at':now})
+        rt.checkpoint()
+        raise rt.Paused('Omnigent review state changed before notification')
     verify_unsent(task, key, now)
     result = subprocess.run(['gh', 'api', '-X', 'POST',
         f'repos/{repo}/issues/{number}/comments', '--input', '-'],

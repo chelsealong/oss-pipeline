@@ -58,7 +58,20 @@ def prepare(result, task, folder):
         body=(json.loads((folder/'context.json').read_text()).get('pr') or {}).get('body') or ''
     body=re.sub(re.escape(START)+'.*?'+re.escape(END),'',body,flags=re.S).rstrip()
     images='\n\n'.join(f"**{item['label']}**\n\n![{item['label']}]({item['url']})" for item in manifest)
-    result=dict(result);result[field]=body+'\n\n'+START+'\n### Screenshots\n\n'+images+'\n'+END+'\n'
+    block=START+'\n### Screenshots\n\n'+images+'\n'+END
+    result=dict(result)
+    if task.get('repo') in ('omnigent','omnigent-ai/omnigent'):
+        # Upstream scans only the exact level-two Demo section.
+        demos=list(re.finditer(r'^## Demo[ \t]*\r?$',body,re.M))
+        if len(demos)!=1:
+            raise RuntimeError('Expected exactly one Omnigent Demo heading')
+        start=demos[0].end()
+        following=re.search(r'^##[ \t]+',body[start:],re.M)
+        end=start+following.start() if following else len(body)
+        result[field]=body[:end].rstrip()+'\n\n'+block+'\n'
+        if following:result[field]+='\n'+body[end:]+'\n'
+    else:
+        result[field]=body+'\n\n'+block+'\n'
     (folder/'screenshots-review.json').write_text(json.dumps(manifest,indent=2))
     return result,manifest
 

@@ -140,7 +140,7 @@ def configure(mode):
     rt.CONFIG.write_text(json.dumps({'backend':'codex-cloud' if mode in ('live','recover-hermes') else 'codex-local',
         'enabled':True,'cloud_environment':True,'model':'gpt-6-sol','max_pending':8,
         'response_slots':2,'fix_slots':1,'max_pending_per_repo':3,'workers':2,
-        'public_pr_replies':True,'maintain_existing_prs':True,
+        'public_pr_replies':True,'omnigent_review_followup':mode=='live','maintain_existing_prs':True,
         'codex_socket':str(rt.DATA/'codex-host.sock'),
         'codex_sessions_per_5h':60,'codex_review_reservations':True,
         'codex_temporary_budget':temporary_budget,

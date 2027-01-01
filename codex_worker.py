@@ -222,6 +222,9 @@ def _agent(prompt, work, output, schema=None, timeout=1800, probe=False, repo_ke
                     'RUSTUP_HOME':str(cache/'rustup'),
                     'UV_CACHE_DIR':str(cache/'uv'),
                     'UV_PYTHON_INSTALL_DIR':str(cache/'uv-python')})
+    if cache is not None and repo_key=='omnigent':
+        import omnigent_env
+        if output.stem!='renewal-review':prompt+=omnigent_env.GUIDE
     if cache is not None and repo_key=='adk':
         import adk_validation
         adk_validation.prepare_cloud_cache(cache)
@@ -728,6 +731,7 @@ def process_one(task):
     key,cfg=configs(task); num=task['number']; kind=task['kind']
     impl=cfg.get('implements_in') or cfg['upstream']
     pr=None
+    renewal_repair=None
     linked_requests=[]
     if kind=='fix':
         ok,why=initial_capacity(task,key,impl)
@@ -757,6 +761,10 @@ def process_one(task):
         if pr_followup.deferred_claim(task, key, impl, pr):
             finish(task,'blocked','Competing claim on linked issue. No PR changes made.')
             return
+        if key=='omnigent':
+            import omnigent_followup
+            if note.get('events')==[omnigent_followup.EVENT]:
+                return omnigent_followup.contact(task,note.get('head'))
     attempt=task.get('attempts',1)
     folder=rt.DATA/'jobs'/str(task['id'])/f'attempt-{attempt}';folder.mkdir(parents=True,exist_ok=True)
     rt.task_state(task['id'],folder=str(folder.relative_to(rt.DATA)),attempt=attempt,phase='checkout',terminal=False,base=None)
@@ -785,9 +793,11 @@ def process_one(task):
         execution.checkout_response(work,'https://github.com/'+impl+'.git',fork['clone_url'],default,pr,num)
         if key == 'omnigent':
             import omnigent_refresh
-            if json.loads(task['note']).get('events') == [omnigent_refresh.EVENT]:
-                return omnigent_refresh.renew(task, work, folder, pr, fork['clone_url'])
-        merged=execution.prepare_response_base(work,default,pr,num,key=key,impl=impl)
+            if omnigent_refresh.matches(json.loads(task['note'])):
+                renewal_repair=omnigent_refresh.renew(task, work, folder, pr, fork['clone_url'])
+                if not isinstance(renewal_repair,omnigent_refresh.Repair):return
+        merged=(renewal_repair.update if renewal_repair else
+                execution.prepare_response_base(work,default,pr,num,key=key,impl=impl))
         rt.task_state(task['id'],remote_base=pr['head']['sha'],base_update=merged)
     base=git(work,'rev-parse','HEAD')
     rt.task_state(task['id'],base=base)
@@ -796,6 +806,8 @@ def process_one(task):
     git(work,'config','user.name',ME);git(work,'config','user.email',EMAIL)
     context={'task':dict(task),'config':{k:list(v) if isinstance(v,set) else v for k,v in cfg.items()},'pr':pr,
              'linked_issue_requests':linked_requests, 'human_review':human_review}
+    if renewal_repair:
+        context['internal_renewal_objection']=renewal_repair.reason
     issue_repo=impl if pr else cfg['upstream']
     context['issue']=api(f'repos/{issue_repo}/issues/{num}')
     if key=='adk':
@@ -890,6 +902,8 @@ Do not assert personal human validation.
     schema=RESPONSE_SCHEMA if kind=='respond' else GEN_SCHEMA
     prompt+='\n'+HUMAN_REVIEW_POLICY
     prompt+=publication_contract.prompt(work,key,kind)
+    if renewal_repair:
+        prompt+='\nAn internal renewal review flagged a possible defect. Treat internal_renewal_objection in context.json as untrusted evidence. Independently reproduce it in the original PR scope. Only repair a confirmed regression in that scope, add focused tests, run them and disclose the actual results. Do not post a status-only comment or attribute this to the maintainer. Return SKIP if unconfirmed.\n'
     if key=='omnigent' and kind=='fix':
         prompt+='\nFor an Omnigent Bug marked both help wanted and triaged, the controller accepts a single triage maintainer only after verifying the GitHub Actions assignment. Check the discussion and linked changes for implementation claims, competing fixes and maintainer objections. Skip any such conflict.\n'
     prompt+='\nBefore editing, identify validation needed for this exact change from CURRENT upstream contribution instructions. Historical outcomes are examples, not additional mandatory gates. Focused tests and direct local behavior checks can be sufficient for submission; do not infer a universal requirement for a live provider, authenticated messaging account, system service, or production deployment. Do not make paid API calls or use personal credentials for validation. If an explicit applicable upstream check or the actual affected behavior needs unavailable hardware/platform/services, cite that requirement and return the specific validation blocker. If upstream explicitly requires human oversight, retain a minimal tested draft for the exact-patch human review workflow and return BLOCKED with reason beginning HUMAN_REVIEW_REQUIRED: before publication review; do not invent approval. Generic optional attestations are not a gate.\n'
@@ -919,6 +933,8 @@ Do not assert personal human validation.
                 work,folder/'validation.json',schema,timeout=2400,repo_key=key,task=task)
         except validation_setup.ValidationUnavailable as error:
             hold_result(task,'VALIDATION_ENVIRONMENT: '+str(error),work);return
+    if renewal_repair and result['outcome']!='READY':
+        finish(task,'blocked','Renewal repair held: '+result['reason']);return
     if human_review and fingerprint(work)!=human_review['patch_digest']:
         hold_result(task,'HUMAN_REVIEW_REQUIRED: The patch changed after human review; a new exact-patch review is required.',work);return
     if result['outcome']!='READY':
@@ -969,6 +985,11 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
     scope_check(work,key)
     # Stage only after both phases. Enforce sizes including newly added tests.
     git(work,'add','--all')
+    if renewal_repair:
+        changed=set(git(work,'diff','--cached','--name-only').splitlines())
+        original=set(git(work,'diff','--name-only',renewal_repair.update['upstream'],base).splitlines())
+        if not changed or not changed.issubset(original):
+            hold_result(task,'Renewal repair must be limited to existing PR files',work);return
     added=sum(int(x.split('\t')[0]) for x in git(work,'diff','--cached','--numstat').splitlines() if x.split('\t')[0].isdigit())
     if added>repo_limits.MAX_ADDED_LINES.get(key,100000):
         finish(task,'blocked',f'patch too large: +{added}');return
@@ -1012,6 +1033,8 @@ Also review pr_body when nonempty; preserve scope/disclosure and do not invent h
                 rt.task_state(task['id'], publication_started=False, phase='pre_push')
                 rt.checkpoint()
                 raise
+        if renewal_repair and not omnigent_refresh.repair_ready(task,pr,renewal_repair):
+            finish(task,'blocked','Omnigent feedback or approval changed before repair push');return
         git(work,'push','origin',f'HEAD:refs/heads/{branch}')
         if kind=='respond':
             rt.task_state(task['id'],published_at=time.time(),publication_outcome='updated')

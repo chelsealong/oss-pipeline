@@ -64,7 +64,9 @@ Read CONTRIBUTING.md and the current template. Check for duplicate work by issue
 files and symbols. For new fixes link the one resolved issue with Closes #<number>.
 Keep all template checkboxes and sections except conditional Changelog, choose
 one release notes option, fill conditional coverage notes, and attach real Demo
-evidence for UI changes. The controller signs off accepted commits for this
+evidence for UI changes. Put the visual description under a standalone ## Demo
+heading. Do not mention local paths or pending uploads in the public body.
+The controller inserts reviewed screenshots there and signs off accepted commits for this
 project only. Do not commit, sign, or claim a check or approval yourself.
 '''
     if key == 'pi':

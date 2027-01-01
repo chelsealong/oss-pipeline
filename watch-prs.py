@@ -404,7 +404,7 @@ def open_prs() -> list[dict]:
          '{pageInfo{hasNextPage endCursor} nodes{'
          '... on PullRequest{'
          ' number title url body createdAt updatedAt author{login} headRefName isDraft'
-         ' repository{nameWithOwner}'
+         ' repository{nameWithOwner} reviewRequests(first:2){nodes{requestedReviewer{... on User{login}}}}'
          ' labels(first:20){nodes{name}}'
          ' comments(last:20){nodes{id createdAt updatedAt author{login} authorAssociation body}}'
          ' reviews(last:10){nodes{id submittedAt state author{login} authorAssociation body}}'
@@ -413,7 +413,7 @@ def open_prs() -> list[dict]:
          # invisible here: 6 of 15 open PRs were failing checks while this
          # watcher reported nothing to do, because it only ever looked at things
          # humans wrote.
-         ' commits(last:1){totalCount nodes{commit{oid committedDate author{user{login}}'
+         ' commits(last:1){totalCount nodes{commit{oid committedDate messageHeadline author{user{login}}'
          '  statusCheckRollup{state contexts(last:100){nodes{'
          '  ... on CheckRun{name conclusion}'
          '  ... on StatusContext{context state description}}}}}}}'
@@ -730,9 +730,14 @@ def feedback_items(pr: dict) -> list[dict]:
     items: list[dict] = []
     if (st := standing_item(pr)):
         items.append(st)
-    for chk in omnigent_refresh.feedback(pr, failing_checks(pr)):
+    import omnigent_followup
+    failures = failing_checks(pr)
+    if omnigent_followup.suggest(pr,failures):
+        items.append({'id':omnigent_followup.EVENT,'author':'ci','kind':'check',
+                      'when':'','body':omnigent_refresh.STALE,'ours':True})
+    for chk in omnigent_refresh.feedback(pr, failures):
         if chk.get("refresh"):
-            items.append({"id": omnigent_refresh.EVENT, "author": "ci", "kind": "check",
+            items.append({"id": omnigent_refresh.event_id(pr), "author": "ci", "kind": "check",
                           "when": "", "body": omnigent_refresh.STALE, "ours": True})
             continue
         # Not-ours checks are still recorded (so they are not re-examined every
@@ -1029,7 +1034,9 @@ def one_pass(seen: dict) -> int:
 
         # Never mix a maintenance-only merge with real review work.
         if len(fresh) > 1 or any(i['id'] in judge_wait for i in current_items):
-            fresh = [item for item in fresh if item['id'] != omnigent_refresh.EVENT]
+            import omnigent_followup
+            fresh = [item for item in fresh if not omnigent_refresh.is_event(item['id'])
+                     and item['id']!=omnigent_followup.EVENT]
         # An edit on the linked issue must not invalidate a batch of PR checks.
         if any(i['kind'] != 'linked_issue' for i in fresh):
             fresh = [i for i in fresh if i['kind'] != 'linked_issue']
@@ -1046,6 +1053,12 @@ def one_pass(seen: dict) -> int:
         # answering comments and was turned away six times while
         # `checks-node-compact-small-4` — a real broken test on our own branch —
         # was never once looked at. Talking is not more urgent than a red build.
+        renewal_only = (repo==omnigent_refresh.OMNIGENT and len(fresh)==1
+                        and omnigent_refresh.is_event(fresh[0]['id']))
+        if renewal_only:
+            import omnigent_followup
+            if not omnigent_followup.reserve_lane(pr):
+                continue
         has_check = any(i["kind"] == "check" for i in fresh)
         used = rec["responses"].get(today, 0)
         used_checks = rec.setdefault("check_responses", {}).get(today, 0)
@@ -1078,6 +1091,8 @@ def one_pass(seen: dict) -> int:
             if RESEED:
                 rec["ids"] = sorted(set(rec["ids"]) | {i["id"] for i in fresh})
             elif not DRY_RUN:
+                if renewal_only:
+                    omnigent_followup.reserve_lane(pr,record=True)
                 if budget == "check":
                     rec["check_responses"][today] = used_checks + 1
                 else:

@@ -1,3 +1,19 @@
+# January 1, 2027 Omnigent follow-up
+
+Wait five UTC weekdays after opening or updating a PR before its single
+CI renewal. Recheck the current signed history, approval state and DCO.
+Allow up to two renewal assessments in 24 hours, one per assigned reviewer.
+An earlier signed validation merge also counts. For a repairable defect found
+during renewal, use the full generation, testing and independent review gates
+and limit changes to that PR's existing files. Keep renewal evidence separate.
+Put reviewed UI screenshots inside the Demo section. Use frozen dependencies
+and isolate Omnigent Python setup from credentials and other jobs.
+Only on an already renewed, expired, otherwise healthy PR without any
+discussion, after five further working days, allow one factual review request
+in the original thread. Respect reassignment, upstream reminders, reviews
+and new activity. Never duplicate a reminder, mention extra users, or send
+more than one per day overall or one per reviewer per seven days.
+
 # January 1, 2027 cloud intake and validation
 
 OpenClaw may run two independent new fixes only with two available daily and
@@ -401,7 +417,7 @@ verify focused regression and applicable lint/type checks, disclose observed
 baseline failures, and enforce actual upstream submission requirements. Do not
 apply maintainer landing gates to PR creation or claim an optional failure passed.
 Existing PR maintenance keeps the original PR head unless GitHub reports a real
-merge conflict. For a single-commit Omnigent fix awaiting its first review,
+merge conflict. For an Omnigent fix with 1–5 signed commits awaiting its first review,
 the exact 24-hour CI expiry can trigger one signed main update after tests
 and independent review of an unchanged diff. Never refresh after approval.
 Advancing main alone does not trigger integration. Publication
