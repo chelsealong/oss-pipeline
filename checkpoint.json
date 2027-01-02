@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "saved_at": 1798876261.8997333,
+  "saved_at": 1798876327.3715878,
   "tables": {
     "tasks": [
       {
@@ -69287,76 +69287,68 @@
         "value": "{\"started\": 1798481290.0849392, \"worker_slot\": 0, \"terminal\": true, \"retry_after\": 0, \"folder\": null, \"attempt\": 1, \"phase\": \"capacity_wait\", \"base\": null, \"last_execution_phase\": \"claimed\", \"finished\": 1798481298.6501217, \"recovery_checked_at\": 1798876195.529802}"
       },
       {
-        "key": "pr_headroom:langfuse",
-        "value": "{\"at\": 1798876199.8087718, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
-      },
-      {
-        "key": "candidate_capacity:langfuse",
-        "value": "{\"at\": 1798876200.726643, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
-      },
-      {
         "key": "admission_health",
-        "value": "{\"at\": 1798876201.131075, \"state\": \"stalled\", \"pending_candidates\": 754, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 197, \"adk\": 0, \"langfuse\": 138, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 19}, \"unrestricted_pending_candidates\": 197, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"langfuse\": {\"count\": 138, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 19, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 754}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 9, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 3281.016555786133, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 24, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 6}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9143\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9143\", \"title\": \"Evaluation: check if an agent update handles tool failures worse\", \"first_seen\": 1798755489.6279507, \"last_checked\": 1798876049.6820688, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798876055.5078895, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"Candidates are waiting but no work is active; inspect admission budgets and handoffs.\"}"
+        "value": "{\"at\": 1798876266.6091669, \"state\": \"waiting\", \"pending_candidates\": 754, \"pending_by_repo\": {\"hermes\": 400, \"langchain\": 0, \"comfyui\": 197, \"adk\": 0, \"langfuse\": 138, \"spec-kit\": 0, \"openclaw\": 0, \"omnigent\": 19}, \"unrestricted_pending_candidates\": 0, \"pending_restrictions\": {\"hermes\": {\"count\": 400, \"reason\": \"ordinary PR creation remains held\"}, \"comfyui\": {\"count\": 197, \"reason\": \"comfyui open PR cap (20)\"}, \"langfuse\": {\"count\": 138, \"reason\": \"langfuse open PR cap (20)\"}, \"omnigent\": {\"count\": 19, \"reason\": \"omnigent open PR cap (8)\"}}, \"pending_reasons\": {\"awaiting_admission\": 754}, \"screening_wait_tasks\": 0, \"active_tasks\": 0, \"running_tasks\": 0, \"queued_tasks\": 0, \"codex_calls_5h\": 9, \"codex_call_limit\": 60, \"seconds_since_codex_call\": 3346.505262374878, \"judge_tokens_spent_24h\": 0, \"screening_calls_5h\": 3, \"screening_calls_24h\": 24, \"screening_limit_5h\": 15, \"screening_limit_24h\": 45, \"task_start_limits_reached\": {}, \"recent_wait_tasks_24h\": {\"validation_wait\": 6}, \"no_work_replacements\": {\"openclaw\": {\"used\": 0, \"remaining\": 1, \"limit\": 3}}, \"coordination_requests\": [{\"key\": \"coordination:google/adk-python#9143\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9143\", \"title\": \"Evaluation: check if an agent update handles tool failures worse\", \"first_seen\": 1798755489.6279507, \"last_checked\": 1798876049.6820688, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}, {\"key\": \"coordination:google/adk-python#9107\", \"status\": \"needs_human\", \"url\": \"https://github.com/google/adk-python/issues/9107\", \"title\": \"`list_sessions` returns sessions with their state, but the docstring of `ListSessionsResponse` says that the state is not set\", \"first_seen\": 1798699048.6520286, \"last_checked\": 1798876055.5078895, \"delivery\": \"not_sent\", \"draft\": \"May I work on this issue and submit a focused, tested fix? Please let me know if someone is already handling it.\"}], \"warning\": \"No active tasks: repository task-start limits or unresolved handoffs remain; process health does not prove PR production.\"}"
       },
       {
         "key": "throughput_24h",
-        "value": "{\"at\": 1798876201.1351051, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 22, \"validation_wait\": 5}, \"respond\": {\"done\": 6, \"skipped\": 4, \"validation_wait\": 1}}}"
-      },
-      {
-        "key": "pr_headroom:spec-kit",
-        "value": "{\"at\": 1798876200.7286358, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 12}"
-      },
-      {
-        "key": "candidate_capacity:spec-kit",
-        "value": "{\"at\": 1798876201.581075, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "pr_headroom:langchain",
-        "value": "{\"at\": 1798876201.583195, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 20}"
-      },
-      {
-        "key": "candidate_capacity:langchain",
-        "value": "{\"at\": 1798876202.3151875, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "pr_headroom:openclaw",
-        "value": "{\"at\": 1798876202.3170524, \"date\": \"2027-01-02\", \"daily\": 4, \"open\": 1}"
-      },
-      {
-        "key": "candidate_capacity:openclaw",
-        "value": "{\"at\": 1798876203.2484562, \"allowed\": true, \"reason\": \"\"}"
-      },
-      {
-        "key": "pr_headroom:comfyui",
-        "value": "{\"at\": 1798876203.2534475, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
-      },
-      {
-        "key": "candidate_capacity:comfyui",
-        "value": "{\"at\": 1798876204.1942494, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
+        "value": "{\"at\": 1798876266.6116517, \"tasks\": {\"fix\": {\"done\": 1, \"skipped\": 22, \"validation_wait\": 5}, \"respond\": {\"done\": 6, \"skipped\": 4, \"validation_wait\": 1}}}"
       },
       {
         "key": "codex_quota",
-        "value": "{\"at\": 1798876214.6106763, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1799372037}]}"
+        "value": "{\"at\": 1798876274.9354076, \"windows\": [{\"name\": \"primary\", \"used_percent\": 53, \"resets_at\": 1799372037}]}"
       },
       {
         "key": "worker_heartbeat",
-        "value": "1798876254.1952217"
+        "value": "1798876314.2040668"
       },
       {
         "key": "watch_heartbeat",
-        "value": "1798876259.6893194"
-      },
-      {
-        "key": "detector_heartbeat",
-        "value": "1798876259.8455842"
+        "value": "1798876321.4877164"
       },
       {
         "key": "pr_headroom:omnigent",
-        "value": "{\"at\": 1798876259.694229, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
+        "value": "{\"at\": 1798876321.4926696, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
       },
       {
         "key": "candidate_capacity:omnigent",
-        "value": "{\"at\": 1798876260.5101042, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+        "value": "{\"at\": 1798876322.3615406, \"allowed\": false, \"reason\": \"omnigent open PR cap (8)\"}"
+      },
+      {
+        "key": "pr_headroom:adk",
+        "value": "{\"at\": 1798876322.363572, \"date\": \"2027-01-02\", \"daily\": 5, \"open\": 14}"
+      },
+      {
+        "key": "candidate_capacity:adk",
+        "value": "{\"at\": 1798876323.133087, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "pr_headroom:langfuse",
+        "value": "{\"at\": 1798876323.135067, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
+      },
+      {
+        "key": "candidate_capacity:langfuse",
+        "value": "{\"at\": 1798876323.9570045, \"allowed\": false, \"reason\": \"langfuse open PR cap (20)\"}"
+      },
+      {
+        "key": "pr_headroom:spec-kit",
+        "value": "{\"at\": 1798876323.9596665, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 12}"
+      },
+      {
+        "key": "candidate_capacity:spec-kit",
+        "value": "{\"at\": 1798876324.7689543, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "detector_heartbeat",
+        "value": "1798876324.8470476"
+      },
+      {
+        "key": "pr_headroom:langchain",
+        "value": "{\"at\": 1798876324.7709563, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 20}"
+      },
+      {
+        "key": "candidate_capacity:langchain",
+        "value": "{\"at\": 1798876325.5147047, \"allowed\": true, \"reason\": \"\"}"
       },
       {
         "key": "discovery_triage_ready:omnigent",
@@ -69368,19 +69360,27 @@
       },
       {
         "key": "discovery_last_success",
-        "value": "1798876261.1950896"
+        "value": "1798876326.0061011"
       },
       {
-        "key": "pr_headroom:adk",
-        "value": "{\"at\": 1798876260.512065, \"date\": \"2027-01-02\", \"daily\": 5, \"open\": 14}"
+        "key": "pr_headroom:openclaw",
+        "value": "{\"at\": 1798876325.516689, \"date\": \"2027-01-02\", \"daily\": 4, \"open\": 1}"
       },
       {
-        "key": "candidate_capacity:adk",
-        "value": "{\"at\": 1798876261.5107677, \"allowed\": true, \"reason\": \"\"}"
+        "key": "candidate_capacity:openclaw",
+        "value": "{\"at\": 1798876326.2982228, \"allowed\": true, \"reason\": \"\"}"
+      },
+      {
+        "key": "pr_headroom:comfyui",
+        "value": "{\"at\": 1798876326.3000996, \"date\": \"2027-01-02\", \"daily\": 3, \"open\": 0}"
+      },
+      {
+        "key": "candidate_capacity:comfyui",
+        "value": "{\"at\": 1798876327.1915314, \"allowed\": false, \"reason\": \"comfyui open PR cap (20)\"}"
       },
       {
         "key": "runner_resources",
-        "value": "{\"at\": 1798876261.884355, \"disk_free_bytes\": 78791839744, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15328837632, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
+        "value": "{\"at\": 1798876327.3543816, \"disk_free_bytes\": 78789328896, \"memory_bytes\": {\"MemTotal\": 16760320000, \"MemAvailable\": 15335444480, \"SwapTotal\": 3221221376, \"SwapFree\": 3221135360}, \"memory_events\": null}"
       }
     ],
     "calls": [
